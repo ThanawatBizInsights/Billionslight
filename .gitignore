@@ -37,3 +37,26 @@ public/assets/branding/*.png
 public/assets/branding/*.svg
 public/assets/branding/*.jpg
 public/assets/branding/*.pdf
+
+# Cloud rendering (GitHub Actions / render-job): outputs, temp files, caches
+out/
+out-*/
+out-pull.json
+selftest-summary.md
+*.blenc
+*.mp4
+*.mov
+*.wav
+*.aac
+*.m4a
+renders/**/*.jpg
+renders/**/frames/
+**/frames/
+.remotion/
+node_modules/.remotion/
+.secrets/
+*.pem
+*.p12
+client_secret*.json
+credentials*.json
+token*.json

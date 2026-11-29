@@ -40,6 +40,13 @@ export interface PrepareOptions {
   regenerate?: string[];
   /** List what would happen, call nothing, write nothing. */
   dryRun?: boolean;
+  /**
+   * Timing lock (src/episodes/timing/<id>.timing.json): approved line durations.
+   * In mock mode a line whose approved voice is not on this machine gets a
+   * placeholder of exactly the approved length, so frames and timing match
+   * the approved render. Entries are ignored when the spoken text changed.
+   */
+  timingLock?: TimingLock;
   /** Injected for tests. */
   synthesizeImpl?: (req: Parameters<typeof synthesize>[0], key: string) => Promise<TtsResult>;
 }
@@ -60,6 +67,23 @@ export interface PrepareResult {
   lines: LineReport[];
   billedCharacters: number;
   config: Pick<ElevenLabsConfig, "mode" | "modelId" | "languageCode" | "reasons">;
+}
+
+export interface TimingLock {
+  episode: string;
+  lines: Record<string, { durationMs: number; spokenSha: string; cacheKey?: string; voiceKey?: string }>;
+}
+
+export const spokenSha = (spoken: string) => crypto.createHash("sha256").update(spoken.normalize("NFC")).digest("hex").slice(0, 16);
+
+/** Build a timing lock from a timed episode (approved voices). Contains no audio. */
+export function buildTimingLock(timed: Episode): TimingLock {
+  const lines: TimingLock["lines"] = {};
+  for (const s of timed.scenes)
+    for (const d of s.dialogue)
+      if (d.audio?.durationMs && d.audio.source !== "mock")
+        lines[d.id] = { durationMs: d.audio.durationMs, spokenSha: spokenSha(d.speak ?? normalizeForTts(d.text)), cacheKey: d.audio.cacheKey, voiceKey: d.audio.voiceKey };
+  return { episode: timed.id, lines };
 }
 
 export const CACHE_DIR = "assets/audio/cache";
@@ -167,6 +191,7 @@ export async function prepareEpisodeAudio(input: EpisodeInput | Episode, opts: P
     const elMeta = path.join(cacheAbs, `${j.elKey}.json`);
     let meta: CacheMeta | null = null;
     let source: LineReport["source"] = "missing";
+    let lockNote: string | undefined;
     if (fs.existsSync(elMeta) && !regenerate.has(d.id)) {
       meta = JSON.parse(fs.readFileSync(elMeta, "utf8")) as CacheMeta;
       source = "elevenlabs-cache";
@@ -202,22 +227,26 @@ export async function prepareEpisodeAudio(input: EpisodeInput | Episode, opts: P
       billed += j.spoken.length;
       source = "elevenlabs-new";
     } else if (opts.mode === "mock") {
-      const mockMeta = path.join(cacheAbs, `${j.mockKey}.json`);
+      const lock = opts.timingLock?.lines[d.id];
+      const lockedMs = lock && lock.spokenSha === spokenSha(j.spoken) ? lock.durationMs : undefined;
+      const mockKey = lockedMs ? `${j.mockKey}-l${lockedMs}` : j.mockKey;
+      const mockMeta = path.join(cacheAbs, `${mockKey}.json`);
       if (fs.existsSync(mockMeta)) meta = JSON.parse(fs.readFileSync(mockMeta, "utf8")) as CacheMeta;
       else if (!opts.dryRun) {
-        const m = mockVoice(j.spoken, j.voiceKey, j.settings.speed, seedOf(j.mockKey));
-        fs.writeFileSync(path.join(cacheAbs, `${j.mockKey}.wav`), encodeWav(m.samples, m.sampleRate));
-        meta = { key: j.mockKey, provider: "mock", voiceKey: j.voiceKey, modelId: "mock", spoken: j.spoken, durationMs: m.durationMs, envelopeHz: ENVELOPE_HZ, envelope: loudnessEnvelope(m.samples, m.sampleRate, ENVELOPE_HZ), alignment: m.alignment, createdAt: "mock" };
+        const m = mockVoice(j.spoken, j.voiceKey, j.settings.speed, seedOf(j.mockKey), lockedMs);
+        fs.writeFileSync(path.join(cacheAbs, `${mockKey}.wav`), encodeWav(m.samples, m.sampleRate));
+        meta = { key: mockKey, provider: "mock", voiceKey: j.voiceKey, modelId: "mock", spoken: j.spoken, durationMs: m.durationMs, envelopeHz: ENVELOPE_HZ, envelope: loudnessEnvelope(m.samples, m.sampleRate, ENVELOPE_HZ), alignment: m.alignment, createdAt: "mock" };
         fs.writeFileSync(mockMeta, JSON.stringify(meta));
       }
       source = "mock";
+      if (lockedMs) lockNote = "placeholder voice at the approved length (timing lock); the approved voice is not on this machine";
     }
 
     if (!meta) {
       reports.push({ ...base, source: opts.dryRun && source === "mock" ? "mock" : "missing", note: opts.mode === "cache" ? "not in the voice cache (run with --audio=mock, or generate with approval)" : undefined });
       continue;
     }
-    const note = cfg.voices[j.voiceKey] && meta.voiceId && cfg.voices[j.voiceKey] !== meta.voiceId ? "cached with a different voice ID — regenerate only on request (--regenerate=<lineId>)" : undefined;
+    const note = lockNote ?? (cfg.voices[j.voiceKey] && meta.voiceId && cfg.voices[j.voiceKey] !== meta.voiceId ? "cached with a different voice ID — regenerate only on request (--regenerate=<lineId>)" : undefined);
     d.audio = {
       source: meta.provider === "mock" ? "mock" : "elevenlabs",
       file: `${CACHE_DIR}/${meta.key}.wav`,

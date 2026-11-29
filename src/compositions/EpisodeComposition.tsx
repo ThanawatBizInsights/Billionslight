@@ -19,6 +19,8 @@ import { SCENE_COLORS } from "../config/palette";
 export type EpisodeCompositionProps = {
   episode: EpisodeInput;
   quality: QualityName;
+  /** Optional output size override "WxH" (same aspect ratio as the episode, even numbers). */
+  resolution?: string;
 };
 
 export const calculateEpisodeMetadata: CalculateMetadataFunction<EpisodeCompositionProps> = ({ props }) => {
@@ -27,7 +29,17 @@ export const calculateEpisodeMetadata: CalculateMetadataFunction<EpisodeComposit
   const scale = QUALITY[props.quality].scale;
   // H.264 needs even dimensions
   const even = (n: number) => Math.max(2, Math.round((n * scale) / 2) * 2);
-  return { durationInFrames: episodeDurationInFrames(ep), fps: ep.fps, width: even(fmt.width), height: even(fmt.height) };
+  let width = even(fmt.width);
+  let height = even(fmt.height);
+  if (props.resolution && props.resolution !== "auto") {
+    const m = /^(\d+)x(\d+)$/.exec(props.resolution);
+    if (!m) throw new Error(`resolution must be WxH, got "${props.resolution}"`);
+    const [w, h] = [Number(m[1]), Number(m[2])];
+    if (w % 2 || h % 2) throw new Error(`resolution ${props.resolution}: H.264 needs even numbers`);
+    if (Math.abs(w / h - fmt.width / fmt.height) > 0.01) throw new Error(`resolution ${props.resolution} does not match the episode's ${ep.aspectRatio} aspect ratio`);
+    [width, height] = [w, h];
+  }
+  return { durationInFrames: episodeDurationInFrames(ep), fps: ep.fps, width, height };
 };
 
 /**

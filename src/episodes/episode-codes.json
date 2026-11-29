@@ -1,0 +1,15 @@
+{
+  "$comment": "Public episode identities for file naming and Drive folders. Internal ids (file names in src/episodes) never change. No Drive IDs here: the repository is public.",
+  "series": "Billionslight Solar Education",
+  "episodes": {
+    "phase5-blackout-sunny-day": {
+      "code": "EP001",
+      "tag": "OnGrid_Blackout",
+      "category": "OnGrid",
+      "topic": "Grid outage during daytime",
+      "language": "TH",
+      "titleTh": "ทำไมไฟดับตอนกลางวัน ทั้งที่บ้านติดโซลาร์เซลล์?",
+      "titleEn": "Why Does My On-Grid Solar System Stop During a Blackout?"
+    }
+  }
+}

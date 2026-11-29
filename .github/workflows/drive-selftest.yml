@@ -1,0 +1,33 @@
+# Google Drive integration self-test — MANUAL trigger only.
+# Checks authentication (drive.file scope), root folder access and sharing,
+# creates missing approved folders, and tests upload / download / duplicate
+# prevention / failed-upload recovery with small NON-SENSITIVE test files.
+name: Drive self-test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Self-test
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GDRIVE_ROOT_FOLDER_ID: ${{ secrets.GDRIVE_ROOT_FOLDER_ID }}
+        run: npx tsx scripts/cloud/drive-sync.ts selftest
+      - name: Summary
+        if: always()
+        run: '[ -f selftest-summary.md ] && cat selftest-summary.md >> "$GITHUB_STEP_SUMMARY" || true'

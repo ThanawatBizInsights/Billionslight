@@ -21,10 +21,13 @@ export interface QualityPreset {
   crf: number;
 }
 
-/** draft 360×640, preview 540×960, final 1080×1920 for 9:16. */
+/**
+ * draft 480×854, preview 720×1280, final 1080×1920 for 9:16
+ * (16:9: 854×480, 1280×720, 1920×1080). Same frames and timing in every preset.
+ */
 export const QUALITY: Record<QualityName, QualityPreset> = {
-  draft: { scale: 1 / 3, shadowMapSize: 512, antialias: false, particleMultiplier: 0.5, jpegQuality: 70, crf: 28 },
-  preview: { scale: 0.5, shadowMapSize: 1024, antialias: true, particleMultiplier: 0.75, jpegQuality: 80, crf: 23 },
+  draft: { scale: 4 / 9, shadowMapSize: 512, antialias: false, particleMultiplier: 0.5, jpegQuality: 70, crf: 28 },
+  preview: { scale: 2 / 3, shadowMapSize: 1024, antialias: true, particleMultiplier: 0.75, jpegQuality: 80, crf: 23 },
   final: { scale: 1, shadowMapSize: 2048, antialias: true, particleMultiplier: 1, jpegQuality: 92, crf: 18 },
 };
 

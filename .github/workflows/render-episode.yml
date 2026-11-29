@@ -1,0 +1,219 @@
+# Billionslight cloud render — MANUAL trigger only (never on push / pull request).
+# Run from the GitHub app or github.com: Actions → Render episode → Run workflow.
+# The repository is PUBLIC: logs, summaries and artifacts are readable by anyone,
+# so this workflow never prints secrets, Drive IDs or links, and never attaches
+# media containing the private (cloned) narrator voice unencrypted.
+name: Render episode
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode internal ID (src/episodes/<id>.episode.json)"
+        required: true
+        default: phase5-blackout-sunny-day
+      quality:
+        description: "draft 480p · preview 720p · final 1080p (final waits for owner approval)"
+        type: choice
+        options: [draft, preview, final]
+        default: draft
+      aspect:
+        description: "Aspect ratio (16:9 is refused until an episode has a landscape layout)"
+        type: choice
+        options: ["9:16", "16:9"]
+        default: "9:16"
+      resolution:
+        description: "auto = preset size, or WxH with the same aspect ratio (e.g. 720x1280)"
+        default: auto
+      concurrency:
+        description: "Chromium render tabs (2 recommended; one automatic retry at 1 after out-of-memory only)"
+        type: choice
+        options: ["2", "1", "3", "4"]
+        default: "2"
+      voiceover:
+        description: "reuse = approved voices only · regenerate = PAID ElevenLabs for uncached lines (owner approval)"
+        type: choice
+        options: [reuse, regenerate]
+        default: reuse
+      max_characters:
+        description: "Paid character budget (only with regenerate; 0 = refuse any paid call)"
+        default: "0"
+      scope:
+        description: "full, or one scene id (e.g. blackout) for a short test"
+        default: full
+      segments:
+        description: "Render the full episode in N video segments + one audio track (1 = off)"
+        default: "1"
+      benchmark:
+        description: "Also file the report under 05_Render_Reports/Benchmarks"
+        type: boolean
+        default: false
+      upload:
+        description: "drive = Google Drive (falls back to an artifact) · artifact = GitHub artifact only"
+        type: choice
+        options: [drive, artifact]
+        default: drive
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ inputs.episode }}-${{ inputs.quality }}
+  cancel-in-progress: false
+
+jobs:
+  # Final renders pause here until the owner approves (Settings → Environments →
+  # final-approval → Required reviewers). Draft/preview skip this job.
+  approve-final:
+    if: inputs.quality == 'final'
+    runs-on: ubuntu-24.04
+    environment: final-approval
+    timeout-minutes: 5
+    steps:
+      - run: echo "Final render of ${EPISODE} approved." >> "$GITHUB_STEP_SUMMARY"
+        env:
+          EPISODE: ${{ inputs.episode }}
+
+  render:
+    needs: approve-final
+    if: ${{ !cancelled() && (needs.approve-final.result == 'success' || needs.approve-final.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      # inputs go through env (never interpolated into shell code)
+      EPISODE: ${{ inputs.episode }}
+      QUALITY: ${{ inputs.quality }}
+      ASPECT: ${{ inputs.aspect }}
+      RESOLUTION: ${{ inputs.resolution }}
+      SCOPE: ${{ inputs.scope }}
+      SEGMENTS: ${{ inputs.segments }}
+      UPLOAD: ${{ inputs.upload }}
+      BENCHMARK: ${{ inputs.benchmark }}
+      VOICEOVER: ${{ inputs.voiceover }}
+      MAX_CHARACTERS: ${{ inputs.max_characters }}
+      RENDER_CONCURRENCY: ${{ inputs.concurrency }}
+      RENDER_GL: swangle
+      HAS_DRIVE: ${{ secrets.GDRIVE_REFRESH_TOKEN != '' && secrets.GDRIVE_ROOT_FOLDER_ID != '' }}
+    steps:
+      - name: Validate inputs
+        run: |
+          [[ "$EPISODE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::episode id must be kebab-case"; exit 1; }
+          [[ "$SCOPE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::scope must be 'full' or a scene id"; exit 1; }
+          [[ "$RESOLUTION" =~ ^(auto|[0-9]{3,4}x[0-9]{3,4})$ ]] || { echo "::error::resolution must be auto or WxH"; exit 1; }
+          [[ "$SEGMENTS" =~ ^[1-9]$ ]] || { echo "::error::segments must be 1-9"; exit 1; }
+          [[ "$MAX_CHARACTERS" =~ ^[0-9]+$ ]] || { echo "::error::max_characters must be a number"; exit 1; }
+          echo "runner: $(nproc) CPUs, $(free -g | awk '/Mem/{print $2}') GB RAM, $(df -h . | awk 'NR==2{print $4}') free disk"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: System packages (ffmpeg + Chromium libraries)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev \
+            libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 \
+            libpango-1.0-0 libcairo2 libcups2
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Cache Remotion's Chrome Headless Shell
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-4.0.547
+
+      - name: Chrome Headless Shell
+        run: npx remotion browser ensure
+
+      - name: Typecheck + tests
+        run: npm run typecheck && npm test
+
+      - name: Private assets from Google Drive (approved voices, official logo)
+        if: env.HAS_DRIVE == 'true'
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GDRIVE_ROOT_FOLDER_ID: ${{ secrets.GDRIVE_ROOT_FOLDER_ID }}
+        run: npx tsx scripts/cloud/drive-sync.ts pull --episode="$EPISODE"
+
+      - name: Voiceover — PAID ElevenLabs (regenerate only; dry run first, then budget-limited)
+        if: inputs.voiceover == 'regenerate'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_ALLOW_PAID_CALLS: "true"
+          ELEVENLABS_VOICE_SUNNY: ${{ secrets.ELEVENLABS_VOICE_SUNNY }}
+          ELEVENLABS_VOICE_HOMEOWNER: ${{ secrets.ELEVENLABS_VOICE_HOMEOWNER }}
+          ELEVENLABS_VOICE_NARRATOR: ${{ secrets.ELEVENLABS_VOICE_NARRATOR }}
+          ELEVENLABS_MODEL_ID: eleven_v4
+          ELEVENLABS_LANGUAGE_CODE: th
+        run: |
+          npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=elevenlabs --dry-run
+          npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=elevenlabs --confirm-paid --max-characters="$MAX_CHARACTERS" --out=out/paid-timed.json
+
+      - name: Save new voices to Google Drive (private narrator withheld while the folder is link-shared)
+        if: inputs.voiceover == 'regenerate' && env.HAS_DRIVE == 'true'
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GDRIVE_ROOT_FOLDER_ID: ${{ secrets.GDRIVE_ROOT_FOLDER_ID }}
+        run: npx tsx scripts/cloud/drive-sync.ts push-assets --voices
+
+      - name: Render
+        timeout-minutes: 120
+        run: >
+          npx tsx scripts/cloud/render-job.ts --episode="$EPISODE" --quality="$QUALITY" --aspect="$ASPECT"
+          --resolution="$RESOLUTION" --scope="$SCOPE" --segments="$SEGMENTS" --out-dir=out
+
+      - name: Quality checks
+        id: qc
+        continue-on-error: true
+        run: npx tsx scripts/cloud/quality-check.ts out
+
+      - name: Upload to Google Drive (verified, de-duplicated, never overwrites)
+        id: drive
+        if: env.HAS_DRIVE == 'true' && inputs.upload == 'drive'
+        continue-on-error: true
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GDRIVE_ROOT_FOLDER_ID: ${{ secrets.GDRIVE_ROOT_FOLDER_ID }}
+          QC_OUTCOME: ${{ steps.qc.outcome }}
+        run: |
+          set +e
+          npx tsx scripts/cloud/drive-sync.ts push out $([ "$QC_OUTCOME" = success ] || echo --report-only) $([ "$BENCHMARK" = true ] && echo --benchmark); code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ $code -eq 3 ] && { echo "::warning::Video withheld from Drive: it contains the private narrator voice and the folder is shared by link. Kept as an encrypted artifact."; exit 0; }
+          exit $code
+
+      - name: Prepare artifact (media encrypted if it contains the private voice)
+        if: ${{ !cancelled() && (inputs.upload == 'artifact' || env.HAS_DRIVE != 'true' || steps.drive.outcome == 'failure' || steps.drive.outputs.code == '3') }}
+        env:
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: node scripts/cloud/encrypt-outputs.mjs out out/artifact --plain-if-safe
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && (inputs.upload == 'artifact' || env.HAS_DRIVE != 'true' || steps.drive.outcome == 'failure' || steps.drive.outputs.code == '3') }}
+        with:
+          name: ${{ inputs.episode }}-${{ inputs.quality }}-${{ inputs.scope }}-${{ github.run_number }}
+          path: out/artifact
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Job summary (no Drive IDs or links — public repository)
+        if: always()
+        run: |
+          [ -f out/summary.md ] && cat out/summary.md >> "$GITHUB_STEP_SUMMARY"
+          [ "$HAS_DRIVE" = true ] || echo -e "\nℹ️ Google Drive is not configured yet (secrets missing) — output kept as a GitHub artifact." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail on failed checks or upload
+        if: steps.qc.outcome == 'failure' || steps.drive.outcome == 'failure'
+        run: |
+          echo "::error::quality checks: ${{ steps.qc.outcome }} · Drive upload: ${{ steps.drive.outcome }}"
+          exit 1
