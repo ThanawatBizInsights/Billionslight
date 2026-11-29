@@ -103,7 +103,7 @@ const concurrency0 = Number(process.env.RENDER_CONCURRENCY ?? 2);
 async function renderWithRetry(step: string, extra: string[]): Promise<Record<string, unknown>> {
   let conc = concurrency0;
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const metricsOut = path.join(work, `${step}-metrics.json`);
+    const metricsOut = path.join(work, `${step.replace(/[^A-Za-z0-9-]+/g, "_")}-metrics.json`);
     const t0 = Date.now();
     log(`\n▶ [${step}] render.mjs (concurrency ${conc}, attempt ${attempt})\n`);
     const r = await run("node", ["scripts/render.mjs", "Episode", `--episode=${path.relative(root, episodeFile)}`, `--timed=${path.relative(root, timedFile)}`, `--quality=${quality}`, `--resolution=${args.resolution ?? "auto"}`, `--metrics-out=${metricsOut}`, `--frame-timeout-ms=${args["frame-timeout-ms"] ?? 120000}`, ...extra], { RENDER_CONCURRENCY: String(conc) });
@@ -190,7 +190,7 @@ if (segments > 1 && !range) {
     segFiles.push(f);
   }
   // one audio track for the whole episode (never cut → no sync drift at segment joins)
-  const audio = path.join(work, "audio.aac");
+  const audio = path.join(work, "audio.wav");
   renderMetrics.push(await renderWithRetry("audio", ["--audio-only", `--out=${path.relative(root, audio)}`]));
   const list = path.join(work, "segments.txt");
   fs.writeFileSync(list, segFiles.map((f) => `file '${f}'`).join("\n"));
@@ -198,7 +198,8 @@ if (segments > 1 && !range) {
   const t0 = Date.now();
   for (const cmd of [
     ["-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", joined],
-    ["-y", "-v", "error", "-i", joined, "-i", audio, "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-movflags", "+faststart", video],
+    // PCM → AAC here so the MP4 edit list compensates the encoder delay (no sync offset)
+    ["-y", "-v", "error", "-i", joined, "-i", audio, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", video],
   ]) {
     const r = spawnSync("ffmpeg", cmd, { stdio: "inherit" });
     if (r.status !== 0) fail("joining segments failed");

@@ -172,6 +172,7 @@ jobs:
 
       - name: Quality checks
         id: qc
+        if: ${{ !cancelled() }}
         continue-on-error: true
         run: npx tsx scripts/cloud/quality-check.ts out
 

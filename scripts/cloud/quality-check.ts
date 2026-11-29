@@ -18,6 +18,13 @@ import { verifyVideo } from "../lib/verify.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const outDir = path.resolve(root, process.argv[2] ?? "out");
 const job = JSON.parse(fs.readFileSync(path.join(outDir, "job.json"), "utf8"));
+if (job.ok === false || !job.files?.length) {
+  const md = `## ❌ ${job.code?.code ?? job.episode} · ${String(job.quality).toUpperCase()} — render failed\n\n${job.error ?? "no video was produced"}. See render.log.\n`;
+  fs.writeFileSync(path.join(outDir, "summary.md"), md);
+  fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify({ schema: "billionslight.render-report/1", ok: false, error: job.error, episode: job.episode, attempts: job.attempts, resources: job.resources }, null, 2));
+  console.log(md);
+  process.exit(1);
+}
 const ep = Episode.parse(JSON.parse(fs.readFileSync(path.join(outDir, job.timedEpisode), "utf8")));
 const videoRel = job.files.find((f: { kind: string }) => f.kind === "video")?.path;
 const video = path.join(outDir, videoRel);
@@ -27,7 +34,9 @@ type Check = { id: string; ok: boolean; level: "fail" | "warn"; detail: string }
 const checks: Check[] = [];
 const add = (id: string, ok: boolean, detail: string, level: "fail" | "warn" = "fail") => checks.push({ id, ok, level, detail });
 
-const metrics = job.renders?.[job.renders.length - 1] ?? {};
+const videoRenders = (job.renders ?? []).filter((r: { kind?: string }) => r.kind !== "audio");
+const metrics = videoRenders[0] ?? job.renders?.[0] ?? {};
+const sumOf = (k: string) => videoRenders.reduce((s: number, r: Record<string, number>) => s + (r[k] ?? 0), 0);
 const range: [number, number] | null = job.scope === "full" ? null : sceneFrameRange(ep, job.scope);
 const fromFrame = range ? range[0] : 0;
 const expectedFrames = range ? range[1] - range[0] + 1 : sceneStartFrames(ep).at(-1)! + ep.scenes.at(-1)!.durationInFrames;
@@ -113,9 +122,9 @@ const report = {
     jobWallSec: job.timing.jobWallSec,
     renderSec: job.renders.reduce((s: number, r: { renderSec?: number }) => s + (r.renderSec ?? 0), 0),
     bundleSec: job.renders.reduce((s: number, r: { bundleSec?: number }) => s + (r.bundleSec ?? 0), 0),
-    framesRenderedSec: metrics.framesRenderedSec ?? null,
-    encodingDoneSec: metrics.encodingDoneSec ?? null,
-    averageRenderFps: metrics.averageRenderFps ?? null,
+    framesRenderedSec: videoRenders.length ? +sumOf("framesRenderedSec").toFixed(1) : null,
+    encodingDoneSec: videoRenders.length ? +sumOf("encodingDoneSec").toFixed(1) : null,
+    averageRenderFps: videoRenders.length ? +(sumOf("frames") / sumOf("renderSec")).toFixed(2) : null,
     steps: job.attempts,
   },
   resources: job.resources,

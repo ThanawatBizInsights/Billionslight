@@ -11,7 +11,7 @@
  *   --timed=<timed.json>       use an already-prepared (timed) episode; skips audio preparation
  *   --timing-lock=<lock.json>  mock placeholders keep the approved line lengths
  *   --resolution=WxH           output size override (same aspect ratio)
- *   --muted                    video only (segment renders)      --audio-only   AAC audio only
+ *   --muted                    video only (segment renders)      --audio-only   WAV audio only (PCM)
  *   --out=<file> --metrics-out=<file.json> --frame-timeout-ms=<ms>
  *
  * Env: RENDER_GL (angle|swangle|egl), BROWSER_EXECUTABLE, RENDER_CONCURRENCY.
@@ -125,15 +125,11 @@ let encodedDoneIn = null;
 await renderMedia({
   composition,
   serveUrl,
-  codec: audioOnly ? "aac" : "h264",
+  codec: audioOnly ? "wav" : "h264",
   muted,
   timeoutInMilliseconds: Number(args["frame-timeout-ms"] ?? 120000),
   ...(audioOnly ? {} : { audioCodec: "aac" }),
-  pixelFormat: "yuv420p",
-  colorSpace: "bt709",
-  crf: CRF,
-  imageFormat: "jpeg",
-  jpegQuality: JPEG,
+  ...(audioOnly ? {} : { crf: CRF, imageFormat: "jpeg", jpegQuality: JPEG, pixelFormat: "yuv420p", colorSpace: "bt709" }),
   outputLocation: outFile,
   inputProps,
   concurrency,
@@ -173,6 +169,7 @@ const metrics = {
   episode: episodeId,
   quality,
   output: path.relative(root, outFile),
+  kind: audioOnly ? "audio" : muted ? "video-only" : "av",
   resolution: `${composition.width}x${composition.height}`,
   frames,
   bundleSec: +((tBundle - t0) / 1000).toFixed(1),
