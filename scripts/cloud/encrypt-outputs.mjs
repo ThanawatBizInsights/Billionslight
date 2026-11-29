@@ -11,6 +11,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { sanitizeReport } from "./sanitize.mjs";
 
 export const MAGIC = Buffer.from("BLENC1");
 export function encrypt(buf, pass) {
@@ -38,7 +39,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const sensitive = (job.privateVoiceLines ?? []).length > 0;
   fs.mkdirSync(dest, { recursive: true });
   const reportFiles = ["report.json", "summary.md"].filter((f) => fs.existsSync(path.join(outDir, f)));
-  for (const f of reportFiles) fs.copyFileSync(path.join(outDir, f), path.join(dest, f));
+  // reports in public artifacts are always sanitized (no Drive IDs or links)
+  for (const f of reportFiles) {
+    const src = path.join(outDir, f);
+    const text = f.endsWith(".json") ? JSON.stringify(sanitizeReport(JSON.parse(fs.readFileSync(src, "utf8"))), null, 2) : sanitizeReport(fs.readFileSync(src, "utf8"));
+    fs.writeFileSync(path.join(dest, f), text);
+  }
   const media = (job.files ?? []).map((f) => f.path);
   if (!media.length) {
     console.log("no media to attach (render did not produce output); reports only");

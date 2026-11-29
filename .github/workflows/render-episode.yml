@@ -139,6 +139,7 @@ jobs:
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
           GDRIVE_ROOT_FOLDER_ID: ${{ secrets.GDRIVE_ROOT_FOLDER_ID }}
+          GDRIVE_ALLOWED_EMAILS: ${{ secrets.GDRIVE_ALLOWED_EMAILS }}
         run: npx tsx scripts/cloud/drive-sync.ts pull --episode="$EPISODE"
 
       - name: Voiceover — PAID ElevenLabs (regenerate only; dry run first, then budget-limited)
@@ -162,6 +163,7 @@ jobs:
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
           GDRIVE_ROOT_FOLDER_ID: ${{ secrets.GDRIVE_ROOT_FOLDER_ID }}
+          GDRIVE_ALLOWED_EMAILS: ${{ secrets.GDRIVE_ALLOWED_EMAILS }}
         run: npx tsx scripts/cloud/drive-sync.ts push-assets --voices
 
       - name: Render
@@ -185,6 +187,7 @@ jobs:
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
           GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
           GDRIVE_ROOT_FOLDER_ID: ${{ secrets.GDRIVE_ROOT_FOLDER_ID }}
+          GDRIVE_ALLOWED_EMAILS: ${{ secrets.GDRIVE_ALLOWED_EMAILS }}
           QC_OUTCOME: ${{ steps.qc.outcome }}
         run: |
           set +e
@@ -210,7 +213,7 @@ jobs:
       - name: Job summary (no Drive IDs or links — public repository)
         if: always()
         run: |
-          [ -f out/summary.md ] && cat out/summary.md >> "$GITHUB_STEP_SUMMARY"
+          [ -f out/summary.md ] && node scripts/cloud/sanitize.mjs out/summary.md >> "$GITHUB_STEP_SUMMARY"
           [ "$HAS_DRIVE" = true ] || echo -e "\nℹ️ Google Drive is not configured yet (secrets missing) — output kept as a GitHub artifact." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Fail on failed checks or upload

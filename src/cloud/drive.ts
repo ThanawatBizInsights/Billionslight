@@ -177,9 +177,26 @@ export class Drive {
     return this.api("POST", `${API}/files?fields=${FILE_FIELDS}`, { name, mimeType: "application/vnd.google-apps.shortcut", parents: [parentId], shortcutDetails: { targetId } }, "create shortcut");
   }
 
-  async permissions(id: string): Promise<{ type: string; role: string }[]> {
-    const j = await this.api("GET", `${API}/files/${encodeURIComponent(id)}/permissions?fields=permissions(type,role)`, undefined, "list permissions");
+  async permissions(id: string): Promise<{ type: string; role: string; emailAddress?: string; deleted?: boolean }[]> {
+    const j = await this.api("GET", `${API}/files/${encodeURIComponent(id)}/permissions?fields=permissions(type,role,emailAddress,deleted)`, undefined, "list permissions");
     return j.permissions ?? [];
+  }
+
+  /** The authorised account's e-mail (used only in memory, never logged). */
+  async userEmail(): Promise<string | null> {
+    try {
+      const j = await this.api("GET", `${API}/about?fields=user(emailAddress)`, undefined, "about user");
+      return j.user?.emailAddress ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** Like ensurePath, but returns every folder of the chain (root first). */
+  async ensurePathChain(rootId: string, parts: string[], created?: string[]): Promise<DriveFile[]> {
+    const chain: DriveFile[] = [await this.get(rootId)];
+    for (const p of parts) chain.push(await this.ensureFolder(chain[chain.length - 1]!.id, p, created));
+    return chain;
   }
 
   async storageQuota(): Promise<{ limit?: string; usage?: string; usageInDrive?: string } | null> {
