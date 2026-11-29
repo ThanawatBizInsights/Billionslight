@@ -1,6 +1,10 @@
 # Proposal — cloud rendering + Google Drive storage (awaiting owner approval)
 
-Status: **PROPOSAL** (2026-11-29). Nothing here is active. The draft workflow is
+Status: **APPROVED by the owner (2026-11-29)** with decisions: drive.file only (no automatic
+fallback to full Drive), Lumi/Nutty storage folders only, final-approval gate, EP001 =
+`OnGrid_Blackout`, folders stay link-shared during testing (no private audio uploaded).
+Implemented — current docs: `docs/cloud-rendering.md`, `docs/google-drive-integration.md`.
+Original proposal text below. The draft workflow is
 `docs/proposals/render-episode.yml.draft` (it only runs once moved into
 `.github/workflows/`). This repository is public, so this file contains no
 Drive IDs or links.

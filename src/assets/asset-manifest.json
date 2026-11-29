@@ -3353,6 +3353,46 @@
       "modelType": "data-preset",
       "implementation": "src/audio-pipeline/prepare.ts",
       "notes": "Paid generation only with owner approval. See docs/audio-pipeline.md."
+    },
+    {
+      "references": [],
+      "palette": {},
+      "issues": [],
+      "phase": 6,
+      "status": "approved",
+      "animationCapabilities": [
+        "cloud-render",
+        "render-presets-480-720-1080",
+        "oom-retry",
+        "segmented-render",
+        "quality-checks",
+        "timing-lock"
+      ],
+      "id": "cloud-render-pipeline",
+      "name": "Cloud render pipeline (GitHub Actions + quality checks)",
+      "category": "visual-language",
+      "modelType": "data-preset",
+      "implementation": "scripts/cloud/render-job.ts",
+      "notes": "Owner-approved 2026-11-29. Manual workflow_dispatch only; finals wait for the final-approval environment. See docs/cloud-rendering.md."
+    },
+    {
+      "references": [],
+      "palette": {},
+      "issues": [],
+      "phase": 6,
+      "status": "approved",
+      "animationCapabilities": [
+        "drive-file-scope",
+        "resumable-upload",
+        "dedupe-versioning",
+        "private-voice-guard"
+      ],
+      "id": "drive-storage",
+      "name": "Google Drive production storage (drive.file)",
+      "category": "visual-language",
+      "modelType": "data-preset",
+      "implementation": "src/cloud/drive.ts",
+      "notes": "Owner-approved 2026-11-29. drive.file scope only; never deletes or overwrites. See docs/google-drive-integration.md."
     }
   ]
 }
