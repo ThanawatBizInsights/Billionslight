@@ -245,3 +245,74 @@ describe("artifact encryption", () => {
     expect(() => decrypt(enc, "wrong passphrase!!")).toThrow();
   });
 });
+
+describe("security gates (audit fixes)", async () => {
+  const { checkTokenScopes, evaluateAccess, evaluateChain, DRIVE_FILE_SCOPE } = await import("../src/cloud/security");
+  // @ts-expect-error — plain .mjs
+  const { sanitizeReport, containsDriveLink } = await import("../scripts/cloud/sanitize.mjs");
+
+  it("scope: drive.file only; broader, extra or unverifiable scope fails", () => {
+    expect(checkTokenScopes([DRIVE_FILE_SCOPE]).ok).toBe(true);
+    expect(checkTokenScopes(["https://www.googleapis.com/auth/drive"]).ok).toBe(false);
+    expect(checkTokenScopes([DRIVE_FILE_SCOPE, "https://www.googleapis.com/auth/drive.readonly"]).ok).toBe(false);
+    expect(checkTokenScopes([DRIVE_FILE_SCOPE, "openid"]).ok).toBe(false);
+    expect(checkTokenScopes([]).ok).toBe(false);
+    expect(checkTokenScopes(null).reason).toMatch(/could not be verified/);
+  });
+
+  it("access: owner-only passes; link, domain, group, other users and unreadable lists withhold", () => {
+    const owner = { type: "user", role: "owner", emailAddress: "owner@example.com" };
+    expect(evaluateAccess([owner]).ok).toBe(true);
+    expect(evaluateAccess([owner, { type: "anyone", role: "writer" }]).offenders).toEqual(["anyone with the link"]);
+    expect(evaluateAccess([owner, { type: "domain", role: "reader" }]).ok).toBe(false);
+    expect(evaluateAccess([owner, { type: "group", role: "reader", emailAddress: "team@example.com" }]).ok).toBe(false);
+    expect(evaluateAccess([owner, { type: "user", role: "reader", emailAddress: "guest@example.com" }]).ok).toBe(false);
+    expect(evaluateAccess([owner, { type: "user", role: "reader", emailAddress: "Guest@Example.com" }], ["guest@example.com"]).ok).toBe(true);
+    expect(evaluateAccess([owner, { type: "user", role: "reader" }], ["guest@example.com"]).ok).toBe(false); // no e-mail → unverifiable
+    expect(evaluateAccess(null).ok).toBe(false);
+    expect(evaluateAccess([]).ok).toBe(false);
+  });
+
+  it("access is checked on every folder of the destination chain (inherited link sharing withholds)", () => {
+    const owner = { type: "user", role: "owner", emailAddress: "o@example.com" };
+    const chain = [
+      { name: "Rendered videos", perms: [owner, { type: "anyone", role: "writer" }] },
+      { name: "03_Episodes", perms: [owner] },
+      { name: "Draft_480p", perms: [owner] },
+    ];
+    const r = evaluateChain(chain, []);
+    expect(r.ok).toBe(false);
+    expect(r.reason).toContain("Rendered videos");
+    expect(evaluateChain(chain.slice(1), []).ok).toBe(true);
+    expect(evaluateChain([{ name: "Audio", perms: null }], []).ok).toBe(false);
+  });
+
+  it("public report copies carry no Drive IDs or links", () => {
+    const full = {
+      ok: true,
+      drive: { files: [{ name: "BL_EP001_x_v01.mp4", id: "1AbCdEfGhIjKlMnOpQrStUvWxYz012345", link: "https://drive.google.com/file/d/1AbC/view", sizeBytes: 9 }], note: "see https://docs.google.com/x/y" },
+      shortcut: { targetId: "abc", parents: ["root1"] },
+    };
+    const s = sanitizeReport(full);
+    const text = JSON.stringify(s);
+    expect(text).not.toMatch(/1AbCdEf|drive\.google\.com|docs\.google\.com|targetId|parents|"id"/);
+    expect(s.drive.files[0]).toEqual({ name: "BL_EP001_x_v01.mp4", sizeBytes: 9 });
+    expect(containsDriveLink(text)).toBe(false);
+    expect(containsDriveLink(JSON.stringify(full))).toBe(true);
+  });
+
+  it("fallback artifacts get sanitized reports and no private media without a passphrase", async () => {
+    const { spawnSync } = await import("node:child_process");
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), "bl-art-"));
+    fs.writeFileSync(path.join(out, "v.mp4"), "x".repeat(2000));
+    fs.writeFileSync(path.join(out, "job.json"), JSON.stringify({ files: [{ path: "v.mp4" }], privateVoiceLines: ["narr-01"] }));
+    fs.writeFileSync(path.join(out, "report.json"), JSON.stringify({ drive: { files: [{ name: "v", id: "SECRETID123", link: "https://drive.google.com/file/d/SECRETID123" }] } }));
+    fs.writeFileSync(path.join(out, "summary.md"), "Open https://drive.google.com/file/d/SECRETID123/view");
+    const dest = path.join(out, "artifact");
+    const r = spawnSync(process.execPath, [path.join(root, "scripts/cloud/encrypt-outputs.mjs"), out, dest, "--plain-if-safe"], { env: { ...process.env, ARTIFACT_PASSPHRASE: "" }, encoding: "utf8" });
+    expect(r.status).toBe(4); // private voice + no passphrase → media withheld
+    expect(fs.readdirSync(dest).sort()).toEqual(["report.json", "summary.md"]);
+    const all = fs.readFileSync(path.join(dest, "report.json"), "utf8") + fs.readFileSync(path.join(dest, "summary.md"), "utf8");
+    expect(all).not.toContain("SECRETID123");
+  });
+});

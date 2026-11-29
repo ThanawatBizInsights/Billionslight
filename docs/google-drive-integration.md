@@ -45,8 +45,13 @@ so restricting the folders later does not break it.
 6. The **project number** is on the project dashboard (this is the Picker "App ID").
 
 **B. Picker page** (GitHub Pages, free)
-1. GitHub → repository Settings → **Pages** → Deploy from a branch → `claude/sleepy-hamilton-8kxdx4`, folder `/docs` → Save.
+1. GitHub → repository Settings → **Pages** → Deploy from a branch → the branch that holds the
+   picker, folder `/docs` (or `/` of a picker-only branch, see below) → Save.
 2. Open `https://thanawatbizinsights.github.io/Billionslight/drive-picker/`.
+
+Publishing `/docs` makes every document a public web page. `reference-review.md` and
+`asset-manifest.md` name suppliers and distributed brands (already public in the
+repository, but more discoverable as a site). A picker-only Pages branch avoids that.
 
 **C. Refresh token** (Google OAuth 2.0 Playground)
 1. Open developers.google.com/oauthplayground → ⚙ → tick **Use your own OAuth credentials** → paste the Client ID and secret.
@@ -80,14 +85,17 @@ The picker grants access to **the app** (your Cloud project), so the refresh tok
 ## 4. Validation (run by Claude after setup)
 
 `Drive self-test` workflow:
-1. authentication, token scope (`drive.file` only);
+1. token scope: must be `drive.file` only (a broader, extra or unverifiable scope fails);
+   authentication;
 2. root access and sharing state;
 3. creation of the missing folders;
 4. small non-sensitive file upload (checksum-verified);
 5. download;
 6. duplicate prevention;
 7. failed-upload recovery (a chunk is dropped on purpose and the upload resumes);
-8. asset download.
+8. asset download;
+9. private-media guard: reports whether the real destinations are owner-only (private
+   media is withheld otherwise; expected during the link-shared testing period).
 
 Then a short scene render plus upload, which you open on the iPad. Then the full benchmark.
 

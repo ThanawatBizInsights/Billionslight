@@ -23,6 +23,9 @@ import { Drive, DriveError, sha256File, uploadAssetByContent, uploadVersionedGro
 import { DRIVE_TREE, EPISODE_SUBFOLDERS, LOGO_FOLDER, PRIVATE_VOICE_KEYS, VOICE_FOLDER, episodeFolder, finalVideosFolder, qualityFolder } from "../../src/cloud/layout";
 import { nextVersion, withVersion, type RenderQuality } from "../../src/cloud/naming";
 import codes from "../../src/episodes/episode-codes.json";
+import { checkTokenScopes, evaluateChain } from "../../src/cloud/security";
+// @ts-expect-error — plain .mjs helper
+import { sanitizeReport } from "./sanitize.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const [cmd, ...rest] = process.argv.slice(2);
@@ -44,6 +47,31 @@ async function sharing(drive: Drive): Promise<"restricted" | "link-shared" | "un
   }
 }
 
+/** Fails unless the token carries drive.file only (broader or unverifiable scope = failure). */
+async function requireScope(drive: Drive) {
+  const scopes = await drive.tokenScopes().catch(() => null);
+  const r = checkTokenScopes(scopes);
+  if (!r.ok) throw new DriveError(`Drive scope check failed: ${r.reason}. Re-authorize with drive.file only (docs/google-drive-integration.md §2C).`);
+  return r;
+}
+
+/**
+ * Effective access of a destination for PRIVATE media: every folder from the
+ * root to the destination must be owner-only (plus GDRIVE_ALLOWED_EMAILS).
+ * Unreadable permissions count as a failure.
+ */
+async function privateDestinationOk(drive: Drive, parts: string[]): Promise<{ ok: boolean; reason: string }> {
+  try {
+    const chain = await drive.ensurePathChain(rootId(), parts);
+    const allowed = [(await drive.userEmail()) ?? "", ...(process.env.GDRIVE_ALLOWED_EMAILS ?? "").split(",")].filter(Boolean);
+    const withPerms = [];
+    for (const f of chain) withPerms.push({ name: f.name, perms: await drive.permissions(f.id).catch(() => null) });
+    return evaluateChain(withPerms, allowed);
+  } catch (e) {
+    return { ok: false, reason: `access could not be verified (${e instanceof Error ? e.message.slice(0, 80) : e})` };
+  }
+}
+
 async function init(drive: Drive) {
   const created: string[] = [];
   for (const [top, subs] of Object.entries(DRIVE_TREE)) {
@@ -56,10 +84,9 @@ async function init(drive: Drive) {
 }
 
 async function check(drive: Drive) {
-  const scopes = await drive.tokenScopes().catch(() => [] as string[]);
-  log(`✔ authenticated; token scopes: ${scopes.map((s) => s.replace("https://www.googleapis.com/auth/", "")).join(", ") || "(not reported)"}`);
-  if (scopes.some((s) => /\/auth\/drive$|drive\.readonly$/.test(s))) log("⚠ token has a broader Drive scope than drive.file — re-authorize with drive.file only");
-  let ok = true;
+  const scope = checkTokenScopes(await drive.tokenScopes().catch(() => null));
+  log(`${scope.ok ? "✔" : "✖"} authenticated; token scope: ${scope.reason}`);
+  let ok = scope.ok;
   try {
     const r = await drive.get(rootId());
     log(`✔ root folder reachable: "${r.name}" (can add children: ${r.capabilities?.canAddChildren ?? "?"})`);
@@ -72,7 +99,7 @@ async function check(drive: Drive) {
   log(`${share === "restricted" ? "✔" : "⚠"} root sharing: ${share}${share !== "restricted" ? " → private voice audio will NOT be uploaded" : ""}`);
   const q = await drive.storageQuota();
   if (q) log(`  storage: ${(Number(q.usage ?? 0) / 1e9).toFixed(2)} GB used of ${q.limit ? (Number(q.limit) / 1e9).toFixed(0) + " GB" : "unlimited"}`);
-  return { ok, share, quota: q };
+  return { ok, share, quota: q, scope };
 }
 
 /** Download the approved voices (from the timing lock) and the official logo if missing locally. */
@@ -141,8 +168,15 @@ async function push(drive: Drive) {
   let blocked: string | null = null;
   let version: number | null = null;
 
-  if (report.sensitivity.containsPrivateVoice && share !== "restricted") {
-    blocked = `contains the private narrator voice and the Drive root is ${share === "unknown" ? "not verifiably restricted" : "shared by link"}`;
+  if (report.sensitivity.containsPrivateVoice) {
+    const dests = [qualityFolder(code, quality), episodeFolder(code, "Thumbnails"), ...(quality === "final" && job.scope === "full" ? [finalVideosFolder(job.aspect)] : [])];
+    for (const d of dests) {
+      const r = await privateDestinationOk(drive, d);
+      if (!r.ok) {
+        blocked = `contains the private narrator voice and ${d.join("/")} is not owner-only (${r.reason})`;
+        break;
+      }
+    }
   }
   const doVideo = report.ok && !blocked && args["report-only"] !== "true";
   if (doVideo) {
@@ -191,7 +225,9 @@ async function push(drive: Drive) {
   const rep = await drive.uploadResumable(tmp, { name: rname, parents: [reportsFolder.id], mimeType: "application/json", appProperties: { bl_kind: "render-report", bl_sha256: sha256File(tmp) } });
   const qc = await drive.ensurePath(rootId(), ["05_Render_Reports", args.benchmark === "true" ? "Benchmarks" : "Quality_Checks"]);
   await shortcut(drive, qc.id, rep, `${rname.replace(/\.json$/, "")}_${job.base}.json`);
-  fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(full, null, 2)); // local copy for artifacts/summaries
+  fs.rmSync(tmp, { force: true });
+  // the full report (Drive IDs + links) lives only in Drive; public outputs get a sanitized copy
+  fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(sanitizeReport(full), null, 2));
 
   // public-safe summary: names, sizes, status — no IDs or links
   const lines = [
@@ -211,8 +247,8 @@ async function push(drive: Drive) {
 }
 
 async function pushAssets(drive: Drive) {
-  const share = await sharing(drive);
   if (args.voices === "true") {
+    const privateOk = await privateDestinationOk(drive, VOICE_FOLDER);
     const folder = await drive.ensurePath(rootId(), VOICE_FOLDER);
     const existing = await drive.children(folder.id);
     const dir = path.join(root, "public/assets/audio/cache");
@@ -220,7 +256,7 @@ async function pushAssets(drive: Drive) {
     let skipped = 0;
     for (const f of fs.readdirSync(dir).filter((n) => n.startsWith("el-") && n.endsWith(".json"))) {
       const meta = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
-      if (PRIVATE_VOICE_KEYS.includes(meta.voiceKey) && share !== "restricted") {
+      if (PRIVATE_VOICE_KEYS.includes(meta.voiceKey) && !privateOk.ok) {
         skipped++;
         continue;
       }
@@ -229,7 +265,7 @@ async function pushAssets(drive: Drive) {
         if (!r.deduplicated) up++;
       }
     }
-    log(`voices: ${up} file(s) uploaded; ${skipped} private narrator line(s) withheld (root ${share})`);
+    log(`voices: ${up} file(s) uploaded; ${skipped} private narrator line(s) withheld${skipped ? ` (${privateOk.reason})` : ""}`);
   }
   if (args.logo === "true") {
     const folder = await drive.ensurePath(rootId(), LOGO_FOLDER);
@@ -248,7 +284,8 @@ async function selftest(drive: Drive) {
     log(`${ok ? "✔" : "✖"} ${test}: ${detail}`);
   };
   const c = await check(drive);
-  t("authentication + root access", c.ok, c.ok ? "token valid, root folder reachable and writable" : "root folder not reachable — grant it with the picker page");
+  t("drive.file scope", c.scope.ok, c.scope.reason);
+  t("authentication + root access", c.ok || !c.scope.ok, c.ok ? "token valid, root folder reachable and writable" : c.scope.ok ? "root folder not reachable — grant it with the picker page" : "skipped (scope check failed)");
   if (!c.ok) return finish(results);
   const created = await init(drive);
   t("folder structure", true, created.length ? `created ${created.length} missing folder(s)` : "already complete");
@@ -293,6 +330,9 @@ async function selftest(drive: Drive) {
     const n = await drive.download(logos[0].id, path.join(dir, "logo"));
     t("reusable asset download", n > 1000, `${logos[0].name} (${(n / 1024).toFixed(0)} KB)`);
   } else t("reusable asset download", true, "no granted asset in Official_Logo yet (downloaded the test file instead)");
+  // private-media guard: reports whether the real destinations would accept private media
+  const guard = await privateDestinationOk(drive, qualityFolder("EP001", "draft"));
+  t("private media guard", true, guard.ok ? "destinations are owner-only — private media allowed" : `private media will be withheld: ${guard.reason}`);
   return finish(results);
 }
 
@@ -305,6 +345,7 @@ function finish(results: { test: string; ok: boolean; detail: string }[]) {
 
 async function main() {
   const drive = Drive.fromEnv(process.env, { log });
+  if (!["check", "selftest"].includes(cmd ?? "")) await requireScope(drive);
   switch (cmd) {
     case "check": {
       const c = await check(drive);

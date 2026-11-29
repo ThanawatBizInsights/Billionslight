@@ -20,11 +20,20 @@
     the default branch's caches. It comes from Drive with secrets that fork pull requests never receive;
   - workflows run only on `workflow_dispatch` (people with write access).
     Inputs are validated and passed to shell steps through `env`.
-- **Private voice guard:** while the Drive root is shared by link, or its sharing cannot be checked,
-  `drive-sync` refuses to upload private narrator audio or any render containing it
-  (`PRIVATE_VOICE_KEYS` in `src/cloud/layout.ts`).
-- **Least privilege:** Drive scope `drive.file` only (the self-test reports the token's scopes).
-  No full-Drive access without the owner's explicit approval.
+- **Private voice guard (effective access):** before private narrator audio, or a render
+  containing it, is uploaded, `drive-sync` reads the permissions of **every folder from the
+  root to the actual destination** (quality folder, Thumbnails, `04_Final_Videos`,
+  `Voiceovers`). The upload is withheld when any of them allows anyone with the link, a
+  domain, a group or any user other than the owner and the authorised account (plus the
+  optional `GDRIVE_ALLOWED_EMAILS` secret), or when the permissions cannot be read.
+- **Least privilege:** Drive scope `drive.file` only. Every Drive command first checks the
+  token's scopes through Google's tokeninfo endpoint and **fails** if the token carries any
+  other scope or its scope cannot be verified. Full-Drive access requires the owner's
+  explicit approval.
+- **Sanitized public reports:** the full render report (Drive IDs and links) is stored only
+  in Drive (`03_Episodes/EPxxx/Reports/`). `out/report.json`, the job summary and fallback
+  artifacts get a sanitized copy (`scripts/cloud/sanitize.mjs` removes IDs, parents and
+  Drive/Docs URLs); job summaries are passed through the same filter.
 - **Paid calls:** ElevenLabs only with `voiceover=regenerate`. A dry run comes first, then the `max_characters` budget applies (`0` refuses).
 - **No destructive operations:** the Drive client has no delete or update calls. Versions only increase.
 
