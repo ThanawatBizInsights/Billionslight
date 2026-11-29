@@ -10,8 +10,9 @@ export const MOCK_SAMPLE_RATE = 24000;
 
 const VOICE_F0: Record<string, number> = { sunny: 255, homeowner: 135, narrator: 175, technician: 150 };
 
-export function mockVoice(spoken: string, voiceKey: string, speed: number, seed: number) {
-  const durMs = estimateSpeechMs(spoken, speed);
+/** `targetMs` forces the length (timing lock: a placeholder that keeps an approved line's timing). */
+export function mockVoice(spoken: string, voiceKey: string, speed: number, seed: number, targetMs?: number) {
+  const durMs = targetMs ?? estimateSpeechMs(spoken, speed);
   const n = Math.round((durMs / 1000) * MOCK_SAMPLE_RATE);
   const out = new Float32Array(n);
   const f0 = VOICE_F0[voiceKey] ?? 180;

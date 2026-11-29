@@ -3,6 +3,7 @@
  *
  *   npx tsx scripts/audio/prepare-episode-audio.ts <episode.json> [--audio=mock|cache|elevenlabs]
  *        [--dry-run] [--confirm-paid] [--max-characters=2500] [--regenerate=lineA,lineB] [--out=path]
+ *        [--timing-lock=src/episodes/timing/<id>.timing.json]  (mock placeholders keep approved timing)
  *
  * mock        (default) cached voice if present, otherwise a free mock voice
  * cache       cached/imported voices only; fails if any line is missing (final renders)
@@ -43,6 +44,7 @@ export async function runPrepare(argv: string[]) {
     maxCharacters: args["max-characters"] ? Number(args["max-characters"]) : undefined,
     regenerate: args.regenerate ? args.regenerate.split(",") : [],
     dryRun: args["dry-run"] === "true",
+    timingLock: args["timing-lock"] ? JSON.parse(fs.readFileSync(path.resolve(root, args["timing-lock"]), "utf8")) : undefined,
   });
   const ep = res.episode;
   const outDir = path.join(root, "public/assets/audio/episodes", ep.id);
