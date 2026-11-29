@@ -30,6 +30,14 @@ const args = Object.fromEntries(process.argv.slice(2).filter((a) => a.startsWith
 
 const fail = (msg: string, code = 1): never => {
   console.error(`✖ ${msg}`);
+  if (process.env.GITHUB_ACTIONS) console.log(`::error::${msg.replace(/\n/g, " ")}`);
+  // leave a minimal job.json so the quality-check / artifact steps report the refusal cleanly
+  const dir = path.resolve(root, args["out-dir"] ?? "out");
+  const jf = path.join(dir, "job.json");
+  if (!fs.existsSync(jf) || JSON.parse(fs.readFileSync(jf, "utf8")).ok !== false) {
+    fs.mkdirSync(dir, { recursive: true });
+    if (!fs.existsSync(jf)) fs.writeFileSync(jf, JSON.stringify({ ok: false, error: msg, episode: args.episode, quality: args.quality ?? "draft", files: [], privateVoiceLines: [] }, null, 2));
+  }
   process.exit(code);
 };
 

@@ -19,7 +19,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const outDir = path.resolve(root, process.argv[2] ?? "out");
 const job = JSON.parse(fs.readFileSync(path.join(outDir, "job.json"), "utf8"));
 if (job.ok === false || !job.files?.length) {
-  const md = `## ❌ ${job.code?.code ?? job.episode} · ${String(job.quality).toUpperCase()} — render failed\n\n${job.error ?? "no video was produced"}. See render.log.\n`;
+  const md = `## ❌ ${job.code?.code ?? job.episode} · ${String(job.quality).toUpperCase()} — render failed\n\n${String(job.error ?? "no video was produced").replace(/\.$/, "")}. See render.log.\n`;
   fs.writeFileSync(path.join(outDir, "summary.md"), md);
   fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify({ schema: "billionslight.render-report/1", ok: false, error: job.error, episode: job.episode, attempts: job.attempts, resources: job.resources }, null, 2));
   console.log(md);
