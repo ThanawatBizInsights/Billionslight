@@ -33,12 +33,17 @@ export function decrypt(buf, pass) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const [outDir, dest] = process.argv.slice(2).filter((a) => !a.startsWith("--"));
   const plainIfSafe = process.argv.includes("--plain-if-safe");
-  const job = JSON.parse(fs.readFileSync(path.join(outDir, "job.json"), "utf8"));
+  const jobFile = path.join(outDir, "job.json");
+  const job = fs.existsSync(jobFile) ? JSON.parse(fs.readFileSync(jobFile, "utf8")) : { files: [], privateVoiceLines: [] };
   const sensitive = (job.privateVoiceLines ?? []).length > 0;
   fs.mkdirSync(dest, { recursive: true });
   const reportFiles = ["report.json", "summary.md"].filter((f) => fs.existsSync(path.join(outDir, f)));
   for (const f of reportFiles) fs.copyFileSync(path.join(outDir, f), path.join(dest, f));
-  const media = job.files.map((f) => f.path);
+  const media = (job.files ?? []).map((f) => f.path);
+  if (!media.length) {
+    console.log("no media to attach (render did not produce output); reports only");
+    process.exit(0);
+  }
   if (!sensitive && plainIfSafe) {
     for (const f of media) fs.copyFileSync(path.join(outDir, f), path.join(dest, path.basename(f)));
     console.log(`no private voice audio → ${media.length} file(s) attached unencrypted`);
