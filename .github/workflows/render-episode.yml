@@ -211,7 +211,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && (inputs.upload == 'artifact' || env.HAS_DRIVE != 'true' || steps.drive.outcome == 'failure' || steps.drive.outputs.code == '3') }}
         with:
-          name: ${{ inputs.episode }}-${{ inputs.quality }}-${{ inputs.scope }}-${{ github.run_number }}
+          name: ${{ inputs.episode }}-${{ inputs.quality }}-${{ inputs.end_before_scene != '' && format('main-before-{0}', inputs.end_before_scene) || inputs.scope }}-${{ github.run_number }}
           path: out/artifact
           retention-days: 7
           if-no-files-found: warn
