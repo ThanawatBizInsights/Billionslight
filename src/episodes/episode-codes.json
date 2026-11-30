@@ -1,6 +1,6 @@
 {
   "$comment": "Public episode identities for file naming and Drive folders. Internal ids (file names in src/episodes) never change. No Drive IDs here: the repository is public.",
-  "series": "Billionslight Solar Education",
+  "series": "BILLIONSLIGHT Solar Education",
   "episodes": {
     "phase5-blackout-sunny-day": {
       "code": "EP001",
@@ -10,6 +10,15 @@
       "language": "TH",
       "titleTh": "ทำไมไฟดับตอนกลางวัน ทั้งที่บ้านติดโซลาร์เซลล์?",
       "titleEn": "Why Does My On-Grid Solar System Stop During a Blackout?"
+    },
+    "ep002-ongrid-basics": {
+      "code": "EP002",
+      "tag": "OnGrid_Basics",
+      "category": "OnGrid",
+      "topic": "How an on-grid solar system works in normal conditions",
+      "language": "TH",
+      "titleTh": "โซลาร์เซลล์ On-Grid ทำงานอย่างไร?",
+      "titleEn": "How Does an On-Grid Solar System Work?"
     }
   }
 }

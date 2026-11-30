@@ -11,6 +11,7 @@
  *   --timed=<timed.json>       use an already-prepared (timed) episode; skips audio preparation
  *   --timing-lock=<lock.json>  mock placeholders keep the approved line lengths
  *   --resolution=WxH           output size override (same aspect ratio)
+ *   --aspect=16:9              render an extra aspect the episode declares in `formats`
  *   --muted                    video only (segment renders)      --audio-only   WAV audio only (PCM)
  *   --out=<file> --metrics-out=<file.json> --frame-timeout-ms=<ms>
  *
@@ -43,6 +44,7 @@ const JPEG = { draft: 70, preview: 80, final: 92 }[quality];
 
 const inputProps = { quality };
 if (args.resolution && args.resolution !== "auto") inputProps.resolution = args.resolution;
+if (args.aspect) inputProps.aspect = args.aspect;
 if (args.episode) inputProps.episode = JSON.parse(fs.readFileSync(path.resolve(root, args.episode), "utf8"));
 const muted = args.muted === "true";
 const audioOnly = args["audio-only"] === "true";

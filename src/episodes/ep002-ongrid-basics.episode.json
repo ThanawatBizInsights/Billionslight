@@ -1,0 +1,1332 @@
+{
+  "schemaVersion": 1,
+  "id": "ep002-ongrid-basics",
+  "title": "โซลาร์เซลล์ On-Grid ทำงานอย่างไร?",
+  "topic": "How an on-grid (grid-tied) solar system works in normal conditions: PV makes DC, the inverter converts to grid-synchronised AC, solar reduces grid import, the grid supplies the shortfall (cloud cover is not an outage), export only when permitted, zero export curtails output, no battery needed. Simplified lossless illustration; instantaneous kW; not installation or wiring instructions.",
+  "language": "th",
+  "aspectRatio": "9:16",
+  "formats": [
+    "16:9"
+  ],
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "subtitles": {
+    "enabled": true,
+    "maxCharsPerLine": 26,
+    "maxLines": 2,
+    "speakerNames": false
+  },
+  "audio": [
+    {
+      "id": "bed",
+      "kind": "music",
+      "asset": "music-bright-bed",
+      "from": 0,
+      "volume": 0.3,
+      "fadeInFrames": 20,
+      "fadeOutFrames": 45,
+      "duckUnderDialogue": true
+    }
+  ],
+  "audioMix": {
+    "dialogueVolume": 1,
+    "duckTo": 0.25,
+    "duckRampFrames": 8
+  },
+  "branding": {
+    "showLogo": true
+  },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "title": "S01 Opening hook — Ton asks, Sunny points to the roof",
+      "durationInFrames": 240,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "bright-morning"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "subject2": {
+              "castId": "sunny"
+            },
+            "params": {
+              "side": 1
+            }
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-01",
+            "preset": "establishing-wide",
+            "subject": "roofLookTarget",
+            "params": {
+              "distance": 15,
+              "height": 4
+            }
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.25
+            }
+          ],
+          "clips": [
+            {
+              "clip": "look-upward",
+              "from": 0,
+              "durationInFrames": 70
+            },
+            {
+              "clip": "nod",
+              "from": 0,
+              "onLine": "sunny-01",
+              "offset": 30,
+              "durationInFrames": 24
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            },
+            {
+              "frame": 0,
+              "onLine": "sunny-01",
+              "offset": 20,
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                6.6,
+                0,
+                8.4
+              ],
+              "rotationY": -1.3
+            },
+            {
+              "frame": 50,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.6
+            }
+          ],
+          "faceMovement": true,
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "onLine": "sunny-01",
+              "offset": 6,
+              "durationInFrames": 60,
+              "params": {
+                "target": "arrayCenter"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.9,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "backupLoadKw": 0,
+            "exportPermitted": false
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "hidden": [
+          "pv-inverter",
+          "inverter-house",
+          "grid"
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "ton-01",
+          "castId": "ton",
+          "text": "ซันนี่… แผงบนหลังคา เปลี่ยนแสงแดดให้เป็นไฟในบ้านได้ยังไงเหรอ?",
+          "speak": "[curious] ซันนี่… แผงบนหลังคา เปลี่ยนแสงแดดให้เป็นไฟในบ้านได้ยังไงเหรอ?",
+          "from": 30
+        },
+        {
+          "id": "sunny-01",
+          "castId": "sunny",
+          "text": "เดี๋ยวผมพาไปดู ตั้งแต่แสงแดด จนถึงเครื่องใช้ไฟฟ้าในบ้านเลยครับ!",
+          "speak": "[cheerful] เดี๋ยวผมพาไปดู ตั้งแต่แสงแดด… จนถึงเครื่องใช้ไฟฟ้าในบ้านเลยครับ!",
+          "from": 0
+        }
+      ],
+      "overlays": [
+        {
+          "id": "title",
+          "kind": "title",
+          "text": "โซลาร์เซลล์ On-Grid ทำงานอย่างไร?\nจากแสงแดด สู่ไฟฟ้าในบ้าน",
+          "from": 0,
+          "durationInFrames": 105,
+          "anchor": [
+            0.5,
+            0.06
+          ],
+          "style": "compact"
+        }
+      ],
+      "audio": [
+        {
+          "id": "pop",
+          "kind": "sfx",
+          "asset": "sfx-pop",
+          "from": 2,
+          "volume": 0.35,
+          "duckUnderDialogue": false
+        }
+      ]
+    },
+    {
+      "id": "s02-pv-dc",
+      "title": "S02 Solar panels generate DC",
+      "durationInFrames": 300,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "rooftop-aerial",
+            "subject": "arrayCenter"
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-02",
+            "preset": "establishing-wide",
+            "subject": "garageDoor",
+            "params": {
+              "distance": 17,
+              "height": 7
+            }
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3,
+            "backupLoadKw": 0,
+            "exportPermitted": false
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.6,
+        "hidden": [
+          "grid"
+        ],
+        "labelText": {
+          "pv-inverter": "ไฟฟ้ากระแสตรง DC"
+        }
+      },
+      "dialogue": [
+        {
+          "id": "narr-01",
+          "text": "เมื่อแสงแดดตกกระทบแผงโซลาร์เซลล์ แผงจะเปลี่ยนพลังงานแสง เป็นไฟฟ้ากระแสตรง หรือ DC",
+          "speak": "[warmly] เมื่อแสงแดดตกกระทบแผงโซลาร์เซลล์… แผงจะเปลี่ยนพลังงานแสง เป็นไฟฟ้ากระแสตรง หรือ ดีซี",
+          "from": 15
+        },
+        {
+          "id": "sunny-02",
+          "castId": "sunny",
+          "text": "แต่ไฟแบบนี้ ยังไม่ใช่ไฟที่เครื่องใช้ไฟฟ้าในบ้านต้องการครับ",
+          "speak": "[cheerful] แต่ไฟแบบนี้… ยังไม่ใช่ไฟที่เครื่องใช้ไฟฟ้าในบ้านต้องการครับ",
+          "from": 0
+        }
+      ],
+      "overlays": [
+        {
+          "id": "pv-label",
+          "kind": "label",
+          "style": "solar",
+          "text": "แผงโซลาร์เซลล์",
+          "from": 0,
+          "onLine": "narr-01",
+          "offset": 10,
+          "durationInFrames": 150,
+          "anchor": [
+            0.5,
+            0.2
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-pv-dc"
+      ]
+    },
+    {
+      "id": "s03-inverter",
+      "title": "S03 The inverter converts DC to AC",
+      "durationInFrames": 300,
+      "environment": {
+        "id": "garage-service-area",
+        "options": {
+          "system": "on-grid"
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "equipment-close-up",
+            "subject": "inverter"
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-03",
+            "preset": "medium-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "params": {
+              "azimuth": 0.25,
+              "relative": true
+            }
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                0.3,
+                0,
+                -1.4
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "onLine": "sunny-03",
+              "offset": 4,
+              "durationInFrames": 55,
+              "params": {
+                "target": "inverter"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3,
+            "backupLoadKw": 0,
+            "exportPermitted": false
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "labelText": {
+          "pv-inverter": "ไฟฟ้ากระแสตรง DC",
+          "inverter-house": "ไฟฟ้ากระแสสลับ AC"
+        }
+      },
+      "dialogue": [
+        {
+          "id": "narr-02",
+          "text": "อินเวอร์เตอร์จะแปลงเป็นไฟฟ้ากระแสสลับ หรือ AC ให้สอดคล้องกับระบบไฟของการไฟฟ้า",
+          "speak": "[warmly] อินเวอร์เตอร์จะแปลงเป็นไฟฟ้ากระแสสลับ หรือ เอซี… ให้สอดคล้องกับระบบไฟของการไฟฟ้า",
+          "from": 10
+        },
+        {
+          "id": "sunny-03",
+          "castId": "sunny",
+          "text": "แค่นี้ ไฟจากแสงแดดก็ใช้กับเครื่องใช้ไฟฟ้าในบ้านได้แล้วครับ!",
+          "speak": "[excited] แค่นี้… ไฟจากแสงแดด ก็ใช้กับเครื่องใช้ไฟฟ้าในบ้านได้แล้วครับ!",
+          "from": 0
+        }
+      ],
+      "overlays": [
+        {
+          "id": "inv-tag",
+          "kind": "label",
+          "style": "tag",
+          "text": "อินเวอร์เตอร์ · DC → AC",
+          "from": 0,
+          "onLine": "narr-02",
+          "offset": 6,
+          "durationInFrames": 170,
+          "anchor": [
+            0.5,
+            0.12
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-inverter-ac"
+      ]
+    },
+    {
+      "id": "s04-balanced",
+      "title": "S04 Solar powers the house (3 kW = 3 kW)",
+      "durationInFrames": 420,
+      "transitionIn": {
+        "type": "dip-to-navy",
+        "durationInFrames": 14
+      },
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "on-grid"
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              6.5,
+              7.5,
+              21
+            ],
+            "target": [
+              -0.6,
+              2.2,
+              -1.2
+            ],
+            "fov": 32
+          },
+          {
+            "frame": 110,
+            "position": [
+              21.44,
+              24.49,
+              45.29
+            ],
+            "target": [
+              2.5,
+              1,
+              0.5
+            ],
+            "fov": 30,
+            "easing": "easeInOut"
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "keyframes": [
+              {
+                "frame": 0,
+                "position": [
+                  6.5,
+                  6.5,
+                  17
+                ],
+                "target": [
+                  -0.6,
+                  2.2,
+                  -1.2
+                ],
+                "fov": 32
+              },
+              {
+                "frame": 110,
+                "position": [
+                  15.2,
+                  16.8,
+                  31.5
+                ],
+                "target": [
+                  2.2,
+                  1.6,
+                  0.2
+                ],
+                "fov": 30,
+                "easing": "easeInOut"
+              }
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3,
+            "backupLoadKw": 0,
+            "exportPermitted": false
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.8
+      },
+      "dialogue": [
+        {
+          "id": "narr-03",
+          "text": "สมมติบ้านใช้ไฟ 3 kW และโซลาร์ผลิตได้พอดี 3 kW ตอนนั้นบ้านแทบไม่ต้องใช้ไฟจากการไฟฟ้าเลย",
+          "speak": "[warmly] สมมติบ้านใช้ไฟ สามกิโลวัตต์… และโซลาร์ผลิตได้พอดี สามกิโลวัตต์… ตอนนั้นบ้านแทบไม่ต้องใช้ไฟจากการไฟฟ้าเลย",
+          "from": 20
+        },
+        {
+          "id": "ton-02",
+          "castId": "ton",
+          "text": "แบบนี้ก็ช่วยลดค่าไฟได้ใช่ไหม?",
+          "speak": "[curious] แบบนี้ก็ช่วยลดค่าไฟได้ใช่ไหม?",
+          "from": 0
+        },
+        {
+          "id": "sunny-04",
+          "castId": "sunny",
+          "text": "ใช่ครับ! ใช้ไฟจากแสงแดดได้มาก ก็ซื้อไฟจากการไฟฟ้าน้อยลงครับ",
+          "speak": "[cheerful] ใช่ครับ! ใช้ไฟจากแสงแดดได้มาก… ก็ซื้อไฟจากการไฟฟ้าน้อยลงครับ",
+          "from": 0
+        }
+      ],
+      "overlays": [
+        {
+          "id": "balance",
+          "kind": "energy-balance",
+          "rows": [
+            "solar",
+            "house",
+            "grid"
+          ],
+          "text": "ตัวอย่างเพื่อความเข้าใจ · กำลังไฟขณะนั้น",
+          "from": 0,
+          "durationInFrames": 1200,
+          "anchor": [
+            0.5,
+            0.84
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.86,
+                0.62
+              ]
+            }
+          },
+          "onLine": "narr-03"
+        }
+      ],
+      "claimIds": [
+        "c-balance",
+        "c-bill"
+      ]
+    },
+    {
+      "id": "s05-cloud-import",
+      "title": "S05 Cloud cover — less solar, the grid supplies the rest (not an outage)",
+      "durationInFrames": 420,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "on-grid"
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun",
+        "transitions": [
+          {
+            "frame": 0,
+            "onLine": "narr-04",
+            "offset": 0,
+            "preset": "cloud-cover",
+            "transitionFrames": 40
+          }
+        ]
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              21.44,
+              24.49,
+              45.29
+            ],
+            "target": [
+              2.5,
+              1,
+              0.5
+            ],
+            "fov": 30
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "keyframes": [
+              {
+                "frame": 0,
+                "position": [
+                  15.2,
+                  16.8,
+                  31.5
+                ],
+                "target": [
+                  2.2,
+                  1.6,
+                  0.2
+                ],
+                "fov": 30
+              }
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3,
+            "backupLoadKw": 0,
+            "exportPermitted": false
+          },
+          "transitionFrames": 0
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.2,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3,
+            "backupLoadKw": 0,
+            "exportPermitted": false
+          },
+          "transitionFrames": 40,
+          "onLine": "narr-04",
+          "offset": 15
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.8
+      },
+      "dialogue": [
+        {
+          "id": "narr-04",
+          "text": "แต่ถ้ามีเมฆบัง แสงแดดอ่อนลง โซลาร์ก็จะผลิตไฟได้น้อยลง",
+          "speak": "[warmly] แต่ถ้ามีเมฆบัง… แสงแดดอ่อนลง… โซลาร์ก็จะผลิตไฟได้น้อยลง",
+          "from": 10
+        },
+        {
+          "id": "sunny-05",
+          "castId": "sunny",
+          "text": "ผลิตได้ 1 kW แต่บ้านใช้ 3 kW ไฟจากการไฟฟ้าจะเสริมอีก 2 kW เองครับ",
+          "speak": "[cheerful] ผลิตได้ หนึ่งกิโลวัตต์… แต่บ้านใช้ สามกิโลวัตต์… ไฟจากการไฟฟ้าจะเสริมอีก สองกิโลวัตต์ เองครับ",
+          "from": 0
+        },
+        {
+          "id": "ton-03",
+          "castId": "ton",
+          "text": "เครื่องใช้ไฟฟ้าก็ยังทำงานปกติสินะ!",
+          "speak": "[pleased] เครื่องใช้ไฟฟ้าก็ยังทำงานปกติสินะ!",
+          "from": 0
+        }
+      ],
+      "overlays": [
+        {
+          "id": "balance",
+          "kind": "energy-balance",
+          "rows": [
+            "solar",
+            "house",
+            "grid"
+          ],
+          "text": "ตัวอย่างเพื่อความเข้าใจ · กำลังไฟขณะนั้น",
+          "from": 0,
+          "durationInFrames": 1200,
+          "anchor": [
+            0.5,
+            0.84
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.86,
+                0.62
+              ]
+            }
+          }
+        },
+        {
+          "id": "not-outage",
+          "kind": "label",
+          "style": "tag",
+          "text": "เมฆบัง ≠ ไฟดับ · การไฟฟ้ายังจ่ายไฟตามปกติ",
+          "from": 0,
+          "onLine": "sunny-05",
+          "offset": 30,
+          "durationInFrames": 240,
+          "anchor": [
+            0.5,
+            0.12
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-cloud-less-output",
+        "c-grid-supplement",
+        "c-cloud-not-outage"
+      ]
+    },
+    {
+      "id": "s06-export",
+      "title": "S06 More solar than the house uses — Export vs Zero Export",
+      "durationInFrames": 450,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "on-grid"
+        }
+      },
+      "lighting": {
+        "preset": "cloud-cover",
+        "transitions": [
+          {
+            "frame": 0,
+            "onLine": "narr-05",
+            "offset": 0,
+            "preset": "midday-sun",
+            "transitionFrames": 36
+          }
+        ]
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              21.44,
+              24.49,
+              45.29
+            ],
+            "target": [
+              2.5,
+              1,
+              0.5
+            ],
+            "fov": 30
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "keyframes": [
+              {
+                "frame": 0,
+                "position": [
+                  15.2,
+                  16.8,
+                  31.5
+                ],
+                "target": [
+                  2.2,
+                  1.6,
+                  0.2
+                ],
+                "fov": 30
+              }
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.2,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3,
+            "backupLoadKw": 0,
+            "exportPermitted": false
+          },
+          "transitionFrames": 0
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3,
+            "backupLoadKw": 0,
+            "exportPermitted": true
+          },
+          "transitionFrames": 36,
+          "onLine": "narr-05",
+          "offset": 10
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3,
+            "backupLoadKw": 0,
+            "exportPermitted": false
+          },
+          "transitionFrames": 24,
+          "onLine": "sunny-07",
+          "offset": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.8
+      },
+      "dialogue": [
+        {
+          "id": "narr-05",
+          "text": "แล้วถ้าโซลาร์ผลิตได้มากกว่าที่บ้านใช้ล่ะ?",
+          "speak": "[curious] แล้วถ้าโซลาร์ผลิตได้มากกว่าที่บ้านใช้ล่ะ?",
+          "from": 10
+        },
+        {
+          "id": "sunny-06",
+          "castId": "sunny",
+          "text": "ถ้าได้รับอนุญาตให้ส่งไฟเข้าระบบ ไฟส่วนเกินก็ส่งออกไปได้",
+          "speak": "[cheerful] ถ้าได้รับอนุญาตให้ส่งไฟเข้าระบบ… ไฟส่วนเกินก็ส่งออกไปได้",
+          "from": 0
+        },
+        {
+          "id": "sunny-07",
+          "castId": "sunny",
+          "text": "แต่ถ้าเป็นระบบ Zero Export อินเวอร์เตอร์จะลดกำลังผลิตลง ไม่ให้ไฟไหลออกครับ",
+          "speak": "แต่ถ้าเป็นระบบ ซีโร่เอ็กซ์ปอร์ต… อินเวอร์เตอร์จะลดกำลังผลิตลง ไม่ให้ไฟไหลออกครับ",
+          "from": 0
+        }
+      ],
+      "overlays": [
+        {
+          "id": "balance-a",
+          "kind": "energy-balance",
+          "rows": [
+            "solar",
+            "house",
+            "grid"
+          ],
+          "text": "ตัวอย่างเพื่อความเข้าใจ · กำลังไฟขณะนั้น",
+          "from": 0,
+          "durationInFrames": 1200,
+          "anchor": [
+            0.5,
+            0.84
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.86,
+                0.62
+              ]
+            }
+          },
+          "onLine": "narr-05",
+          "untilLine": "sunny-07"
+        },
+        {
+          "id": "card-a",
+          "kind": "label",
+          "style": "tag",
+          "text": "Export: ส่งไฟเข้าระบบตามเงื่อนไขที่ได้รับอนุญาต",
+          "from": 0,
+          "onLine": "sunny-06",
+          "untilLine": "sunny-07",
+          "durationInFrames": 300,
+          "anchor": [
+            0.5,
+            0.12
+          ]
+        },
+        {
+          "id": "balance-b",
+          "kind": "energy-balance",
+          "rows": [
+            "solarAvailable",
+            "solarActual",
+            "house",
+            "grid"
+          ],
+          "text": "ตัวอย่างเพื่อความเข้าใจ · กำลังไฟขณะนั้น",
+          "from": 0,
+          "durationInFrames": 1200,
+          "anchor": [
+            0.5,
+            0.84
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.86,
+                0.62
+              ]
+            }
+          },
+          "onLine": "sunny-07"
+        },
+        {
+          "id": "card-b",
+          "kind": "label",
+          "style": "tag",
+          "text": "Zero Export: ควบคุมไม่ให้ส่งไฟออก",
+          "from": 0,
+          "onLine": "sunny-07",
+          "durationInFrames": 300,
+          "anchor": [
+            0.5,
+            0.12
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-export-permission",
+        "c-zero-export"
+      ]
+    },
+    {
+      "id": "s07-summary",
+      "title": "S07 Summary — on-grid works with the grid, no battery needed; next: hybrid",
+      "durationInFrames": 400,
+      "transitionIn": {
+        "type": "dip-to-navy",
+        "durationInFrames": 14
+      },
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "subject2": {
+              "castId": "ton"
+            },
+            "params": {
+              "side": -1
+            }
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-09",
+            "preset": "establishing-wide",
+            "subject": "frontDoor",
+            "params": {
+              "distance": 20,
+              "height": 6
+            }
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "onLine": "sunny-08",
+              "durationInFrames": 90
+            },
+            {
+              "clip": "thumbs-up",
+              "from": 0,
+              "onLine": "sunny-09",
+              "offset": 8,
+              "durationInFrames": 45
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.4
+            }
+          ],
+          "clips": [
+            {
+              "clip": "think",
+              "from": 0,
+              "onLine": "ton-04",
+              "durationInFrames": 60
+            },
+            {
+              "clip": "nod",
+              "from": 0,
+              "onLine": "sunny-09",
+              "offset": 20,
+              "durationInFrames": 24
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "listening"
+            },
+            {
+              "frame": 0,
+              "onLine": "ton-04",
+              "expression": "curious"
+            },
+            {
+              "frame": 0,
+              "onLine": "sunny-09",
+              "offset": 10,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.4,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3,
+            "backupLoadKw": 0,
+            "exportPermitted": false
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "pathScale": 1.6
+      },
+      "dialogue": [
+        {
+          "id": "sunny-08",
+          "castId": "sunny",
+          "text": "ระบบ On-Grid ใช้ไฟจากแสงแดดร่วมกับไฟจากการไฟฟ้า โดยไม่ต้องมีแบตเตอรี่ครับ",
+          "speak": "[warmly] ระบบออนกริด… ใช้ไฟจากแสงแดด ร่วมกับไฟจากการไฟฟ้า โดยไม่ต้องมีแบตเตอรี่ครับ",
+          "from": 15
+        },
+        {
+          "id": "ton-04",
+          "castId": "ton",
+          "text": "แล้วถ้าอยากเก็บไฟไว้ใช้ตอนกลางคืนล่ะ?",
+          "speak": "[curious] แล้วถ้าอยากเก็บไฟไว้ใช้ตอนกลางคืนล่ะ?",
+          "from": 0
+        },
+        {
+          "id": "sunny-09",
+          "castId": "sunny",
+          "text": "ตอนหน้า ไปรู้จักระบบ Hybrid กับแบตเตอรี่กันครับ!",
+          "speak": "[excited] ตอนหน้า… ไปรู้จักระบบไฮบริด กับแบตเตอรี่กันครับ!",
+          "from": 0
+        }
+      ],
+      "claimIds": [
+        "c-no-battery"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "r-iec-60904",
+      "title": "IEC 60904 series — Photovoltaic devices (measurement of current–voltage characteristics; PV cells and modules produce direct current)",
+      "source": "IEC 60904 (general)"
+    },
+    {
+      "id": "r-iec-61727",
+      "title": "IEC 61727:2004 — Photovoltaic (PV) systems: characteristics of the utility interface",
+      "source": "IEC 61727:2004"
+    },
+    {
+      "id": "r-ieee-1547",
+      "title": "IEEE 1547-2018 — Interconnection and interoperability of distributed energy resources with electric power systems",
+      "source": "IEEE Std 1547-2018"
+    },
+    {
+      "id": "r-export-limit",
+      "title": "Grid-tied inverter export power limitation (zero export) — inverter output is reduced using a meter/CT at the grid connection",
+      "source": "Manufacturers' installation manuals for grid-tied inverters with export limitation (general; no specific product)",
+      "notes": "Kept general, like EP001's hybrid reference."
+    },
+    {
+      "id": "r-bl-policy",
+      "title": "Billionslight electrical-accuracy and safety policy",
+      "source": "docs/electrical-accuracy.md (internal)"
+    }
+  ],
+  "technicalClaims": [
+    {
+      "id": "c-pv-dc",
+      "text": "แผงจะเปลี่ยนพลังงานแสง เป็นไฟฟ้ากระแสตรง หรือ DC",
+      "meaning": "PV modules convert light into direct-current electricity.",
+      "referenceIds": [
+        "r-iec-60904"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-inverter-ac",
+      "text": "อินเวอร์เตอร์จะแปลงเป็นไฟฟ้ากระแสสลับ หรือ AC ให้สอดคล้องกับระบบไฟของการไฟฟ้า",
+      "meaning": "A grid-tied inverter converts DC to AC synchronised with the utility grid.",
+      "referenceIds": [
+        "r-iec-61727",
+        "r-ieee-1547"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-balance",
+      "text": "สมมติบ้านใช้ไฟ 3 kW และโซลาร์ผลิตได้พอดี 3 kW ตอนนั้นบ้านแทบไม่ต้องใช้ไฟจากการไฟฟ้าเลย",
+      "meaning": "Instantaneous power balance: when PV output equals the load, grid import is (near) zero. Simplified, lossless, instantaneous kW.",
+      "referenceIds": [
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-bill",
+      "text": "ใช้ไฟจากแสงแดดได้มาก ก็ซื้อไฟจากการไฟฟ้าน้อยลง",
+      "meaning": "Using more of your own solar electricity means buying less energy (kWh) from the utility over time. No savings figure is claimed.",
+      "referenceIds": [
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-cloud-less-output",
+      "text": "ถ้ามีเมฆบัง แสงแดดอ่อนลง โซลาร์ก็จะผลิตไฟได้น้อยลง",
+      "meaning": "PV output falls with lower irradiance (cloud cover).",
+      "referenceIds": [
+        "r-iec-60904"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-grid-supplement",
+      "text": "ผลิตได้ 1 kW แต่บ้านใช้ 3 kW ไฟจากการไฟฟ้าจะเสริมอีก 2 kW",
+      "meaning": "With the grid connected, the grid automatically supplies the difference between load and PV output (instantaneous, lossless illustration).",
+      "referenceIds": [
+        "r-ieee-1547",
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-cloud-not-outage",
+      "text": "เมฆบัง ≠ ไฟดับ · การไฟฟ้ายังจ่ายไฟตามปกติ",
+      "meaning": "Reduced PV output under cloud is not a grid outage: the grid stays connected and the on-grid system keeps operating; only a grid outage triggers the anti-islanding shutdown shown in EP001.",
+      "referenceIds": [
+        "r-ieee-1547",
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-export-permission",
+      "text": "ถ้าได้รับอนุญาตให้ส่งไฟเข้าระบบ ไฟส่วนเกินก็ส่งออกไปได้",
+      "meaning": "Surplus PV power can be exported only where export is permitted/approved. No income is implied; selling requires the applicable approvals and agreements.",
+      "referenceIds": [
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-zero-export",
+      "text": "ถ้าเป็นระบบ Zero Export อินเวอร์เตอร์จะลดกำลังผลิตลง ไม่ให้ไฟไหลออก",
+      "meaning": "With export limitation (zero export), the inverter curtails its output to about the household load so that (almost) no power flows to the grid.",
+      "referenceIds": [
+        "r-export-limit"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-no-battery",
+      "text": "ระบบ On-Grid ใช้ไฟจากแสงแดดร่วมกับไฟจากการไฟฟ้า โดยไม่ต้องมีแบตเตอรี่",
+      "meaning": "An on-grid system works together with the utility grid and does not require a battery (it does not supply power during outages — EP001).",
+      "referenceIds": [
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    }
+  ],
+  "approval": {
+    "status": "draft",
+    "history": [
+      {
+        "status": "draft",
+        "by": "claude",
+        "at": "2026-11-30",
+        "note": "Stage 1 plan approved by the owner (script, accuracy edits, cloud-cover look). Claims await human verification."
+      }
+    ]
+  }
+}
