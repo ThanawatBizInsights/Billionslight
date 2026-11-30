@@ -64,3 +64,6 @@ token*.json
 # local final assembly work (timed episode, parts)
 renders/*-final-work/
 renders/**/*.assembly.json
+
+# owner-supplied brand media (real photos, outro video) — never committed (public repo)
+public/assets/brand/
