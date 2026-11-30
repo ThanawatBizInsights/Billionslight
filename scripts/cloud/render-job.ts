@@ -3,6 +3,7 @@
  *
  *   npx tsx scripts/cloud/render-job.ts --episode=<id> --quality=draft|preview|final
  *     [--aspect=9:16] [--resolution=auto|WxH] [--scope=full|<sceneId>] [--segments=N]
+ *     [--end-before=<sceneId>]   DRAFT only: main video without that scene (e.g. the built-in closing)
  *     [--allow-placeholders] [--out-dir=out] [--frame-timeout-ms=120000]
  *
  * - Audio: final = approved voices only (`--audio=cache`, fails if any is missing);
@@ -20,7 +21,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Episode } from "../../src/schemas/episode";
 import { episodeCodeOrTest, videoBase, type RenderQuality } from "../../src/cloud/naming";
-import { classifyFailure, episodeFrames, placeholderLines, privateVoiceLines, sceneFrameRange, segmentRanges } from "../../src/cloud/plan";
+import { classifyFailure, episodeFrames, placeholderLines, privateVoiceLines, rangeBeforeScene, sceneFrameRange, segmentRanges, truncateSrt } from "../../src/cloud/plan";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const args = Object.fromEntries(process.argv.slice(2).filter((a) => a.startsWith("--")).map((a) => {
@@ -45,7 +46,11 @@ const episodeId = args.episode ?? fail("--episode=<id> is required");
 const quality = (args.quality ?? "draft") as RenderQuality;
 if (!["draft", "preview", "final"].includes(quality)) fail(`unknown quality "${quality}"`);
 const aspect = args.aspect ?? "9:16";
-const scope = args.scope ?? "full";
+const endBefore = args["end-before"] && args["end-before"] !== "true" ? args["end-before"] : "";
+if (endBefore && quality !== "draft") fail(`--end-before is a draft-only export option (requested quality: ${quality}). Previews and finals always render the approved episode in full.`, 2);
+if (endBefore && (args.scope ?? "full") !== "full") fail("--end-before cannot be combined with --scope=<scene>", 2);
+if (endBefore && Number(args.segments ?? 1) > 1) fail("--end-before cannot be combined with --segments", 2);
+const scope = endBefore ? "main" : args.scope ?? "full";
 const segments = Number(args.segments ?? 1);
 const outDir = path.resolve(root, args["out-dir"] ?? "out");
 const work = path.join(outDir, "work");
@@ -146,6 +151,8 @@ function writeJob(extra: Record<string, unknown> = {}) {
     quality,
     aspect,
     scope,
+    endBefore: endBefore || undefined,
+    range,
     resolution: args.resolution ?? "auto",
     segments,
     base,
@@ -187,7 +194,11 @@ timed = Episode.parse(JSON.parse(fs.readFileSync(timedFile, "utf8")));
 
 // ---------- 2. video
 const total = episodeFrames(timed);
-range = scope === "full" ? null : sceneFrameRange(timed, scope);
+range = endBefore ? rangeBeforeScene(timed, endBefore) : scope === "full" ? null : sceneFrameRange(timed, scope);
+if (endBefore) {
+  const kept = timed.scenes.filter((_, i) => i < timed!.scenes.findIndex((x) => x.id === endBefore)).map((x) => x.id);
+  log(`▶ draft main export: frames 0–${range![1]} (${((range![1] + 1) / timed.fps).toFixed(2)} s) = ${kept.join(" → ")}; excluded from "${endBefore}" on\n`);
+}
 const video = path.join(outDir, `${base}.mp4`);
 if (segments > 1 && !range) {
   const parts = segmentRanges(total, segments);
@@ -220,9 +231,16 @@ files.push({ path: video, ext: ".mp4", kind: "video", mimeType: "video/mp4" });
 const ph = placeholderLines(timed, range);
 if (ph.length) warnings.push(`placeholder voices (approved timing kept) for ${ph.length} line(s): ${ph.join(", ")}`);
 
-// subtitles: full episodes only (a scene excerpt would need shifted times)
+// subtitles: full episodes, or a main export that starts at frame 0 (cues after the cut dropped);
+// a scene excerpt would need shifted times
 const srt = video.replace(/\.mp4$/, ".th.srt");
-if (range) fs.rmSync(srt, { force: true });
+if (range && range[0] === 0 && endBefore) {
+  const src = fs.existsSync(srt) ? srt : path.join(work, `${timed.id}.th.srt`);
+  if (fs.existsSync(src)) {
+    fs.writeFileSync(srt, truncateSrt(fs.readFileSync(src, "utf8"), (range[1] + 1) / timed.fps));
+    files.push({ path: srt, ext: ".th.srt", kind: "subtitles", mimeType: "application/x-subrip" });
+  }
+} else if (range) fs.rmSync(srt, { force: true });
 else if (fs.existsSync(srt)) files.push({ path: srt, ext: ".th.srt", kind: "subtitles", mimeType: "application/x-subrip" });
 else if (fs.existsSync(path.join(work, `${timed.id}.th.srt`))) {
   fs.copyFileSync(path.join(work, `${timed.id}.th.srt`), srt);

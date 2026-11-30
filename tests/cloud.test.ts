@@ -316,3 +316,38 @@ describe("security gates (audit fixes)", async () => {
     expect(all).not.toContain("SECRETID123");
   });
 });
+
+describe("draft main export (end before a scene)", async () => {
+  const { rangeBeforeScene, truncateSrt } = await import("../src/cloud/plan");
+  const { sceneStartFrames } = await import("../src/schemas/episode");
+  it("ends on the frame before the excluded scene starts (crossfade frames excluded)", () => {
+    const ep = ep5();
+    const i = ep.scenes.findIndex((s) => s.id === "closing");
+    const [a, b] = rangeBeforeScene(ep, "closing");
+    expect(a).toBe(0);
+    expect(b).toBe(sceneStartFrames(ep)[i]! - 1);
+    expect(b).toBeLessThan(sceneStartFrames(ep)[i - 1]! + ep.scenes[i - 1]!.durationInFrames - 1); // fade overlap excluded
+    expect(() => rangeBeforeScene(ep, "hook")).toThrow(/first scene/);
+    expect(() => rangeBeforeScene(ep, "nope")).toThrow(/not found/);
+  });
+  it("MAIN naming", () => {
+    expect(videoBase(episodeCode("phase5-blackout-sunny-day"), "9:16", "draft", "main")).toBe("BL_EP001_OnGrid_Blackout_TH_9x16_DRAFT_MAIN");
+    expect(NAME_PATTERN.test("BL_EP001_OnGrid_Blackout_TH_9x16_DRAFT_MAIN.mp4")).toBe(true);
+  });
+  it("subtitles after the cut are dropped and the last cue is clipped", () => {
+    const srt = "1\n00:00:01,000 --> 00:00:02,000\nA\n\n2\n00:00:73,500 --> 00:00:76,000\nB\n\n3\n00:01:20,000 --> 00:01:22,000\nC\n".replace("00:00:73,500", "00:01:13,500").replace("00:00:76,000", "00:01:16,000");
+    const out = truncateSrt(srt, 74.933);
+    expect(out).toContain("1\n00:00:01,000 --> 00:00:02,000\nA");
+    expect(out).toContain("2\n00:01:13,500 --> 00:01:14,933\nB");
+    expect(out).not.toContain("C");
+  });
+  it("is refused for previews and finals (approved episode always renders in full)", async () => {
+    const { spawnSync } = await import("node:child_process");
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), "bl-eb-"));
+    for (const q of ["preview", "final"]) {
+      const r = spawnSync("npx", ["tsx", "scripts/cloud/render-job.ts", "--episode=phase5-blackout-sunny-day", `--quality=${q}`, "--end-before=closing", `--out-dir=${out}`], { cwd: root, encoding: "utf8" });
+      expect(r.status).toBe(2);
+      expect(r.stderr).toMatch(/draft-only/);
+    }
+  }, 60_000);
+});

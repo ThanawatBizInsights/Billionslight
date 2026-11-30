@@ -41,6 +41,9 @@ on:
       scope:
         description: "full, or one scene id (e.g. blackout) for a short test"
         default: full
+      end_before_scene:
+        description: "DRAFT only: export the main video ending just before this scene (e.g. closing); empty = whole episode"
+        default: ""
       segments:
         description: "Render the full episode in N video segments + one audio track (1 = off)"
         default: "1"
@@ -87,6 +90,7 @@ jobs:
       RESOLUTION: ${{ inputs.resolution }}
       SCOPE: ${{ inputs.scope }}
       SEGMENTS: ${{ inputs.segments }}
+      END_BEFORE: ${{ inputs.end_before_scene }}
       UPLOAD: ${{ inputs.upload }}
       BENCHMARK: ${{ inputs.benchmark }}
       VOICEOVER: ${{ inputs.voiceover }}
@@ -101,6 +105,8 @@ jobs:
           [[ "$SCOPE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::scope must be 'full' or a scene id"; exit 1; }
           [[ "$RESOLUTION" =~ ^(auto|[0-9]{3,4}x[0-9]{3,4})$ ]] || { echo "::error::resolution must be auto or WxH"; exit 1; }
           [[ "$SEGMENTS" =~ ^[1-9]$ ]] || { echo "::error::segments must be 1-9"; exit 1; }
+          [[ -z "$END_BEFORE" || "$END_BEFORE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::end_before_scene must be a scene id"; exit 1; }
+          [[ -z "$END_BEFORE" || "$QUALITY" == draft ]] || { echo "::error::end_before_scene is draft-only; previews and finals render the full approved episode"; exit 1; }
           [[ "$MAX_CHARACTERS" =~ ^[0-9]+$ ]] || { echo "::error::max_characters must be a number"; exit 1; }
           echo "runner: $(nproc) CPUs, $(free -g | awk '/Mem/{print $2}') GB RAM, $(df -h . | awk 'NR==2{print $4}') free disk"
 
@@ -170,7 +176,7 @@ jobs:
         timeout-minutes: 120
         run: >
           npx tsx scripts/cloud/render-job.ts --episode="$EPISODE" --quality="$QUALITY" --aspect="$ASPECT"
-          --resolution="$RESOLUTION" --scope="$SCOPE" --segments="$SEGMENTS" --out-dir=out
+          --resolution="$RESOLUTION" --scope="$SCOPE" --segments="$SEGMENTS" --end-before="$END_BEFORE" --out-dir=out
 
       - name: Quality checks
         id: qc

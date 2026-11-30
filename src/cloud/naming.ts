@@ -2,6 +2,7 @@
  * Production file naming (owner-approved, 2026-11-29):
  *   BL_EP001_OnGrid_Blackout_TH_9x16_DRAFT_v01.mp4
  *   BL_EP001_RenderReport_v01.json · BL_EP001_Storyboard_v01.png
+ * Draft main-video exports without the built-in closing add _MAIN; scene tests add _SCN-<id>.
  * Versions only ever go up; nothing is overwritten.
  */
 import codes from "../episodes/episode-codes.json";
@@ -44,7 +45,7 @@ const pad = (v: number) => `v${String(v).padStart(2, "0")}`;
 
 /** Video base name without version, e.g. BL_EP001_OnGrid_Blackout_TH_9x16_DRAFT (scene tests add _SCN-<id>). */
 export function videoBase(c: EpisodeCode, aspect: string, quality: RenderQuality, scope = "full"): string {
-  const scn = scope === "full" ? "" : `_SCN-${scope.replace(/[^A-Za-z0-9-]+/g, "-")}`;
+  const scn = scope === "full" ? "" : scope === "main" ? "_MAIN" : `_SCN-${scope.replace(/[^A-Za-z0-9-]+/g, "-")}`;
   return `BL_${c.code}_${c.tag}_${c.language}_${aspectTag(aspect)}_${QUALITY_TAG[quality]}${scn}`;
 }
 
@@ -61,4 +62,4 @@ export function nextVersion(base: string, existing: string[]): number {
   return max + 1;
 }
 
-export const NAME_PATTERN = /^BL_(EP\d{3}|TEST)_[A-Za-z0-9_]+_[A-Z]{2}_(9x16|16x9|4x5|1x1)_(DRAFT|PREVIEW|FINAL)(_SCN-[A-Za-z0-9-]+)?(_v\d{2,})?(_-14LUFS)?\.(mp4|th\.srt|jpg)$/;
+export const NAME_PATTERN = /^BL_(EP\d{3}|TEST)_[A-Za-z0-9_]+_[A-Z]{2}_(9x16|16x9|4x5|1x1)_(DRAFT|PREVIEW|FINAL)(_SCN-[A-Za-z0-9-]+|_MAIN)?(_v\d{2,})?(_-14LUFS)?\.(mp4|th\.srt|jpg)$/;
