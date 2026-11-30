@@ -37,7 +37,7 @@ const add = (id: string, ok: boolean, detail: string, level: "fail" | "warn" = "
 const videoRenders = (job.renders ?? []).filter((r: { kind?: string }) => r.kind !== "audio");
 const metrics = videoRenders[0] ?? job.renders?.[0] ?? {};
 const sumOf = (k: string) => videoRenders.reduce((s: number, r: Record<string, number>) => s + (r[k] ?? 0), 0);
-const range: [number, number] | null = job.scope === "full" ? null : sceneFrameRange(ep, job.scope);
+const range: [number, number] | null = job.range ?? (job.scope === "full" ? null : sceneFrameRange(ep, job.scope));
 const fromFrame = range ? range[0] : 0;
 const expectedFrames = range ? range[1] - range[0] + 1 : sceneStartFrames(ep).at(-1)! + ep.scenes.at(-1)!.durationInFrames;
 const [w, h] = String(metrics.resolution ?? "0x0").split("x").map(Number);
@@ -98,6 +98,15 @@ const needsLogo = ep.scenes.some((s) => (s.overlays ?? []).some((o: { kind?: str
 if (needsLogo) {
   const logos = ["horizontal", "stacked"].map((k) => path.join(root, "public/assets/branding", `billionslight-logo-${k}.png`));
   add("official-logo", logos.every((f) => fs.existsSync(f)), logos.every((f) => fs.existsSync(f)) ? "official logo files present" : "official logo files missing (pull from Drive 01_Brand_Assets/Official_Logo)");
+}
+
+// 7b. draft main export: ends exactly before the excluded scene, every earlier scene present in order
+if (job.endBefore) {
+  const starts = sceneStartFrames(ep);
+  const cut = ep.scenes.findIndex((x) => x.id === job.endBefore);
+  const included = ep.scenes.slice(0, cut).map((x, i) => `${x.id} @${(starts[i]! / ep.fps).toFixed(2)}s`);
+  const ok = cut > 0 && range !== null && range[0] === 0 && range[1] === starts[cut]! - 1 && starts.slice(0, cut).every((st, i) => i === 0 || st > starts[i - 1]!) && v.frames === starts[cut]!;
+  add("main-export", ok, `${included.length} scene(s) in order: ${included.join(" → ")}; ends at frame ${range?.[1]} (${(((range?.[1] ?? 0) + 1) / ep.fps).toFixed(3)} s), immediately before "${job.endBefore}" (starts at frame ${starts[cut]})`);
 }
 
 // 8. naming

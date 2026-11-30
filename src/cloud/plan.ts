@@ -10,6 +10,44 @@ export function sceneFrameRange(ep: Episode, sceneId: string): [number, number] 
   return [start, start + ep.scenes[i]!.durationInFrames - 1];
 }
 
+/**
+ * Draft-only "main video" export: every frame before `sceneId` starts, i.e. the
+ * episode without that scene and everything after it. With a fade transition the
+ * excluded scene's crossfade frames are excluded too, so no frame shows it.
+ */
+export function rangeBeforeScene(ep: Episode, sceneId: string): [number, number] {
+  const i = ep.scenes.findIndex((s) => s.id === sceneId);
+  if (i < 0) throw new Error(`scene "${sceneId}" not found (scenes: ${ep.scenes.map((s) => s.id).join(", ")})`);
+  if (i === 0) throw new Error(`cannot end before the first scene "${sceneId}"`);
+  return [0, sceneStartFrames(ep)[i]! - 1];
+}
+
+/** Keep the subtitle cues that start before `endSec`, clipping the last one at `endSec`. */
+export function truncateSrt(srt: string, endSec: number): string {
+  const toSec = (t: string) => {
+    const [h, m, rest] = t.split(":");
+    const [sec, ms] = rest!.split(",");
+    return Number(h) * 3600 + Number(m) * 60 + Number(sec) + Number(ms) / 1000;
+  };
+  const fmt = (x: number) => {
+    const ms = Math.round(x * 1000);
+    const p = (n: number, w = 2) => String(n).padStart(w, "0");
+    return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms / 60000) % 60)}:${p(Math.floor(ms / 1000) % 60)},${p(ms % 1000, 3)}`;
+  };
+  const cues = srt.replace(/\r/g, "").trim().split(/\n\s*\n/);
+  const kept: string[] = [];
+  for (const c of cues) {
+    const lines = c.split("\n");
+    const t = /(\d+:\d+:\d+,\d+)\s*-->\s*(\d+:\d+:\d+,\d+)/.exec(lines[1] ?? "");
+    if (!t) continue;
+    const a = toSec(t[1]!);
+    if (a >= endSec) continue;
+    const b = Math.min(toSec(t[2]!), endSec);
+    kept.push([String(kept.length + 1), `${fmt(a)} --> ${fmt(b)}`, ...lines.slice(2)].join("\n"));
+  }
+  return kept.join("\n\n") + (kept.length ? "\n" : "");
+}
+
 /** Split [0, total) into n contiguous inclusive ranges on exact frame boundaries. */
 export function segmentRanges(total: number, n: number): [number, number][] {
   const k = Math.max(1, Math.min(n, total));
