@@ -1,0 +1,30 @@
+# Checks that this repository's ARTIFACT_PASSPHRASE secret decrypts the encrypted asset vault
+# (branch `asset-vault`) and that every file's checksum matches. Writes nothing, renders nothing,
+# prints only counts and sizes. MANUAL trigger only. Takes well under a minute.
+name: Vault check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Decrypt + verify the asset vault (nothing written)
+        env:
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: |
+          [ -n "$ARTIFACT_PASSPHRASE" ] || { echo "::error::ARTIFACT_PASSPHRASE repository secret is not set (Settings → Secrets and variables → Actions)"; exit 1; }
+          git fetch --no-tags --depth=1 origin asset-vault
+          mkdir -p "$RUNNER_TEMP/vault"
+          git show FETCH_HEAD:vault/assets.blenc > "$RUNNER_TEMP/vault/assets.blenc"
+          git show FETCH_HEAD:vault/vault.json > "$RUNNER_TEMP/vault/vault.json"
+          node scripts/cloud/vault.mjs unpack --in="$RUNNER_TEMP/vault/assets.blenc" --manifest="$RUNNER_TEMP/vault/vault.json" --verify-only | tee -a "$GITHUB_STEP_SUMMARY"

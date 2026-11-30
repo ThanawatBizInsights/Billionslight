@@ -95,10 +95,17 @@ In a Claude cloud session, also set `BROWSER_EXECUTABLE=/opt/pw-browsers/chromiu
 repositories, and artifact storage is free for public repositories. Measurements are in
 [render-benchmarks.md](render-benchmarks.md).
 
-## Known limitation: private and approved assets on the runner
+## Private and approved assets on the runner
 
-Without external storage, git-ignored assets are not available to a fresh runner. That covers the
-approved ElevenLabs voice cache, the official logo PNGs and the owner's outro video. Drafts and
-previews still render, with placeholder voices at the approved timing. **Finals** need those assets
-on the runner; see "Persistent assets" in [storage-and-security.md](storage-and-security.md) for the
-open decision.
+Approved voices, the official logo PNGs and the owner's outro come from the encrypted asset vault
+(branch `asset-vault`), decrypted with the `ARTIFACT_PASSPHRASE` secret before rendering. See
+"Persistent assets" in [storage-and-security.md](storage-and-security.md). Run **Actions → Vault
+check** once after setting the secret.
+
+## Branded outro (`outro` input)
+
+`outro=brand` appends the owner's outro after the episode (`src/config/brand-outro.ts`): 9:16 =
+the owner's original video, unchanged; 16:9 = the native recomposition. Sunny's outro line replaces
+the outro's own audio, and the episode's music bed continues under it (`scripts/edit/append-outro.mjs`,
+one encode, one AAC track). Quality checks expect main + outro frames, check A/V sync on the main
+part and report the join (`outro` check). Works with the whole episode or a draft main export.

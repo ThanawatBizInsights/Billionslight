@@ -2,11 +2,11 @@
 
 _Generated from `src/assets/asset-manifest.json` by `node scripts/manifest-report.mjs` — edit the JSON, not this file._
 
-Updated: 2026-11-27 · 145 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
+Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
 
 | Status | Count |
 |---|---|
-| approved | 93 |
+| approved | 95 |
 | reserved | 1 |
 | missing-reference | 8 |
 | deferred | 2 |
@@ -363,6 +363,7 @@ Updated: 2026-11-27 · 145 assets · reference files live (git-ignored) under `p
 |---|---|---|---|---|---|---|
 | `billionslight-logo` | Official Billionslight logo (horizontal & stacked) (แสงพันล้าน) | reference-supplied | 2d-overlay | 5 |  | billionslight-logo-horizontal.png transparent PNG 1028×283; billionslight-logo-stacked.png transparent PNG 663×645; logo-brand-sheet.jpg designer brand sheet (final.jpg): colour codes, lock-ups, concept; logo-master.pdf master final.pdf (same one-page sheet, vector) |
 | `partner-brand-logos` | Third-party brand logos (distributed brands) | reference-only | none | 1 |  | ; fb-cover.png |
+| `brand-outro` | Owner's branded outro (9:16 original + 16:9 recomposition) | approved | 2d-overlay | 6 |  | — |
 
 **`billionslight-logo`**
 - Palette: orange `#FF5E1F` (official), blue `#1B28CE` (official), navy `#21409A` (official)
@@ -372,6 +373,9 @@ Updated: 2026-11-27 · 145 assets · reference files live (git-ignored) under `p
 
 **`partner-brand-logos`**
 - ⚠ Trademarks of other companies. Must not appear in animations unless the owner confirms permission for a specific use.
+
+**`brand-outro`** — Owner-supplied outro, appended by render input outro=brand (src/config/brand-outro.ts). 9:16 = original, unchanged (owner 2026-11-30; replacement later; its AI sign shows an incorrect phone number). 16:9 = BrandOutroLandscape (phone 062-156-6632). Lumi/Nutty approved here only. Private: reaches runners via the encrypted asset vault.
+- Implementation: `src/config/brand-outro.ts`
 
 ## visual-language
 
@@ -385,6 +389,7 @@ Updated: 2026-11-27 · 145 assets · reference files live (git-ignored) under `p
 | `audio-pipeline` | Dialogue audio pipeline (ElevenLabs + cache + mock) | approved | data-preset | 4 |  | — |
 | `cloud-render-pipeline` | Cloud render pipeline (GitHub Actions + quality checks) | approved | data-preset | 6 |  | — |
 | `drive-storage` | Google Drive production storage (drive.file) | superseded | data-preset | 6 |  | — |
+| `asset-vault` | Encrypted asset vault (cloud runners) | approved | data-preset | 6 |  | — |
 
 **`energy-flow-language`** —  Superseded palette: see energy-flow-standard (V3).
 - Palette: solarDC `#FBBF24` (official), utilityGridAC `#3B82F6` (official), batteryDC `#22C55E` (official), inverterAC `#22D3EE` (official), householdLoad `#F8FAFC` (official), inactive `#64748B` (official), fault `#EF4444` (official)
@@ -419,6 +424,9 @@ Updated: 2026-11-27 · 145 assets · reference files live (git-ignored) under `p
 **`drive-storage`** — Superseded 2026-11-30 by the owner: no external storage. Delivery = GitHub Actions artifacts (docs/cloud-rendering.md). Code removed from the active workflow; kept in Git history.
 - Animation: drive-file-scope, resumable-upload, dedupe-versioning, private-voice-guard
 - Implementation: `docs/deprecated/google-drive-integration.md`
+
+**`asset-vault`** — Owner decision 2026-11-30: approved voices, logo PNGs and the outro as one AES-256-GCM file on orphan branch asset-vault; decrypted and checksum-verified before rendering.
+- Implementation: `scripts/cloud/vault.mjs`
 
 ## animation-clip
 

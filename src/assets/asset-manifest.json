@@ -3414,6 +3414,34 @@
       "implementation": "src/engine/lighting/presets.ts",
       "issues": [],
       "animationCapabilities": []
+    },
+    {
+      "id": "brand-outro",
+      "name": "Owner's branded outro (9:16 original + 16:9 recomposition)",
+      "category": "branding",
+      "status": "approved",
+      "modelType": "2d-overlay",
+      "phase": 6,
+      "references": [],
+      "palette": {},
+      "notes": "Owner-supplied outro, appended by render input outro=brand (src/config/brand-outro.ts). 9:16 = original, unchanged (owner 2026-11-30; replacement later; its AI sign shows an incorrect phone number). 16:9 = BrandOutroLandscape (phone 062-156-6632). Lumi/Nutty approved here only. Private: reaches runners via the encrypted asset vault.",
+      "implementation": "src/config/brand-outro.ts",
+      "issues": [],
+      "animationCapabilities": []
+    },
+    {
+      "id": "asset-vault",
+      "name": "Encrypted asset vault (cloud runners)",
+      "category": "visual-language",
+      "status": "approved",
+      "modelType": "data-preset",
+      "phase": 6,
+      "references": [],
+      "palette": {},
+      "notes": "Owner decision 2026-11-30: approved voices, logo PNGs and the outro as one AES-256-GCM file on orphan branch asset-vault; decrypted and checksum-verified before rendering.",
+      "implementation": "scripts/cloud/vault.mjs",
+      "issues": [],
+      "animationCapabilities": []
     }
   ]
 }
