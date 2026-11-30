@@ -21,8 +21,10 @@ export type BrandOutroLandscapeProps = {
   video: string;
   /** Call-to-action lines (Thai). */
   cta: string[];
-  /** Contact lines (e.g. business line, phone). Owner-confirmed values only. */
+  /** Contact lines (e.g. phone). Owner-confirmed values only. */
   contact: string[];
+  /** Owner-supplied real photo under public/ (licence plates censored), or empty to omit. */
+  photo?: string;
   /** Frame where the 9:16 source switches to its end card (replaced by the landscape end card). */
   endCardFrom: number;
 };
@@ -31,7 +33,7 @@ export const BRAND = { orange: "#FF5E1F", blue: "#1B28CE", navy: "#21409A", crea
 
 const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
 
-export function BrandOutroLandscape({ video, cta, contact, endCardFrom }: BrandOutroLandscapeProps) {
+export function BrandOutroLandscape({ video, cta, contact, endCardFrom, photo }: BrandOutroLandscapeProps) {
   const [handle] = useState(() => delayRender("Loading Thai fonts"));
   useEffect(() => {
     ensureFonts().then(() => continueRender(handle), () => continueRender(handle));
@@ -48,22 +50,26 @@ export function BrandOutroLandscape({ video, cta, contact, endCardFrom }: BrandO
 
       {/* part 1: characters (left) + logo, CTA and contact (right) */}
       <AbsoluteFill style={{ opacity: 1 - endT }}>
-        <div style={{ position: "absolute", left: 150, top: 40, width: 556, height: 988, borderRadius: 36, overflow: "hidden", boxShadow: "0 18px 50px rgba(14,26,51,0.28)", background: "#000" }}>
-          <OffthreadVideo src={staticFile(video)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        {/* the card shows the lower 80 % of the 9:16 outro: the AI-generated sign at the top shows an incorrect phone number */}
+        <div style={{ position: "absolute", left: 140, top: 140, width: 556, height: 790, borderRadius: 36, overflow: "hidden", boxShadow: "0 18px 50px rgba(14,26,51,0.28)", background: "#000" }}>
+          <OffthreadVideo src={staticFile(video)} muted style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center bottom" }} />
         </div>
-        <div style={{ position: "absolute", left: 800, top: 120, width: 1000, display: "flex", flexDirection: "column", gap: 44 }}>
+        <div style={{ position: "absolute", left: 780, top: 70, width: 1060, display: "flex", flexDirection: "column", gap: 34 }}>
           <div style={{ opacity: appear(4), transform: `translateY(${rise(4)}px)` }}>
-            <Img src={staticFile("assets/branding/billionslight-logo-horizontal.png")} style={{ width: 720, height: "auto", display: "block" }} />
+            <Img src={staticFile("assets/branding/billionslight-logo-horizontal.png")} style={{ width: 640, height: "auto", display: "block" }} />
           </div>
           <div style={{ opacity: appear(14), transform: `translateY(${rise(14)}px)` }}>
             {cta.map((l, i) => (
-              <div key={i} style={{ fontSize: i === 0 ? 64 : 50, fontWeight: 800, color: i === 0 ? BRAND.orange : BRAND.navy, lineHeight: 1.35 }}>{l}</div>
+              <div key={i} style={{ fontSize: i === 0 ? 58 : 46, fontWeight: 800, color: i === 0 ? BRAND.orange : BRAND.navy, lineHeight: 1.32 }}>{l}</div>
             ))}
           </div>
-          <div style={{ opacity: appear(26), transform: `translateY(${rise(26)}px)`, display: "inline-flex", flexDirection: "column", gap: 8, background: BRAND.navy, color: "#FFFFFF", borderRadius: 22, padding: "22px 34px", alignSelf: "flex-start" }}>
-            {contact.map((l, i) => (
-              <div key={i} style={{ fontSize: i === contact.length - 1 ? 60 : 38, fontWeight: i === contact.length - 1 ? 800 : 600, letterSpacing: i === contact.length - 1 ? 2 : 0 }}>{l}</div>
-            ))}
+          <div style={{ display: "flex", gap: 30, alignItems: "center", opacity: appear(26), transform: `translateY(${rise(26)}px)` }}>
+            {photo ? <Img src={staticFile(photo)} style={{ width: 430, height: 298, objectFit: "cover", borderRadius: 22, boxShadow: "0 10px 30px rgba(14,26,51,0.25)" }} /> : null}
+            <div style={{ display: "inline-flex", flexDirection: "column", gap: 8, background: BRAND.navy, color: "#FFFFFF", borderRadius: 22, padding: "24px 32px" }}>
+              {contact.map((l, i) => (
+                <div key={i} style={{ fontSize: i === contact.length - 1 ? 54 : 36, fontWeight: i === contact.length - 1 ? 800 : 600, letterSpacing: i === contact.length - 1 ? 1 : 0, whiteSpace: "nowrap" }}>{l}</div>
+              ))}
+            </div>
           </div>
         </div>
       </AbsoluteFill>
@@ -84,6 +90,8 @@ export function BrandOutroLandscape({ video, cta, contact, endCardFrom }: BrandO
 export const OUTRO_LANDSCAPE_DEFAULTS: BrandOutroLandscapeProps = {
   video: "assets/brand/billionslight-outro-9x16.mp4",
   cta: ["ฝากกดติดตามด้วยนะครับ", "สนใจโซลาร์หรืออุปกรณ์ไฟฟ้า", "ทักหาแสงพันล้านได้เลยครับ!"],
-  contact: ["โทร 082-156-6632"],
+  // phone confirmed from the owner's photo of the real sign (2026-11-30); the AI outro's sign shows a wrong number
+  contact: ["โทร 062-156-6632"],
+  photo: "assets/brand/building-sign-crop.jpg",
   endCardFrom: 172,
 };
