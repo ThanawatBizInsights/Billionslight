@@ -29,6 +29,7 @@ currently `claude/sleepy-hamilton-8kxdx4` (the repository has no `main`).
 | `voiceover` | `reuse` · `regenerate` | `regenerate` = **paid** ElevenLabs for uncached lines (dry run, then `max_characters` budget) |
 | `max_characters` | number | `0` refuses any paid call |
 | `scope` | `full` or a scene ID | short tests, e.g. `blackout` |
+| `end_before_scene` | scene ID or empty | **draft only**: main video ending on the frame before that scene starts (e.g. `closing` when a separate outro is used); its crossfade frames are excluded, subtitles are cut at the same point, the file is tagged `_MAIN`. Refused for preview/final |
 | `segments` | 1–9 | full episode in N video segments plus one audio track |
 | `benchmark` | true/false | also file the report under `05_Render_Reports/Benchmarks` |
 | `upload` | `drive` · `artifact` | Drive falls back to an artifact if the upload fails |
