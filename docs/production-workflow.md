@@ -47,3 +47,20 @@ Claude "why did run #N fail?". Claude reads the logs and fixes it.
 | Drive validation | `drive-selftest.yml` |
 
 Episode identity and file tags: `src/episodes/episode-codes.json` (EP001 = `phase5-blackout-sunny-day`, tag `OnGrid_Blackout`).
+
+## Custom outro (local export path)
+
+When an episode ends with the owner's own outro instead of the built-in closing scene:
+
+1. Render the main scenes at full quality, ending just before `closing` (approved voices only):
+   `prepare-episode-audio.ts --audio=cache`, then
+   `render.mjs Episode --timed=<timed.json> --quality=final --frames=0-<closing start − 1>`.
+2. Append the outro: `node scripts/edit/append-outro.mjs --main=… --outro=… --voice=<line.wav> --out=…FINAL.mp4`.
+   - The outro is conformed to 1080×1920 / 30 fps / BT.709.
+   - Its own audio is replaced by the voice line plus the episode's music bed, continued from the join.
+   - Only silence inside a pause may be trimmed (`--voice-trim`); the voice is never sped up.
+   - Everything is one video encode with one continuous AAC track.
+3. Check the join, A/V sync (main and outro voice) and lip sync before delivery.
+
+EP001 (2026-11-30): the outro line "ฝากกดติดตามด้วยนะครับ สนใจโซลาร์หรืออุปกรณ์ไฟฟ้า
+ทักหาแสงพันล้านได้เลยครับ!" was voiced by Sunny (Pat, eleven_v4; 87 characters, owner-approved).
