@@ -35,7 +35,7 @@ const key = (scenario, extra = {}) => ({ frame: 0, scenario, transitionFrames: 0
 const line = (id, castId, text, speak, from = 0, extra = {}) => ({ id, ...(castId ? { castId } : {}), text, speak, from, ...extra });
 
 // ------------------------------------------------------------------ cameras
-const CUT_WIDE = { frame: 0, position: [21.44, 24.49, 45.29], target: [2.5, 1, 0.5], fov: 30 };
+const CUT_WIDE = { frame: 0, position: [21.44, 24.49, 45.29], target: [2.5, -2.2, 0.5], fov: 30 };
 const CUT_WIDE_16x9 = { frame: 0, position: [15.2, 16.8, 31.5], target: [2.2, 1.6, 0.2], fov: 30 };
 
 const balancePanel = (id, rows, extra = {}) => ({
@@ -45,7 +45,7 @@ const balancePanel = (id, rows, extra = {}) => ({
   text: "ตัวอย่างเพื่อความเข้าใจ · กำลังไฟขณะนั้น",
   from: 0,
   durationInFrames: 1200,
-  anchor: [0.5, 0.84],
+  anchor: [0.5, 0.63],
   layouts: { "16:9": { anchor: [0.86, 0.62] } },
   ...extra,
 });
@@ -67,15 +67,15 @@ const scenes = [
     characters: [
       {
         castId: "ton",
-        keyframes: [{ frame: 0, position: [2.6, 0, 7.6], rotationY: 0.25 }],
+        keyframes: [{ frame: 0, position: [1.6, 0, 8.6], rotationY: 0.35 }],
         clips: [{ clip: "look-upward", from: 0, durationInFrames: 70 }, { clip: "nod", from: 0, onLine: "sunny-01", offset: 30, durationInFrames: 24 }],
         expression: [{ frame: 0, expression: "curious" }, { frame: 0, onLine: "sunny-01", offset: 20, expression: "happy" }],
       },
       {
         castId: "sunny",
         keyframes: [
-          { frame: 0, position: [6.6, 0, 8.4], rotationY: -1.3 },
-          { frame: 50, position: [3.9, 0, 7.8], rotationY: -0.6 },
+          { frame: 0, position: [5.2, 0, 9.4], rotationY: -1.3 },
+          { frame: 50, position: [2.9, 0, 8.9], rotationY: -0.7 },
         ],
         faceMovement: true,
         clips: [{ clip: "point", from: 0, onLine: "sunny-01", offset: 6, durationInFrames: 60, params: { target: "arrayCenter" } }],
@@ -124,7 +124,7 @@ const scenes = [
     lighting: { preset: "midday-sun" },
     camera: {
       shots: [
-        { from: 0, preset: "equipment-close-up", subject: "inverter" },
+        { from: 0, preset: "equipment-close-up", subject: "inverter", params: { distance: 3.4 } },
         { from: 0, onLine: "sunny-03", preset: "medium-character", subject: { castId: "sunny" }, params: { azimuth: 0.25, relative: true } },
       ],
     },
@@ -142,7 +142,7 @@ const scenes = [
       line("narr-02", null, "อินเวอร์เตอร์จะแปลงเป็นไฟฟ้ากระแสสลับ หรือ AC ให้สอดคล้องกับระบบไฟของการไฟฟ้า", "[warmly] อินเวอร์เตอร์จะแปลงเป็นไฟฟ้ากระแสสลับ หรือ เอซี… ให้สอดคล้องกับระบบไฟของการไฟฟ้า", 10),
       line("sunny-03", "sunny", "แค่นี้ ไฟจากแสงแดดก็ใช้กับเครื่องใช้ไฟฟ้าในบ้านได้แล้วครับ!", "[excited] แค่นี้… ไฟจากแสงแดด ก็ใช้กับเครื่องใช้ไฟฟ้าในบ้านได้แล้วครับ!"),
     ],
-    overlays: [{ id: "inv-tag", kind: "label", style: "tag", text: "อินเวอร์เตอร์ · DC → AC", from: 0, onLine: "narr-02", offset: 6, durationInFrames: 170, anchor: [0.5, 0.12] }],
+    overlays: [{ id: "inv-tag", kind: "label", style: "tag", text: "อินเวอร์เตอร์ · DC → AC", from: 0, onLine: "narr-02", offset: 6, durationInFrames: 170, anchor: [0.5, 0.55] }],
     claimIds: ["c-inverter-ac"],
   },
   // S04 — balanced 3 = 3
@@ -183,7 +183,7 @@ const scenes = [
     ],
     overlays: [
       balancePanel("balance", ["solar", "house", "grid"]),
-      { id: "not-outage", kind: "label", style: "tag", text: "เมฆบัง ≠ ไฟดับ · การไฟฟ้ายังจ่ายไฟตามปกติ", from: 0, onLine: "sunny-05", offset: 30, durationInFrames: 240, anchor: [0.5, 0.12] },
+      { id: "not-outage", kind: "label", style: "tag", text: "เมฆบัง ≠ ไฟดับ · การไฟฟ้ายังจ่ายไฟตามปกติ", from: 0, onLine: "sunny-05", offset: 30, durationInFrames: 240, anchor: [0.5, 0.0], layouts: { "16:9": { anchor: [0.5, 0.0] } } },
     ],
     claimIds: ["c-cloud-less-output", "c-grid-supplement", "c-cloud-not-outage"],
   },
@@ -209,9 +209,9 @@ const scenes = [
     ],
     overlays: [
       balancePanel("balance-a", ["solar", "house", "grid"], { onLine: "narr-05", untilLine: "sunny-07" }),
-      { id: "card-a", kind: "label", style: "tag", text: "Export: ส่งไฟเข้าระบบตามเงื่อนไขที่ได้รับอนุญาต", from: 0, onLine: "sunny-06", untilLine: "sunny-07", durationInFrames: 300, anchor: [0.5, 0.12] },
+      { id: "card-a", kind: "label", style: "tag", text: "Export: ส่งไฟเข้าระบบตามเงื่อนไขที่ได้รับอนุญาต", from: 0, onLine: "sunny-06", untilLine: "sunny-07", durationInFrames: 300, anchor: [0.5, 0.0], layouts: { "16:9": { anchor: [0.5, 0.0] } } },
       balancePanel("balance-b", ["solarAvailable", "solarActual", "house", "grid"], { onLine: "sunny-07" }),
-      { id: "card-b", kind: "label", style: "tag", text: "Zero Export: ควบคุมไม่ให้ส่งไฟออก", from: 0, onLine: "sunny-07", durationInFrames: 300, anchor: [0.5, 0.12] },
+      { id: "card-b", kind: "label", style: "tag", text: "Zero Export: ควบคุมไม่ให้ส่งไฟออก", from: 0, onLine: "sunny-07", durationInFrames: 300, anchor: [0.5, 0.0], layouts: { "16:9": { anchor: [0.5, 0.0] } } },
     ],
     claimIds: ["c-export-permission", "c-zero-export"],
   },
@@ -298,6 +298,10 @@ const episode = {
   ],
   approval: { status: "draft", history: [{ status: "draft", by: "claude", at: "2026-11-30", note: "Stage 1 plan approved by the owner (script, accuracy edits, cloud-cover look). Claims await human verification." }] },
 };
+
+// Script order = play order: the timing layout sorts lines by `from` and pushes each line after the
+// previous one has finished, so later lines only need a larger `from` than the line before.
+for (const sc of scenes) sc.dialogue.forEach((d, i, a) => { if (i > 0 && d.from <= a[i - 1].from) d.from = a[i - 1].from + 1; });
 
 const out = path.join(root, "src/episodes/ep002-ongrid-basics.episode.json");
 fs.writeFileSync(out, JSON.stringify(episode, null, 2) + "\n");

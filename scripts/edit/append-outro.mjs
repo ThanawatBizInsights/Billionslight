@@ -4,7 +4,8 @@
  * an owner-supplied outro video, with a replacement voice line laid over the
  * outro and the episode's own music bed continued under it.
  *
- *   node scripts/edit/append-outro.mjs --main=<main.mp4> --outro=<outro.mp4> --voice=<line.wav>
+ *   node scripts/edit/append-outro.mjs [--main=<main.mp4>] --outro=<outro.mp4> --voice=<line.wav>
+ *   (without --main: the outro alone with its replacement voice + bed, e.g. the 16:9 outro master)
  *     --out=<final.mp4> [--voice-gain-db=-1.6] [--voice-trim=1.60-1.95] [--speech-start=0.25]
  *     [--voice-speech-onset=0.10] [--bed=public/assets/audio/library/music-bright-bed.wav]
  *     [--bed-offset=<seconds into the bed loop at the join>] [--bed-volume=0.3] [--duck-to=0.25]
@@ -25,8 +26,8 @@ import path from "node:path";
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.replace(/^--/, "").split(/=(.*)/s).slice(0, 2)));
 const need = (k) => args[k] ?? (() => { throw new Error(`--${k} is required`); })();
-const main = need("main"), outro = need("outro"), voice = need("voice"), out = need("out");
-const FPS = 30, W = 1080, H = 1920, SR = 48000;
+const main = args.main, outro = need("outro"), voice = need("voice"), out = need("out");
+const FPS = 30, SR = 48000;
 const voiceGainDb = Number(args["voice-gain-db"] ?? -1.6);
 const speechStart = Number(args["speech-start"] ?? 0.25);
 const onset = Number(args["voice-speech-onset"] ?? 0.1);
@@ -42,8 +43,11 @@ const ff = (argv, what) => {
 };
 
 fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+const sizeOf = (f) => { const v = probe(f, "stream=width,height,codec_type").streams.find((x) => x.codec_type === "video"); return [v.width, v.height]; };
+// frame size follows the main video (or the outro itself in --outro-only use, e.g. the 16:9 outro)
+const [W, H] = main ? sizeOf(main) : sizeOf(outro);
 const work = fs.mkdtempSync(path.join(os.tmpdir(), "bl-outro-"));
-const mainFrames = Number(probe(main, "stream=nb_frames,codec_type").streams.find((s) => s.codec_type === "video").nb_frames);
+const mainFrames = main ? Number(probe(main, "stream=nb_frames,codec_type").streams.find((s) => s.codec_type === "video").nb_frames) : 0;
 const mainDur = mainFrames / FPS;
 const outroDurSrc = Number(probe(outro, "format=duration").format.duration);
 const outroFrames = Math.round(outroDurSrc * FPS);
@@ -86,18 +90,19 @@ ff(["-stream_loop", "-1", "-ss", String(bedOffset), "-i", bed, "-t", String(outr
 // ---- 3. outro audio = voice + bed; full audio = main audio + outro audio (one continuous track)
 const outroAudio = path.join(work, "outro-audio.wav");
 ff(["-i", voicePrep, "-i", bedPrep, "-filter_complex", "amix=inputs=2:normalize=0:duration=longest", "-t", String(outroDur), "-ar", String(SR), "-ac", "2", outroAudio], "outro mix");
-const mainAudio = path.join(work, "main-audio.wav");
-ff(["-i", main, "-vn", "-af", `aresample=${SR},apad,atrim=0:${mainDur}`, "-ar", String(SR), "-ac", "2", mainAudio], "main audio");
-const fullAudio = path.join(work, "full-audio.wav");
-ff(["-i", mainAudio, "-i", outroAudio, "-filter_complex", "[0:a][1:a]concat=n=2:v=0:a=1", "-ar", String(SR), fullAudio], "audio concat");
+let fullAudio = outroAudio;
+if (main) {
+  const mainAudio = path.join(work, "main-audio.wav");
+  ff(["-i", main, "-vn", "-af", `aresample=${SR},apad,atrim=0:${mainDur}`, "-ar", String(SR), "-ac", "2", mainAudio], "main audio");
+  fullAudio = path.join(work, "full-audio.wav");
+  ff(["-i", mainAudio, "-i", outroAudio, "-filter_complex", "[0:a][1:a]concat=n=2:v=0:a=1", "-ar", String(SR), fullAudio], "audio concat");
+}
 
 // ---- 4. video: one encode, outro conformed to the episode format, BT.709
-const fc = [
-  `[0:v]setpts=PTS-STARTPTS,format=yuv420p[m]`,
-  `[1:v]fps=${FPS},scale=${W}:${H}:in_color_matrix=${matrix}:out_color_matrix=bt709:flags=lanczos,setsar=1,trim=end_frame=${outroFrames},setpts=PTS-STARTPTS,format=yuv420p[o]`,
-  `[m][o]concat=n=2:v=1:a=0[v]`,
-].join(";");
-ff(["-i", main, "-i", outro, "-i", fullAudio, "-filter_complex", fc, "-map", "[v]", "-map", "2:a",
+const outroV = `fps=${FPS},scale=${W}:${H}:in_color_matrix=${matrix}:out_color_matrix=bt709:flags=lanczos,setsar=1,trim=end_frame=${outroFrames},setpts=PTS-STARTPTS,format=yuv420p`;
+const inputs = main ? ["-i", main, "-i", outro, "-i", fullAudio] : ["-i", outro, "-i", fullAudio];
+const fc = main ? [`[0:v]setpts=PTS-STARTPTS,format=yuv420p[m]`, `[1:v]${outroV}[o]`, `[m][o]concat=n=2:v=1:a=0[v]`].join(";") : `[0:v]${outroV}[v]`;
+ff([...inputs, "-filter_complex", fc, "-map", "[v]", "-map", main ? "2:a" : "1:a",
   "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high", "-pix_fmt", "yuv420p",
   "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
   "-r", String(FPS), "-c:a", "aac", "-b:a", "320k", "-ar", String(SR), "-movflags", "+faststart", out], "final encode");
