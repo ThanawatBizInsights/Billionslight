@@ -64,6 +64,9 @@ palette is retired. Existing videos with energy flows were regenerated.
   introduced after separate character development and visual approval. Do not
   build, render or introduce them in episodes before that. Sunny (Solar Energy
   Guide) remains the primary approved mascot. No other squirrel teammates.
+  **Exception (owner, 2026-11-30): Lumi and Nutty are approved in the owner's branded
+  outro / end card only** (9:16 original + the 16:9 recomposition). Sunny and Ton carry
+  the episode stories.
 - Art direction: board 01 — deep navy `#0F2747`, solar yellow `#FBBF24`, warm
   amber light, muted blue shadows, wood, cream interiors, subtle greenery;
   natural architectural colours in daytime (not everything navy).
@@ -334,6 +337,28 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   credential for api.elevenlabs.io; run with `ELEVENLABS_API_KEY=proxy-injected`.
 - First paid run (2026-11-28, approved): phase4-dialogue-test, 7 lines,
   292 characters.
+
+## Engine capabilities (EP002, 2026-11-30 — generic, reusable)
+
+- **Line anchors:** `onLine` + `offset` on electrical keyframes, lighting transitions,
+  environment states, overlays and scene sound cues (resolved by
+  `src/engine/scene/anchors.ts` before rendering, so state changes follow the real audio).
+  Overlays also take `untilLine`. Dialogue `from` values must increase in script order
+  (the timing layout sorts lines by `from`).
+- **`energy-balance` overlay:** rows `solar`, `solarAvailable`, `solarActual`, `house`,
+  `grid`, `gridImport`, `gridExport`, `curtailed`. Values are DERIVED per frame from the
+  rules engine and blend between states (`src/components/EnergyBalance.tsx`).
+- **`energyFlow.labelText`:** per-scene wording for a link (e.g. DC / AC), added on top of the
+  approved labels; kW is still appended.
+- **Formats:** an episode lists extra aspects in `formats` (e.g. `["16:9"]`). Scenes override
+  the camera per aspect (`formats["16:9"].camera`); overlays override anchors
+  (`layouts["16:9"]`). Render with `--aspect=16:9`. Landscape is recomposed, never cropped.
+- **`cloud-cover` lighting:** soft daytime cloud look (awaiting visual approval).
+- **`BrandOutroLandscape`** composition: native 16:9 recomposition of the owner's outro
+  (official logo PNG, Thai CTA, contact). Audio is added by `scripts/edit/append-outro.mjs`,
+  which also has an outro-only mode.
+- **EP002** `ep002-ongrid-basics`: built by `scripts/episodes/build-ep002.mjs`; timing lock
+  in `src/episodes/timing/`. Status: draft, with claims needing human review.
 
 ## Approved reusable assets & capabilities
 

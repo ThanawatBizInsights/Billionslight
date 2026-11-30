@@ -1,0 +1,41 @@
+{
+  "at": "2026-11-30T06:27:47.007Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/ep002-review/9x16/s03a-inverter.png",
+      "frame": 824,
+      "size": "720x1280",
+      "sec": 2.3,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-review/9x16/s05a-cloud.png",
+      "frame": 1922,
+      "size": "720x1280",
+      "sec": 3,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-review/9x16/s06b-zero.png",
+      "frame": 2548,
+      "size": "720x1280",
+      "sec": 3,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-review/16x9/s05a-cloud.png",
+      "frame": 1922,
+      "size": "1280x720",
+      "sec": 2.8,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-review/16x9/s06b-zero.png",
+      "frame": 2548,
+      "size": "1280x720",
+      "sec": 3,
+      "ok": true
+    }
+  ]
+}
