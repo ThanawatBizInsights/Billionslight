@@ -22,6 +22,11 @@ export type EasingName = z.infer<typeof EasingName>;
 
 /** Frames are always relative to the start of the scene that owns the track. */
 const Frame = z.number().int().nonnegative();
+/**
+ * Start at a dialogue line (follows real audio timing) instead of a fixed frame:
+ * frame = line.from + offset. Resolved by resolveLineAnchors() before rendering.
+ */
+const LineAnchor = { onLine: z.string().optional(), offset: z.number().int().default(0) };
 
 // ------------------------------------------------------------------- formats
 export const AspectRatio = z.enum(["9:16", "16:9", "4:5", "1:1"]);
@@ -215,6 +220,7 @@ export type ElectricalScenario = z.infer<typeof ElectricalScenario>;
 
 export const ElectricalStateKeyframe = z.object({
   frame: Frame,
+  ...LineAnchor,
   scenario: ElectricalScenario,
   /** Frames over which visual intensity cross-fades to the new state. */
   transitionFrames: z.number().int().nonnegative().default(10),
@@ -283,6 +289,7 @@ export const AudioCue = z
     fadeOutFrames: z.number().int().nonnegative().default(0),
     loop: z.boolean().optional(),
     duckUnderDialogue: z.boolean().default(true),
+    ...LineAnchor,
   })
   .refine((c) => (c.asset ? 1 : 0) + (c.file ? 1 : 0) === 1, { message: "audio cue needs exactly one of `asset` or `file`" });
 
@@ -307,15 +314,24 @@ export const SubtitleSettings = z
   })
   .default({ enabled: true, maxCharsPerLine: 26, maxLines: 2, speakerNames: false });
 
+export const EnergyBalanceRow = z.enum(["solar", "solarAvailable", "solarActual", "house", "grid", "gridImport", "gridExport", "curtailed"]);
+const Anchor = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 export const OverlayItem = z.object({
   id: z.string(),
-  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow"]),
+  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance"]),
   text: z.string().optional(),
   from: Frame,
+  ...LineAnchor,
   durationInFrames: z.number().int().positive(),
+  /** End when this dialogue line starts (overrides durationInFrames once timing is known). */
+  untilLine: z.string().optional(),
   /** Normalised safe-area position 0–1. */
-  anchor: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).default([0.5, 0.15]),
+  anchor: Anchor.default([0.5, 0.15]),
   style: AssetId.optional(),
+  /** energy-balance: rows to show (values are DERIVED from the scene's electrical state). */
+  rows: z.array(EnergyBalanceRow).optional(),
+  /** Per-aspect layout (e.g. a different anchor in 16:9); unlisted aspects use `anchor`. */
+  layouts: z.record(z.string(), z.object({ anchor: Anchor.optional(), hidden: z.boolean().optional() })).optional(),
 });
 
 // -------------------------------------------------------------------- scenes
@@ -334,14 +350,14 @@ export const Scene = z.object({
      * cross-fade over transitionFrames. Unlisted keys keep their defaults.
      */
     states: z
-      .array(z.object({ frame: Frame, values: z.record(z.string(), z.number()), transitionFrames: z.number().int().nonnegative().default(6) }))
+      .array(z.object({ frame: Frame, ...LineAnchor, values: z.record(z.string(), z.number()), transitionFrames: z.number().int().nonnegative().default(6) }))
       .default([]),
   }),
   lighting: z.object({
     preset: AssetId,
     overrides: z.record(z.string(), z.unknown()).default({}),
     /** Blend to other lighting presets over time (e.g. evening → power-outage). */
-    transitions: z.array(z.object({ frame: Frame, preset: AssetId, transitionFrames: z.number().int().nonnegative().default(15) })).default([]),
+    transitions: z.array(z.object({ frame: Frame, ...LineAnchor, preset: AssetId, transitionFrames: z.number().int().nonnegative().default(15) })).default([]),
   }),
   camera: CameraTrack,
   characters: z.array(CharacterTrack).default([]),
@@ -353,6 +369,8 @@ export const Scene = z.object({
     .object({ type: z.enum(["cut", "fade", "dip-to-navy"]), durationInFrames: z.number().int().nonnegative() })
     .default({ type: "cut", durationInFrames: 0 }),
   claimIds: z.array(z.string()).default([]),
+  /** Per-aspect overrides (e.g. a landscape camera for "16:9"); the scene is otherwise shared. */
+  formats: z.record(z.string(), z.object({ camera: CameraTrack.optional() })).optional(),
   /**
    * Energy-flow presentation. The approved travelling-pulse style
    * (docs/energy-flow-standard.md) applies to every scene with electrical data.
@@ -373,6 +391,11 @@ export const Scene = z.object({
       pathScale: z.number().min(0.5).max(4).default(1),
       /** Pulse travel time source → destination, seconds (approved range 0.8–1.5; default 1.2). */
       pulseSeconds: z.number().min(0.8).max(1.5).optional(),
+      /**
+       * Per-link label wording for this scene (e.g. "pv-inverter": "ไฟฟ้ากระแสตรง DC").
+       * Additive: the approved standard labels are used for every link not listed; kW is still appended.
+       */
+      labelText: z.record(z.string(), z.string()).optional(),
     })
     .default({ style: "standard", labels: false, legend: false, hidden: [], pathScale: 1 }),
 });
@@ -387,6 +410,8 @@ export const Episode = z
     topic: z.string().optional(),
     language: z.string().default("th"),
     aspectRatio: AspectRatio.default("9:16"),
+    /** Further aspect ratios this episode is laid out for (rendered with scene `formats` overrides). */
+    formats: z.array(AspectRatio).default([]),
     fps: z.number().int().min(24).max(60).default(30),
     cast: z.array(CharacterCast).default([]),
     scenes: z.array(Scene).min(1),

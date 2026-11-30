@@ -335,12 +335,12 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
       for (const [routeId, linkId] of Object.entries(ROUTE_TO_LINK) as [string, LinkId][]) {
         const l = flowSample.links[linkId];
         if (!cables[routeId] || hidden.has(linkId) || !l.label || labelItems.some((x) => x.id === linkId)) continue;
-        labelItems.push({ id: linkId, at: env.flowLabelAnchors?.[linkId] ?? mid(cables[routeId]!), pointAt: env.flowLabelAnchors?.[linkId] ? mid(cables[routeId]!, 0) : undefined, label: l.label, category: l.warning ? "fault" : l.category, kw: l.active ? l.kw : undefined, warning: l.warning });
+        labelItems.push({ id: linkId, at: env.flowLabelAnchors?.[linkId] ?? mid(cables[routeId]!), pointAt: env.flowLabelAnchors?.[linkId] ? mid(cables[routeId]!, 0) : undefined, label: l.label, text: l.active && !l.warning ? scene.energyFlow.labelText?.[linkId] : undefined, category: l.warning ? "fault" : l.category, kw: l.active ? l.kw : undefined, warning: l.warning });
       }
       if (present.has("load") && flowSample.household.kw > 0.005) {
         const at = env.flowLabelAnchors?.household ?? env.anchors.distributionBoard ?? env.focus;
         const firstLoad = Object.entries(cables).find(([id]) => id.startsWith(`load:${flowSample.household.circuit}:`))?.[1];
-        labelItems.push({ id: "household", at, pointAt: firstLoad ? mid(firstLoad, 0) : undefined, label: "householdUse", category: "householdLoad", kw: flowSample.household.kw });
+        labelItems.push({ id: "household", at, pointAt: firstLoad ? mid(firstLoad, 0) : undefined, label: "householdUse", text: scene.energyFlow.labelText?.household, category: "householdLoad", kw: flowSample.household.kw });
       }
     }
     if (scene.energyFlow.legend) {

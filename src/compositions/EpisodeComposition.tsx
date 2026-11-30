@@ -15,17 +15,21 @@ import { Subtitles } from "../components/Subtitles";
 import { dialogueIntervals } from "../engine/audio/timing";
 import { ensureFonts } from "../engine/subtitles/fonts";
 import { SCENE_COLORS } from "../config/palette";
+import { prepareScene } from "../engine/scene/anchors";
 
 export type EpisodeCompositionProps = {
   episode: EpisodeInput;
   quality: QualityName;
+  /** Render aspect: the episode's own, or one listed in episode.formats (layout overrides apply). */
+  aspect?: string;
   /** Optional output size override "WxH" (same aspect ratio as the episode, even numbers). */
   resolution?: string;
 };
 
 export const calculateEpisodeMetadata: CalculateMetadataFunction<EpisodeCompositionProps> = ({ props }) => {
   const ep = Episode.parse(props.episode); // validation gate: invalid episodes never render
-  const fmt = FORMATS[ep.aspectRatio];
+  const aspect = renderAspect(ep, props.aspect);
+  const fmt = FORMATS[aspect];
   const scale = QUALITY[props.quality].scale;
   // H.264 needs even dimensions
   const even = (n: number) => Math.max(2, Math.round((n * scale) / 2) * 2);
@@ -36,11 +40,18 @@ export const calculateEpisodeMetadata: CalculateMetadataFunction<EpisodeComposit
     if (!m) throw new Error(`resolution must be WxH, got "${props.resolution}"`);
     const [w, h] = [Number(m[1]), Number(m[2])];
     if (w % 2 || h % 2) throw new Error(`resolution ${props.resolution}: H.264 needs even numbers`);
-    if (Math.abs(w / h - fmt.width / fmt.height) > 0.01) throw new Error(`resolution ${props.resolution} does not match the episode's ${ep.aspectRatio} aspect ratio`);
+    if (Math.abs(w / h - fmt.width / fmt.height) > 0.01) throw new Error(`resolution ${props.resolution} does not match the ${aspect} aspect ratio`);
     [width, height] = [w, h];
   }
   return { durationInFrames: episodeDurationInFrames(ep), fps: ep.fps, width, height };
 };
+
+/** The aspect to render: the episode's own, or one it declares in `formats`. */
+export function renderAspect(ep: Episode, requested?: string): Episode["aspectRatio"] {
+  if (!requested || requested === ep.aspectRatio) return ep.aspectRatio;
+  if (!ep.formats.includes(requested as Episode["aspectRatio"])) throw new Error(`episode "${ep.id}" has no ${requested} layout (formats: ${[ep.aspectRatio, ...ep.formats].join(", ")})`);
+  return requested as Episode["aspectRatio"];
+}
 
 /**
  * Scene transition wrapper (local frame inside the scene's Sequence):
@@ -62,7 +73,7 @@ function TransitionLayer({ duration, fadeIn, dipIn, dipOut, children }: { durati
   );
 }
 
-export function EpisodeComposition({ episode: input, quality }: EpisodeCompositionProps) {
+export function EpisodeComposition({ episode: input, quality, aspect: requestedAspect }: EpisodeCompositionProps) {
   const [handle] = useState(() => delayRender("Loading Thai fonts"));
   useEffect(() => {
     ensureFonts().then(() => continueRender(handle), (err) => {
@@ -71,7 +82,9 @@ export function EpisodeComposition({ episode: input, quality }: EpisodeCompositi
     });
   }, [handle]);
 
-  const episode = Episode.parse(input);
+  const parsed = Episode.parse(input);
+  const aspect = renderAspect(parsed, requestedAspect);
+  const episode: Episode = { ...parsed, aspectRatio: aspect, scenes: parsed.scenes.map((s) => prepareScene(s, aspect)) };
   const starts = sceneStartFrames(episode);
   const q = QUALITY[quality];
   const intervals = dialogueIntervals(episode);

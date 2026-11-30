@@ -65,8 +65,8 @@ const log = (s: string) => {
 const episodeFile = path.join(root, "src/episodes", `${episodeId}.episode.json`);
 if (!fs.existsSync(episodeFile)) fail(`episode file not found: src/episodes/${episodeId}.episode.json`);
 const source = Episode.parse(JSON.parse(fs.readFileSync(episodeFile, "utf8")));
-if (source.aspectRatio !== aspect) {
-  fail(`${aspect} was requested, but "${episodeId}" is laid out for ${source.aspectRatio}. Landscape versions are separate work (owner: 9:16 first).`, 2);
+if (source.aspectRatio !== aspect && !source.formats.includes(aspect as never)) {
+  fail(`${aspect} was requested, but "${episodeId}" is laid out for ${source.aspectRatio}. Add a layout for it in the episode (formats) first.`, 2);
 }
 const code = episodeCodeOrTest(episodeId);
 const base = videoBase(code, aspect, quality, scope);
@@ -119,7 +119,7 @@ async function renderWithRetry(step: string, extra: string[]): Promise<Record<st
     const metricsOut = path.join(work, `${step.replace(/[^A-Za-z0-9-]+/g, "_")}-metrics.json`);
     const t0 = Date.now();
     log(`\n▶ [${step}] render.mjs (concurrency ${conc}, attempt ${attempt})\n`);
-    const r = await run("node", ["scripts/render.mjs", "Episode", `--episode=${path.relative(root, episodeFile)}`, `--timed=${path.relative(root, timedFile)}`, `--quality=${quality}`, `--resolution=${args.resolution ?? "auto"}`, `--metrics-out=${metricsOut}`, `--frame-timeout-ms=${args["frame-timeout-ms"] ?? 120000}`, ...extra], { RENDER_CONCURRENCY: String(conc) });
+    const r = await run("node", ["scripts/render.mjs", "Episode", `--episode=${path.relative(root, episodeFile)}`, `--timed=${path.relative(root, timedFile)}`, `--quality=${quality}`, `--resolution=${args.resolution ?? "auto"}`, `--aspect=${aspect}`, `--metrics-out=${metricsOut}`, `--frame-timeout-ms=${args["frame-timeout-ms"] ?? 120000}`, ...extra], { RENDER_CONCURRENCY: String(conc) });
     const rec: (typeof attempts)[number] = { step, concurrency: conc, exitCode: r.code, signal: r.signal, seconds: +((Date.now() - t0) / 1000).toFixed(1) };
     attempts.push(rec);
     if (r.code === 0 && fs.existsSync(metricsOut)) return JSON.parse(fs.readFileSync(metricsOut, "utf8"));

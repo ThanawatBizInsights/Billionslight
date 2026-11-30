@@ -2,7 +2,7 @@
 
 _Generated from `src/assets/asset-manifest.json` by `node scripts/manifest-report.mjs` — edit the JSON, not this file._
 
-Updated: 2026-11-27 · 144 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
+Updated: 2026-11-27 · 145 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
 
 | Status | Count |
 |---|---|
@@ -14,6 +14,7 @@ Updated: 2026-11-27 · 144 assets · reference files live (git-ignored) under `p
 | reference-supplied | 32 |
 | reference-only | 3 |
 | in-progress | 2 |
+| awaiting-visual-approval | 1 |
 
 ## character
 
@@ -256,6 +257,7 @@ Updated: 2026-11-27 · 144 assets · reference files live (git-ignored) under `p
 | `demo-studio-light` | Technical demonstration studio lighting | reference-supplied | data-preset | 3 |  | 04-solar-composition-reference.png §10 |
 | `review-studio-light` | Review studio soft key + fill | in-progress | data-preset | 2 |  | — |
 | `portrait-warm` | Cinematic portrait (warm amber key, soft navy shadows) | approved | data-preset | 2 |  | — |
+| `cloud-cover` | Daytime cloud cover (lighting variant) (กลางวัน) | awaiting-visual-approval | data-preset | 6 |  | — |
 
 **`bright-morning`** — Soft warm light, long shadows, fresh & calm
 - Palette: key `#FFD166` (sheet-swatch)
@@ -288,6 +290,10 @@ Updated: 2026-11-27 · 144 assets · reference files live (git-ignored) under `p
 
 **`portrait-warm`** — Used for the Sunny eye review cinematic close-ups.
 - Palette: key `#FFB867` (prototype), shadow `#0F2747` (owner-approved)
+- Implementation: `src/engine/lighting/presets.ts`
+
+**`cloud-cover`** — EP002 S05: owner-requested variant (2026-11-30). Soft daylight and shadows; house and panels stay readable; still reads as daytime. Awaiting visual approval.
+- Palette: key `#FFD166` (sheet-swatch)
 - Implementation: `src/engine/lighting/presets.ts`
 
 ## camera-preset

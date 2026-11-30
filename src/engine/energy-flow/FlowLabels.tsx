@@ -16,6 +16,8 @@ export interface FlowLabelItem {
   id: string;
   at: Vec3;
   label: EnergyFlowLabelKey;
+  /** Scene-specific wording (energyFlow.labelText); the approved standard label otherwise. */
+  text?: string;
   category: EnergyFlowCategory;
   kw?: number;
   warning?: boolean;
@@ -100,7 +102,7 @@ export function FlowLabels({ items, shot }: { items: FlowLabelItem[]; shot: Came
             }}
           >
             {icon ? <span style={{ color, fontSize: 26 * u }}>{icon}</span> : <PulseSwatch color={color} u={u} width={34} />}
-            <span>{ENERGY_FLOW_LABELS_TH[it.label]}</span>
+            <span>{it.text ?? ENERGY_FLOW_LABELS_TH[it.label]}</span>
             {it.kw !== undefined && <span style={{ color, fontVariantNumeric: "tabular-nums" }}>{fmtKw(it.kw)}</span>}
           </div>
         );

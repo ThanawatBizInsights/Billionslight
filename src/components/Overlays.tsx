@@ -9,6 +9,7 @@ import { PulseSwatch } from "../engine/energy-flow/FlowLabels";
 import { SAFE_AREA_9_16 } from "../config/formats";
 import type { Scene } from "../schemas/episode";
 import { THAI_FONT_STACK } from "../engine/subtitles/fonts";
+import { EnergyBalance } from "./EnergyBalance";
 
 /** Overlay style keys → energy-flow categories (old short keys still accepted). */
 const OVERLAY_ENERGY_KEYS: Record<string, EnergyFlowCategory> = {
@@ -167,6 +168,7 @@ export function SceneOverlays({ scene }: { scene: Scene }) {
             const keys = (o.text ?? "solar,grid,battery,inverter,load").split(",").map((k) => energyKey(k.trim()));
             el = <Legend keys={keys.filter((k): k is EnergyFlowCategory => k !== undefined)} u={u} />;
           } else if (o.kind === "logo") el = <Logo variant={o.style ?? "stacked"} caption={o.text} u={u} />;
+          else if (o.kind === "energy-balance") el = <EnergyBalance scene={scene} rows={o.rows} title={o.text} u={u} />;
           else el = <Tag text={o.text ?? ""} u={u} />;
           return (
             <div key={o.id} style={{ opacity, transform: `translateY(${rise * u}px)` }}>
