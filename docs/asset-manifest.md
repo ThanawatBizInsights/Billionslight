@@ -6,11 +6,11 @@ Updated: 2026-11-27 · 144 assets · reference files live (git-ignored) under `p
 
 | Status | Count |
 |---|---|
-| approved | 94 |
+| approved | 93 |
 | reserved | 1 |
 | missing-reference | 8 |
 | deferred | 2 |
-| superseded | 2 |
+| superseded | 3 |
 | reference-supplied | 32 |
 | reference-only | 3 |
 | in-progress | 2 |
@@ -378,7 +378,7 @@ Updated: 2026-11-27 · 144 assets · reference files live (git-ignored) under `p
 | `thai-subtitles` | Thai subtitle system | approved | 2d-overlay | 4 |  | — |
 | `audio-pipeline` | Dialogue audio pipeline (ElevenLabs + cache + mock) | approved | data-preset | 4 |  | — |
 | `cloud-render-pipeline` | Cloud render pipeline (GitHub Actions + quality checks) | approved | data-preset | 6 |  | — |
-| `drive-storage` | Google Drive production storage (drive.file) | approved | data-preset | 6 |  | — |
+| `drive-storage` | Google Drive production storage (drive.file) | superseded | data-preset | 6 |  | — |
 
 **`energy-flow-language`** —  Superseded palette: see energy-flow-standard (V3).
 - Palette: solarDC `#FBBF24` (official), utilityGridAC `#3B82F6` (official), batteryDC `#22C55E` (official), inverterAC `#22D3EE` (official), householdLoad `#F8FAFC` (official), inactive `#64748B` (official), fault `#EF4444` (official)
@@ -406,13 +406,13 @@ Updated: 2026-11-27 · 144 assets · reference files live (git-ignored) under `p
 - Animation: voice-cache, paid-call-guard, dialogue-timing, lip-sync, ducking
 - Implementation: `src/audio-pipeline/prepare.ts`
 
-**`cloud-render-pipeline`** — Owner-approved 2026-11-29. Manual workflow_dispatch only; finals wait for the final-approval environment. See docs/cloud-rendering.md.
+**`cloud-render-pipeline`** — Owner-approved 2026-11-29; simplified 2026-11-30: manual workflow_dispatch, delivery as GitHub Actions artifacts (versioned, retention 3/7/14/30 days). See docs/cloud-rendering.md.
 - Animation: cloud-render, render-presets-480-720-1080, oom-retry, segmented-render, quality-checks, timing-lock
 - Implementation: `scripts/cloud/render-job.ts`
 
-**`drive-storage`** — Owner-approved 2026-11-29. drive.file scope only; never deletes or overwrites. See docs/google-drive-integration.md.
+**`drive-storage`** — Superseded 2026-11-30 by the owner: no external storage. Delivery = GitHub Actions artifacts (docs/cloud-rendering.md). Code removed from the active workflow; kept in Git history.
 - Animation: drive-file-scope, resumable-upload, dedupe-versioning, private-voice-guard
-- Implementation: `src/cloud/drive.ts`
+- Implementation: `docs/deprecated/google-drive-integration.md`
 
 ## animation-clip
 

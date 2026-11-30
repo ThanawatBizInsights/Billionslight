@@ -24,8 +24,8 @@ named reviewer, or no approval history entry.
 **Format priority (owner, 2026-11-28):** 9:16 vertical for Reels and YouTube
 Shorts first; 16:9 comes later as separate work. Deliver uploads with a
 −14 LUFS gain-only copy next to the mix.
-**Cloud rendering + Google Drive storage: APPROVED by the owner (2026-11-29)**
-— see "Cloud production" below. **Next: Phase 6 — Studio UI** (not started).
+**Cloud rendering: APPROVED (2026-11-29); simplified 2026-11-30 — NO Google Drive / external
+storage; delivery = GitHub Actions artifacts** — see "Cloud production" below. **Next: Phase 6 — Studio UI** (not started).
 **Energy-flow style V3 (travelling pulse, Variant B): APPROVED** by the owner
 (2026-11-27) as the permanent style, and its implementation previews
 (`renders/energy-flow-review/v3/`) are APPROVED. Equipment indicator LEDs were
@@ -60,7 +60,7 @@ palette is retired. Existing videos with energy flows were regenerated.
 - **May (เมย์)** `homeowner_female_01` is RESERVED (not built).
 - **Planned characters (owner, 2026-11-29) — NOT production-ready, no approved
   models:** **Lumi** (Lighting Guide) and **Nutty** (Tools, Electrical Equipment
-  and Energy Storage Guide). They get empty Drive folders only; they will be
+  and Energy Storage Guide). No assets or models exist yet; they will be
   introduced after separate character development and visual approval. Do not
   build, render or introduce them in episodes before that. Sunny (Solar Energy
   Guide) remains the primary approved mascot. No other squirrel teammates.
@@ -100,8 +100,8 @@ palette is retired. Existing videos with energy flows were regenerated.
 - **The GitHub repo is PUBLIC.** Reference copies live in
   `public/assets/references/drive/` (git-ignored). Never commit reference
   images, logo files, vendor material, quotations or Google Drive IDs/links.
-- The Drive folder is the source of truth for references; fetch them through
-  the Google Drive connector (direct downloads are blocked in cloud sessions).
+- The owner's reference Drive folder is the source of truth for REFERENCE images (read-only, via
+  the Google Drive connector). It is not production storage.
 
 ## Engineering rules
 
@@ -178,42 +178,36 @@ palette is retired. Existing videos with energy flows were regenerated.
 - Background music stays below dialogue (ducking). Only original or properly
   licensed audio.
 
-## Cloud production (approved 2026-11-29)
+## Cloud production (approved 2026-11-29, simplified 2026-11-30)
 
-Docs: `docs/cloud-rendering.md`, `docs/google-drive-integration.md`,
-`docs/storage-and-security.md`, `docs/production-workflow.md`,
-`docs/render-benchmarks.md`.
+Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/production-workflow.md`,
+`docs/render-benchmarks.md`. (`docs/deprecated/google-drive-integration.md` is history only.)
 
-- Renders run in **GitHub Actions** (`.github/workflows/render-episode.yml`),
-  **manual trigger only** (never on push/PR). The Intel MacBook is not needed.
-  Final renders wait for the owner in the `final-approval` environment.
-- Presets: draft 480×854, preview 720×1280, final 1080×1920 (16:9: 854×480 /
-  1280×720 / 1920×1080). Identical frames and timing. 30 fps H.264/AAC.
-  Finals add a −14 LUFS gain-only copy and `.th.srt`.
-- `RENDER_CONCURRENCY=2` by default. ONE retry at 1, only after an out-of-memory failure.
-- Draft/preview without the private voice cache use placeholder voices at the
-  approved length (timing lock `src/episodes/timing/<id>.timing.json`,
-  `npx tsx scripts/cloud/timing-lock.ts <timed.json>`). Finals use approved voices only.
-- Every render gets automated quality checks (`report.json` + `summary.md`).
-- **Storage = Google Drive** (owner's My Drive, existing root folder only; ID only
-  in the `GDRIVE_ROOT_FOLDER_ID` secret). OAuth refresh token, **`drive.file`
-  scope only** — never expand the scope without the owner's explicit approval.
-  Folder tree `01_Brand_Assets … 06_Archive` (`src/cloud/layout.ts`), created
-  only if missing. Never delete, overwrite or change sharing. Versions only go up.
-- Names: `BL_EP001_OnGrid_Blackout_TH_9x16_DRAFT_v01.mp4` (`src/cloud/naming.ts`).
-  Episode identities live in `src/episodes/episode-codes.json`. Internal IDs and file names are never renamed.
-- **EP001** = `phase5-blackout-sunny-day`, series "Billionslight Solar Education",
-  category OnGrid, tag `OnGrid_Blackout`, Thai. Titles: "ทำไมไฟดับตอนกลางวัน
-  ทั้งที่บ้านติดโซลาร์เซลล์?" / "Why Does My On-Grid Solar System Stop During a Blackout?"
-- **Public repo:** never print secrets, Drive IDs or links in logs or summaries.
-  Never attach cloned-voice media as plain artifacts (encrypted with
-  `ARTIFACT_PASSPHRASE`). Never put the voice cache in `actions/cache`.
-- **Testing period:** the owner keeps both Drive folders link-shared for now. While the
-  root is link-shared, private narrator audio and renders containing it are NOT
-  uploaded (enforced in `drive-sync`). The owner will restrict the folders. Do not
-  change permissions.
-- Stop for the owner only for: account authorization, expanded permissions,
-  paid services, pull-request merging, final-render approval.
+- **No Google Drive and no other external storage** (owner, 2026-11-30). Do not add a storage
+  service without the owner's decision. Never delete the owner's Drive files or change their sharing.
+- Renders run in **GitHub Actions** (`.github/workflows/render-episode.yml`), **manual trigger only**.
+  The Intel MacBook is not needed. Finals wait for the owner in the `final-approval` environment.
+- **Delivery = GitHub Actions artifacts** (`actions/upload-artifact@v6`), named
+  `BL_EP002_OnGrid_Basics_TH_9x16_DRAFT_v01` (versions never reused), plus a `…_REPORT` artifact.
+  Retention: test 3 · draft 7 · preview 14 · final 30 · reports 30 days. Artifacts are temporary.
+  After each run, report: run URL, artifact link, duration, size, render time, peak RAM, Actions
+  minutes, expiry date and warnings.
+- Presets: draft 480×854, preview 720×1280, final 1080×1920 (16:9: 854×480 / 1280×720 /
+  1920×1080). Identical frames and timing. 30 fps H.264/AAC. Finals add a −14 LUFS gain-only copy and `.th.srt`.
+- `RENDER_CONCURRENCY=2` by default; ONE retry at 1, only after an out-of-memory failure.
+- Drafts and previews without the voice cache use placeholder voices at the approved length (timing lock
+  `src/episodes/timing/<id>.timing.json`). Finals use approved voices only.
+- **Public repository:** artifacts are downloadable by anyone signed in to GitHub. Media containing
+  the cloned narrator is encrypted with `ARTIFACT_PASSPHRASE`, or withheld. Never put the voice
+  cache in `actions/cache`. Never commit MP4/WAV/cloned-voice audio.
+- Names: `src/cloud/naming.ts`. Episode identities: `src/episodes/episode-codes.json`. Internal IDs are never renamed.
+- **EP001** = `phase5-blackout-sunny-day` (tag `OnGrid_Blackout`). **EP002** = `ep002-ongrid-basics`
+  (tag `OnGrid_Basics`, planned).
+- Custom outro: local export path `scripts/edit/append-outro.mjs` (see `docs/production-workflow.md`).
+- Open limitation: approved voices, logo PNGs and the owner's outro are git-ignored and not yet
+  available to a fresh runner (see "Persistent assets" in `docs/storage-and-security.md`).
+- Stop for the owner only for: account authorization, expanded permissions, paid services,
+  pull-request merging, final-render approval, storage decisions.
 
 ## Useful commands
 
@@ -230,7 +224,7 @@ npm run manifest               # regenerate docs/asset-manifest.md
 npm test && npm run typecheck
 npx tsx scripts/cloud/render-job.ts --episode=<id> --quality=draft --scope=<scene>   # cloud job, locally
 npx tsx scripts/cloud/quality-check.ts out
-npx tsx scripts/cloud/drive-sync.ts check|init|pull|push|selftest                    # needs GDRIVE_* env
+node scripts/cloud/package-artifact.mjs out --version=1                             # artifact layout locally
 ```
 
 On Linux/CI without a GPU set `RENDER_GL=swangle`; if Remotion cannot download

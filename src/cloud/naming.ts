@@ -38,8 +38,6 @@ export function episodeCodeOrTest(internalId: string): EpisodeCode {
 
 export const aspectTag = (aspect: string) => aspect.replace(":", "x");
 export const QUALITY_TAG: Record<RenderQuality, string> = { draft: "DRAFT", preview: "PREVIEW", final: "FINAL" };
-/** Drive sub-folder of an episode per quality. */
-export const QUALITY_FOLDER: Record<RenderQuality, string> = { draft: "Draft_480p", preview: "Preview_720p", final: "Final_1080p" };
 
 const pad = (v: number) => `v${String(v).padStart(2, "0")}`;
 

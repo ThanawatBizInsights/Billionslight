@@ -12,7 +12,7 @@
  * - Concurrency from RENDER_CONCURRENCY (default 2). Exactly ONE retry at
  *   concurrency 1, and only after an out-of-memory failure.
  * - Measures wall time, peak system memory (Node + Chromium + ffmpeg), temp disk.
- * - Writes <out>/job.json for quality-check.ts and drive-sync.ts. Never uploads.
+ * - Writes <out>/job.json for quality-check.ts and package-artifact.mjs. Never uploads.
  */
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -188,7 +188,7 @@ log(`▶ ${episodeId} → ${base}  (${quality}, ${aspect}, scope=${scope}, audio
 const prep = await run("npx", ["tsx", "scripts/audio/prepare-episode-audio.ts", path.relative(root, episodeFile), `--audio=${audioMode}`, `--out=${path.relative(root, timedFile)}`, ...(!strict && fs.existsSync(lockFile) ? [`--timing-lock=${path.relative(root, lockFile)}`] : [])]);
 if (prep.code !== 0) {
   writeJob({ ok: false, error: "audio preparation / validation failed" });
-  fail(strict ? "final renders need every approved voice in the cache (pull them from Drive first). Nothing was rendered." : "audio preparation / episode validation failed. Nothing was rendered.");
+  fail(strict ? "final renders need every approved voice in the cache (the approved voice cache must be on this machine). Nothing was rendered." : "audio preparation / episode validation failed. Nothing was rendered.");
 }
 timed = Episode.parse(JSON.parse(fs.readFileSync(timedFile, "utf8")));
 
