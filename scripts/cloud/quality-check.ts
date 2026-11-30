@@ -39,7 +39,10 @@ const metrics = videoRenders[0] ?? job.renders?.[0] ?? {};
 const sumOf = (k: string) => videoRenders.reduce((s: number, r: Record<string, number>) => s + (r[k] ?? 0), 0);
 const range: [number, number] | null = job.range ?? (job.scope === "full" ? null : sceneFrameRange(ep, job.scope));
 const fromFrame = range ? range[0] : 0;
-const expectedFrames = range ? range[1] - range[0] + 1 : sceneStartFrames(ep).at(-1)! + ep.scenes.at(-1)!.durationInFrames;
+const mainFrames = range ? range[1] - range[0] + 1 : sceneStartFrames(ep).at(-1)! + ep.scenes.at(-1)!.durationInFrames;
+// with the branded outro appended, the file = main episode + outro (A/V sync is checked on the main part)
+const outroFrames: number = job.outro?.frames ?? 0;
+const expectedFrames = mainFrames + outroFrames;
 const [w, h] = String(metrics.resolution ?? "0x0").split("x").map(Number);
 
 // 1-3. resolution, frame rate, duration, codecs
@@ -71,7 +74,7 @@ add("audio-signal", !nan && (!hasDialogue || rmsDb > -50), `mean level ${rmsDb.t
 const HZ = 100;
 if (hasDialogue) {
   const exp = expectedDialogueEnvelope(ep, HZ, fromFrame, range ? range[1] : Infinity);
-  const act = rmsEnvelope(samples, SR, HZ);
+  const act = rmsEnvelope(outroFrames ? samples.subarray(0, Math.round((mainFrames / ep.fps) * SR)) : samples, SR, HZ);
   const { lag, correlation } = bestLag(exp, act, 25);
   const ms = lag * (1000 / HZ);
   add("av-sync", Math.abs(ms) <= 1000 / ep.fps + 1 && correlation > 0.3, `dialogue offset ${ms >= 0 ? "+" : ""}${ms} ms (±1 frame = ${(1000 / ep.fps).toFixed(0)} ms allowed), correlation ${correlation.toFixed(2)}`);
@@ -105,8 +108,15 @@ if (job.endBefore) {
   const starts = sceneStartFrames(ep);
   const cut = ep.scenes.findIndex((x) => x.id === job.endBefore);
   const included = ep.scenes.slice(0, cut).map((x, i) => `${x.id} @${(starts[i]! / ep.fps).toFixed(2)}s`);
-  const ok = cut > 0 && range !== null && range[0] === 0 && range[1] === starts[cut]! - 1 && starts.slice(0, cut).every((st, i) => i === 0 || st > starts[i - 1]!) && v.frames === starts[cut]!;
+  const ok = cut > 0 && range !== null && range[0] === 0 && range[1] === starts[cut]! - 1 && starts.slice(0, cut).every((st, i) => i === 0 || st > starts[i - 1]!) && v.frames - outroFrames === starts[cut]!;
   add("main-export", ok, `${included.length} scene(s) in order: ${included.join(" → ")}; ends at frame ${range?.[1]} (${(((range?.[1] ?? 0) + 1) / ep.fps).toFixed(3)} s), immediately before "${job.endBefore}" (starts at frame ${starts[cut]})`);
+}
+
+// 7c. branded outro: joined exactly at the end of the main episode, Sunny's line inside the outro
+if (job.outro) {
+  const o = job.outro;
+  const ok = o.mainFrames === mainFrames && v.frames === mainFrames + o.frames && o.voice.speechOnSec > 0 && o.voice.speechOffSec < o.frames / ep.fps;
+  add("outro", ok, `${o.video}: ${o.frames} frames appended at ${(mainFrames / ep.fps).toFixed(3)} s; Sunny line ${o.voice.speechOnSec.toFixed(2)}–${o.voice.speechOffSec.toFixed(2)} s into the outro; music bed continues from ${o.bedOffsetSec.toFixed(2)} s`);
 }
 
 // 8. naming
@@ -163,7 +173,7 @@ const md = [
   `| Peak system memory | ${job.resources.peakSystemMemoryMb} MB (${job.resources.peakAboveBaselineMb} MB above idle) |`,
   `| Peak temp disk | ${job.resources.peakTempDiskMb} MB |`,
   `| CPU | ${job.resources.cpus} × ${job.resources.cpuModel} · ${job.resources.totalMemoryGb} GB RAM |`,
-  `| Concurrency | ${job.attempts.filter((a: { step: string }) => !["join", "loudness-copy"].includes(a.step)).map((a: { concurrency: number }) => a.concurrency).join(" → ")} |`,
+  `| Concurrency | ${job.attempts.filter((a: { step: string }) => !["join", "loudness-copy", "outro"].includes(a.step)).map((a: { concurrency: number }) => a.concurrency).join(" → ")} |`,
   ...sizes.map((s: { name: string; bytes: number }) => `| ${s.name} | ${mb(s.bytes)} MB |`),
   "",
   ...(report.warnings.length ? ["**Warnings**", "", ...report.warnings.map((w: string) => `- ${w}`), ""] : []),

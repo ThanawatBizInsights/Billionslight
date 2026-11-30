@@ -207,8 +207,15 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
 - **EP001** = `phase5-blackout-sunny-day` (tag `OnGrid_Blackout`). **EP002** = `ep002-ongrid-basics`
   (tag `OnGrid_Basics`, planned).
 - Custom outro: local export path `scripts/edit/append-outro.mjs` (see `docs/production-workflow.md`).
-- Open limitation: approved voices, logo PNGs and the owner's outro are git-ignored and not yet
-  available to a fresh runner (see "Persistent assets" in `docs/storage-and-security.md`).
+- **Encrypted asset vault (owner, 2026-11-30):** approved voices, logo PNGs and the owner's outro
+  reach runners as ONE encrypted file on the orphan branch `asset-vault` (`scripts/cloud/vault.mjs`,
+  key from `ARTIFACT_PASSPHRASE`); the render workflow decrypts + checksum-verifies it before
+  rendering; `vault-check.yml` verifies only. Re-pack after new approved voices (new commit, never
+  rewrite the branch). Never pack the uncensored building photo.
+- **Branded outro:** render input `outro=brand` (`src/config/brand-outro.ts`). 9:16 = the owner's
+  ORIGINAL outro, unchanged (owner, 2026-11-30: a replacement comes later; it shows an incorrect
+  phone number on the AI sign — do not edit it); 16:9 = `BrandOutroLandscape` (correct phone
+  062-156-6632). EP001 stays as delivered.
 - Stop for the owner only for: account authorization, expanded permissions, paid services,
   pull-request merging, final-render approval, storage decisions.
 

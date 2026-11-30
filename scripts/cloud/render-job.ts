@@ -4,6 +4,7 @@
  *   npx tsx scripts/cloud/render-job.ts --episode=<id> --quality=draft|preview|final
  *     [--aspect=9:16] [--resolution=auto|WxH] [--scope=full|<sceneId>] [--segments=N]
  *     [--end-before=<sceneId>]   DRAFT only: main video without that scene (e.g. the built-in closing)
+ *     [--outro=none|brand]       append the owner's branded outro (src/config/brand-outro.ts) after the episode
  *     [--allow-placeholders] [--out-dir=out] [--frame-timeout-ms=120000]
  *
  * - Audio: final = approved voices only (`--audio=cache`, fails if any is missing);
@@ -21,6 +22,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Episode } from "../../src/schemas/episode";
 import { episodeCodeOrTest, videoBase, type RenderQuality } from "../../src/cloud/naming";
+import { BRAND_OUTROS, outroArgs } from "../../src/config/brand-outro";
 import { classifyFailure, episodeFrames, placeholderLines, privateVoiceLines, rangeBeforeScene, sceneFrameRange, segmentRanges, truncateSrt } from "../../src/cloud/plan";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -51,6 +53,9 @@ if (endBefore && quality !== "draft") fail(`--end-before is a draft-only export 
 if (endBefore && (args.scope ?? "full") !== "full") fail("--end-before cannot be combined with --scope=<scene>", 2);
 if (endBefore && Number(args.segments ?? 1) > 1) fail("--end-before cannot be combined with --segments", 2);
 const scope = endBefore ? "main" : args.scope ?? "full";
+const outroMode = args.outro && args.outro !== "true" ? args.outro : "none";
+if (!["none", "brand"].includes(outroMode)) fail(`unknown --outro "${outroMode}" (none | brand)`, 2);
+if (outroMode === "brand" && scope !== "full" && scope !== "main") fail("--outro=brand needs the whole episode (scope full) or a main export (--end-before)", 2);
 const segments = Number(args.segments ?? 1);
 const outDir = path.resolve(root, args["out-dir"] ?? "out");
 const work = path.join(outDir, "work");
@@ -142,6 +147,7 @@ let files: { path: string; ext: string; suffix?: string; kind: string; mimeType:
 let renderMetrics: Record<string, unknown>[] = [];
 let audioMode = "";
 let range: [number, number] | null = null;
+let outro: Record<string, unknown> | undefined;
 
 function writeJob(extra: Record<string, unknown> = {}) {
   const job = {
@@ -158,6 +164,7 @@ function writeJob(extra: Record<string, unknown> = {}) {
     base,
     audioMode,
     timedEpisode: path.relative(outDir, timedFile),
+    outro,
     privateVoiceLines: timed ? privateVoiceLines(timed, range) : [],
     placeholderLines: timed ? placeholderLines(timed, range) : [],
     files: files.map((f) => ({ ...f, path: path.relative(outDir, f.path) })),
@@ -226,6 +233,30 @@ if (segments > 1 && !range) {
   attempts.push({ step: "join", concurrency: 0, exitCode: 0, signal: null, seconds: +((Date.now() - t0) / 1000).toFixed(1) });
 } else {
   renderMetrics.push(await renderWithRetry("render", [...(range ? [`--frames=${range[0]}-${range[1]}`] : []), `--out=${path.relative(root, video)}`]));
+}
+
+// ---------- 2b. branded outro (owner's video + Sunny line + the episode's music bed; one encode)
+if (outroMode === "brand") {
+  const o = BRAND_OUTROS[aspect as "9:16" | "16:9"];
+  if (!o) fail(`no branded outro is defined for ${aspect}`, 2);
+  const missing = [o.video, o.voice].filter((f) => !fs.existsSync(path.join(root, f)));
+  if (missing.length) {
+    writeJob({ ok: false, error: "branded outro files missing" });
+    fail(`branded outro files are missing on this machine (${missing.join(", ")}). On GitHub they come from the encrypted asset vault (ARTIFACT_PASSPHRASE).`);
+  }
+  const mainOnly = path.join(work, "main-only.mp4");
+  fs.renameSync(video, mainOnly);
+  const t0 = Date.now();
+  const r = await run("node", ["scripts/edit/append-outro.mjs", `--main=${path.relative(root, mainOnly)}`, ...outroArgs(o), `--out=${path.relative(root, video)}`]);
+  attempts.push({ step: "outro", concurrency: 0, exitCode: r.code, signal: r.signal, seconds: +((Date.now() - t0) / 1000).toFixed(1) });
+  if (r.code !== 0) {
+    writeJob({ ok: false, error: "appending the branded outro failed" });
+    fail("appending the branded outro failed; see render.log");
+  }
+  const asm = path.join(outDir, `${base}.assembly.json`);
+  const a = JSON.parse(fs.readFileSync(asm, "utf8"));
+  fs.renameSync(asm, path.join(work, "outro-assembly.json"));
+  outro = { video: path.basename(o.video), mainFrames: a.mainFrames, frames: a.outroFrames, joinAtSec: a.joinAtSec, bedOffsetSec: a.bedOffsetSec, voice: a.voice };
 }
 files.push({ path: video, ext: ".mp4", kind: "video", mimeType: "video/mp4" });
 const ph = placeholderLines(timed, range);

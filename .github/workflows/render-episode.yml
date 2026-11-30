@@ -48,6 +48,11 @@ on:
       segments:
         description: "Render the full episode in N video segments + one audio track (1 = off)"
         default: "1"
+      outro:
+        description: "brand = append the owner's branded outro (9:16 original / 16:9 recomposition); none = episode only"
+        type: choice
+        options: [none, brand]
+        default: none
 
 permissions:
   contents: read
@@ -86,6 +91,7 @@ jobs:
       END_BEFORE: ${{ inputs.end_before_scene }}
       VOICEOVER: ${{ inputs.voiceover }}
       MAX_CHARACTERS: ${{ inputs.max_characters }}
+      OUTRO: ${{ inputs.outro }}
       RENDER_CONCURRENCY: ${{ inputs.concurrency }}
       RENDER_GL: swangle
     steps:
@@ -107,6 +113,27 @@ jobs:
         with:
           node-version: 22
           cache: npm
+
+      # Approved voices, the owner's outro and the logo files are private (git-ignored). They
+      # come from ONE encrypted file on the orphan branch `asset-vault`, decrypted here with the
+      # ARTIFACT_PASSPHRASE secret and checksum-verified BEFORE anything is rendered.
+      - name: Restore private assets (encrypted vault)
+        env:
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: |
+          if [ -z "$ARTIFACT_PASSPHRASE" ]; then
+            if [ "$QUALITY" = final ] || [ "$OUTRO" = brand ]; then
+              echo "::error::ARTIFACT_PASSPHRASE secret is not set — finals and the branded outro need the encrypted asset vault"; exit 1
+            fi
+            echo "::warning::ARTIFACT_PASSPHRASE secret is not set — rendering with placeholder voices and without the logo/outro files"
+            exit 0
+          fi
+          git fetch --no-tags --depth=1 origin asset-vault
+          mkdir -p "$RUNNER_TEMP/vault"
+          git show FETCH_HEAD:vault/assets.blenc > "$RUNNER_TEMP/vault/assets.blenc"
+          git show FETCH_HEAD:vault/vault.json > "$RUNNER_TEMP/vault/vault.json"
+          node scripts/cloud/vault.mjs unpack --in="$RUNNER_TEMP/vault/assets.blenc" --manifest="$RUNNER_TEMP/vault/vault.json"
+          rm -rf "$RUNNER_TEMP/vault"
 
       - name: System packages (ffmpeg + Chromium libraries)
         run: |
@@ -147,7 +174,7 @@ jobs:
         timeout-minutes: 120
         run: >
           npx tsx scripts/cloud/render-job.ts --episode="$EPISODE" --quality="$QUALITY" --aspect="$ASPECT"
-          --resolution="$RESOLUTION" --scope="$SCOPE" --segments="$SEGMENTS" --end-before="$END_BEFORE" --out-dir=out
+          --resolution="$RESOLUTION" --scope="$SCOPE" --segments="$SEGMENTS" --end-before="$END_BEFORE" --outro="$OUTRO" --out-dir=out
 
       - name: Quality checks
         id: qc
