@@ -146,7 +146,7 @@ fs.writeFileSync(path.join(outDir, "report.json"), JSON.stringify(report, null, 
 
 const mb = (b: number) => (b / 1048576).toFixed(1);
 const md = [
-  `## ${report.ok ? "✅" : "❌"} ${job.code.code} · ${job.quality.toUpperCase()} · ${job.aspect}${job.scope !== "full" ? ` · scene \`${job.scope}\`` : ""}`,
+  `## ${report.ok ? "✅" : "❌"} ${job.code.code} · ${job.quality.toUpperCase()} · ${job.aspect}${job.endBefore ? ` · main video (ends before \`${job.endBefore}\`)` : job.scope !== "full" ? ` · scene \`${job.scope}\`` : ""}`,
   "",
   `**${job.base}** — ${report.render.resolution} @ ${ep.fps} fps, ${report.render.durationSec} s (${v.frames} frames)`,
   "",
