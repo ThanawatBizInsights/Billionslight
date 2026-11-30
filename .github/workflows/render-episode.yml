@@ -1,8 +1,9 @@
 # Billionslight cloud render — MANUAL trigger only (never on push / pull request).
 # Run from the GitHub app or github.com: Actions → Render episode → Run workflow.
-# The repository is PUBLIC: logs, summaries and artifacts are readable by anyone,
-# so this workflow never prints secrets, Drive IDs or links, and never attaches
-# media containing the private (cloned) narrator voice unencrypted.
+# Delivery = GitHub Actions artifacts (temporary). No external storage account is used.
+# The repository is PUBLIC: logs, summaries and artifacts are readable by anyone signed in to
+# GitHub, so this workflow never prints secrets and never attaches media containing the private
+# (cloned) narrator voice unencrypted.
 name: Render episode
 
 on:
@@ -18,7 +19,7 @@ on:
         options: [draft, preview, final]
         default: draft
       aspect:
-        description: "Aspect ratio (16:9 is refused until an episode has a landscape layout)"
+        description: "Aspect ratio (refused unless the episode has a layout for it)"
         type: choice
         options: ["9:16", "16:9"]
         default: "9:16"
@@ -39,7 +40,7 @@ on:
         description: "Paid character budget (only with regenerate; 0 = refuse any paid call)"
         default: "0"
       scope:
-        description: "full, or one scene id (e.g. blackout) for a short test"
+        description: "full, or one scene id for a short test render (kept 3 days)"
         default: full
       end_before_scene:
         description: "DRAFT only: export the main video ending just before this scene (e.g. closing); empty = whole episode"
@@ -47,21 +48,13 @@ on:
       segments:
         description: "Render the full episode in N video segments + one audio track (1 = off)"
         default: "1"
-      benchmark:
-        description: "Also file the report under 05_Render_Reports/Benchmarks"
-        type: boolean
-        default: false
-      upload:
-        description: "drive = Google Drive (falls back to an artifact) · artifact = GitHub artifact only"
-        type: choice
-        options: [drive, artifact]
-        default: drive
 
 permissions:
   contents: read
+  actions: read # list earlier artifacts to number versions (_v01, _v02 …)
 
 concurrency:
-  group: render-${{ inputs.episode }}-${{ inputs.quality }}
+  group: render-${{ inputs.episode }}-${{ inputs.quality }}-${{ inputs.aspect }}
   cancel-in-progress: false
 
 jobs:
@@ -91,16 +84,14 @@ jobs:
       SCOPE: ${{ inputs.scope }}
       SEGMENTS: ${{ inputs.segments }}
       END_BEFORE: ${{ inputs.end_before_scene }}
-      UPLOAD: ${{ inputs.upload }}
-      BENCHMARK: ${{ inputs.benchmark }}
       VOICEOVER: ${{ inputs.voiceover }}
       MAX_CHARACTERS: ${{ inputs.max_characters }}
       RENDER_CONCURRENCY: ${{ inputs.concurrency }}
       RENDER_GL: swangle
-      HAS_DRIVE: ${{ secrets.GDRIVE_REFRESH_TOKEN != '' && secrets.GDRIVE_ROOT_FOLDER_ID != '' }}
     steps:
       - name: Validate inputs
         run: |
+          echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
           [[ "$EPISODE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::episode id must be kebab-case"; exit 1; }
           [[ "$SCOPE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::scope must be 'full' or a scene id"; exit 1; }
           [[ "$RESOLUTION" =~ ^(auto|[0-9]{3,4}x[0-9]{3,4})$ ]] || { echo "::error::resolution must be auto or WxH"; exit 1; }
@@ -110,9 +101,9 @@ jobs:
           [[ "$MAX_CHARACTERS" =~ ^[0-9]+$ ]] || { echo "::error::max_characters must be a number"; exit 1; }
           echo "runner: $(nproc) CPUs, $(free -g | awk '/Mem/{print $2}') GB RAM, $(df -h . | awk 'NR==2{print $4}') free disk"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -138,16 +129,6 @@ jobs:
       - name: Typecheck + tests
         run: npm run typecheck && npm test
 
-      - name: Private assets from Google Drive (approved voices, official logo)
-        if: env.HAS_DRIVE == 'true'
-        env:
-          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
-          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
-          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
-          GDRIVE_ROOT_FOLDER_ID: ${{ secrets.GDRIVE_ROOT_FOLDER_ID }}
-          GDRIVE_ALLOWED_EMAILS: ${{ secrets.GDRIVE_ALLOWED_EMAILS }}
-        run: npx tsx scripts/cloud/drive-sync.ts pull --episode="$EPISODE"
-
       - name: Voiceover — PAID ElevenLabs (regenerate only; dry run first, then budget-limited)
         if: inputs.voiceover == 'regenerate'
         env:
@@ -162,16 +143,6 @@ jobs:
           npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=elevenlabs --dry-run
           npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=elevenlabs --confirm-paid --max-characters="$MAX_CHARACTERS" --out=out/paid-timed.json
 
-      - name: Save new voices to Google Drive (private narrator withheld while the folder is link-shared)
-        if: inputs.voiceover == 'regenerate' && env.HAS_DRIVE == 'true'
-        env:
-          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
-          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
-          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
-          GDRIVE_ROOT_FOLDER_ID: ${{ secrets.GDRIVE_ROOT_FOLDER_ID }}
-          GDRIVE_ALLOWED_EMAILS: ${{ secrets.GDRIVE_ALLOWED_EMAILS }}
-        run: npx tsx scripts/cloud/drive-sync.ts push-assets --voices
-
       - name: Render
         timeout-minutes: 120
         run: >
@@ -184,46 +155,58 @@ jobs:
         continue-on-error: true
         run: npx tsx scripts/cloud/quality-check.ts out
 
-      - name: Upload to Google Drive (verified, de-duplicated, never overwrites)
-        id: drive
-        if: env.HAS_DRIVE == 'true' && inputs.upload == 'drive'
-        continue-on-error: true
+      - name: Package deliverables (versioned; private-voice media encrypted)
+        id: pkg
+        if: ${{ !cancelled() && hashFiles('out/job.json') != '' }}
         env:
-          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
-          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
-          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
-          GDRIVE_ROOT_FOLDER_ID: ${{ secrets.GDRIVE_ROOT_FOLDER_ID }}
-          GDRIVE_ALLOWED_EMAILS: ${{ secrets.GDRIVE_ALLOWED_EMAILS }}
-          QC_OUTCOME: ${{ steps.qc.outcome }}
-        run: |
-          set +e
-          npx tsx scripts/cloud/drive-sync.ts push out $([ "$QC_OUTCOME" = success ] || echo --report-only) $([ "$BENCHMARK" = true ] && echo --benchmark); code=$?
-          echo "code=$code" >> "$GITHUB_OUTPUT"
-          [ $code -eq 3 ] && { echo "::warning::Video withheld from Drive: it contains the private narrator voice and the folder is shared by link. Kept as an encrypted artifact."; exit 0; }
-          exit $code
-
-      - name: Prepare artifact (media encrypted if it contains the private voice)
-        if: ${{ !cancelled() && (inputs.upload == 'artifact' || env.HAS_DRIVE != 'true' || steps.drive.outcome == 'failure' || steps.drive.outputs.code == '3') }}
-        env:
+          GITHUB_TOKEN: ${{ github.token }}
           ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
-        run: node scripts/cloud/encrypt-outputs.mjs out out/artifact --plain-if-safe
+        run: |
+          base=$(node -e 'const j=require("./out/job.json"); process.stdout.write(j.base || ("BL_" + j.episode))')
+          version=$(node scripts/cloud/next-version.mjs "$base")
+          node scripts/cloud/package-artifact.mjs out --version="$version" --github-output="$GITHUB_OUTPUT"
 
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() && (inputs.upload == 'artifact' || env.HAS_DRIVE != 'true' || steps.drive.outcome == 'failure' || steps.drive.outputs.code == '3') }}
+      - name: Upload video artifact
+        id: upload
+        if: ${{ !cancelled() && steps.pkg.outcome == 'success' && steps.qc.outcome == 'success' }}
+        uses: actions/upload-artifact@v6
         with:
-          name: ${{ inputs.episode }}-${{ inputs.quality }}-${{ inputs.end_before_scene != '' && format('main-before-{0}', inputs.end_before_scene) || inputs.scope }}-${{ github.run_number }}
-          path: out/artifact
-          retention-days: 7
+          name: ${{ steps.pkg.outputs.name }}
+          path: out/deliver/${{ steps.pkg.outputs.name }}
+          retention-days: ${{ steps.pkg.outputs.retention }}
+          compression-level: 0 # MP4 is already compressed
           if-no-files-found: warn
 
-      - name: Job summary (no Drive IDs or links — public repository)
-        if: always()
+      - name: Delivery summary (written into the reports artifact)
+        if: ${{ !cancelled() && steps.pkg.outcome == 'success' }}
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
         run: |
-          [ -f out/summary.md ] && node scripts/cloud/sanitize.mjs out/summary.md >> "$GITHUB_STEP_SUMMARY"
-          [ "$HAS_DRIVE" = true ] || echo -e "\nℹ️ Google Drive is not configured yet (secrets missing) — output kept as a GitHub artifact." >> "$GITHUB_STEP_SUMMARY"
+          node scripts/cloud/delivery-summary.mjs out --artifact-url="$ARTIFACT_URL" --started="$STARTED" > out/delivery.md
+          cp out/delivery.json out/delivery.md "out/reports/${{ steps.pkg.outputs.reports_name }}/"
 
-      - name: Fail on failed checks or upload
-        if: steps.qc.outcome == 'failure' || steps.drive.outcome == 'failure'
+      - name: Upload reports artifact
+        id: upload_reports
+        if: ${{ !cancelled() && steps.pkg.outcome == 'success' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: ${{ steps.pkg.outputs.reports_name }}
+          path: out/reports/${{ steps.pkg.outputs.reports_name }}
+          retention-days: ${{ steps.pkg.outputs.reports_retention }}
+
+      - name: Job summary (download links + expiry)
+        if: always()
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          REPORTS_URL: ${{ steps.upload_reports.outputs.artifact-url }}
         run: |
-          echo "::error::quality checks: ${{ steps.qc.outcome }} · Drive upload: ${{ steps.drive.outcome }}"
+          if [ -f out/artifact.json ]; then
+            node scripts/cloud/delivery-summary.mjs out --artifact-url="$ARTIFACT_URL" --reports-url="$REPORTS_URL" --started="$STARTED" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          [ -f out/summary.md ] && node scripts/cloud/sanitize.mjs out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Fail on failed quality checks
+        if: steps.qc.outcome == 'failure'
+        run: |
+          echo "::error::quality checks failed — the video was not delivered (reports artifact kept)"
           exit 1

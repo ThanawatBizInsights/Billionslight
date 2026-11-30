@@ -1,3 +1,8 @@
+> **DEPRECATED (owner decision, 2026-11-30).** Google Drive is no longer used. Production
+> delivery is GitHub Actions artifacts (`docs/cloud-rendering.md`). The Drive code, self-test
+> workflow and picker page were removed from the active workflow and remain only in Git
+> history. Nothing in Google Drive was deleted and no sharing settings were changed.
+
 # Google Drive integration
 
 Google Drive is the permanent store for production assets and finished videos.

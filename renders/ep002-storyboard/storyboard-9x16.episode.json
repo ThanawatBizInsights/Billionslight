@@ -1,0 +1,641 @@
+{
+ "schemaVersion": 1,
+ "id": "ep002-storyboard-9x16",
+ "title": "EP002 storyboard (planning only)",
+ "language": "th",
+ "aspectRatio": "9:16",
+ "fps": 30,
+ "cast": [
+  {
+   "id": "sunny",
+   "characterId": "sunny"
+  },
+  {
+   "id": "ton",
+   "characterId": "homeowner_male_01"
+  }
+ ],
+ "subtitles": {
+  "enabled": false
+ },
+ "scenes": [
+  {
+   "durationInFrames": 30,
+   "title": "s01-hook",
+   "id": "s01-hook",
+   "environment": {
+    "id": "modern-thai-house"
+   },
+   "lighting": {
+    "preset": "bright-morning"
+   },
+   "camera": {
+    "shots": [
+     {
+      "from": 0,
+      "preset": "establishing-wide",
+      "subject": "presenterSpot",
+      "params": {
+       "distance": 15,
+       "height": 3.2
+      }
+     }
+    ]
+   },
+   "characters": [
+    {
+     "castId": "sunny",
+     "keyframes": [
+      {
+       "frame": 0,
+       "position": [
+        4.4,
+        0,
+        6.6
+       ],
+       "rotationY": 0.2
+      }
+     ],
+     "clips": [
+      {
+       "clip": "point",
+       "from": 0,
+       "durationInFrames": 60,
+       "params": {
+        "target": "arrayCenter"
+       }
+      }
+     ],
+     "expression": [
+      {
+       "frame": 0,
+       "expression": "happy"
+      }
+     ]
+    },
+    {
+     "castId": "ton",
+     "keyframes": [
+      {
+       "frame": 0,
+       "position": [
+        2.8,
+        0,
+        6.4
+       ],
+       "rotationY": 0.3
+      }
+     ],
+     "clips": [
+      {
+       "clip": "look-upward",
+       "from": 0,
+       "durationInFrames": 60
+      }
+     ],
+     "expression": [
+      {
+       "frame": 0,
+       "expression": "curious"
+      }
+     ]
+    }
+   ],
+   "electrical": [
+    {
+     "frame": 0,
+     "scenario": {
+      "pvRatedKw": 5,
+      "inverterRatedKw": 5,
+      "householdLoadKw": 2,
+      "backupLoadKw": 0,
+      "exportPermitted": false,
+      "inverterType": "grid-tied",
+      "gridStatus": "connected",
+      "solarIrradiance": 0.9
+     },
+     "transitionFrames": 0
+    }
+   ],
+   "overlays": [
+    {
+     "id": "sb",
+     "kind": "label",
+     "text": "S01 Hook · เช้าแดดจ้า · ต้นมองแผง ซันนี่ชี้หลังคา",
+     "from": 0,
+     "durationInFrames": 30,
+     "anchor": [
+      0.5,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "durationInFrames": 30,
+   "title": "s02-pv-dc",
+   "id": "s02-pv-dc",
+   "environment": {
+    "id": "modern-thai-house"
+   },
+   "lighting": {
+    "preset": "midday-sun"
+   },
+   "camera": {
+    "shots": [
+     {
+      "from": 0,
+      "preset": "rooftop-aerial",
+      "subject": "arrayCenter"
+     }
+    ]
+   },
+   "electrical": [
+    {
+     "frame": 0,
+     "scenario": {
+      "pvRatedKw": 5,
+      "inverterRatedKw": 5,
+      "householdLoadKw": 3,
+      "backupLoadKw": 0,
+      "exportPermitted": false,
+      "inverterType": "grid-tied",
+      "gridStatus": "connected",
+      "solarIrradiance": 0.9
+     },
+     "transitionFrames": 0
+    }
+   ],
+   "energyFlow": {
+    "labels": true,
+    "pathScale": 1.6
+   },
+   "overlays": [
+    {
+     "id": "sb",
+     "kind": "label",
+     "text": "S02 แผง → DC (เส้นเหลือง)",
+     "from": 0,
+     "durationInFrames": 30,
+     "anchor": [
+      0.5,
+      0.05
+     ]
+    },
+    {
+     "id": "n",
+     "kind": "label",
+     "text": "แผงโซลาร์เซลล์ · ไฟฟ้ากระแสตรง DC",
+     "from": 0,
+     "durationInFrames": 30,
+     "anchor": [
+      0.5,
+      0.62
+     ]
+    }
+   ]
+  },
+  {
+   "durationInFrames": 30,
+   "title": "s03-inverter",
+   "id": "s03-inverter",
+   "environment": {
+    "id": "garage-service-area",
+    "options": {
+     "system": "on-grid"
+    }
+   },
+   "lighting": {
+    "preset": "midday-sun"
+   },
+   "camera": {
+    "shots": [
+     {
+      "from": 0,
+      "preset": "equipment-close-up",
+      "subject": "inverter"
+     }
+    ]
+   },
+   "electrical": [
+    {
+     "frame": 0,
+     "scenario": {
+      "pvRatedKw": 5,
+      "inverterRatedKw": 5,
+      "householdLoadKw": 3,
+      "backupLoadKw": 0,
+      "exportPermitted": false,
+      "inverterType": "grid-tied",
+      "gridStatus": "connected",
+      "solarIrradiance": 0.6
+     },
+     "transitionFrames": 0
+    }
+   ],
+   "energyFlow": {
+    "labels": true
+   },
+   "overlays": [
+    {
+     "id": "sb",
+     "kind": "label",
+     "text": "S03 อินเวอร์เตอร์ · DC → AC (ฟ้า)",
+     "from": 0,
+     "durationInFrames": 30,
+     "anchor": [
+      0.5,
+      0.05
+     ]
+    },
+    {
+     "id": "n",
+     "kind": "label",
+     "text": "อินเวอร์เตอร์ · ไฟฟ้ากระแสสลับ AC",
+     "from": 0,
+     "durationInFrames": 30,
+     "anchor": [
+      0.5,
+      0.62
+     ]
+    }
+   ]
+  },
+  {
+   "durationInFrames": 30,
+   "title": "s04-balanced",
+   "id": "s04-balanced",
+   "environment": {
+    "id": "energy-cutaway-house",
+    "options": {
+     "system": "on-grid"
+    }
+   },
+   "lighting": {
+    "preset": "midday-sun"
+   },
+   "camera": {
+    "keyframes": [
+     {
+      "frame": 0,
+      "position": [
+       21.44,
+       24.49,
+       45.29
+      ],
+      "target": [
+       2.5,
+       1,
+       0.5
+      ],
+      "fov": 30
+     }
+    ]
+   },
+   "electrical": [
+    {
+     "frame": 0,
+     "scenario": {
+      "pvRatedKw": 5,
+      "inverterRatedKw": 5,
+      "householdLoadKw": 3,
+      "backupLoadKw": 0,
+      "exportPermitted": false,
+      "inverterType": "grid-tied",
+      "gridStatus": "connected",
+      "solarIrradiance": 0.6
+     },
+     "transitionFrames": 0
+    }
+   ],
+   "energyFlow": {
+    "labels": true,
+    "pathScale": 1.8
+   },
+   "overlays": [
+    {
+     "id": "sb",
+     "kind": "label",
+     "text": "S04 โซลาร์ 3 kW = บ้าน 3 kW · ดึงจากการไฟฟ้า 0 kW",
+     "from": 0,
+     "durationInFrames": 30,
+     "anchor": [
+      0.5,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "durationInFrames": 30,
+   "title": "s05-import",
+   "id": "s05-import",
+   "environment": {
+    "id": "energy-cutaway-house",
+    "options": {
+     "system": "on-grid"
+    }
+   },
+   "lighting": {
+    "preset": "midday-sun"
+   },
+   "camera": {
+    "keyframes": [
+     {
+      "frame": 0,
+      "position": [
+       21.44,
+       24.49,
+       45.29
+      ],
+      "target": [
+       2.5,
+       1,
+       0.5
+      ],
+      "fov": 30
+     }
+    ]
+   },
+   "electrical": [
+    {
+     "frame": 0,
+     "scenario": {
+      "pvRatedKw": 5,
+      "inverterRatedKw": 5,
+      "householdLoadKw": 3,
+      "backupLoadKw": 0,
+      "exportPermitted": false,
+      "inverterType": "grid-tied",
+      "gridStatus": "connected",
+      "solarIrradiance": 0.2
+     },
+     "transitionFrames": 0
+    }
+   ],
+   "energyFlow": {
+    "labels": true,
+    "pathScale": 1.8
+   },
+   "overlays": [
+    {
+     "id": "sb",
+     "kind": "label",
+     "text": "S05 เมฆบัง · โซลาร์ 1 kW · บ้าน 3 kW · ดึง 2 kW (น้ำเงิน →บ้าน)",
+     "from": 0,
+     "durationInFrames": 30,
+     "anchor": [
+      0.5,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "durationInFrames": 30,
+   "title": "s06a-export",
+   "id": "s06a-export",
+   "environment": {
+    "id": "energy-cutaway-house",
+    "options": {
+     "system": "on-grid"
+    }
+   },
+   "lighting": {
+    "preset": "midday-sun"
+   },
+   "camera": {
+    "keyframes": [
+     {
+      "frame": 0,
+      "position": [
+       21.44,
+       24.49,
+       45.29
+      ],
+      "target": [
+       2.5,
+       1,
+       0.5
+      ],
+      "fov": 30
+     }
+    ]
+   },
+   "electrical": [
+    {
+     "frame": 0,
+     "scenario": {
+      "pvRatedKw": 5,
+      "inverterRatedKw": 5,
+      "householdLoadKw": 3,
+      "backupLoadKw": 0,
+      "exportPermitted": true,
+      "inverterType": "grid-tied",
+      "gridStatus": "connected",
+      "solarIrradiance": 1
+     },
+     "transitionFrames": 0
+    }
+   ],
+   "energyFlow": {
+    "labels": true,
+    "pathScale": 1.8
+   },
+   "overlays": [
+    {
+     "id": "sb",
+     "kind": "label",
+     "text": "S06A Export (ได้รับอนุญาต) · 5 kW · บ้าน 3 · ส่งออก 2 kW (น้ำเงิน →เสา)",
+     "from": 0,
+     "durationInFrames": 30,
+     "anchor": [
+      0.5,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "durationInFrames": 30,
+   "title": "s06b-zero-export",
+   "id": "s06b-zero-export",
+   "environment": {
+    "id": "energy-cutaway-house",
+    "options": {
+     "system": "on-grid"
+    }
+   },
+   "lighting": {
+    "preset": "midday-sun"
+   },
+   "camera": {
+    "keyframes": [
+     {
+      "frame": 0,
+      "position": [
+       21.44,
+       24.49,
+       45.29
+      ],
+      "target": [
+       2.5,
+       1,
+       0.5
+      ],
+      "fov": 30
+     }
+    ]
+   },
+   "electrical": [
+    {
+     "frame": 0,
+     "scenario": {
+      "pvRatedKw": 5,
+      "inverterRatedKw": 5,
+      "householdLoadKw": 3,
+      "backupLoadKw": 0,
+      "exportPermitted": false,
+      "inverterType": "grid-tied",
+      "gridStatus": "connected",
+      "solarIrradiance": 1
+     },
+     "transitionFrames": 0
+    }
+   ],
+   "energyFlow": {
+    "labels": true,
+    "pathScale": 1.8
+   },
+   "overlays": [
+    {
+     "id": "sb",
+     "kind": "label",
+     "text": "S06B Zero Export · ศักยภาพ 5 · ผลิตจริง 3 kW · ส่งออก 0 (เส้นเทา)",
+     "from": 0,
+     "durationInFrames": 30,
+     "anchor": [
+      0.5,
+      0.05
+     ]
+    }
+   ]
+  },
+  {
+   "durationInFrames": 30,
+   "title": "s07-summary",
+   "id": "s07-summary",
+   "environment": {
+    "id": "modern-thai-house"
+   },
+   "lighting": {
+    "preset": "midday-sun"
+   },
+   "camera": {
+    "shots": [
+     {
+      "from": 0,
+      "preset": "establishing-wide",
+      "subject": "frontDoor",
+      "params": {
+       "distance": 22,
+       "height": 6
+      }
+     }
+    ]
+   },
+   "characters": [
+    {
+     "castId": "sunny",
+     "keyframes": [
+      {
+       "frame": 0,
+       "position": [
+        4.2,
+        0,
+        7
+       ],
+       "rotationY": 0.35
+      }
+     ],
+     "clips": [
+      {
+       "clip": "explain",
+       "from": 0,
+       "durationInFrames": 60
+      }
+     ],
+     "expression": [
+      {
+       "frame": 0,
+       "expression": "happy"
+      }
+     ]
+    },
+    {
+     "castId": "ton",
+     "keyframes": [
+      {
+       "frame": 0,
+       "position": [
+        2.9,
+        0,
+        6.8
+       ],
+       "rotationY": 0.2
+      }
+     ],
+     "clips": [
+      {
+       "clip": "think",
+       "from": 0,
+       "durationInFrames": 60
+      }
+     ],
+     "expression": [
+      {
+       "frame": 0,
+       "expression": "curious"
+      }
+     ]
+    }
+   ],
+   "electrical": [
+    {
+     "frame": 0,
+     "scenario": {
+      "pvRatedKw": 5,
+      "inverterRatedKw": 5,
+      "householdLoadKw": 3,
+      "backupLoadKw": 0,
+      "exportPermitted": false,
+      "inverterType": "grid-tied",
+      "gridStatus": "connected",
+      "solarIrradiance": 0.4
+     },
+     "transitionFrames": 0
+    }
+   ],
+   "energyFlow": {
+    "pathScale": 1.6
+   },
+   "overlays": [
+    {
+     "id": "sb",
+     "kind": "label",
+     "text": "S07 สรุป · ใช้ร่วมกับการไฟฟ้า ไม่ต้องมีแบตเตอรี่",
+     "from": 0,
+     "durationInFrames": 30,
+     "anchor": [
+      0.5,
+      0.05
+     ]
+    }
+   ]
+  }
+ ],
+ "approval": {
+  "status": "draft",
+  "history": []
+ }
+}

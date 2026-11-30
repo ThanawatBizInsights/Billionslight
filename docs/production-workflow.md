@@ -1,52 +1,58 @@
-# Production workflow (cloud-first)
+# Production workflow (cloud-first, artifact delivery)
 
-Your MacBook can stay off for the whole process. Everything happens in
-Claude Code (cloud), GitHub Actions and Google Drive.
+Your MacBook can stay off for the whole process. Claude Code prepares the episode, GitHub
+Actions renders it, and you download the finished video from the run page. No Google Drive or
+other storage account is used (owner decision, 2026-11-30).
 
 | # | Step | Who | Where |
 |---|---|---|---|
-| 1 | Request an episode | You | Claude app (iPad/Mac/phone) |
-| 2 | Episode JSON, script, claims, storyboard, mock-voice animatic | Claude | repo + Drive `03_Episodes/EPxxx/Script, Storyboard` |
-| 3 | Approve script and claims | You | chat |
-| 4 | Voices: dry run (character count) → **your approval** → paid generation | Claude | ElevenLabs |
-| 5 | **Draft** render (480p) → Drive `Draft_480p/` | Claude triggers | GitHub Actions |
-| 6 | Review the draft | You | Drive app |
+| 1 | Episode narrative | Claude | chat + `src/episodes/` |
+| 2 | Storyboard (stills rendered from the approved assets) | Claude | chat |
+| 3 | **Approve the production plan** | You | chat |
+| 4 | Implement the episode; voices: dry run (characters) → **your approval** → paid generation | Claude | repo / ElevenLabs |
+| 5 | **Draft** 480p in the cloud | Claude starts it | GitHub Actions |
+| 6 | Download link: artifact `BL_EPxxx_…_DRAFT_vNN` (kept 7 days) | Claude reports it | run page |
 | 7 | Revisions | Claude | repo |
-| 8 | **Preview** (720p) when needed → `Preview_720p/` | Claude triggers | GitHub Actions |
+| 8 | **Preview** 720p when needed (kept 14 days) | Claude starts it | GitHub Actions |
 | 9 | **Approve the final**: start it yourself, or approve the waiting `final-approval` gate | You | GitHub app |
-| 10 | **Final** (1080×1920) + −14 LUFS copy + Thai `.srt` → `Final_1080p/`, shortcut in `04_Final_Videos/Vertical_9x16/` | GitHub Actions | |
-| 11 | Download / publish | You | Drive app |
+| 10 | **Final** 1080p (9:16, then 16:9) + −14 LUFS copy + Thai `.srt` (kept 30 days) | GitHub Actions | run page |
+| 11 | Download and archive | You | Mac / iPad |
 
-## On the iPad
+## Downloading a video (Mac or iPad)
 
-**Review a draft**
-1. Open the **Google Drive** app → the production root → `03_Episodes` → `EP001` → `Draft_480p`.
-2. Tap `BL_EP001_OnGrid_Blackout_TH_9x16_DRAFT_vNN.mp4` and play it. Higher versions are newer.
-3. Send feedback to Claude in the chat.
+1. Open the run link Claude sends, or GitHub → repository → **Actions** → *Render episode* → the run.
+2. The **summary** at the top shows the artifact link, file size, duration and **expiry date**.
+3. Scroll to **Artifacts** and tap the name (e.g. `BL_EP002_OnGrid_Basics_TH_9x16_DRAFT_v01`). GitHub downloads a ZIP.
+   - **iPad:** Files app → Downloads → tap the ZIP to unzip → open the MP4.
+   - **Mac:** double-click the ZIP → open the MP4 in QuickTime.
+4. Archive it yourself before the expiry date. GitHub deletes artifacts automatically.
 
-**Approve a final render that Claude started**
-1. The **GitHub** app notifies you "Review pending deployment" (or open Actions → Render episode → the waiting run).
-2. Tap **Review deployments** → tick `final-approval` → **Approve and deploy**.
+Files ending in `.blenc` contain your cloned narrator voice and are encrypted. Ask Claude to
+decrypt them, or run:
 
-**Start a render yourself** (github.com in Safari, or the GitHub app → repository → Actions)
-1. **Render episode** → **Run workflow**.
-2. Choose episode, quality, scope (`full`), upload (`drive`) → **Run workflow**.
-3. When the run is green, the summary lists the Drive folder and file name. Open the file in the Drive app.
+```bash
+ARTIFACT_PASSPHRASE=… node scripts/cloud/decrypt-output.mjs <file>.blenc
+```
 
-**If a run is red:** open the run → the summary table shows which check failed. Ask
-Claude "why did run #N fail?". Claude reads the logs and fixes it.
+## Approving a final render (iPad)
+
+1. The **GitHub** app notifies you "Review pending deployment", or open Actions → the waiting run.
+2. **Review deployments** → tick `final-approval` → **Approve and deploy**.
+
+**One-time setup:** Settings → Environments → `final-approval` → **Required reviewers**: yourself.
+Leave **Prevent self-review** off. Without a reviewer, finals do not pause.
 
 ## Commands Claude uses
 
-| Action | Command |
+| Action | Workflow inputs |
 |---|---|
-| Draft of one scene | `render-episode.yml` with `quality=draft scope=<scene>` |
+| Test one scene | `quality=draft scope=<scene>` |
 | Full draft | `quality=draft scope=full` |
+| Draft without the built-in closing | `quality=draft end_before_scene=closing` |
+| Preview | `quality=preview` |
 | Final | `quality=final` (waits for approval) |
-| Benchmark | `benchmark=true` |
-| Drive validation | `drive-selftest.yml` |
 
-Episode identity and file tags: `src/episodes/episode-codes.json` (EP001 = `phase5-blackout-sunny-day`, tag `OnGrid_Blackout`).
+Episode identity and file tags: `src/episodes/episode-codes.json`.
 
 ## Custom outro (local export path)
 

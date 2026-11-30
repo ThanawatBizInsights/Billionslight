@@ -1,6 +1,10 @@
 /** Render planning helpers for cloud jobs: scene ranges, segments, failure classes, sensitivity. */
 import { episodeDurationInFrames, sceneStartFrames, type Episode } from "../schemas/episode";
-import { PRIVATE_VOICE_KEYS } from "./layout";
+/**
+ * Voices whose audio is private (owner's cloned voice). Renders that contain
+ * them are never delivered as plain public artifacts (encrypted or withheld).
+ */
+export const PRIVATE_VOICE_KEYS = ["narrator"];
 
 /** Inclusive frame range of one scene in the (timed) episode. */
 export function sceneFrameRange(ep: Episode, sceneId: string): [number, number] {

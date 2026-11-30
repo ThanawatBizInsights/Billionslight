@@ -1,7 +1,7 @@
 /**
  * Automated quality checks for a cloud render (reads <out>/job.json):
  *   npx tsx scripts/cloud/quality-check.ts out
- * Writes <out>/report.json (machine-readable) and <out>/summary.md (no Drive IDs/links).
+ * Writes <out>/report.json (machine-readable) and <out>/summary.md (public-safe).
  * Exit 1 when any check fails.
  */
 import { spawnSync } from "node:child_process";
@@ -97,7 +97,7 @@ add("thai-font", fontFiles.length > 0 && !fontErr, `${fontFiles.length} Noto San
 const needsLogo = ep.scenes.some((s) => (s.overlays ?? []).some((o: { kind?: string }) => o.kind === "logo")) && (!range || ep.scenes.some((s, i) => (s.overlays ?? []).some((o: { kind?: string }) => o.kind === "logo") && sceneStartFrames(ep)[i]! <= range[1] && sceneStartFrames(ep)[i]! + s.durationInFrames > range[0]));
 if (needsLogo) {
   const logos = ["horizontal", "stacked"].map((k) => path.join(root, "public/assets/branding", `billionslight-logo-${k}.png`));
-  add("official-logo", logos.every((f) => fs.existsSync(f)), logos.every((f) => fs.existsSync(f)) ? "official logo files present" : "official logo files missing (pull from Drive 01_Brand_Assets/Official_Logo)");
+  add("official-logo", logos.every((f) => fs.existsSync(f)), logos.every((f) => fs.existsSync(f)) ? "official logo files present" : "official logo files missing on this machine (public/assets/branding/)");
 }
 
 // 7b. draft main export: ends exactly before the excluded scene, every earlier scene present in order
@@ -167,7 +167,7 @@ const md = [
   ...sizes.map((s: { name: string; bytes: number }) => `| ${s.name} | ${mb(s.bytes)} MB |`),
   "",
   ...(report.warnings.length ? ["**Warnings**", "", ...report.warnings.map((w: string) => `- ${w}`), ""] : []),
-  report.sensitivity.containsPrivateVoice ? "🔒 Contains the private (cloned) narrator voice: uploaded only to a private Drive folder; never a plain artifact." : "Contains no private voice audio.",
+  report.sensitivity.containsPrivateVoice ? "🔒 Contains the private (cloned) narrator voice: delivered only as an encrypted artifact (never plain)." : "Contains no private voice audio.",
   "",
 ].join("\n");
 fs.writeFileSync(path.join(outDir, "summary.md"), md);

@@ -1,3 +1,6 @@
+> **Superseded (2026-11-30):** the owner dropped Google Drive and all external storage;
+> delivery is GitHub Actions artifacts. See `docs/cloud-rendering.md`.
+
 # Proposal — cloud rendering + Google Drive storage (awaiting owner approval)
 
 Status: **APPROVED by the owner (2026-11-29)** with decisions: drive.file only (no automatic

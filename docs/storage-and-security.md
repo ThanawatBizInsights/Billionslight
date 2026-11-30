@@ -1,71 +1,61 @@
 # Storage and security
 
+Owner decision 2026-11-30: **no Google Drive and no other external storage.** GitHub holds the
+code. GitHub Actions artifacts deliver videos temporarily, and the owner downloads and archives them.
+
 ## Where things live
 
 | What | Where | Never |
 |---|---|---|
-| Code, episode JSON, schemas, timing locks, docs | GitHub (**public** repository) | media, credentials, Drive IDs/links, reference images, logo files |
-| Finished videos, drafts, reports, approved voices, brand assets | Google Drive (owner's My Drive) | public sharing set by the studio |
-| Temporary render output | runner disk → Drive; GitHub artifacts 7 days as a fallback | plain artifacts containing the cloned voice |
-| Credentials | GitHub Actions secrets; the Claude cloud environment credential for ElevenLabs; local `.env` | source code, logs, reports, chat |
+| Code, episode JSON, schemas, timing locks, docs | GitHub (**public** repository) | media, credentials, cloned-voice audio |
+| Rendered videos, thumbnails, scripts, reports | GitHub Actions **artifacts**, kept 3–30 days, then archived by the owner | plain artifacts containing the cloned voice |
+| Credentials | GitHub Actions secrets; the Claude cloud environment credential (ElevenLabs proxy); local `.env` | source code, logs, reports, chat |
+| Approved voice cache, logo PNGs, owner's outro | the machine that has them (git-ignored), see "Persistent assets" | the public repository in plain form |
 
 ## Rules enforced in code
 
-- **Public repository:** Actions logs, job summaries and artifacts are readable by anyone (artifacts need a GitHub login). So:
-  - secrets reach steps only as env vars. GitHub masks them, and the scripts never print tokens;
-  - summaries show Drive folder paths and file names, never IDs or links;
-  - media containing the private narrator voice is encrypted before it becomes an artifact
-    (AES-256-GCM, scrypt key from `ARTIFACT_PASSPHRASE`). Without the passphrase, only reports are attached;
-  - the voice cache is never stored in `actions/cache`, because pull requests from forks can read
-    the default branch's caches. It comes from Drive with secrets that fork pull requests never receive;
-  - workflows run only on `workflow_dispatch` (people with write access).
-    Inputs are validated and passed to shell steps through `env`.
-- **Private voice guard (effective access):** before private narrator audio, or a render
-  containing it, is uploaded, `drive-sync` reads the permissions of **every folder from the
-  root to the actual destination** (quality folder, Thumbnails, `04_Final_Videos`,
-  `Voiceovers`). The upload is withheld when any of them allows anyone with the link, a
-  domain, a group or any user other than the owner and the authorised account (plus the
-  optional `GDRIVE_ALLOWED_EMAILS` secret), or when the permissions cannot be read.
-- **Least privilege:** Drive scope `drive.file` only. Every Drive command first checks the
-  token's scopes through Google's tokeninfo endpoint and **fails** if the token carries any
-  other scope or its scope cannot be verified. Full-Drive access requires the owner's
-  explicit approval.
-- **Sanitized public reports:** the full render report (Drive IDs and links) is stored only
-  in Drive (`03_Episodes/EPxxx/Reports/`). `out/report.json`, the job summary and fallback
-  artifacts get a sanitized copy (`scripts/cloud/sanitize.mjs` removes IDs, parents and
-  Drive/Docs URLs); job summaries are passed through the same filter.
-- **Paid calls:** ElevenLabs only with `voiceover=regenerate`. A dry run comes first, then the `max_characters` budget applies (`0` refuses).
-- **No destructive operations:** the Drive client has no delete or update calls. Versions only increase.
+- **Public repository:** Actions logs, job summaries and artifacts are readable by anyone signed in to GitHub.
+  - Secrets reach steps only as environment variables (masked by GitHub). The scripts never print them.
+  - Media containing the private narrator voice (`PRIVATE_VOICE_KEYS` in `src/cloud/plan.ts`) is **encrypted** before it becomes an artifact (AES-256-GCM, scrypt key from `ARTIFACT_PASSPHRASE`). Without the passphrase it is **withheld** and only reports are uploaded.
+  - Reports and summaries are sanitized (`scripts/cloud/sanitize.mjs`).
+  - The voice cache is never stored in `actions/cache`, because pull requests from forks can read the default branch's caches.
+  - Workflows run only on `workflow_dispatch` (people with write access). Inputs are validated and passed through `env`.
+- **Paid calls:** ElevenLabs runs only with `voiceover=regenerate`: a dry run first, then capped by `max_characters` (`0` refuses).
+- **Final renders:** they wait in the `final-approval` environment. The owner must add themself as a required reviewer in Settings → Environments; without a reviewer, GitHub does not pause.
 
-## Temporary testing period (owner decision, 2026-11-29)
+## Required secrets
 
-Both Drive folders stay "Anyone with the link" while the owner reviews the first
-results. During this period:
-- only non-sensitive test files and renders **without** the cloned narrator are uploaded;
-  this is enforced by the private voice guard above;
-- placeholder voices (approved timing) stand in for narrator lines on the runner;
-- the owner restricts both folders after approving the outcome. The integration keeps working, because access is authenticated rather than link-based.
-
-The studio never changes sharing permissions.
-
-## .gitignore (generated files)
-
-MP4/MOV/WAV/AAC/M4A everywhere, render outputs (`out/`, `renders/**`), image
-sequences and frames, the voice cache and generated audio (`public/assets/audio/*`),
-encrypted artifacts (`*.blenc`), Remotion browser caches, `.env*` (except
-`.env.example`), key/token/credential JSON files, reference copies and logo files.
-
-## Git history audit (2026-11-29; no history rewritten)
-
-| Finding | Status |
+| Secret | Needed for |
 |---|---|
-| Commit `d2c7689`: 9 audio-audit WAVs, incl. `B-dialogue-only-full.wav` with the cloned narrator sample | Owner decided to leave it (2026-11-28). Files untracked since |
-| API keys, OAuth tokens, refresh tokens, service-account keys | none found (full-history pattern scan) |
-| Narrator voice ID | not in any commit |
-| Drive folder IDs / links | not in any commit |
-| Owner's email address | not in tracked files (checked in this change's diff) |
+| `ARTIFACT_PASSPHRASE` | delivering anything that contains the cloned narrator voice (encrypted). Without it, such media is withheld |
+| `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_SUNNY`, `…_HOMEOWNER`, `…_NARRATOR` | only paid `voiceover=regenerate` runs in Actions |
+
+**Not required any more:** `GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`, `GDRIVE_REFRESH_TOKEN`,
+`GDRIVE_ROOT_FOLDER_ID`, `GDRIVE_ALLOWED_EMAILS`. If any were added, they can be deleted from the
+repository settings; nothing reads them.
+
+## Persistent assets (open decision)
+
+Without external storage, these git-ignored assets exist **only on the machine that created them**
+(currently this Claude cloud session, which is temporary):
+
+| Asset | Size | Sensitive? | Needed for |
+|---|---|---|---|
+| Approved Sunny and Ton voice takes (cache) | ~3 MB | no (stock ElevenLabs voices), but paid | finals |
+| Narrator voice takes (owner's clone) | ~0.6 MB | **yes** | finals of episodes with narration |
+| Official logo PNGs | 53 KB | no (public branding) | any render showing the logo |
+| Owner's branded outro + Sunny outro line | ~4.5 MB | no | finals with the outro |
+
+The options are in the session report of 2026-11-30. No storage service is added without the
+owner's decision.
+
+## Git history
+
+- Commit `d2c7689` contains 9 audio-audit WAVs, including a cloned-narrator sample. The owner decided to leave them (2026-11-28).
+- No API keys, OAuth tokens, refresh tokens, Drive IDs or the narrator's voice ID are in any commit.
+- The removed Google Drive code stays in history. It contains no credentials.
 
 ## Retention
 
-Nothing is deleted automatically. A retention policy (e.g. archive drafts older
-than N weeks to `06_Archive`) will be proposed separately for approval.
+GitHub deletes artifacts automatically at the end of their retention period. Nothing else is
+deleted automatically.

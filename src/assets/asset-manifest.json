@@ -3373,14 +3373,14 @@
       "category": "visual-language",
       "modelType": "data-preset",
       "implementation": "scripts/cloud/render-job.ts",
-      "notes": "Owner-approved 2026-11-29. Manual workflow_dispatch only; finals wait for the final-approval environment. See docs/cloud-rendering.md."
+      "notes": "Owner-approved 2026-11-29; simplified 2026-11-30: manual workflow_dispatch, delivery as GitHub Actions artifacts (versioned, retention 3/7/14/30 days). See docs/cloud-rendering.md."
     },
     {
       "references": [],
       "palette": {},
       "issues": [],
       "phase": 6,
-      "status": "approved",
+      "status": "superseded",
       "animationCapabilities": [
         "drive-file-scope",
         "resumable-upload",
@@ -3391,8 +3391,8 @@
       "name": "Google Drive production storage (drive.file)",
       "category": "visual-language",
       "modelType": "data-preset",
-      "implementation": "src/cloud/drive.ts",
-      "notes": "Owner-approved 2026-11-29. drive.file scope only; never deletes or overwrites. See docs/google-drive-integration.md."
+      "implementation": "docs/deprecated/google-drive-integration.md",
+      "notes": "Superseded 2026-11-30 by the owner: no external storage. Delivery = GitHub Actions artifacts (docs/cloud-rendering.md). Code removed from the active workflow; kept in Git history."
     }
   ]
 }
