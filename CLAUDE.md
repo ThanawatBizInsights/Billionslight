@@ -44,6 +44,30 @@ palette is retired. Existing videos with energy flows were regenerated.
 | 6 | Studio UI | |
 | 7 | Script→storyboard, templates, batch rendering | |
 
+## Claude-first production workflow (owner, 2026-12-01 — permanent)
+
+- **Claude is the owner's production workspace; GitHub is the backend** (source, version control,
+  tests, cloud rendering, temporary artifacts). The owner works from MacBook or iPad and must never
+  have to search GitHub branches, commits, folders or workflow runs for plans or deliverables.
+- **Present everything in Claude:** plans, storyboards (real rendered frames), voice dry runs, audio
+  samples, draft/preview/final videos — as playable previews or file attachments (SendUserFile), plus
+  the private **Episode Production Dashboard** artifact (navy / yellow / white). A repo path or branch
+  name alone is never enough.
+- **Verified links only:** never claim a file is available unless it exists and was checked. Artifact
+  links must be real (GitHub artifact URL), or the exact run URL as a labelled fallback.
+- **Dashboard:** "BILLIONSLIGHT Animation Studio — Episode Production Dashboard". Shows status
+  (completed / in progress / awaiting approval / failed) from verified results only. No fake progress,
+  no fake download links, no approval buttons that cannot reach the workflow — approvals happen in
+  the Claude conversation. Private cloned-narrator audio is never put on an artifact page; it is
+  delivered as a session attachment.
+- **Manual approval gates stay:** plan → (Stage 2: engine, data, voice dry run) → paid narration →
+  draft 480p → revisions/preview 720p → final 1080p (`final-approval` environment).
+- **Cloud-only rendering** (GitHub Actions). No Google Drive or other external storage; the owner's
+  MacBook never renders. Approved visual, audio and electrical standards always apply.
+- **Final delivery = one consolidated message:** final MP4(s) per aspect, covers (4:5 1080×1350,
+  9:16 1080×1920, 16:9 1920×1080), Thai `.srt`, Thai captions, render quality summary, artifact
+  expiry date, direct links.
+
 ## Identity & branding
 
 - **Preserve approved character identities.** Sunny's official character sheet
@@ -368,10 +392,18 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   (per aspect) move a link's label to a world point on the visible part of its cable (no leader
   line); `camera.shots[].labels: false` hides flow labels during a shot (character close-ups).
   Environment defaults (`flowLabelAnchors`) stay untouched for approved episodes.
-- **`cloud-cover` lighting:** soft daytime cloud look (awaiting visual approval).
+- **`cloud-cover` lighting:** soft daytime cloud look — APPROVED as a reusable preset (owner, 2026-12-01).
 - **`BrandOutroLandscape`** composition: native 16:9 recomposition of the owner's outro
   (official logo PNG, Thai CTA, contact). Audio is added by `scripts/edit/append-outro.mjs`,
   which also has an outro-only mode.
+- **EP003** `ep003-hybrid-basics` (tag `Hybrid_Basics`) — plan approved 2026-12-01 with decisions:
+  D1 one Sunny line on kW (power) vs kWh (energy); D2 illustrative battery 10 kWh nominal, SOC 20–100 %,
+  charge/discharge 5 kW, 95 % / 95 % efficiency, self-use, export disabled (labelled as an example,
+  not a product); D3 simulated clock + SOC computed from story time, power and efficiency; D4
+  `cloud-cover` APPROVED as a reusable preset; D5 paid voices ≈ 1,390 characters only after the owner
+  approves the dry run and samples; D6 research access (ERC/MEA/PEA/manufacturers); D7 reusable
+  battery gauge, clock badge, summary cards, cable-following camera, SOC over time, day-to-night
+  transitions; D8 covers from real EP003 3D renders after the visuals are approved.
 - **EP002** `ep002-ongrid-basics`: built by `scripts/episodes/build-ep002.mjs`; timing lock
   in `src/episodes/timing/`. Final v01 (9:16) approved by the owner 2026-12-01 and delivered as is.
   Claims stay `needs-human-review` until the owner reviews `docs/episodes/ep002-claims-review.md`.

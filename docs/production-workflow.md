@@ -1,4 +1,9 @@
-# Production workflow (cloud-first, artifact delivery)
+# Production workflow (Claude-first, cloud rendering, artifact delivery)
+
+> **Owner rule (2026-12-01):** Claude is the production workspace; GitHub is the backend. Every plan,
+> storyboard frame, voice sample and video is presented in the Claude conversation (playable preview
+> or attachment) and in the private *Episode Production Dashboard* artifact, with verified links.
+> The steps below that mention GitHub are what Claude does for you; you never need to search GitHub.
 
 Your MacBook can stay off for the whole process. Claude Code prepares the episode, GitHub
 Actions renders it, and you download the finished video from the run page. No Google Drive or
