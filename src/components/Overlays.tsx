@@ -2,6 +2,7 @@
  * 2D overlay layer: titles, labels, legend, subtitles. Positioned inside the
  * social-media safe area; sizes scale with the render resolution.
  */
+import { BatteryGauge, ClockBadge, SummaryCards } from "./BatteryOverlays";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { SCENE_COLORS } from "../config/palette";
 import { ENERGY_FLOW_COLORS, ENERGY_FLOW_LEGEND_TH, type EnergyFlowCategory } from "../config/energy-flow";
@@ -169,6 +170,9 @@ export function SceneOverlays({ scene }: { scene: Scene }) {
             el = <Legend keys={keys.filter((k): k is EnergyFlowCategory => k !== undefined)} u={u} />;
           } else if (o.kind === "logo") el = <Logo variant={o.style ?? "stacked"} caption={o.text} u={u} />;
           else if (o.kind === "energy-balance") el = <EnergyBalance scene={scene} rows={o.rows} title={o.text} u={u} />;
+          else if (o.kind === "battery-gauge") el = <BatteryGauge scene={scene} title={o.text} u={u} />;
+          else if (o.kind === "clock-badge") el = <ClockBadge scene={scene} text={o.text} u={u} />;
+          else if (o.kind === "summary-cards") el = <SummaryCards cards={o.cards ?? []} from={o.from} u={u} />;
           else el = <Tag text={o.text ?? ""} u={u} />;
           return (
             <div key={o.id} style={{ opacity, transform: `translateY(${rise * u}px)` }}>

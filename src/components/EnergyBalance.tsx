@@ -11,7 +11,7 @@ import { deriveEnergyState } from "../engine/energy-flow/scenario";
 import { THAI_FONT_STACK } from "../engine/subtitles/fonts";
 import type { Scene } from "../schemas/episode";
 
-export type BalanceRow = "solar" | "solarAvailable" | "solarActual" | "house" | "grid" | "gridImport" | "gridExport" | "curtailed";
+export type BalanceRow = "solar" | "solarAvailable" | "solarActual" | "house" | "grid" | "gridImport" | "gridExport" | "curtailed" | "battery" | "batteryCharge" | "batteryDischarge";
 
 export interface BalanceValues {
   solarAvailable: number;
@@ -20,6 +20,8 @@ export interface BalanceValues {
   gridImport: number;
   gridExport: number;
   curtailed: number;
+  batteryCharge: number;
+  batteryDischarge: number;
 }
 
 function valuesOf(k: Scene["electrical"][number]): BalanceValues {
@@ -34,6 +36,8 @@ function valuesOf(k: Scene["electrical"][number]): BalanceValues {
     gridImport: imp,
     gridExport: exp,
     curtailed: Math.max(0, Math.round((st.pvAvailableKw - st.pvUsedKw) * 100) / 100),
+    batteryCharge: st.flows["inverter-to-battery"].kw,
+    batteryDischarge: st.flows["battery-to-inverter"].kw,
   };
 }
 
@@ -57,6 +61,8 @@ export function energyBalanceAt(scene: Pick<Scene, "electrical">, frame: number)
     gridImport: mix(prev.gridImport, cur.gridImport),
     gridExport: mix(prev.gridExport, cur.gridExport),
     curtailed: mix(prev.curtailed, cur.curtailed),
+    batteryCharge: mix(prev.batteryCharge, cur.batteryCharge),
+    batteryDischarge: mix(prev.batteryDischarge, cur.batteryDischarge),
   };
 }
 
@@ -83,6 +89,15 @@ export function EnergyBalance({ scene, rows, title, u }: { scene: Scene; rows?: 
         return { key: r, label: L.gridExport, value: b.gridExport, color: b.gridExport > 0.05 ? C.utilityGridAC : C.inactive, dim: false };
       case "curtailed":
         return { key: r, label: L.curtailed, value: b.curtailed, color: C.inactive, dim: false };
+      case "batteryCharge":
+        return { key: r, label: L.batteryCharge, value: b.batteryCharge, color: b.batteryCharge > 0.05 ? C.batteryDC : C.inactive, dim: false };
+      case "batteryDischarge":
+        return { key: r, label: L.batteryDischarge, value: b.batteryDischarge, color: b.batteryDischarge > 0.05 ? C.batteryDC : C.inactive, dim: false };
+      case "battery": {
+        const dis = b.batteryDischarge > 0.05;
+        const v = dis ? b.batteryDischarge : b.batteryCharge;
+        return { key: r, label: dis ? L.batteryDischarge : v > 0.05 ? L.batteryCharge : L.batteryIdle, value: v, color: v > 0.05 ? C.batteryDC : C.inactive, dim: false };
+      }
       case "grid":
       default: {
         const exporting = b.gridExport > 0.05;

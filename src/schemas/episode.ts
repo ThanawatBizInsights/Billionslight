@@ -145,6 +145,9 @@ export const ShotParams = z
     push: z.number().min(-1).max(0.9).optional(),
     orbit: z.number().optional(),
     side: z.number().optional(),
+    /** follow-path: environment cable route id; reverse = travel it end → start. */
+    route: z.string().optional(),
+    reverse: z.boolean().optional(),
   })
   .default({});
 
@@ -331,11 +334,11 @@ export const SubtitleSettings = z
   })
   .default({ enabled: true, maxCharsPerLine: 26, maxLines: 2, speakerNames: false });
 
-export const EnergyBalanceRow = z.enum(["solar", "solarAvailable", "solarActual", "house", "grid", "gridImport", "gridExport", "curtailed"]);
+export const EnergyBalanceRow = z.enum(["solar", "solarAvailable", "solarActual", "house", "grid", "gridImport", "gridExport", "curtailed", "battery", "batteryCharge", "batteryDischarge"]);
 const Anchor = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 export const OverlayItem = z.object({
   id: z.string(),
-  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance"]),
+  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards"]),
   text: z.string().optional(),
   from: Frame,
   ...LineAnchor,
@@ -347,6 +350,10 @@ export const OverlayItem = z.object({
   style: AssetId.optional(),
   /** energy-balance: rows to show (values are DERIVED from the scene's electrical state). */
   rows: z.array(EnergyBalanceRow).optional(),
+  /** summary-cards: short cards shown one after another (color = an energy-flow category key). */
+  cards: z
+    .array(z.object({ title: z.string(), text: z.string().default(""), color: z.enum(["solarDC", "utilityGridAC", "batteryDC", "inverterAC", "householdLoad", "inactive", "fault"]).optional() }))
+    .optional(),
   /** Per-aspect layout (e.g. a different anchor in 16:9); unlisted aspects use `anchor`. */
   layouts: z.record(z.string(), z.object({ anchor: Anchor.optional(), hidden: z.boolean().optional() })).optional(),
 });

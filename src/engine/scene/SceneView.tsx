@@ -23,6 +23,7 @@ import { environmentCables, getEnvironment, type EnvironmentDefinition } from ".
 import { LightingRig } from "../lighting/LightingRig";
 import { blendPresets, getLightingPreset, type LightingPreset } from "../lighting/presets";
 import { sampleElectrical, sampleFlowLinks } from "../energy-flow/timeline";
+import { socAt } from "../energy-flow/soc";
 import { mouthForCast } from "../audio/lipsync";
 import { EnergyFlowPath } from "../energy-flow/EnergyFlowPath";
 import { FlowLabels, FlowLegend, type FlowLabelItem } from "../energy-flow/FlowLabels";
@@ -181,7 +182,10 @@ export function sampleSceneCamera(scene: Scene, episode: Episode, env: Environme
     return (f) => eyeWorldAt(track, def, f);
   };
   const subjTrack = typeof spec.subject === "object" && !Array.isArray(spec.subject) ? scene.characters.find((c) => c.castId === (spec.subject as { castId: string }).castId) : undefined;
+  const route = spec.params?.route;
+  const path = route ? (environmentCables(env, scene.environment.options) as Record<string, Vec3[]>)[route] : undefined;
   return getShot(spec.preset)({
+    path,
     frame: frame - spec.from,
     durationInFrames: end - spec.from,
     aspect,
@@ -381,7 +385,7 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
     >
       <CameraRig shot={shot} aspect={width / height} />
       <LightingRig preset={lighting} shadowMapSize={quality.shadowMapSize} shadowExtent={env.shadowExtent} skyVisible={env.skyVisible ?? true} />
-      {env.render({ frame, fps, lighting, energy, options: scene.environment.options, state: envState })}
+      {env.render({ frame, fps, lighting, energy, options: scene.environment.options, state: envState, batterySoc: socAt(scene, frame) ?? undefined })}
       {characters}
       {paths}
       {atmosphere !== false && (

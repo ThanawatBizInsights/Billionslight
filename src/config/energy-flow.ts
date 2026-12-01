@@ -136,4 +136,7 @@ export const ENERGY_BALANCE_LABELS_TH = {
   gridExport: "ส่งไฟเข้าระบบ",
   gridIdle: "ใช้ไฟจากการไฟฟ้า",
   curtailed: "ลดกำลังผลิต",
+  batteryCharge: "กำลังชาร์จแบตเตอรี่",
+  batteryDischarge: "กำลังจ่ายไฟจากแบตเตอรี่",
+  batteryIdle: "แบตเตอรี่",
 } as const;

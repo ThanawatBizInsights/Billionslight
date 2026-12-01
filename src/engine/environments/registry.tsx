@@ -25,6 +25,8 @@ export interface EnvironmentRenderProps {
   options: Record<string, unknown>;
   /** Sampled environment state (0–1 values), defaults merged with the scene's state track. */
   state: Record<string, number>;
+  /** Simulated battery SOC (0–1) in clocked scenes (soc.ts); undefined → the environment's default look. */
+  batterySoc?: number;
 }
 
 export interface EnvironmentDefinition {
@@ -137,8 +139,8 @@ export const ENVIRONMENTS: Record<string, EnvironmentDefinition> = {
     atmosphere: { center: [0, 1.5, 0], size: [5, 2.4, 5], count: 25 },
     adjustLighting: interiorLighting,
     defaultState: (l, e) => ({ power: e ? Math.max(e.housePower, e.backupPower) : 1, lights: 1, daylight: presetDaylight(l) }),
-    render: ({ frame, energy, options, state }) => (
-      <GarageServiceArea frame={frame} energy={energy?.state ?? IDLE_ENERGY_STATE} options={options} lights={state.lights! * state.power!} />
+    render: ({ frame, energy, options, state, batterySoc }) => (
+      <GarageServiceArea frame={frame} energy={energy?.state ?? IDLE_ENERGY_STATE} options={options} lights={state.lights! * state.power!} batterySoc={batterySoc} />
     ),
   },
   "energy-cutaway-house": {
@@ -165,8 +167,9 @@ export const ENVIRONMENTS: Record<string, EnvironmentDefinition> = {
     }),
     // section view: keep the cut-open model readable at night (soft cool fill; scene lights stay the preset's)
     adjustLighting: (p) => ({ ...p, fog: { ...p.fog, near: Math.max(p.fog.near, 70), far: Math.max(p.fog.far, 220) }, ambient: { ...p.ambient, intensity: Math.max(p.ambient.intensity, 0.18 + 0.32 * p.interiorGlow) }, hemisphere: { ...p.hemisphere, intensity: Math.max(p.hemisphere.intensity, 0.38 + 0.3 * p.interiorGlow) } }),
-    render: ({ frame, energy, options, state, lighting }) => (
+    render: ({ frame, energy, options, state, lighting, batterySoc }) => (
       <CutawayHouse
+        batterySoc={batterySoc}
         night={lighting.interiorGlow}
         frame={frame}
         energy={energy?.state ?? IDLE_ENERGY_STATE}

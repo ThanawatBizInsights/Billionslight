@@ -371,6 +371,8 @@ function Clouds({ frame, cover }: { frame: number; cover: number }) {
 }
 
 export interface CutawayProps {
+  /** Simulated SOC (clocked scenes); undefined keeps the default 70 % look of earlier episodes. */
+  batterySoc?: number;
   frame: number;
   energy: EnergyState;
   housePower: number;
@@ -383,7 +385,7 @@ export interface CutawayProps {
   night?: number;
 }
 
-export function CutawayHouse({ frame, energy, housePower, backupPower, pvGeneration, options, state, night = 0 }: CutawayProps) {
+export function CutawayHouse({ frame, energy, housePower, backupPower, pvGeneration, options, state, night = 0, batterySoc }: CutawayProps) {
   const hybrid = options.system === "hybrid";
   const battery = hybrid && options.battery === true;
   const backupSet = new Set((options.backupLoads as string[] | undefined) ?? DEFAULT_BACKUP);
@@ -459,7 +461,7 @@ export function CutawayHouse({ frame, energy, housePower, backupPower, pvGenerat
 
       {/* garage service area */}
       <WallInverter position={EQUIP.inverter} variant={hybrid ? "hybrid" : "on-grid"} mode={energy.inverterMode} output={invOut} frame={frame} />
-      {battery && <BatteryStack position={EQUIP.battery} modules={3} stateOfCharge={0.7} charging={f["inverter-to-battery"].active} discharging={f["battery-to-inverter"].active} />}
+      {battery && <BatteryStack position={EQUIP.battery} modules={3} stateOfCharge={batterySoc ?? 0.7} charging={f["inverter-to-battery"].active} discharging={f["battery-to-inverter"].active} />}
       <DistributionBoard position={EQUIP.db} doorOpen={state.dbDoor ?? 0.9} powered={housePower > 0.5 || backupPower > 0.5} />
       {hybrid && (
         <group position={EQUIP.backup}>
