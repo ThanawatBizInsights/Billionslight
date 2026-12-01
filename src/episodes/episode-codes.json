@@ -19,6 +19,15 @@
       "language": "TH",
       "titleTh": "โซลาร์เซลล์ On-Grid ทำงานอย่างไร?",
       "titleEn": "How Does an On-Grid Solar System Work?"
+    },
+    "ep003-hybrid-basics": {
+      "code": "EP003",
+      "tag": "Hybrid_Basics",
+      "category": "Hybrid",
+      "topic": "How a hybrid solar system with a battery works (self-use, SOC, minimum reserve)",
+      "language": "TH",
+      "titleTh": "ระบบโซลาร์เซลล์ Hybrid ทำงานอย่างไร?",
+      "titleEn": "How Does a Hybrid Solar System Work?"
     }
   }
 }

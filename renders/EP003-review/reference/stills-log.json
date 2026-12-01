@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-01T04:07:27.215Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/EP003-review/reference/ref-house-day.png",
+      "frame": 150,
+      "size": "720x1280",
+      "sec": 3.1,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/reference/ref-house-golden.png",
+      "frame": 2400,
+      "size": "720x1280",
+      "sec": 2.2,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/reference/ref-cutaway-hybrid.png",
+      "frame": 1700,
+      "size": "720x1280",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/reference/ref-garage-hybrid.png",
+      "frame": 1950,
+      "size": "720x1280",
+      "sec": 2.8,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/reference/ref-garage-battery.png",
+      "frame": 2150,
+      "size": "720x1280",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/reference/ref-living-room.png",
+      "frame": 400,
+      "size": "720x1280",
+      "sec": 2.3,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/reference/ref-cloud-cover.png",
+      "frame": 1900,
+      "size": "720x1280",
+      "sec": 2.8,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/reference/ref-balance-panel.png",
+      "frame": 2560,
+      "size": "720x1280",
+      "sec": 2.8,
+      "ok": true
+    }
+  ]
+}
