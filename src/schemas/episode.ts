@@ -157,6 +157,8 @@ export const CameraShotSpec = z.object({
   subject: CameraSubject.optional(),
   subject2: CameraSubject.optional(),
   params: ShotParams,
+  /** false = no energy-flow labels during this shot (e.g. a character close-up). Default: shown. */
+  labels: z.boolean().optional(),
 });
 
 export const CameraTrack = z.object({
@@ -370,7 +372,16 @@ export const Scene = z.object({
     .default({ type: "cut", durationInFrames: 0 }),
   claimIds: z.array(z.string()).default([]),
   /** Per-aspect overrides (e.g. a landscape camera for "16:9"); the scene is otherwise shared. */
-  formats: z.record(z.string(), z.object({ camera: CameraTrack.optional() })).optional(),
+  formats: z
+    .record(
+      z.string(),
+      z.object({
+        camera: CameraTrack.optional(),
+        /** Per-aspect energy-flow label positions (world points, by link id); merged over energyFlow.labelAnchors. */
+        labelAnchors: z.record(z.string(), Vec3).optional(),
+      }),
+    )
+    .optional(),
   /**
    * Energy-flow presentation. The approved travelling-pulse style
    * (docs/energy-flow-standard.md) applies to every scene with electrical data.
@@ -396,6 +407,12 @@ export const Scene = z.object({
        * Additive: the approved standard labels are used for every link not listed; kW is still appended.
        */
       labelText: z.record(z.string(), z.string()).optional(),
+      /**
+       * Per-link label positions for this scene (world points), over the environment's
+       * flowLabelAnchors — e.g. to keep a label on the visible part of its cable. The label
+       * then sits on the cable (no leader line).
+       */
+      labelAnchors: z.record(z.string(), Vec3).optional(),
     })
     .default({ style: "standard", labels: false, legend: false, hidden: [], pathScale: 1 }),
 });

@@ -278,21 +278,23 @@ else if (fs.existsSync(path.join(work, `${timed.id}.th.srt`))) {
   files.push({ path: srt, ext: ".th.srt", kind: "subtitles", mimeType: "application/x-subrip" });
 }
 
-// ---------- 3. delivery extras
-if (quality === "final" && !range) {
-  // gain-only -14 LUFS upload copy (two-pass loudnorm, linear; video stream copied)
-  const t0 = Date.now();
-  const m = spawnSync("ffmpeg", ["-hide_banner", "-i", video, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"], { encoding: "utf8" });
-  const j = JSON.parse(/\{[\s\S]*\}/.exec(m.stderr.slice(m.stderr.lastIndexOf("[Parsed_loudnorm")))?.[0] ?? "{}");
-  const lufs = path.join(outDir, `${base}_-14LUFS.mp4`);
-  const r = spawnSync("ffmpeg", ["-y", "-v", "error", "-i", video, "-af", `loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true`, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", lufs], { stdio: "inherit" });
-  if (r.status === 0) files.push({ path: lufs, ext: ".mp4", suffix: "_-14LUFS", kind: "video-14lufs", mimeType: "video/mp4" });
-  else warnings.push("−14 LUFS copy failed");
-  attempts.push({ step: "loudness-copy", concurrency: 0, exitCode: r.status, signal: null, seconds: +((Date.now() - t0) / 1000).toFixed(1) });
-}
+// ---------- 3. thumbnail (separate file). Owner-supplied artwork wins:
+// public/assets/thumbnails/<episodeId>_<9x16|16x9>.(jpg|png|webp), private, from the asset vault.
+// Otherwise a frame at 40 % of the video. (No −14 LUFS copy: owner, 2026-12-01 — the standard mix is delivered.)
 const thumb = path.join(outDir, `${base}.jpg`);
-const dur = Number(spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video], { encoding: "utf8" }).stdout.trim() || 0);
-if (spawnSync("ffmpeg", ["-y", "-v", "error", "-ss", (dur * 0.4).toFixed(2), "-i", video, "-frames:v", "1", "-q:v", "3", thumb]).status === 0) files.push({ path: thumb, ext: ".jpg", kind: "thumbnail", mimeType: "image/jpeg" });
+const aspectTag = aspect.replace(":", "x");
+const ownerThumb = ["jpg", "png", "webp"].map((x) => path.join(root, "public/assets/thumbnails", `${episodeId}_${aspectTag}.${x}`)).find((f) => fs.existsSync(f));
+let thumbOk = false;
+if (ownerThumb) {
+  thumbOk = spawnSync("ffmpeg", ["-y", "-v", "error", "-i", ownerThumb, "-frames:v", "1", "-q:v", "2", thumb]).status === 0;
+  if (!thumbOk) warnings.push("owner thumbnail could not be converted; using a video frame");
+}
+if (!thumbOk) {
+  const dur = Number(spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video], { encoding: "utf8" }).stdout.trim() || 0);
+  thumbOk = spawnSync("ffmpeg", ["-y", "-v", "error", "-ss", (dur * 0.4).toFixed(2), "-i", video, "-frames:v", "1", "-q:v", "3", thumb]).status === 0;
+  if (thumbOk && quality === "final") warnings.push(`no owner thumbnail for ${episodeId} (${aspect}); delivered a video frame instead`);
+}
+if (thumbOk) files.push({ path: thumb, ext: ".jpg", kind: ownerThumb ? "thumbnail-owner" : "thumbnail", mimeType: "image/jpeg" });
 
 clearInterval(sampler);
 const job = writeJob();

@@ -33,7 +33,7 @@ GitHub lists the Run button for workflows on the default branch.
 |---|---|---|---|---|---|
 | draft | 480×854 | 854×480 | 512 px, no AA | 28 | storyboard and animation review |
 | preview | 720×1280 | 1280×720 | 1024 px, AA | 23 | visual and audio review |
-| final | 1080×1920 | 1920×1080 | 2048 px, AA | 18 | publishing (adds a −14 LUFS gain-only copy and `.th.srt`) |
+| final | 1080×1920 | 1920×1080 | 2048 px, AA | 18 | publishing (adds `.th.srt`; thumbnail = owner artwork when supplied) |
 
 All presets render at 30 fps, H.264 yuv420p + AAC, with **identical frames and timing**. Only the
 scale and sampling change (`src/config/formats.ts`).
@@ -52,7 +52,7 @@ scale and sampling change (`src/config/formats.ts`).
 5. **Quality checks** (`scripts/cloud/quality-check.ts`): resolution, fps, duration, audio track, A/V sync (±1 frame), black, frozen and corrupt frames, asset loads, Thai font, logo, naming.
 6. **Package** (`scripts/cloud/package-artifact.mjs`):
    - Version: the next `_vNN` from this repository's artifact list (`next-version.mjs`).
-   - Deliverables, one copy each: MP4, thumbnail, Thai script (`_Script.md`), subtitles (`.th.srt`, full episodes) and, for finals, the −14 LUFS copy.
+   - Deliverables, one copy each: MP4, thumbnail, Thai script (`_Script.md`), subtitles (`.th.srt`, full episodes). No −14 LUFS copy (owner, 2026-12-01). The thumbnail is the owner's artwork from `public/assets/thumbnails/` when present, otherwise a video frame.
    - Reports: render report JSON, human summary, quality validation JSON and delivery summary, all sanitized.
    - Media containing the private narrator voice is **encrypted** with `ARTIFACT_PASSPHRASE`; without the passphrase it is **withheld**.
 7. **Upload** with `actions/upload-artifact@v6`:

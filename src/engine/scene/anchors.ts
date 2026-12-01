@@ -3,7 +3,7 @@
  *  - resolveLineAnchors: items with `onLine` start at that dialogue line's (audio-timed)
  *    start + `offset` — electrical keyframes, lighting transitions, environment states,
  *    overlays and sound cues. Camera shots, clips and expressions are resolved in SceneView.
- *  - applyFormat: per-aspect overrides (scene.formats[aspect].camera, overlay layouts).
+ *  - applyFormat: per-aspect overrides (scene.formats[aspect].camera / labelAnchors, overlay layouts).
  */
 import type { Scene } from "../../schemas/episode";
 
@@ -32,6 +32,7 @@ export function applyFormat(scene: Scene, aspect: string): Scene {
   return {
     ...scene,
     camera: f?.camera ?? scene.camera,
+    energyFlow: f?.labelAnchors ? { ...scene.energyFlow, labelAnchors: { ...scene.energyFlow.labelAnchors, ...f.labelAnchors } } : scene.energyFlow,
     overlays: scene.overlays
       .filter((o) => !o.layouts?.[aspect]?.hidden)
       .map((o) => (o.layouts?.[aspect]?.anchor ? { ...o, anchor: o.layouts[aspect]!.anchor! } : o)),

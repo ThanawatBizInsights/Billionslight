@@ -60,4 +60,4 @@ export function nextVersion(base: string, existing: string[]): number {
   return max + 1;
 }
 
-export const NAME_PATTERN = /^BL_(EP\d{3}|TEST)_[A-Za-z0-9_]+_[A-Z]{2}_(9x16|16x9|4x5|1x1)_(DRAFT|PREVIEW|FINAL)(_SCN-[A-Za-z0-9-]+|_MAIN)?(_v\d{2,})?(_-14LUFS)?\.(mp4|th\.srt|jpg)$/;
+export const NAME_PATTERN = /^BL_(EP\d{3}|TEST)_[A-Za-z0-9_]+_[A-Z]{2}_(9x16|16x9|4x5|1x1)_(DRAFT|PREVIEW|FINAL)(_SCN-[A-Za-z0-9-]+|_MAIN)?(_v\d{2,})?\.(mp4|th\.srt|jpg)$/;

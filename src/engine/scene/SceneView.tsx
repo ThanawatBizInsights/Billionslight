@@ -142,6 +142,17 @@ function eyeWorldAt(t: Track, def: CharacterDefinition, frame: number): Vec3 {
   return [p[0], y, p[2]];
 }
 
+/** The camera.shots[] entry active at a frame (onLine resolved), if the scene uses a shot list. */
+export function activeShotSpec(scene: Scene, frame: number) {
+  if (scene.camera.keyframes.length > 0) return undefined;
+  const lineStart = (id: string) => scene.dialogue.find((d) => d.id === id)?.from;
+  return scene.camera.shots
+    .map((sh) => ({ ...sh, from: sh.onLine !== undefined ? (lineStart(sh.onLine) ?? sh.from) : sh.from }))
+    .sort((a, b) => a.from - b.from)
+    .filter((sh) => sh.from <= frame)
+    .pop();
+}
+
 /**
  * Camera at a frame: explicit keyframes win; otherwise the shot list (hard
  * cuts at each shot's `from`); otherwise the scene preset.
@@ -335,10 +346,12 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
       for (const [routeId, linkId] of Object.entries(ROUTE_TO_LINK) as [string, LinkId][]) {
         const l = flowSample.links[linkId];
         if (!cables[routeId] || hidden.has(linkId) || !l.label || labelItems.some((x) => x.id === linkId)) continue;
-        labelItems.push({ id: linkId, at: env.flowLabelAnchors?.[linkId] ?? mid(cables[routeId]!), pointAt: env.flowLabelAnchors?.[linkId] ? mid(cables[routeId]!, 0) : undefined, label: l.label, text: l.active && !l.warning ? scene.energyFlow.labelText?.[linkId] : undefined, category: l.warning ? "fault" : l.category, kw: l.active ? l.kw : undefined, warning: l.warning });
+        const sceneAt = scene.energyFlow.labelAnchors?.[linkId];
+        const envAt = env.flowLabelAnchors?.[linkId];
+        labelItems.push({ id: linkId, at: sceneAt ?? envAt ?? mid(cables[routeId]!), pointAt: !sceneAt && envAt ? mid(cables[routeId]!, 0) : undefined, label: l.label, text: l.active && !l.warning ? scene.energyFlow.labelText?.[linkId] : undefined, category: l.warning ? "fault" : l.category, kw: l.active ? l.kw : undefined, warning: l.warning });
       }
       if (present.has("load") && flowSample.household.kw > 0.005) {
-        const at = env.flowLabelAnchors?.household ?? env.anchors.distributionBoard ?? env.focus;
+        const at = scene.energyFlow.labelAnchors?.household ?? env.flowLabelAnchors?.household ?? env.anchors.distributionBoard ?? env.focus;
         const firstLoad = Object.entries(cables).find(([id]) => id.startsWith(`load:${flowSample.household.circuit}:`))?.[1];
         labelItems.push({ id: "household", at, pointAt: firstLoad ? mid(firstLoad, 0) : undefined, label: "householdUse", text: scene.energyFlow.labelText?.household, category: "householdLoad", kw: flowSample.household.kw });
       }
@@ -382,7 +395,7 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
         />
       )}
     </ThreeCanvas>
-    {labelItems.length > 0 && <FlowLabels items={labelItems} shot={shot} />}
+    {labelItems.length > 0 && activeShotSpec(scene, frame)?.labels !== false && <FlowLabels items={labelItems} shot={shot} />}
     {legendCats.length > 0 && <FlowLegend categories={legendCats} />}
     </>
   );

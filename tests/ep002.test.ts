@@ -165,3 +165,27 @@ describe("line anchors, formats and the energy-balance panel", () => {
     expect(c.interiorGlow).toBe(0);
   });
 });
+
+describe("per-aspect flow-label placement (generic)", async () => {
+  const { applyFormat } = await import("../src/engine/scene/anchors");
+  const { activeShotSpec } = await import("../src/engine/scene/SceneView");
+  const { Episode } = await import("../src/schemas/episode");
+  const fs = await import("node:fs");
+  const ep = Episode.parse(JSON.parse(fs.readFileSync("src/episodes/ep002-ongrid-basics.episode.json", "utf8")));
+  const s03 = ep.scenes.find((s) => s.id === "s03-inverter")!;
+  const s04 = ep.scenes.find((s) => s.id === "s04-balanced")!;
+
+  it("merges formats[aspect].labelAnchors over the scene's label anchors for that aspect only", () => {
+    expect(applyFormat(s03, "9:16").energyFlow.labelAnchors?.["inverter-house"]).toEqual([-1.2, 1.17, -2.8]);
+    expect(applyFormat(s03, "16:9").energyFlow.labelAnchors).toBeUndefined();
+    expect(applyFormat(s04, "9:16").energyFlow.labelAnchors?.["inverter-house"]).toEqual([6.4, 1.9, -2.8]);
+    expect(applyFormat(s04, "16:9").camera).toEqual(s04.formats!["16:9"]!.camera);
+  });
+
+  it("hides flow labels during a shot marked labels:false (S03 Sunny close-up)", () => {
+    expect(activeShotSpec(s03, 0)?.labels).toBeUndefined();
+    const sunny = s03.dialogue.find((d) => d.id === "sunny-03")!;
+    expect(activeShotSpec({ ...s03, dialogue: s03.dialogue.map((d) => (d.id === "sunny-03" ? { ...d, from: 200 } : d)) }, 250)?.labels).toBe(false);
+    expect(sunny).toBeDefined();
+  });
+});

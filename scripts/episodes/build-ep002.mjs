@@ -35,6 +35,9 @@ const key = (scenario, extra = {}) => ({ frame: 0, scenario, transitionFrames: 0
 const line = (id, castId, text, speak, from = 0, extra = {}) => ({ id, ...(castId ? { castId } : {}), text, speak, from, ...extra });
 
 // ------------------------------------------------------------------ cameras
+// 9:16 revision (owner, 2026-12-01): "ไฟฟ้าจากอินเวอร์เตอร์" on its AC cable beside the garage,
+// not behind the energy-balance panel (the environment default projects into the panel)
+const CUTAWAY_LABELS_9x16 = { labelAnchors: { "inverter-house": [6.4, 1.9, -2.8] } };
 const CUT_WIDE = { frame: 0, position: [21.44, 24.49, 45.29], target: [2.5, -2.2, 0.5], fov: 30 };
 const CUT_WIDE_16x9 = { frame: 0, position: [15.2, 16.8, 31.5], target: [2.2, 1.6, 0.2], fov: 30 };
 
@@ -125,7 +128,8 @@ const scenes = [
     camera: {
       shots: [
         { from: 0, preset: "equipment-close-up", subject: "inverter", params: { distance: 3.4 } },
-        { from: 0, onLine: "sunny-03", preset: "medium-character", subject: { castId: "sunny" }, params: { azimuth: 0.25, relative: true } },
+        // Sunny close-up: no flow labels (they would sit over the character)
+        { from: 0, onLine: "sunny-03", preset: "medium-character", subject: { castId: "sunny" }, params: { azimuth: 0.25, relative: true }, labels: false },
       ],
     },
     characters: [
@@ -138,6 +142,9 @@ const scenes = [
     ],
     electrical: [key(onGrid(3, 3))],
     energyFlow: { labels: true, labelText: { "pv-inverter": "ไฟฟ้ากระแสตรง DC", "inverter-house": "ไฟฟ้ากระแสสลับ AC" } },
+    // 9:16 revision (owner, 2026-12-01): the AC label sits on the visible cable below the inverter
+    // (the cable midpoint is outside the vertical frame)
+    formats: { "9:16": { labelAnchors: { "inverter-house": [-1.2, 1.17, -2.8] } } },
     dialogue: [
       line("narr-02", null, "อินเวอร์เตอร์จะแปลงเป็นไฟฟ้ากระแสสลับ หรือ AC ให้สอดคล้องกับระบบไฟของการไฟฟ้า", "[warmly] อินเวอร์เตอร์จะแปลงเป็นไฟฟ้ากระแสสลับ หรือ เอซี… ให้สอดคล้องกับระบบไฟของการไฟฟ้า", 10),
       line("sunny-03", "sunny", "แค่นี้ ไฟจากแสงแดดก็ใช้กับเครื่องใช้ไฟฟ้าในบ้านได้แล้วครับ!", "[excited] แค่นี้… ไฟจากแสงแดด ก็ใช้กับเครื่องใช้ไฟฟ้าในบ้านได้แล้วครับ!"),
@@ -154,7 +161,7 @@ const scenes = [
     environment: { id: "energy-cutaway-house", options: { system: "on-grid" } },
     lighting: { preset: "midday-sun" },
     camera: { keyframes: [{ frame: 0, position: [6.5, 7.5, 21], target: [-0.6, 2.2, -1.2], fov: 32 }, { frame: 110, position: CUT_WIDE.position, target: CUT_WIDE.target, fov: CUT_WIDE.fov, easing: "easeInOut" }] },
-    formats: { "16:9": { camera: { keyframes: [{ frame: 0, position: [6.5, 6.5, 17], target: [-0.6, 2.2, -1.2], fov: 32 }, { ...CUT_WIDE_16x9, frame: 110, easing: "easeInOut" }] } } },
+    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": { camera: { keyframes: [{ frame: 0, position: [6.5, 6.5, 17], target: [-0.6, 2.2, -1.2], fov: 32 }, { ...CUT_WIDE_16x9, frame: 110, easing: "easeInOut" }] } } },
     electrical: [key(onGrid(3, 3))],
     energyFlow: { labels: true, pathScale: 1.8 },
     dialogue: [
@@ -173,7 +180,7 @@ const scenes = [
     environment: { id: "energy-cutaway-house", options: { system: "on-grid" } },
     lighting: { preset: "midday-sun", transitions: [{ frame: 0, onLine: "narr-04", offset: 0, preset: "cloud-cover", transitionFrames: 40 }] },
     camera: { keyframes: [CUT_WIDE] },
-    formats: { "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
+    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
     electrical: [key(onGrid(3, 3)), key(onGrid(1, 3), { onLine: "narr-04", offset: 15, transitionFrames: 40 })],
     energyFlow: { labels: true, pathScale: 1.8 },
     dialogue: [
@@ -195,7 +202,7 @@ const scenes = [
     environment: { id: "energy-cutaway-house", options: { system: "on-grid" } },
     lighting: { preset: "cloud-cover", transitions: [{ frame: 0, onLine: "narr-05", offset: 0, preset: "midday-sun", transitionFrames: 36 }] },
     camera: { keyframes: [CUT_WIDE] },
-    formats: { "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
+    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
     electrical: [
       key(onGrid(1, 3)),
       key(onGrid(5, 3, true), { onLine: "narr-05", offset: 10, transitionFrames: 36 }),

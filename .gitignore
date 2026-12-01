@@ -67,3 +67,5 @@ renders/**/*.assembly.json
 
 # owner-supplied brand media (real photos, outro video) — never committed (public repo)
 public/assets/brand/
+# owner-supplied episode thumbnails (artwork) — private, travel in the encrypted asset vault
+public/assets/thumbnails/

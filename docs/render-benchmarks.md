@@ -29,7 +29,7 @@ runs right after the Drive self-test, with `benchmark=true`. Estimate from run #
 | Full episode on Actions | Estimate |
 |---|---|
 | draft 480p | about 8 min render (≈ 5.4 fps), about 9 min job |
-| final 1080p | about 28 min render (≈ 1.5 fps), plus −14 LUFS copy and checks, **≈ 30 min job** |
+| final 1080p | about 28 min render (≈ 1.5 fps), plus checks, **≈ 30 min job** |
 | Peak memory at concurrency 2 | about 5.3 GB of 16 GB, so no out-of-memory risk; concurrency 3 is possible |
 | GitHub Actions usage | about 10 / 32 runner-minutes per draft / final, **$0** (public repository) |
 
