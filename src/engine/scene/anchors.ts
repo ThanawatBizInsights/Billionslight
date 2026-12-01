@@ -6,6 +6,7 @@
  *  - applyFormat: per-aspect overrides (scene.formats[aspect].camera / labelAnchors, overlay layouts).
  */
 import type { Scene } from "../../schemas/episode";
+import { resolveBatterySoc } from "../energy-flow/soc";
 
 export function resolveLineAnchors(scene: Scene): Scene {
   const start = (id: string | undefined) => (id ? scene.dialogue.find((d) => d.id === id)?.from : undefined);
@@ -24,6 +25,7 @@ export function resolveLineAnchors(scene: Scene): Scene {
       return end !== undefined && end > r.from ? { ...r, durationInFrames: end - r.from } : r;
     }),
     audio: scene.audio.map((c) => at(c, "from")),
+    clock: scene.clock.map((c) => at(c, "frame")).sort((a, b) => a.frame - b.frame),
   };
 }
 
@@ -39,4 +41,5 @@ export function applyFormat(scene: Scene, aspect: string): Scene {
   };
 }
 
-export const prepareScene = (scene: Scene, aspect: string): Scene => applyFormat(resolveLineAnchors(scene), aspect);
+/** Line anchors → simulated battery SOC (clocked scenes) → per-aspect overrides. */
+export const prepareScene = (scene: Scene, aspect: string): Scene => applyFormat(resolveBatterySoc(resolveLineAnchors(scene)), aspect);

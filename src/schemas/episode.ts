@@ -194,14 +194,29 @@ export const ElectricalScenario = z.object({
   battery: z
     .object({
       present: z.boolean().default(false),
-      /** Usable capacity in kWh (energy, not power). */
+      /** Nominal capacity in kWh (energy, not power). SOC is a fraction of this. */
       capacityKwh: z.number().nonnegative().default(10),
-      /** State of charge 0–1. */
+      /** State of charge 0–1 (in clocked scenes: the scene's starting SOC; later SOC is simulated). */
       stateOfCharge: z.number().min(0).max(1).default(0.8),
-      /** Max charge/discharge power in kW. */
+      /** Max charge/discharge power in kW (fallback for the two limits below). */
       maxPowerKw: z.number().nonnegative().default(5),
+      /** Separate power limits in kW (default: maxPowerKw). */
+      maxChargeKw: z.number().nonnegative().optional(),
+      maxDischargeKw: z.number().nonnegative().optional(),
+      /** Configured minimum reserve (0–1): no discharge at or below it while the grid is available. */
+      minSoc: z.number().min(0).max(1).default(0.2),
+      /** Configured maximum SOC (0–1): no charging at or above it. */
+      maxSoc: z.number().min(0).max(1).default(1),
+      /** One-way efficiencies used for stored energy (kWh); kW figures are AC-equivalent. */
+      chargeEfficiency: z.number().gt(0).max(1).default(0.95),
+      dischargeEfficiency: z.number().gt(0).max(1).default(0.95),
+      /**
+       * Operating mode (simplified, brand-neutral). "self-use": PV → loads → battery → grid; the battery
+       * covers shortfalls down to minSoc. "charge-only": the battery stores surplus but does not discharge.
+       */
+      mode: z.enum(["self-use", "charge-only"]).default("self-use"),
     })
-    .default({ present: false, capacityKwh: 10, stateOfCharge: 0.8, maxPowerKw: 5 }),
+    .default({ present: false, capacityKwh: 10, stateOfCharge: 0.8, maxPowerKw: 5, minSoc: 0.2, maxSoc: 1, chargeEfficiency: 0.95, dischargeEfficiency: 0.95, mode: "self-use" }),
   /**
    * Backup operation requires compatible equipment, a configured backup
    * (EPS) output, automatic isolation from the grid and supported loads.
@@ -371,6 +386,16 @@ export const Scene = z.object({
     .object({ type: z.enum(["cut", "fade", "dip-to-navy"]), durationInFrames: z.number().int().nonnegative() })
     .default({ type: "cut", durationInFrames: 0 }),
   claimIds: z.array(z.string()).default([]),
+  /**
+   * Simulated story clock ("HH:MM" at frames, linear in between, held outside). Scenes compress hours
+   * into seconds; with a clock and a battery, SOC is simulated from power × elapsed story time ×
+   * efficiency (src/engine/energy-flow/soc.ts). Also drives the clock-badge overlay.
+   */
+  clock: z
+    .array(z.object({ frame: Frame.default(0), ...LineAnchor, time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/) }))
+    .default([]),
+  /** DERIVED at render time from `clock` + battery (never authored): SOC 0–1 per frame. */
+  socTrack: z.array(z.number()).optional(),
   /** Per-aspect overrides (e.g. a landscape camera for "16:9"); the scene is otherwise shared. */
   formats: z
     .record(

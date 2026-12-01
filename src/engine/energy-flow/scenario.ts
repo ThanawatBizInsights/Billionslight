@@ -16,8 +16,51 @@
  *  - Export only if exportPermitted (depends on equipment configuration and
  *    utility requirements — never assumed).
  *  - kW (power) and kWh (energy) are separate quantities.
+ *  - Battery (hybrid): charge only from PV surplus, below maxSoc, within maxChargeKw; discharge only in
+ *    "self-use" mode, above minSoc, within maxDischargeKw and the inverter limit. Never both at once.
+ *    At the reserve the battery simply stops (normal state, not a fault); the grid covers the rest.
  */
-import type { ElectricalScenario } from "../../schemas/episode";
+import type { z } from "zod";
+import type { ElectricalScenario as ParsedScenario } from "../../schemas/episode";
+import type { ElectricalScenario as ScenarioSchema } from "../../schemas/episode";
+
+/** Battery as authored (new limits optional); see batteryParams for the defaults. */
+export type BatteryInput = NonNullable<z.input<typeof ScenarioSchema>["battery"]>;
+/** A scenario as the engine accepts it: parsed, or hand-written with the older battery shape. */
+export type ElectricalScenario = Omit<ParsedScenario, "battery"> & { battery: BatteryInput };
+
+export interface BatteryParams {
+  present: boolean;
+  capacityKwh: number;
+  stateOfCharge: number;
+  maxChargeKw: number;
+  maxDischargeKw: number;
+  minSoc: number;
+  maxSoc: number;
+  chargeEfficiency: number;
+  dischargeEfficiency: number;
+  mode: "self-use" | "charge-only";
+}
+
+/** Battery parameters with defaults that reproduce the earlier behaviour (reserve 20 %, one power limit). */
+export function batteryParams(b: BatteryInput | undefined): BatteryParams {
+  const p = b?.maxPowerKw ?? 5;
+  return {
+    present: b?.present ?? false,
+    capacityKwh: b?.capacityKwh ?? 10,
+    stateOfCharge: b?.stateOfCharge ?? 0.8,
+    maxChargeKw: b?.maxChargeKw ?? p,
+    maxDischargeKw: b?.maxDischargeKw ?? p,
+    minSoc: b?.minSoc ?? 0.2,
+    maxSoc: b?.maxSoc ?? 1,
+    chargeEfficiency: b?.chargeEfficiency ?? 0.95,
+    dischargeEfficiency: b?.dischargeEfficiency ?? 0.95,
+    mode: b?.mode ?? "self-use",
+  };
+}
+
+/** Tolerance for SOC comparisons (simulated SOC is clamped exactly to the limits). */
+const SOC_EPS = 1e-6;
 
 export type FlowId =
   | "pv-to-inverter"
@@ -76,7 +119,7 @@ export function deriveEnergyState(s: ElectricalScenario): EnergyState {
   };
   const warnings: string[] = [];
   const gridConnected = s.gridStatus === "connected";
-  const battery = s.battery;
+  const battery = batteryParams(s.battery);
   const hasBattery = s.inverterType === "hybrid" && battery.present;
   const pvAvailableKw = s.inverterType === "none" ? 0 : Math.min(s.pvRatedKw * s.solarIrradiance, s.pvRatedKw);
   const inv = s.inverterRatedKw;
@@ -106,16 +149,18 @@ export function deriveEnergyState(s: ElectricalScenario): EnergyState {
     let surplus = Math.min(pvAvailableKw, inv) - solarToHouse;
     let batteryCharge = 0;
     let batteryDischarge = 0;
-    if (hasBattery) {
-      if (surplus > 0 && battery.stateOfCharge < 1) {
-        batteryCharge = Math.min(surplus, battery.maxPowerKw);
+    if (hasBattery && surplus > 0) {
+      if (battery.stateOfCharge < battery.maxSoc - SOC_EPS) {
+        batteryCharge = Math.min(surplus, battery.maxChargeKw);
         surplus -= batteryCharge;
-      }
+      } else warnings.push("battery-full");
     }
     const remaining = s.householdLoadKw - solarToHouse;
-    if (hasBattery && remaining > 0 && battery.stateOfCharge <= 0.2) warnings.push("battery-reserve-reached");
-    if (hasBattery && remaining > 0 && battery.stateOfCharge > 0.2) {
-      batteryDischarge = Math.min(remaining, battery.maxPowerKw, inv - solarToHouse);
+    // a shortfall only exists when there is no PV surplus, so charge and discharge never coincide
+    if (hasBattery && remaining > 0 && batteryCharge === 0) {
+      if (battery.mode !== "self-use") warnings.push("battery-discharge-disabled");
+      else if (battery.stateOfCharge <= battery.minSoc + SOC_EPS) warnings.push("battery-reserve-reached");
+      else batteryDischarge = Math.min(remaining, battery.maxDischargeKw, inv - solarToHouse);
     }
     const gridImport = s.householdLoadKw - solarToHouse - batteryDischarge;
     const exportKw = s.exportPermitted ? surplus : 0;
@@ -151,7 +196,7 @@ export function deriveEnergyState(s: ElectricalScenario): EnergyState {
   }
   const depleted = hasBattery && battery.stateOfCharge <= 0.05;
   if (depleted) warnings.push("battery-depleted");
-  const batteryAvail = hasBattery && !depleted ? battery.maxPowerKw : 0;
+  const batteryAvail = hasBattery && !depleted ? battery.maxDischargeKw : 0;
   const demand = s.backupLoadKw;
   // Overload: the backup demand exceeds the inverter's continuous rating → the
   // backup output trips (no partial supply is shown).
@@ -167,7 +212,7 @@ export function deriveEnergyState(s: ElectricalScenario): EnergyState {
   const served = sufficient ? demand : 0;
   const solarToBackup = Math.min(pvAvailableKw, served);
   const fromBattery = served - solarToBackup;
-  const charge = hasBattery && battery.stateOfCharge < 1 ? Math.max(0, Math.min(pvAvailableKw - solarToBackup, battery.maxPowerKw, inv - served)) : 0;
+  const charge = hasBattery && battery.stateOfCharge < battery.maxSoc - SOC_EPS ? Math.max(0, Math.min(pvAvailableKw - solarToBackup, battery.maxChargeKw, inv - served)) : 0;
   const backupPowered = sufficient;
 
   set("pv-to-inverter", solarToBackup + charge);
