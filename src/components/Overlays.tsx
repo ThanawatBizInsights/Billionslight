@@ -170,7 +170,7 @@ export function SceneOverlays({ scene }: { scene: Scene }) {
             el = <Legend keys={keys.filter((k): k is EnergyFlowCategory => k !== undefined)} u={u} />;
           } else if (o.kind === "logo") el = <Logo variant={o.style ?? "stacked"} caption={o.text} u={u} />;
           else if (o.kind === "energy-balance") el = <EnergyBalance scene={scene} rows={o.rows} title={o.text} u={u} />;
-          else if (o.kind === "battery-gauge") el = <BatteryGauge scene={scene} title={o.text} u={u} />;
+          else if (o.kind === "battery-gauge") el = <BatteryGauge scene={scene} title={o.text} u={u} compact={o.style === "compact"} />;
           else if (o.kind === "clock-badge") el = <ClockBadge scene={scene} text={o.text} u={u} />;
           else if (o.kind === "summary-cards") el = <SummaryCards cards={o.cards ?? []} from={o.from} u={u} />;
           else el = <Tag text={o.text ?? ""} u={u} />;

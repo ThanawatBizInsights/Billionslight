@@ -48,6 +48,8 @@ export const TechnicalReference = z.object({
   title: z.string().min(1),
   /** URL, standard number, manufacturer document, or internal engineering note. */
   source: z.string().min(1),
+  /** Direct link to the source, when public. */
+  url: z.string().url().optional(),
   notes: z.string().optional(),
 });
 
@@ -156,6 +158,8 @@ export const CameraShotSpec = z.object({
   from: Frame,
   /** Start this shot when a dialogue line starts (follows real audio timing); overrides `from`. */
   onLine: z.string().optional(),
+  /** Frames after the line starts (with onLine). */
+  offset: z.number().int().default(0),
   preset: AssetId,
   subject: CameraSubject.optional(),
   subject2: CameraSubject.optional(),

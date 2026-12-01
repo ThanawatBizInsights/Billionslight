@@ -42,10 +42,13 @@ export function batteryGaugeAt(scene: Pick<Scene, "electrical" | "socTrack">, fr
   return { soc, kwh: soc * bp.capacityKwh, capacityKwh: bp.capacityKwh, minSoc: bp.minSoc, status, kw: active ? link!.kw : 0 };
 }
 
-export function BatteryGauge({ scene, title, u }: { scene: Scene; title?: string; u: number }) {
+export function BatteryGauge({ scene, title, u: u0, compact = false }: { scene: Scene; title?: string; u: number; compact?: boolean }) {
+  const u = compact ? u0 * 0.8 : u0;
   const frame = useCurrentFrame();
   const g = batteryGaugeAt(scene, frame);
   if (!g) return null;
+  // D3: the simulated clock sits beside the SOC (compressed hours read as hours)
+  const clockH = clockHoursAt(scene.clock ?? [], frame);
   const C = ENERGY_FLOW_COLORS;
   const H = 200 * u;
   const W = 104 * u;
@@ -60,6 +63,13 @@ export function BatteryGauge({ scene, title, u }: { scene: Scene; title?: string
         </div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 4 * u, minWidth: 330 * u }}>
+        {clockH !== null ? (
+          <div style={{ display: "flex", alignItems: "baseline", gap: 12 * u, marginBottom: 2 * u }}>
+            <span style={{ color: "#F8FAFC", fontSize: 30 * u, fontWeight: 800 }}>{dayPartTh(clockH)}</span>
+            <span style={{ color: C.solarDC, fontSize: 34 * u, fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>{formatClock(clockH)}</span>
+            <span style={{ color: "#94A3B8", fontSize: 20 * u }}>เวลาจำลอง</span>
+          </div>
+        ) : null}
         <div style={{ color: "#CBD5E1", fontSize: 26 * u, fontWeight: 600 }}>{title ?? "ระดับพลังงานแบตเตอรี่"}</div>
         <div style={{ color: "#F8FAFC", fontSize: 74 * u, fontWeight: 800, lineHeight: 1.05, fontVariantNumeric: "tabular-nums" }}>{Math.round(g.soc * 100)}%</div>
         <div style={{ color: "#E2E8F0", fontSize: 30 * u, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{(Math.round(g.kwh * 10) / 10).toFixed(1)} / {g.capacityKwh} kWh</div>
@@ -69,7 +79,7 @@ export function BatteryGauge({ scene, title, u }: { scene: Scene; title?: string
             {BATTERY_STATUS_TH[g.status]}{g.kw > 0 ? ` ${kw(g.kw)}` : ""}
           </span>
         </div>
-        <div style={{ color: "#94A3B8", fontSize: 22 * u }}>สำรองขั้นต่ำ {Math.round(g.minSoc * 100)}% (ตั้งค่าได้)</div>
+        <div style={{ color: "#94A3B8", fontSize: 22 * u }}>สำรองขั้นต่ำ {Math.round(g.minSoc * 100)}% (ตั้งค่าได้) · ค่าตัวอย่าง</div>
       </div>
     </div>
   );

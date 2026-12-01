@@ -143,12 +143,21 @@ function eyeWorldAt(t: Track, def: CharacterDefinition, frame: number): Vec3 {
   return [p[0], y, p[2]];
 }
 
+/** Battery SOC for equipment displays: simulated (clocked scenes) or the active keyframe's value. */
+export function batterySocAt(scene: Scene, frame: number): number | undefined {
+  const sim = socAt(scene, frame);
+  if (sim !== null) return sim;
+  let k = scene.electrical[0];
+  for (const key of scene.electrical) if (key.frame <= frame) k = key;
+  return k?.scenario.battery.present ? k.scenario.battery.stateOfCharge : undefined;
+}
+
 /** The camera.shots[] entry active at a frame (onLine resolved), if the scene uses a shot list. */
 export function activeShotSpec(scene: Scene, frame: number) {
   if (scene.camera.keyframes.length > 0) return undefined;
   const lineStart = (id: string) => scene.dialogue.find((d) => d.id === id)?.from;
   return scene.camera.shots
-    .map((sh) => ({ ...sh, from: sh.onLine !== undefined ? (lineStart(sh.onLine) ?? sh.from) : sh.from }))
+    .map((sh) => ({ ...sh, from: sh.onLine !== undefined ? Math.max(0, (lineStart(sh.onLine) ?? sh.from) + (sh.offset ?? 0)) : sh.from }))
     .sort((a, b) => a.from - b.from)
     .filter((sh) => sh.from <= frame)
     .pop();
@@ -161,7 +170,7 @@ export function activeShotSpec(scene: Scene, frame: number) {
 export function sampleSceneCamera(scene: Scene, episode: Episode, env: EnvironmentDefinition, frame: number, aspect: number): CameraShot {
   if (scene.camera.keyframes.length > 0) return sampleCamera(cameraKeysForScene(scene, env.focus), frame);
   const lineStart = (id: string) => scene.dialogue.find((d) => d.id === id)?.from;
-  const shots = scene.camera.shots.map((sh) => ({ ...sh, from: sh.onLine !== undefined ? (lineStart(sh.onLine) ?? sh.from) : sh.from })).sort((a, b) => a.from - b.from);
+  const shots = scene.camera.shots.map((sh) => ({ ...sh, from: sh.onLine !== undefined ? Math.max(0, (lineStart(sh.onLine) ?? sh.from) + (sh.offset ?? 0)) : sh.from })).sort((a, b) => a.from - b.from);
   const active = shots.filter((sh) => sh.from <= frame).pop();
   const spec = active ?? (scene.camera.preset && SHOTS[scene.camera.preset] ? { from: 0, preset: scene.camera.preset, subject: scene.camera.subject, subject2: scene.camera.subject2, params: scene.camera.params } : null);
   if (!spec) return sampleCamera(cameraKeysForScene(scene, env.focus), frame);
@@ -385,7 +394,7 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
     >
       <CameraRig shot={shot} aspect={width / height} />
       <LightingRig preset={lighting} shadowMapSize={quality.shadowMapSize} shadowExtent={env.shadowExtent} skyVisible={env.skyVisible ?? true} />
-      {env.render({ frame, fps, lighting, energy, options: scene.environment.options, state: envState, batterySoc: socAt(scene, frame) ?? undefined })}
+      {env.render({ frame, fps, lighting, energy, options: scene.environment.options, state: envState, batterySoc: batterySocAt(scene, frame) })}
       {characters}
       {paths}
       {atmosphere !== false && (
