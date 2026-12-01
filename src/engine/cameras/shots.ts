@@ -23,6 +23,8 @@ export interface ShotContext {
   /** Facing (yaw) of the primary subject if it is a character. */
   subjectYaw?: (frame: number) => number;
   params: ShotParams;
+  /** Polyline to follow (resolved from params.route by the scene), for "follow-path". */
+  path?: Vec3[];
 }
 
 export interface ShotParams {
@@ -38,6 +40,28 @@ export interface ShotParams {
   orbit?: number;
   /** Which side of the foreground subject the camera sits (over-the-shoulder / two-shot): 1 or -1. */
   side?: number;
+  /** follow-path: environment cable route id to travel along (e.g. "battery-to-inverter"). */
+  route?: string;
+  /** follow-path: travel the route end → start. */
+  reverse?: boolean;
+}
+
+/** Point at arc-length fraction t (0–1) of a polyline. */
+export function pointAlong(path: Vec3[], t: number): Vec3 {
+  if (path.length === 1) return path[0]!;
+  const seg = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i]![0], p[1] - path[i]![1], p[2] - path[i]![2]));
+  const total = seg.reduce((a, b) => a + b, 0) || 1;
+  let d = clamp(t, 0, 1) * total;
+  for (let i = 0; i < seg.length; i++) {
+    if (d <= seg[i]! || i === seg.length - 1) {
+      const k = seg[i]! > 0 ? Math.min(1, d / seg[i]!) : 0;
+      const a = path[i]!;
+      const b = path[i + 1]!;
+      return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+    }
+    d -= seg[i]!;
+  }
+  return path[path.length - 1]!;
 }
 
 type Shot = (c: ShotContext) => CameraShot;
@@ -114,6 +138,24 @@ export const SHOTS: Record<string, Shot> = {
   "slow-dolly-in": (c) => orbitShot(c, { distance: 9, height: 1.5, azimuth: 0.3, fov: 38, push: 0.28 }),
   "slow-dolly-out": (c) => orbitShot(c, { distance: 6.5, height: 1.2, azimuth: 0.3, fov: 38, push: -0.35 }),
   "orbit-around-equipment": (c) => orbitShot(c, { distance: 2.2, height: 0.6, azimuth: -0.6, fov: 34, orbit: 1.1 }),
+  /**
+   * Cable-following camera: the focus travels along an environment cable route (params.route) with
+   * eased motion; the camera keeps the shot's azimuth/distance/height offset and looks slightly ahead.
+   * Without a route it falls back to a gentle push on the subject.
+   */
+  "follow-path": (c) => {
+    if (!c.path || c.path.length < 2) return orbitShot(c, { distance: 4, height: 1, azimuth: 0.4, fov: 36, push: 0.15 });
+    const path = c.params.reverse ? [...c.path].reverse() : c.path;
+    const t = t01(c);
+    const focus = pointAlong(path, t);
+    const ahead = pointAlong(path, Math.min(1, t + 0.08));
+    const az = c.params.azimuth ?? 0.5;
+    const aspectBoost = c.aspect < 1 ? 1 + (1 - c.aspect) * 0.35 : 1;
+    const dist = (c.params.distance ?? 3.2) * aspectBoost;
+    const h = c.params.height ?? 1.2;
+    const look = lerp3(focus, ahead, 0.5);
+    return { position: [focus[0] + Math.sin(az) * dist, focus[1] + h, focus[2] + Math.cos(az) * dist], target: look, fov: c.params.fov ?? 36 };
+  },
   /** Top-down technical view (slight tilt keeps "up" stable). */
   "top-down-technical": (c) => {
     const f = c.subject(c.frame);
