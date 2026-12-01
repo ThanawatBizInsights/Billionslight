@@ -22,8 +22,10 @@ their claims (references kept general by the owner's decision). The schema now
 refuses `approved`/`published` episodes with unverified claims, claims without a
 named reviewer, or no approval history entry.
 **Format priority (owner, 2026-11-28):** 9:16 vertical for Reels and YouTube
-Shorts first; 16:9 comes later as separate work. Deliver uploads with a
-−14 LUFS gain-only copy next to the mix.
+Shorts first; 16:9 comes later as separate work. **Deliverables (owner, 2026-12-01):** ONE
+full-resolution final MP4 per approved aspect ratio (standard mix — no −14 LUFS copy), plus the
+Thai `.srt` and the thumbnail as separate files. Owner thumbnails:
+`public/assets/thumbnails/<episodeId>_<9x16|16x9>.jpg` (private, in the asset vault).
 **Cloud rendering: APPROVED (2026-11-29); simplified 2026-11-30 — NO Google Drive / external
 storage; delivery = GitHub Actions artifacts** — see "Cloud production" below. **Next: Phase 6 — Studio UI** (not started).
 **Energy-flow style V3 (travelling pulse, Variant B): APPROVED** by the owner
@@ -196,7 +198,9 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
   After each run, report: run URL, artifact link, duration, size, render time, peak RAM, Actions
   minutes, expiry date and warnings.
 - Presets: draft 480×854, preview 720×1280, final 1080×1920 (16:9: 854×480 / 1280×720 /
-  1920×1080). Identical frames and timing. 30 fps H.264/AAC. Finals add a −14 LUFS gain-only copy and `.th.srt`.
+  1920×1080). Identical frames and timing. 30 fps H.264/AAC. Finals deliver MP4 + `.th.srt` + thumbnail (no −14 LUFS copy).
+- **Final renders wait for the owner's approval** in the `final-approval` environment (owner adds
+  himself as required reviewer, 2026-12-01). Never bypass it.
 - `RENDER_CONCURRENCY=2` by default; ONE retry at 1, only after an out-of-memory failure.
 - Drafts and previews without the voice cache use placeholder voices at the approved length (timing lock
   `src/episodes/timing/<id>.timing.json`). Finals use approved voices only.
@@ -360,12 +364,18 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
 - **Formats:** an episode lists extra aspects in `formats` (e.g. `["16:9"]`). Scenes override
   the camera per aspect (`formats["16:9"].camera`); overlays override anchors
   (`layouts["16:9"]`). Render with `--aspect=16:9`. Landscape is recomposed, never cropped.
+- **Flow-label placement:** `energyFlow.labelAnchors` (scene) and `formats[aspect].labelAnchors`
+  (per aspect) move a link's label to a world point on the visible part of its cable (no leader
+  line); `camera.shots[].labels: false` hides flow labels during a shot (character close-ups).
+  Environment defaults (`flowLabelAnchors`) stay untouched for approved episodes.
 - **`cloud-cover` lighting:** soft daytime cloud look (awaiting visual approval).
 - **`BrandOutroLandscape`** composition: native 16:9 recomposition of the owner's outro
   (official logo PNG, Thai CTA, contact). Audio is added by `scripts/edit/append-outro.mjs`,
   which also has an outro-only mode.
 - **EP002** `ep002-ongrid-basics`: built by `scripts/episodes/build-ep002.mjs`; timing lock
-  in `src/episodes/timing/`. Status: draft, with claims needing human review.
+  in `src/episodes/timing/`. Final v01 (9:16) approved by the owner 2026-12-01 and delivered as is.
+  Claims stay `needs-human-review` until the owner reviews `docs/episodes/ep002-claims-review.md`.
+  The next 9:16 revision includes the S03 / cutaway label fixes (already in the episode data).
 
 ## Approved reusable assets & capabilities
 

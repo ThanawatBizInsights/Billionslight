@@ -5,7 +5,8 @@
  * orphan branch `asset-vault`:
  *   - the approved voice cache (incl. the owner's cloned narrator voice),
  *   - the owner's branded outro (9:16 original + 16:9 recomposition) and its Sunny voice take,
- *   - the official logo PNGs and the owner's building photo crop (licence plates censored).
+ *   - the official logo PNGs and the owner's building photo crop (licence plates censored),
+ *   - the owner's episode thumbnails (public/assets/thumbnails/<episodeId>_<9x16|16x9>.jpg).
  *
  * Format: BLENC1 (AES-256-GCM, scrypt key from ARTIFACT_PASSPHRASE — scripts/cloud/encrypt-outputs.mjs)
  * around a BLVAULT1 archive: magic + uint32 header length + JSON header {files:[{path,size,sha256}]}
@@ -29,6 +30,7 @@ export const VAULT_MAGIC = Buffer.from("BLVAULT1");
 /** What goes into the vault (repo-relative). Directories are taken whole (non-recursive). */
 export const VAULT_CONTENTS = [
   "public/assets/audio/cache/",
+  "public/assets/thumbnails/",
   "public/assets/brand/billionslight-outro-9x16.mp4",
   "public/assets/brand/billionslight-outro-16x9.mp4",
   "public/assets/brand/outro-sunny-voice.wav",
@@ -78,6 +80,7 @@ export function collectEntries(base = root, contents = VAULT_CONTENTS) {
   for (const item of contents) {
     const abs = path.join(base, item);
     if (item.endsWith("/")) {
+      if (!fs.existsSync(abs)) continue;
       for (const f of fs.readdirSync(abs).sort()) {
         const p = path.join(abs, f);
         if (fs.statSync(p).isFile() && !f.startsWith(".")) entries.push({ path: item + f, data: fs.readFileSync(p) });

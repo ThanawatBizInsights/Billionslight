@@ -26,7 +26,7 @@ describe("naming (owner-approved convention)", () => {
     expect(withVersion(videoBase(c, "9:16", "final"), 1, ".mp4")).toBe("BL_EP001_OnGrid_Blackout_TH_9x16_FINAL_v01.mp4");
     expect(withVersion(videoBase(c, "16:9", "final"), 1, ".mp4")).toBe("BL_EP001_OnGrid_Blackout_TH_16x9_FINAL_v01.mp4");
     expect(withVersion(videoBase(c, "9:16", "preview"), 3, ".mp4")).toBe("BL_EP001_OnGrid_Blackout_TH_9x16_PREVIEW_v03.mp4");
-    expect(NAME_PATTERN.test("BL_EP001_OnGrid_Blackout_TH_9x16_FINAL_v01_-14LUFS.mp4")).toBe(true);
+    expect(NAME_PATTERN.test("BL_EP001_OnGrid_Blackout_TH_9x16_FINAL_v01_-14LUFS.mp4")).toBe(false); // no −14 LUFS copy (owner, 2026-12-01)
     expect(NAME_PATTERN.test("BL_EP001_OnGrid_Blackout_TH_9x16_DRAFT_SCN-blackout.mp4")).toBe(true);
     expect(NAME_PATTERN.test("phase5-final.mp4")).toBe(false);
   });
