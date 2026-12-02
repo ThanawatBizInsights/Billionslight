@@ -714,7 +714,7 @@
     {
       "id": "s03b-day-cutaway",
       "title": "S03b Daytime — solar powers the house and charges the battery",
-      "durationInFrames": 300,
+      "durationInFrames": 250,
       "environment": {
         "id": "energy-cutaway-house",
         "options": {
@@ -742,7 +742,7 @@
             "fov": 30
           },
           {
-            "frame": 300,
+            "frame": 250,
             "position": [
               21.44,
               24.49,
@@ -834,7 +834,7 @@
           "time": "11:00"
         },
         {
-          "frame": 300,
+          "frame": 250,
           "time": "13:00"
         }
       ],
@@ -879,7 +879,7 @@
     {
       "id": "s04-cloud",
       "title": "S04 Afternoon clouds — the battery helps",
-      "durationInFrames": 420,
+      "durationInFrames": 390,
       "transitionIn": {
         "type": "fade",
         "durationInFrames": 12
@@ -920,7 +920,7 @@
             "fov": 30
           },
           {
-            "frame": 420,
+            "frame": 390,
             "position": [
               17.8,
               20.6,
@@ -1047,7 +1047,7 @@
           "time": "16:00"
         },
         {
-          "frame": 420,
+          "frame": 390,
           "time": "17:30"
         }
       ],
@@ -1121,7 +1121,7 @@
     {
       "id": "s05a-night-question",
       "title": "S05a Night — Ton asks about stored energy",
-      "durationInFrames": 200,
+      "durationInFrames": 175,
       "transitionIn": {
         "type": "dip-to-navy",
         "durationInFrames": 16
@@ -1263,7 +1263,7 @@
           "time": "19:00"
         },
         {
-          "frame": 200,
+          "frame": 175,
           "time": "19:20"
         }
       ],
@@ -1300,7 +1300,7 @@
     {
       "id": "s05b-night-battery",
       "title": "S05b Night — the battery supplies the house",
-      "durationInFrames": 330,
+      "durationInFrames": 260,
       "environment": {
         "id": "energy-cutaway-house",
         "options": {
@@ -1419,7 +1419,7 @@
           "time": "19:20"
         },
         {
-          "frame": 330,
+          "frame": 260,
           "time": "20:30"
         }
       ],
