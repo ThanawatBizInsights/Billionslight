@@ -67,7 +67,7 @@ const CUTAWAY_LABELS_9x16 = { labelAnchors: { "inverter-house": [6.4, 1.9, -2.8]
 const clockBadge = (extra = {}) => ({ id: "clock", kind: "clock-badge", from: 0, durationInFrames: 1800, anchor: [0.5, 0.0], layouts: { "16:9": { anchor: [0.5, 0.02] } }, ...extra });
 // compact gauge just above the subtitles, below the cutaway's ground floor
 const gauge = (extra = {}) => ({ id: "gauge", kind: "battery-gauge", style: "compact", from: 0, durationInFrames: 1800, anchor: [0.5, 0.75], layouts: { "16:9": { anchor: [0.84, 0.55] } }, ...extra });
-const tag = (id, text, onLine, offset, durationInFrames, anchor = [0.5, 0.56]) => ({ id, kind: "label", style: "tag", text, from: 0, onLine, offset, durationInFrames, anchor, layouts: { "16:9": { anchor: [0.5, 0.82] } } });
+const tag = (id, text, onLine, offset, durationInFrames, anchor = [0.5, 0.04]) => ({ id, kind: "label", style: "tag-large", text, from: 0, onLine, offset, durationInFrames, anchor, layouts: { "16:9": { anchor: [0.5, 0.82] } } });
 
 const scenes = [
   // S01 — hook: afternoon turns to night, the house lights come on
@@ -115,7 +115,7 @@ const scenes = [
     electrical: [key(hybrid(3, 2, 0.6))],
     energyFlow: { hidden: ["pv-inverter", "inverter-house", "grid", "battery"] },
     dialogue: [
-      line("ton-01", "ton", "ซันนี่ ถ้าตอนกลางวันโซลาร์ผลิตไฟได้มากกว่าที่เราใช้ เราเก็บไฟส่วนเกินไว้ใช้ตอนกลางคืนได้ไหม?", "[curious] ซันนี่… ถ้าตอนกลางวันโซลาร์ผลิตไฟได้มากกว่าที่เราใช้ เราเก็บไฟส่วนเกินไว้ใช้ตอนกลางคืนได้ไหม?", 30),
+      line("ton-01", "ton", "ซันนี่ ถ้าตอนกลางวันโซลาร์ผลิตไฟได้มากกว่าที่เราใช้ เราเก็บไฟส่วนเกินไว้ใช้ตอนกลางคืนได้ไหม?", "[curious] ซันนี่… ถ้าตอนกลางวันโซลาร์ผลิตไฟได้มากกว่าที่เราใช้ เราเก็บไฟส่วนเกินไว้ใช้ตอนกลางคืนได้ไหม?", 60),
       line("sunny-01", "sunny", "ได้ครับ! ถ้าใช้ระบบ Hybrid ร่วมกับแบตเตอรี่ วันนี้ผมจะพาไปดูว่าระบบนี้ทำงานยังไงครับ", "[cheerful] ได้ครับ! ถ้าใช้ระบบไฮบริด ร่วมกับแบตเตอรี่… วันนี้ผมจะพาไปดูว่าระบบนี้ทำงานยังไงครับ"),
     ],
     overlays: [{ id: "title", kind: "title", text: "ระบบโซลาร์เซลล์ Hybrid ทำงานอย่างไร?\nเก็บพลังงานจากแสงแดด\nไว้ใช้ได้แม้ตอนกลางคืน", from: 0, durationInFrames: 110, anchor: [0.5, 0.06], style: "compact" }],
@@ -150,10 +150,10 @@ const scenes = [
     ],
     overlays: [
       tag("tag-pv", "แผงโซลาร์เซลล์", "narr-01", 50, 55),
-      tag("tag-inv", "ไฮบริดอินเวอร์เตอร์ · แบตเตอรี่", "narr-01", 110, 62),
+      tag("tag-inv", "ไฮบริดอินเวอร์เตอร์\nแบตเตอรี่", "narr-01", 110, 62),
       tag("tag-load", "เครื่องใช้ไฟฟ้าในบ้าน", "narr-01", 180, 52),
-      tag("tag-grid", "มิเตอร์ไฟฟ้า · ไฟจากการไฟฟ้า", "narr-01", 240, 70),
-      { id: "spec", kind: "label", style: "tag", text: "ตัวอย่าง: แบตเตอรี่ 10 kWh · ชาร์จ/จ่ายสูงสุด 5 kW", from: 0, onLine: "sunny-02", offset: 10, durationInFrames: 600, untilLine: "sunny-03", anchor: [0.5, 0.76], layouts: { "16:9": { anchor: [0.5, 0.82] } } },
+      tag("tag-grid", "มิเตอร์ไฟฟ้า\nไฟจากการไฟฟ้า", "narr-01", 240, 70),
+      { id: "spec", kind: "label", style: "tag-large", text: "ตัวอย่างแบตเตอรี่\nความจุ 10 kWh · ชาร์จ/จ่าย 5 kW", from: 0, onLine: "sunny-02", offset: 10, durationInFrames: 600, untilLine: "sunny-03", anchor: [0.5, 0.76], layouts: { "16:9": { anchor: [0.5, 0.82] } } },
       {
         id: "kw-kwh",
         kind: "summary-cards",
@@ -179,14 +179,24 @@ const scenes = [
     transitionIn: { type: "fade", durationInFrames: 12 },
     environment: { id: "garage-service-area", options: { system: "hybrid", battery: true } },
     lighting: { preset: "midday-sun" },
-    camera: { shots: [{ from: 0, preset: "orbit-around-equipment", subject: "inverter", params: { distance: 3.6, height: -0.2, azimuth: -0.35, orbit: 0.5 }, labels: false }] },
+    camera: {
+      shots: [
+        // wide hold: inverter and full battery stack together (revision 2026-12-02)
+        { from: 0, preset: "orbit-around-equipment", subject: [-0.85, 0.95, -2.9], params: { distance: 4.6, height: 0.3, azimuth: 0, fov: 50, orbit: 0 }, labels: false },
+        { from: 0, onLine: "narr-02", offset: 100, preset: "slow-dolly-in", subject: "battery", params: { distance: 3.4, height: 0.5, azimuth: -0.15 }, labels: false },
+      ],
+    },
     electrical: [key(hybrid(5, 3, SOC.s03a))],
     clock: [{ frame: 0, time: "10:00" }, { frame: 240, time: "11:00" }],
     energyFlow: { labels: false },
     dialogue: [
       line("narr-02", null, "ช่วงกลางวัน สมมติโซลาร์ผลิตไฟได้ 5 kW ขณะที่บ้านใช้ไฟเพียง 3 kW", "[warmly] ช่วงกลางวัน สมมติโซลาร์ผลิตไฟได้ ห้ากิโลวัตต์… ขณะที่บ้านใช้ไฟเพียง สามกิโลวัตต์", 15),
     ],
-    overlays: [gauge({ anchor: [0.5, 0.12] })],
+    overlays: [
+      gauge({ anchor: [0.5, 0.12] }),
+      { id: "s03-inv", kind: "label", style: "tag-large", text: "ไฮบริดอินเวอร์เตอร์", from: 6, durationInFrames: 104, anchor: [0.22, 0.57] },
+      { id: "s03-bat", kind: "label", style: "tag-large", text: "แบตเตอรี่", from: 12, durationInFrames: 98, anchor: [0.76, 0.45] },
+    ],
     claimIds: ["c-day-surplus"],
   },
   // S03b — daytime cutaway: 5 kW solar = 3 kW house + 2 kW charging

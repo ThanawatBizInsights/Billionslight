@@ -143,6 +143,20 @@ function Logo({ variant, caption, u }: { variant: string; caption?: string; u: n
   );
 }
 
+/**
+ * Large, phone-readable tag (style "tag-large"): bold Thai label on a navy panel, key numbers with
+ * units (kW, kWh, %) highlighted in solar yellow; "\n" starts a new line. Reusable; the small "tag"
+ * style is unchanged.
+ */
+function TagLarge({ text, u }: { text: string; u: number }) {
+  const parts = text.split(/(\d+(?:[.,]\d+)?\s?(?:kWh|kW|%))/g);
+  return (
+    <div style={{ fontFamily: THAI_FONT_STACK, fontWeight: 800, fontSize: 46 * u, lineHeight: 1.25, color: "#F8FAFC", background: "rgba(15,39,71,0.92)", padding: `${14 * u}px ${30 * u}px`, borderRadius: 18 * u, borderBottom: `${5 * u}px solid ${SCENE_COLORS.sunGold}`, textAlign: "center", whiteSpace: "pre-line", boxShadow: `0 ${6 * u}px ${18 * u}px rgba(0,0,0,0.3)` }}>
+      {parts.map((p, i) => (i % 2 ? <span key={i} style={{ color: SCENE_COLORS.sunGold }}>{p}</span> : <span key={i}>{p}</span>))}
+    </div>
+  );
+}
+
 function Tag({ text, u }: { text: string; u: number }) {
   return (
     <div style={{ fontFamily: THAI_FONT_STACK, fontWeight: 700, fontSize: 26 * u, letterSpacing: 2 * u, color: SCENE_COLORS.sunGold, background: "rgba(14,26,51,0.6)", padding: `${8 * u}px ${18 * u}px`, borderRadius: 10 * u, whiteSpace: "nowrap" }}>
@@ -163,6 +177,7 @@ export function SceneOverlays({ scene }: { scene: Scene }) {
           let el: React.ReactNode = null;
           if (o.kind === "title") el = <Title text={o.text ?? ""} u={u} compact={o.style === "compact"} />;
           else if (o.kind === "label" && o.style === "tag") el = <Tag text={o.text ?? ""} u={u} />;
+          else if (o.kind === "label" && o.style === "tag-large") el = <TagLarge text={o.text ?? ""} u={u} />;
           else if (o.kind === "label") {
             el = <Label text={o.text ?? ""} u={u} color={ENERGY_FLOW_COLORS[energyKey(o.style ?? "solar") ?? "solarDC"]} />;
           } else if (o.kind === "legend") {
