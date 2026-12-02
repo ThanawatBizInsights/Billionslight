@@ -201,6 +201,21 @@ describe("audio pipeline (no network)", () => {
     expect(calls).toHaveLength(3);
   });
 
+  it("--only generates just the sample lines; the full run reuses them and bills only the rest", async () => {
+    const root = tmp();
+    const { calls, impl } = fakeTts();
+    const o = { mode: "elevenlabs" as const, root, env: paidEnv, confirmPaid: true, synthesizeImpl: impl as never };
+    const dry = await prepareEpisodeAudio(ep(), { ...o, dryRun: true, only: ["l2"] });
+    expect(dry.lines.filter((l) => l.source === "elevenlabs-new").map((l) => l.lineId)).toEqual(["l2"]);
+    const samples = await prepareEpisodeAudio(ep(), { ...o, only: ["l2"] });
+    expect(calls.map((c) => c.text)).toEqual(["เยี่ยมเลย"]);
+    expect(samples.billedCharacters).toBe("เยี่ยมเลย".length);
+    expect(samples.lines.find((l) => l.lineId === "l1")!.source).toBe("mock");
+    const full = await prepareEpisodeAudio(ep(), o);
+    expect(full.billedCharacters).toBe("ผลิตได้สามกิโลวัตต์".length);
+    expect(calls).toHaveLength(2);
+  });
+
   it("imported audio is used as-is", async () => {
     const root = tmp();
     fs.mkdirSync(path.join(root, "public/assets/audio/imported"), { recursive: true });

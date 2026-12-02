@@ -38,6 +38,12 @@ export interface PrepareOptions {
   maxCharacters?: number;
   /** Line IDs to regenerate even if cached (paid in elevenlabs mode). */
   regenerate?: string[];
+  /**
+   * elevenlabs mode: only these line IDs may be generated (e.g. voice samples before the full run);
+   * every other uncached line gets a free mock placeholder. Samples land in the normal voice cache,
+   * so the full run later reuses them without billing them again.
+   */
+  only?: string[];
   /** List what would happen, call nothing, write nothing. */
   dryRun?: boolean;
   /**
@@ -135,6 +141,8 @@ export async function prepareEpisodeAudio(input: EpisodeInput | Episode, opts: P
   const cacheAbs = path.join(pub, CACHE_DIR);
   if (!opts.dryRun) fs.mkdirSync(cacheAbs, { recursive: true });
   const regenerate = new Set(opts.regenerate ?? []);
+  const only = opts.only?.length ? new Set(opts.only) : null;
+  const paidAllowed = (id: string) => !only || only.has(id);
   const maxChars = opts.maxCharacters ?? DEFAULT_MAX_CHARACTERS;
   const reports: LineReport[] = [];
   let billed = 0;
@@ -154,7 +162,7 @@ export async function prepareEpisodeAudio(input: EpisodeInput | Episode, opts: P
     const d = ep.scenes[j.si]!.dialogue[j.di]!;
     if (d.audio?.source === "imported") return false;
     const cached = fs.existsSync(path.join(cacheAbs, `${j.elKey}.json`));
-    return !cached || regenerate.has(d.id);
+    return (!cached || regenerate.has(d.id)) && paidAllowed(d.id);
   });
   const paidChars = needsPaid.reduce((n, j) => n + j.spoken.length, 0);
   if (opts.mode === "elevenlabs" && needsPaid.length > 0 && !opts.dryRun) {
@@ -197,7 +205,7 @@ export async function prepareEpisodeAudio(input: EpisodeInput | Episode, opts: P
       source = "elevenlabs-cache";
       const configured = cfg.voices[j.voiceKey];
       if (configured && meta.voiceId && configured !== meta.voiceId) base.characters = j.spoken.length; // voice changed: reported below
-    } else if (opts.mode === "elevenlabs") {
+    } else if (opts.mode === "elevenlabs" && paidAllowed(d.id)) {
       if (opts.dryRun) {
         reports.push({ ...base, source: "elevenlabs-new", note: "would be generated (paid)" });
         continue;
@@ -226,7 +234,7 @@ export async function prepareEpisodeAudio(input: EpisodeInput | Episode, opts: P
       fs.appendFileSync(path.join(cacheAbs, "ledger.jsonl"), JSON.stringify({ at: meta.createdAt, episode: ep.id, line: d.id, key: j.elKey, voiceKey: j.voiceKey, characters: j.spoken.length, requestId: r.requestId }) + "\n");
       billed += j.spoken.length;
       source = "elevenlabs-new";
-    } else if (opts.mode === "mock") {
+    } else if (opts.mode === "mock" || opts.mode === "elevenlabs") {
       const lock = opts.timingLock?.lines[d.id];
       const lockedMs = lock && lock.spokenSha === spokenSha(j.spoken) ? lock.durationMs : undefined;
       const mockKey = lockedMs ? `${j.mockKey}-l${lockedMs}` : j.mockKey;
