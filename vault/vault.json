@@ -1,8 +1,8 @@
 {
   "format": "BLENC1+BLVAULT1",
-  "files": 196,
-  "contentBytes": 30009898,
-  "bytes": 30041103,
-  "sha256": "a741f3ea256a06218a04f2f5fb95450cef0c946ba47dc97ab4d48fce721cc707",
-  "packedAt": "2026-12-01T03:21:55.002Z"
+  "files": 256,
+  "contentBytes": 39997576,
+  "bytes": 40038351,
+  "sha256": "158e85963abe01110ba783508027010f6348ea1088c459ff1dfa978a9afb1272",
+  "packedAt": "2026-12-02T03:05:55.273Z"
 }
