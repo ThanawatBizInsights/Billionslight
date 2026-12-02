@@ -69,3 +69,7 @@ renders/**/*.assembly.json
 public/assets/brand/
 # owner-supplied episode thumbnails (artwork) — private, travel in the encrypted asset vault
 public/assets/thumbnails/
+
+# EP003 local work files (timed episodes, candidate frames)
+renders/EP003-work/
+renders/EP003-review/candidates/
