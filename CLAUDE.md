@@ -357,7 +357,8 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   `language_code: "th"`. Sunny = "Pat – Warm Thai Storyteller"
   (6x3qYeG3xkaxgXoc66dE, cheerful/expressive, ผม/ครับ); Ton (`homeowner`) =
   "Suwapoj – ไทย Podcast" (vSL3G4iIBh54RFkRCXHj, warm/grounded); narrator =
-  owner's cloned voice "Thanawat" (ID only in `.env`). Songkran/Kirin and
+  owner's cloned voice "Thanawat" (ID only in `.env`; re-cloned by the owner 2026-12-02 — new voice ID,
+  approved for EP003 onward; EP001/EP002 keep their cached takes of the earlier clone). Songkran/Kirin and
   `eleven_multilingual_v2` (no Thai support) are retired.
 - Direction: write `speak` as people talk, with v4 audio tags (`[curious]`,
   `[excited]`, `[warmly]`, `[cheerful]`) and pauses (…); captions (`text`) keep

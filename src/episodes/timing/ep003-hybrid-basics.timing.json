@@ -1,0 +1,95 @@
+{
+ "episode": "ep003-hybrid-basics",
+ "lines": {
+  "ton-01": {
+   "durationMs": 6960,
+   "spokenSha": "0bb32689d5626dab",
+   "cacheKey": "el-7493d2d86714a460a420af13",
+   "voiceKey": "homeowner"
+  },
+  "sunny-01": {
+   "durationMs": 7120,
+   "spokenSha": "7eb9e5c117b550c7",
+   "cacheKey": "el-792878ee956d025053cf3d82",
+   "voiceKey": "sunny"
+  },
+  "narr-01": {
+   "durationMs": 10080,
+   "spokenSha": "4443e96f4360ad8f",
+   "cacheKey": "el-54eb7ae6da3ba156702f222d",
+   "voiceKey": "narrator"
+  },
+  "sunny-02": {
+   "durationMs": 6160,
+   "spokenSha": "81857cd5aa0cbc67",
+   "cacheKey": "el-0f06e450a52698a598fb5aa9",
+   "voiceKey": "sunny"
+  },
+  "sunny-03": {
+   "durationMs": 8880,
+   "spokenSha": "5ec66cddb101b0c3",
+   "cacheKey": "el-a2a4af97ffeff8ab31d8544c",
+   "voiceKey": "sunny"
+  },
+  "narr-02": {
+   "durationMs": 6640,
+   "spokenSha": "21e6f955b321083d",
+   "cacheKey": "el-fc8b9b83931516d67105dc46",
+   "voiceKey": "narrator"
+  },
+  "sunny-04": {
+   "durationMs": 6800,
+   "spokenSha": "65328acb6c605387",
+   "cacheKey": "el-1614d5ad3c0c63fa568986b1",
+   "voiceKey": "sunny"
+  },
+  "narr-03": {
+   "durationMs": 4160,
+   "spokenSha": "06dd16ea5c14fd8d",
+   "cacheKey": "el-1330093e3feb3d281a4cd358",
+   "voiceKey": "narrator"
+  },
+  "sunny-05": {
+   "durationMs": 7040,
+   "spokenSha": "4e794f94b9109eb3",
+   "cacheKey": "el-b4db72d236de09f27d2e16c3",
+   "voiceKey": "sunny"
+  },
+  "ton-02": {
+   "durationMs": 4400,
+   "spokenSha": "7a7c575a986eaf00",
+   "cacheKey": "el-a9e6a277df9788ba9d9b4377",
+   "voiceKey": "homeowner"
+  },
+  "sunny-06": {
+   "durationMs": 6480,
+   "spokenSha": "2b9f679dfa4f99c4",
+   "cacheKey": "el-52f2303bb8d6d0f890e7ec26",
+   "voiceKey": "sunny"
+  },
+  "narr-04": {
+   "durationMs": 11280,
+   "spokenSha": "1c505484e65c7790",
+   "cacheKey": "el-690a8a98439d59a20de5a918",
+   "voiceKey": "narrator"
+  },
+  "sunny-07": {
+   "durationMs": 4800,
+   "spokenSha": "073b8ec71e741e49",
+   "cacheKey": "el-f35992f78ee9838ef78f5a25",
+   "voiceKey": "sunny"
+  },
+  "ton-03": {
+   "durationMs": 4640,
+   "spokenSha": "fe0c9153fb3561ce",
+   "cacheKey": "el-40916791928c35ff65789f03",
+   "voiceKey": "homeowner"
+  },
+  "sunny-08": {
+   "durationMs": 5840,
+   "spokenSha": "ecab64e0c6ee8afa",
+   "cacheKey": "el-405bbfbce61bd2efb7d9fe85",
+   "voiceKey": "sunny"
+  }
+ }
+}

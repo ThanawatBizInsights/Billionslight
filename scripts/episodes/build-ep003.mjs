@@ -193,13 +193,13 @@ const scenes = [
   {
     id: "s03b-day-cutaway",
     title: "S03b Daytime — solar powers the house and charges the battery",
-    durationInFrames: 300,
+    durationInFrames: 250,
     environment: CUTAWAY,
     lighting: { preset: "midday-sun" },
-    camera: { keyframes: [{ ...CUT_WIDE, position: [16.5, 19.5, 36.0] }, { ...CUT_WIDE, frame: 300, easing: "easeInOut" }] },
+    camera: { keyframes: [{ ...CUT_WIDE, position: [16.5, 19.5, 36.0] }, { ...CUT_WIDE, frame: 250, easing: "easeInOut" }] },
     formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
     electrical: [key(hybrid(5, 3, SOC.s03b))],
-    clock: [{ frame: 0, time: "11:00" }, { frame: 300, time: "13:00" }],
+    clock: [{ frame: 0, time: "11:00" }, { frame: 250, time: "13:00" }],
     energyFlow: { labels: true, pathScale: 1.8 },
     dialogue: [
       line("sunny-04", "sunny", "ส่วนที่เหลืออีก 2 kW ก็นำไปชาร์จแบตเตอรี่ได้ ถ้าแบตเตอรี่ยังไม่เต็ม และตั้งค่าให้ชาร์จไว้ครับ", "[cheerful] ส่วนที่เหลืออีก สองกิโลวัตต์ ก็นำไปชาร์จแบตเตอรี่ได้… ถ้าแบตเตอรี่ยังไม่เต็ม และตั้งค่าให้ชาร์จไว้ครับ", 10),
@@ -211,15 +211,15 @@ const scenes = [
   {
     id: "s04-cloud",
     title: "S04 Afternoon clouds — the battery helps",
-    durationInFrames: 420,
+    durationInFrames: 390,
     transitionIn: { type: "fade", durationInFrames: 12 },
     environment: CUTAWAY,
     lighting: { preset: "midday-sun", transitions: [{ frame: 0, onLine: "narr-03", offset: 5, preset: "cloud-cover", transitionFrames: 50 }] },
     // slow push-in during the cloud transition (no still hold ≥ 4 s — EP002 lesson)
-    camera: { keyframes: [{ ...CUT_WIDE }, { ...CUT_WIDE, frame: 420, position: [17.8, 20.6, 38.4], easing: "easeInOut" }] },
+    camera: { keyframes: [{ ...CUT_WIDE }, { ...CUT_WIDE, frame: 390, position: [17.8, 20.6, 38.4], easing: "easeInOut" }] },
     formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
     electrical: [key(hybrid(5, 3, SOC.s04)), key(hybrid(1, 3, SOC.s04), { onLine: "narr-03", offset: 15, transitionFrames: 40 })],
-    clock: [{ frame: 0, time: "15:55" }, { frame: 0, onLine: "narr-03", offset: 15, time: "16:00" }, { frame: 420, time: "17:30" }],
+    clock: [{ frame: 0, time: "15:55" }, { frame: 0, onLine: "narr-03", offset: 15, time: "16:00" }, { frame: 390, time: "17:30" }],
     energyFlow: { labels: true, pathScale: 1.8 },
     dialogue: [
       line("narr-03", null, "พอแสงแดดอ่อนลง โซลาร์ก็ผลิตไฟได้น้อยลง", "[warmly] พอแสงแดดอ่อนลง… โซลาร์ก็ผลิตไฟได้น้อยลง", 20),
@@ -235,7 +235,7 @@ const scenes = [
   {
     id: "s05a-night-question",
     title: "S05a Night — Ton asks about stored energy",
-    durationInFrames: 200,
+    durationInFrames: 175,
     transitionIn: { type: "dip-to-navy", durationInFrames: 16 },
     environment: { id: "living-room" },
     lighting: { preset: "night" },
@@ -261,7 +261,7 @@ const scenes = [
       },
     ],
     electrical: [key(hybrid(0, 2, SOC.s05a))],
-    clock: [{ frame: 0, time: "19:00" }, { frame: 200, time: "19:20" }],
+    clock: [{ frame: 0, time: "19:00" }, { frame: 175, time: "19:20" }],
     dialogue: [line("ton-02", "ton", "ตอนกลางคืนไม่มีแดดแล้ว แต่เรายังใช้ไฟที่เก็บไว้ได้ใช่ไหม?", "[curious] ตอนกลางคืนไม่มีแดดแล้ว… แต่เรายังใช้ไฟที่เก็บไว้ได้ใช่ไหม?", 20)],
     overlays: [clockBadge()],
   },
@@ -269,7 +269,7 @@ const scenes = [
   {
     id: "s05b-night-battery",
     title: "S05b Night — the battery supplies the house",
-    durationInFrames: 330,
+    durationInFrames: 260,
     environment: CUTAWAY,
     lighting: { preset: "night" },
     camera: {
@@ -280,7 +280,7 @@ const scenes = [
     },
     formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
     electrical: [key(hybrid(0, 2, SOC.s05b))],
-    clock: [{ frame: 0, time: "19:20" }, { frame: 330, time: "20:30" }],
+    clock: [{ frame: 0, time: "19:20" }, { frame: 260, time: "20:30" }],
     energyFlow: { labels: true, pathScale: 1.8 },
     dialogue: [line("sunny-06", "sunny", "ใช่ครับ แบตเตอรี่จะจ่ายพลังงานที่เก็บไว้ผ่านอินเวอร์เตอร์ ให้เครื่องใช้ไฟฟ้าในบ้านครับ", "[warmly] ใช่ครับ แบตเตอรี่จะจ่ายพลังงานที่เก็บไว้ ผ่านอินเวอร์เตอร์… ให้เครื่องใช้ไฟฟ้าในบ้านครับ", 10)],
     overlays: [gauge()],
