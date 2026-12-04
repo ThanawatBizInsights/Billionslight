@@ -2,18 +2,19 @@
 
 _Generated from `src/assets/asset-manifest.json` by `node scripts/manifest-report.mjs` — edit the JSON, not this file._
 
-Updated: 2026-11-27 · 142 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
+Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
 
 | Status | Count |
 |---|---|
-| approved | 92 |
+| approved | 95 |
 | reserved | 1 |
 | missing-reference | 8 |
 | deferred | 2 |
-| superseded | 2 |
+| superseded | 3 |
 | reference-supplied | 32 |
 | reference-only | 3 |
 | in-progress | 2 |
+| awaiting-visual-approval | 1 |
 
 ## character
 
@@ -256,6 +257,7 @@ Updated: 2026-11-27 · 142 assets · reference files live (git-ignored) under `p
 | `demo-studio-light` | Technical demonstration studio lighting | reference-supplied | data-preset | 3 |  | 04-solar-composition-reference.png §10 |
 | `review-studio-light` | Review studio soft key + fill | in-progress | data-preset | 2 |  | — |
 | `portrait-warm` | Cinematic portrait (warm amber key, soft navy shadows) | approved | data-preset | 2 |  | — |
+| `cloud-cover` | Daytime cloud cover (lighting variant) (กลางวัน) | awaiting-visual-approval | data-preset | 6 |  | — |
 
 **`bright-morning`** — Soft warm light, long shadows, fresh & calm
 - Palette: key `#FFD166` (sheet-swatch)
@@ -288,6 +290,10 @@ Updated: 2026-11-27 · 142 assets · reference files live (git-ignored) under `p
 
 **`portrait-warm`** — Used for the Sunny eye review cinematic close-ups.
 - Palette: key `#FFB867` (prototype), shadow `#0F2747` (owner-approved)
+- Implementation: `src/engine/lighting/presets.ts`
+
+**`cloud-cover`** — EP002 S05: owner-requested variant (2026-11-30). Soft daylight and shadows; house and panels stay readable; still reads as daytime. Awaiting visual approval.
+- Palette: key `#FFD166` (sheet-swatch)
 - Implementation: `src/engine/lighting/presets.ts`
 
 ## camera-preset
@@ -357,6 +363,7 @@ Updated: 2026-11-27 · 142 assets · reference files live (git-ignored) under `p
 |---|---|---|---|---|---|---|
 | `billionslight-logo` | Official Billionslight logo (horizontal & stacked) (แสงพันล้าน) | reference-supplied | 2d-overlay | 5 |  | billionslight-logo-horizontal.png transparent PNG 1028×283; billionslight-logo-stacked.png transparent PNG 663×645; logo-brand-sheet.jpg designer brand sheet (final.jpg): colour codes, lock-ups, concept; logo-master.pdf master final.pdf (same one-page sheet, vector) |
 | `partner-brand-logos` | Third-party brand logos (distributed brands) | reference-only | none | 1 |  | ; fb-cover.png |
+| `brand-outro` | Owner's branded outro (9:16 original + 16:9 recomposition) | approved | 2d-overlay | 6 |  | — |
 
 **`billionslight-logo`**
 - Palette: orange `#FF5E1F` (official), blue `#1B28CE` (official), navy `#21409A` (official)
@@ -366,6 +373,9 @@ Updated: 2026-11-27 · 142 assets · reference files live (git-ignored) under `p
 
 **`partner-brand-logos`**
 - ⚠ Trademarks of other companies. Must not appear in animations unless the owner confirms permission for a specific use.
+
+**`brand-outro`** — Owner-supplied outro, appended by render input outro=brand (src/config/brand-outro.ts). 9:16 = original, unchanged (owner 2026-11-30; replacement later; its AI sign shows an incorrect phone number). 16:9 = BrandOutroLandscape (phone 062-156-6632). Lumi/Nutty approved here only. Private: reaches runners via the encrypted asset vault.
+- Implementation: `src/config/brand-outro.ts`
 
 ## visual-language
 
@@ -377,6 +387,9 @@ Updated: 2026-11-27 · 142 assets · reference files live (git-ignored) under `p
 | `energy-flow-standard` | Billionslight energy-flow visual standard (V3 travelling pulse) | approved | data-preset | 3 |  | — |
 | `thai-subtitles` | Thai subtitle system | approved | 2d-overlay | 4 |  | — |
 | `audio-pipeline` | Dialogue audio pipeline (ElevenLabs + cache + mock) | approved | data-preset | 4 |  | — |
+| `cloud-render-pipeline` | Cloud render pipeline (GitHub Actions + quality checks) | approved | data-preset | 6 |  | — |
+| `drive-storage` | Google Drive production storage (drive.file) | superseded | data-preset | 6 |  | — |
+| `asset-vault` | Encrypted asset vault (cloud runners) | approved | data-preset | 6 |  | — |
 
 **`energy-flow-language`** —  Superseded palette: see energy-flow-standard (V3).
 - Palette: solarDC `#FBBF24` (official), utilityGridAC `#3B82F6` (official), batteryDC `#22C55E` (official), inverterAC `#22D3EE` (official), householdLoad `#F8FAFC` (official), inactive `#64748B` (official), fault `#EF4444` (official)
@@ -403,6 +416,17 @@ Updated: 2026-11-27 · 142 assets · reference files live (git-ignored) under `p
 **`audio-pipeline`** — Paid generation only with owner approval. See docs/audio-pipeline.md.
 - Animation: voice-cache, paid-call-guard, dialogue-timing, lip-sync, ducking
 - Implementation: `src/audio-pipeline/prepare.ts`
+
+**`cloud-render-pipeline`** — Owner-approved 2026-11-29; simplified 2026-11-30: manual workflow_dispatch, delivery as GitHub Actions artifacts (versioned, retention 3/7/14/30 days). See docs/cloud-rendering.md.
+- Animation: cloud-render, render-presets-480-720-1080, oom-retry, segmented-render, quality-checks, timing-lock
+- Implementation: `scripts/cloud/render-job.ts`
+
+**`drive-storage`** — Superseded 2026-11-30 by the owner: no external storage. Delivery = GitHub Actions artifacts (docs/cloud-rendering.md). Code removed from the active workflow; kept in Git history.
+- Animation: drive-file-scope, resumable-upload, dedupe-versioning, private-voice-guard
+- Implementation: `docs/deprecated/google-drive-integration.md`
+
+**`asset-vault`** — Owner decision 2026-11-30: approved voices, logo PNGs and the outro as one AES-256-GCM file on orphan branch asset-vault; decrypted and checksum-verified before rendering.
+- Implementation: `scripts/cloud/vault.mjs`
 
 ## animation-clip
 

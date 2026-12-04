@@ -122,3 +122,21 @@ export const EQUIPMENT_INDICATOR_COLORS = {
   /** Faults and warnings only. */
   fault: ENERGY_FLOW_COLORS.fault,
 } as const;
+
+/**
+ * Energy-balance panel row labels (EP002+). Values are always DERIVED from the
+ * rules engine; colours come from ENERGY_FLOW_COLORS.
+ */
+export const ENERGY_BALANCE_LABELS_TH = {
+  solar: "โซลาร์ผลิตได้",
+  solarAvailable: "โซลาร์ผลิตได้สูงสุด",
+  solarActual: "โซลาร์ผลิตจริง",
+  house: "บ้านใช้ไฟ",
+  gridImport: "ใช้ไฟจากการไฟฟ้า",
+  gridExport: "ส่งไฟเข้าระบบ",
+  gridIdle: "ใช้ไฟจากการไฟฟ้า",
+  curtailed: "ลดกำลังผลิต",
+  batteryCharge: "กำลังชาร์จแบตเตอรี่",
+  batteryDischarge: "กำลังจ่ายไฟจากแบตเตอรี่",
+  batteryIdle: "แบตเตอรี่",
+} as const;

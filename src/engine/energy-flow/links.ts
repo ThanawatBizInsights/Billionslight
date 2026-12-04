@@ -8,8 +8,7 @@
  * discharging share the battery link (green) with opposite directions.
  */
 import type { EnergyFlowCategory, EnergyFlowLabelKey } from "../../config/energy-flow";
-import type { ElectricalScenario } from "../../schemas/episode";
-import type { EnergyState } from "./scenario";
+import type { ElectricalScenario, EnergyState } from "./scenario";
 
 export type LinkId = "pv-inverter" | "inverter-house" | "inverter-backup" | "grid" | "battery";
 

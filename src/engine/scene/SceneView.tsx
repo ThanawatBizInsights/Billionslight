@@ -23,6 +23,7 @@ import { environmentCables, getEnvironment, type EnvironmentDefinition } from ".
 import { LightingRig } from "../lighting/LightingRig";
 import { blendPresets, getLightingPreset, type LightingPreset } from "../lighting/presets";
 import { sampleElectrical, sampleFlowLinks } from "../energy-flow/timeline";
+import { socAt } from "../energy-flow/soc";
 import { mouthForCast } from "../audio/lipsync";
 import { EnergyFlowPath } from "../energy-flow/EnergyFlowPath";
 import { FlowLabels, FlowLegend, type FlowLabelItem } from "../energy-flow/FlowLabels";
@@ -142,6 +143,26 @@ function eyeWorldAt(t: Track, def: CharacterDefinition, frame: number): Vec3 {
   return [p[0], y, p[2]];
 }
 
+/** Battery SOC for equipment displays: simulated (clocked scenes) or the active keyframe's value. */
+export function batterySocAt(scene: Scene, frame: number): number | undefined {
+  const sim = socAt(scene, frame);
+  if (sim !== null) return sim;
+  let k = scene.electrical[0];
+  for (const key of scene.electrical) if (key.frame <= frame) k = key;
+  return k?.scenario.battery.present ? k.scenario.battery.stateOfCharge : undefined;
+}
+
+/** The camera.shots[] entry active at a frame (onLine resolved), if the scene uses a shot list. */
+export function activeShotSpec(scene: Scene, frame: number) {
+  if (scene.camera.keyframes.length > 0) return undefined;
+  const lineStart = (id: string) => scene.dialogue.find((d) => d.id === id)?.from;
+  return scene.camera.shots
+    .map((sh) => ({ ...sh, from: sh.onLine !== undefined ? Math.max(0, (lineStart(sh.onLine) ?? sh.from) + (sh.offset ?? 0)) : sh.from }))
+    .sort((a, b) => a.from - b.from)
+    .filter((sh) => sh.from <= frame)
+    .pop();
+}
+
 /**
  * Camera at a frame: explicit keyframes win; otherwise the shot list (hard
  * cuts at each shot's `from`); otherwise the scene preset.
@@ -149,7 +170,7 @@ function eyeWorldAt(t: Track, def: CharacterDefinition, frame: number): Vec3 {
 export function sampleSceneCamera(scene: Scene, episode: Episode, env: EnvironmentDefinition, frame: number, aspect: number): CameraShot {
   if (scene.camera.keyframes.length > 0) return sampleCamera(cameraKeysForScene(scene, env.focus), frame);
   const lineStart = (id: string) => scene.dialogue.find((d) => d.id === id)?.from;
-  const shots = scene.camera.shots.map((sh) => ({ ...sh, from: sh.onLine !== undefined ? (lineStart(sh.onLine) ?? sh.from) : sh.from })).sort((a, b) => a.from - b.from);
+  const shots = scene.camera.shots.map((sh) => ({ ...sh, from: sh.onLine !== undefined ? Math.max(0, (lineStart(sh.onLine) ?? sh.from) + (sh.offset ?? 0)) : sh.from })).sort((a, b) => a.from - b.from);
   const active = shots.filter((sh) => sh.from <= frame).pop();
   const spec = active ?? (scene.camera.preset && SHOTS[scene.camera.preset] ? { from: 0, preset: scene.camera.preset, subject: scene.camera.subject, subject2: scene.camera.subject2, params: scene.camera.params } : null);
   if (!spec) return sampleCamera(cameraKeysForScene(scene, env.focus), frame);
@@ -170,7 +191,10 @@ export function sampleSceneCamera(scene: Scene, episode: Episode, env: Environme
     return (f) => eyeWorldAt(track, def, f);
   };
   const subjTrack = typeof spec.subject === "object" && !Array.isArray(spec.subject) ? scene.characters.find((c) => c.castId === (spec.subject as { castId: string }).castId) : undefined;
+  const route = spec.params?.route;
+  const path = route ? (environmentCables(env, scene.environment.options) as Record<string, Vec3[]>)[route] : undefined;
   return getShot(spec.preset)({
+    path,
     frame: frame - spec.from,
     durationInFrames: end - spec.from,
     aspect,
@@ -335,12 +359,14 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
       for (const [routeId, linkId] of Object.entries(ROUTE_TO_LINK) as [string, LinkId][]) {
         const l = flowSample.links[linkId];
         if (!cables[routeId] || hidden.has(linkId) || !l.label || labelItems.some((x) => x.id === linkId)) continue;
-        labelItems.push({ id: linkId, at: env.flowLabelAnchors?.[linkId] ?? mid(cables[routeId]!), pointAt: env.flowLabelAnchors?.[linkId] ? mid(cables[routeId]!, 0) : undefined, label: l.label, category: l.warning ? "fault" : l.category, kw: l.active ? l.kw : undefined, warning: l.warning });
+        const sceneAt = scene.energyFlow.labelAnchors?.[linkId];
+        const envAt = env.flowLabelAnchors?.[linkId];
+        labelItems.push({ id: linkId, at: sceneAt ?? envAt ?? mid(cables[routeId]!), pointAt: !sceneAt && envAt ? mid(cables[routeId]!, 0) : undefined, label: l.label, text: l.active && !l.warning ? scene.energyFlow.labelText?.[linkId] : undefined, category: l.warning ? "fault" : l.category, kw: l.active ? l.kw : undefined, warning: l.warning });
       }
       if (present.has("load") && flowSample.household.kw > 0.005) {
-        const at = env.flowLabelAnchors?.household ?? env.anchors.distributionBoard ?? env.focus;
+        const at = scene.energyFlow.labelAnchors?.household ?? env.flowLabelAnchors?.household ?? env.anchors.distributionBoard ?? env.focus;
         const firstLoad = Object.entries(cables).find(([id]) => id.startsWith(`load:${flowSample.household.circuit}:`))?.[1];
-        labelItems.push({ id: "household", at, pointAt: firstLoad ? mid(firstLoad, 0) : undefined, label: "householdUse", category: "householdLoad", kw: flowSample.household.kw });
+        labelItems.push({ id: "household", at, pointAt: firstLoad ? mid(firstLoad, 0) : undefined, label: "householdUse", text: scene.energyFlow.labelText?.household, category: "householdLoad", kw: flowSample.household.kw });
       }
     }
     if (scene.energyFlow.legend) {
@@ -368,7 +394,7 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
     >
       <CameraRig shot={shot} aspect={width / height} />
       <LightingRig preset={lighting} shadowMapSize={quality.shadowMapSize} shadowExtent={env.shadowExtent} skyVisible={env.skyVisible ?? true} />
-      {env.render({ frame, fps, lighting, energy, options: scene.environment.options, state: envState })}
+      {env.render({ frame, fps, lighting, energy, options: scene.environment.options, state: envState, batterySoc: batterySocAt(scene, frame) })}
       {characters}
       {paths}
       {atmosphere !== false && (
@@ -382,7 +408,7 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
         />
       )}
     </ThreeCanvas>
-    {labelItems.length > 0 && <FlowLabels items={labelItems} shot={shot} />}
+    {labelItems.length > 0 && activeShotSpec(scene, frame)?.labels !== false && <FlowLabels items={labelItems} shot={shot} />}
     {legendCats.length > 0 && <FlowLegend categories={legendCats} />}
     </>
   );

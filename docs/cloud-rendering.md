@@ -1,0 +1,111 @@
+# Cloud rendering and delivery (GitHub Actions)
+
+Owner decisions:
+- 2026-11-29: cloud rendering approved.
+- 2026-11-30: **no external storage**. Videos are delivered as GitHub Actions artifacts, and the owner downloads and archives them.
+
+Rendering runs on GitHub-hosted Ubuntu runners; no MacBook is needed. Security rules are in
+[storage-and-security.md](storage-and-security.md). The day-to-day loop, including iPad steps, is in
+[production-workflow.md](production-workflow.md).
+
+## Workflow (manual only)
+
+`.github/workflows/render-episode.yml` — **Render episode**. It never runs on push or pull request.
+Start it from GitHub → **Actions** → *Render episode* → **Run workflow**, or ask Claude to start it.
+GitHub lists the Run button for workflows on the default branch.
+
+| Input | Values | Notes |
+|---|---|---|
+| `episode` | internal ID, e.g. `phase5-blackout-sunny-day` | EP code and file tag come from `src/episodes/episode-codes.json` |
+| `quality` | `draft` · `preview` · `final` | `final` waits in the `final-approval` environment |
+| `aspect` | `9:16` · `16:9` | refused unless the episode has a layout for that aspect |
+| `resolution` | `auto` or `WxH` | same aspect ratio, even numbers |
+| `concurrency` | 2 (default), 1, 3, 4 | Chromium tabs; one automatic retry at 1, only after an out-of-memory failure |
+| `voiceover` | `reuse` · `regenerate` | `regenerate` makes **paid** ElevenLabs calls for uncached lines: a dry run first, then capped by the `max_characters` budget |
+| `max_characters` | number | `0` refuses any paid call |
+| `scope` | `full` or a scene ID | scene IDs are short test renders, kept 3 days |
+| `end_before_scene` | scene ID or empty | **draft only**: the main video ends on the frame before that scene (e.g. `closing`); tagged `_MAIN` |
+| `segments` | 1–9 | full episode in N video segments plus one audio track |
+
+## Presets
+
+| Preset | 9:16 | 16:9 | Shadows / AA | CRF | Use |
+|---|---|---|---|---|---|
+| draft | 480×854 | 854×480 | 512 px, no AA | 28 | storyboard and animation review |
+| preview | 720×1280 | 1280×720 | 1024 px, AA | 23 | visual and audio review |
+| final | 1080×1920 | 1920×1080 | 2048 px, AA | 18 | publishing (adds `.th.srt`; thumbnail = owner artwork when supplied) |
+
+All presets render at 30 fps, H.264 yuv420p + AAC, with **identical frames and timing**. Only the
+scale and sampling change (`src/config/formats.ts`).
+
+## What a run does
+
+1. Validates the inputs and passes them to shell steps through `env` (never interpolated).
+2. Installs ffmpeg and the Chromium libraries, runs `npm ci` and `npx remotion browser ensure`, then typecheck and the test suite.
+3. Optional **paid voiceover** step (`regenerate`).
+4. **Render** with `scripts/cloud/render-job.ts`:
+   - WebGL: software (`RENDER_GL=swangle`).
+   - Memory and temporary disk are sampled across the whole machine.
+   - Retry: one, at concurrency 1, and only after an out-of-memory failure.
+   - Limits: 120 min per step, 150 min per job, 120 s per frame.
+   - Audio: finals use approved voices only (`--audio=cache`). Drafts and previews fill any missing voice with a placeholder at the **approved length** (timing lock), so timing never changes.
+5. **Quality checks** (`scripts/cloud/quality-check.ts`): resolution, fps, duration, audio track, A/V sync (±1 frame), black, frozen and corrupt frames, asset loads, Thai font, logo, naming.
+6. **Package** (`scripts/cloud/package-artifact.mjs`):
+   - Version: the next `_vNN` from this repository's artifact list (`next-version.mjs`).
+   - Deliverables, one copy each: MP4, thumbnail, Thai script (`_Script.md`), subtitles (`.th.srt`, full episodes). No −14 LUFS copy (owner, 2026-12-01). The thumbnail is the owner's artwork from `public/assets/thumbnails/` when present, otherwise a video frame.
+   - Reports: render report JSON, human summary, quality validation JSON and delivery summary, all sanitized.
+   - Media containing the private narrator voice is **encrypted** with `ARTIFACT_PASSPHRASE`; without the passphrase it is **withheld**.
+7. **Upload** with `actions/upload-artifact@v6`:
+   - the video artifact (only if the quality checks pass);
+   - the reports artifact (always).
+8. **Job summary**: episode, quality, run URL, artifact download link, duration, file size, render time, peak memory, Actions minutes, **expiry date** and warnings.
+
+## Artifact naming and retention
+
+| Artifact | Example | Kept |
+|---|---|---|
+| Test render (one scene) | `BL_EP002_OnGrid_Basics_TH_9x16_DRAFT_SCN-s04-balanced_v01` | 3 days |
+| Draft | `BL_EP002_OnGrid_Basics_TH_9x16_DRAFT_v01` | 7 days |
+| Preview | `BL_EP002_OnGrid_Basics_TH_9x16_PREVIEW_v01` | 14 days |
+| Final | `BL_EP002_OnGrid_Basics_TH_9x16_FINAL_v01`, `…_16x9_FINAL_v01` | 30 days |
+| Reports (any) | `…_v01_REPORT` | 30 days |
+
+Artifacts are **temporary delivery, not storage**: GitHub deletes them on the expiry date. Public
+repositories allow up to 90 days. Versions are never reused, even after an artifact expires.
+
+## Running the same job locally (Linux)
+
+```bash
+RENDER_GL=swangle RENDER_CONCURRENCY=2 npx tsx scripts/cloud/render-job.ts --episode=phase5-blackout-sunny-day --quality=draft --scope=blackout --out-dir=out
+```
+
+```bash
+npx tsx scripts/cloud/quality-check.ts out
+```
+
+```bash
+node scripts/cloud/package-artifact.mjs out --version=1
+```
+
+In a Claude cloud session, also set `BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell`.
+
+## Runner and cost
+
+`ubuntu-24.04` standard runner (4 vCPU / 16 GB for public repositories). It is **free** for public
+repositories, and artifact storage is free for public repositories. Measurements are in
+[render-benchmarks.md](render-benchmarks.md).
+
+## Private and approved assets on the runner
+
+Approved voices, the official logo PNGs and the owner's outro come from the encrypted asset vault
+(branch `asset-vault`), decrypted with the `ARTIFACT_PASSPHRASE` secret before rendering. See
+"Persistent assets" in [storage-and-security.md](storage-and-security.md). Run **Actions → Vault
+check** once after setting the secret.
+
+## Branded outro (`outro` input)
+
+`outro=brand` appends the owner's outro after the episode (`src/config/brand-outro.ts`): 9:16 =
+the owner's original video, unchanged; 16:9 = the native recomposition. Sunny's outro line replaces
+the outro's own audio, and the episode's music bed continues under it (`scripts/edit/append-outro.mjs`,
+one encode, one AAC track). Quality checks expect main + outro frames, check A/V sync on the main
+part and report the join (`outro` check). Works with the whole episode or a draft main export.

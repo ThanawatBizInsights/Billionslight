@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-04T06:22:00.453Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/EP003-review/cover-src/day-16x9.png",
+      "frame": 20,
+      "size": "1920x1080",
+      "sec": 3.2,
+      "ok": true
+    }
+  ]
+}

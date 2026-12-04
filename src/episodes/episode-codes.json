@@ -1,0 +1,33 @@
+{
+  "$comment": "Public episode identities for file naming and Drive folders. Internal ids (file names in src/episodes) never change. No Drive IDs here: the repository is public.",
+  "series": "BILLIONSLIGHT Solar Education",
+  "episodes": {
+    "phase5-blackout-sunny-day": {
+      "code": "EP001",
+      "tag": "OnGrid_Blackout",
+      "category": "OnGrid",
+      "topic": "Grid outage during daytime",
+      "language": "TH",
+      "titleTh": "ทำไมไฟดับตอนกลางวัน ทั้งที่บ้านติดโซลาร์เซลล์?",
+      "titleEn": "Why Does My On-Grid Solar System Stop During a Blackout?"
+    },
+    "ep002-ongrid-basics": {
+      "code": "EP002",
+      "tag": "OnGrid_Basics",
+      "category": "OnGrid",
+      "topic": "How an on-grid solar system works in normal conditions",
+      "language": "TH",
+      "titleTh": "โซลาร์เซลล์ On-Grid ทำงานอย่างไร?",
+      "titleEn": "How Does an On-Grid Solar System Work?"
+    },
+    "ep003-hybrid-basics": {
+      "code": "EP003",
+      "tag": "Hybrid_Basics",
+      "category": "Hybrid",
+      "topic": "How a hybrid solar system with a battery works (self-use, SOC, minimum reserve)",
+      "language": "TH",
+      "titleTh": "ระบบโซลาร์เซลล์ Hybrid ทำงานอย่างไร?",
+      "titleEn": "How Does a Hybrid Solar System Work?"
+    }
+  }
+}

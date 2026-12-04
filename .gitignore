@@ -37,3 +37,39 @@ public/assets/branding/*.png
 public/assets/branding/*.svg
 public/assets/branding/*.jpg
 public/assets/branding/*.pdf
+
+# Cloud rendering (GitHub Actions / render-job): outputs, temp files, caches
+out/
+out-*/
+out-pull.json
+selftest-summary.md
+*.blenc
+*.mp4
+*.mov
+*.wav
+*.aac
+*.m4a
+renders/**/*.jpg
+renders/**/frames/
+**/frames/
+.remotion/
+node_modules/.remotion/
+.secrets/
+*.pem
+*.p12
+client_secret*.json
+credentials*.json
+token*.json
+
+# local final assembly work (timed episode, parts)
+renders/*-final-work/
+renders/**/*.assembly.json
+
+# owner-supplied brand media (real photos, outro video) — never committed (public repo)
+public/assets/brand/
+# owner-supplied episode thumbnails (artwork) — private, travel in the encrypted asset vault
+public/assets/thumbnails/
+
+# EP003 local work files (timed episodes, candidate frames)
+renders/EP003-work/
+renders/EP003-review/candidates/
