@@ -15,7 +15,12 @@ import { ModernSolarHouse, SOLAR_HOUSE_ANCHORS, SOLAR_HOUSE_CABLES } from "./Mod
 import { LIVING_ROOM_ANCHORS, LivingRoom } from "./LivingRoom";
 import { GARAGE_ANCHORS, GarageServiceArea, garageCables } from "./GarageServiceArea";
 import { ReviewStudio } from "./ReviewStudio";
-import { CUTAWAY_ANCHORS, CUTAWAY_APPLIANCES, CutawayHouse, cutawayCables } from "./CutawayHouse";
+import { EssentialLoadBoard, StandFan, WaterHeater, WifiRouter } from "../equipment/BackupProps";
+import { CUTAWAY_ANCHORS, CUTAWAY_APPLIANCES, CUTAWAY_EXTRA_APPLIANCES, CutawayHouse, cutawayCables } from "./CutawayHouse";
+
+type ShowcaseItem = { prop: string; position: Vec3; rotationY?: number; on?: number; scale?: number };
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const SHOWCASE_PROPS: Record<string, (p: any) => ReactNode> = { "wifi-router": WifiRouter, "water-heater": WaterHeater, "stand-fan": StandFan, "essential-load-board": EssentialLoadBoard };
 
 export interface EnvironmentRenderProps {
   frame: number;
@@ -88,12 +93,19 @@ export const ENVIRONMENTS: Record<string, EnvironmentDefinition> = {
     focus: [0, 0.9, 0],
     shadowExtent: 4,
     skyVisible: false,
-    render: ({ options }) => (
-      <ReviewStudio
-        ruler={options.ruler === true}
-        seats={(options.seats as [number, number, number][] | undefined) ?? []}
-        {...(options.backdrop === "navy" ? { floorColor: "#1B2C4F", wallColor: "#0F2747" } : {})}
-      />
+    render: ({ options, frame }) => (
+      <>
+        <ReviewStudio
+          ruler={options.ruler === true}
+          seats={(options.seats as [number, number, number][] | undefined) ?? []}
+          {...(options.backdrop === "navy" ? { floorColor: "#1B2C4F", wallColor: "#0F2747" } : {})}
+        />
+        {/* prop showcase (review sheets): options.showcase = [{ prop, position, rotationY?, on?, scale? }] */}
+        {((options.showcase as ShowcaseItem[] | undefined) ?? []).map((it, i) => {
+          const P = SHOWCASE_PROPS[it.prop];
+          return P ? <P key={i} position={it.position} rotation={[0, it.rotationY ?? 0, 0]} scale={it.scale} on={it.on ?? 1} powered={(it.on ?? 1) > 0.5} frame={frame} /> : null;
+        })}
+      </>
     ),
   },
   "modern-thai-house": {
@@ -105,13 +117,17 @@ export const ENVIRONMENTS: Record<string, EnvironmentDefinition> = {
     shadowExtent: 15,
     atmosphere: { center: [1, 3, 5], size: [20, 7, 12], count: 70 },
     defaultState: (l, e) => ({ power: e?.housePower ?? 1, lights: lightsFor(l), gardenLights: lightsFor(l) }),
-    render: ({ frame, lighting, energy, state }) => (
+    render: ({ frame, lighting, energy, state, options }) => (
       <ModernSolarHouse
         frame={frame}
         interiorGlow={Math.max(lighting.interiorGlow * state.lights!, 0) * state.power!}
         energy={energy?.state ?? IDLE_ENERGY_STATE}
         pvGeneration={energy?.pvGeneration ?? 0}
         gardenLights={state.gardenLights! * state.power!}
+        backupRooms={Array.isArray(options.backupRooms) ? (options.backupRooms as string[]) : undefined}
+        backupGlow={Math.max(lighting.interiorGlow * state.lights!, 0) * (energy?.backupPower ?? 0)}
+        // neighbours share the utility supply: lit only while the grid is available
+        neighbourLight={options.neighbours === true ? lighting.interiorGlow * ((energy?.state ?? IDLE_ENERGY_STATE).gridAvailable ? 1 : 0) : undefined}
       />
     ),
   },
@@ -125,8 +141,15 @@ export const ENVIRONMENTS: Record<string, EnvironmentDefinition> = {
     skyVisible: false,
     atmosphere: { center: [-0.3, 1.4, 0], size: [5, 2.4, 4], count: 30 },
     adjustLighting: interiorLighting,
-    defaultState: (l, e) => ({ power: e?.housePower ?? 1, lights: lightsFor(l), tv: 0, ac: 0, daylight: presetDaylight(l) }),
-    render: ({ frame, state, options }) => <LivingRoom frame={frame} windowView={typeof options.windowView === "string" ? options.windowView : undefined} state={{ power: state.power!, lights: state.lights!, tv: state.tv!, ac: state.ac!, daylight: state.daylight! }} />,
+    defaultState: (l, e) => ({ power: e?.housePower ?? 1, backupPower: e?.backupPower ?? 0, lights: lightsFor(l), tv: 0, ac: 0, daylight: presetDaylight(l) }),
+    render: ({ frame, state, options }) => (
+      <LivingRoom
+        frame={frame}
+        windowView={typeof options.windowView === "string" ? options.windowView : undefined}
+        circuits={typeof options.circuits === "string" ? options.circuits : undefined}
+        state={{ power: state.power!, lights: state.lights!, tv: state.tv!, ac: state.ac!, daylight: state.daylight!, backupPower: state.backupPower, lamp: state.lamp, fan: state.fan, router: state.router }}
+      />
+    ),
   },
   "garage-service-area": {
     id: "garage-service-area",
@@ -157,13 +180,13 @@ export const ENVIRONMENTS: Record<string, EnvironmentDefinition> = {
       grid: [11.6, 9.4, 4.6],
       household: [-2.4, 7.4, 1.0],
     },
-    loadWeights: { "ac-living": 1, "ac-bedroom": 0.9, tv: 0.15, fridge: 0.2, "rice-cooker": 0.6, washer: 0.5, laptop: 0.06, fan: 0.06, "light-living": 0.05, "light-kitchen": 0.05, "light-bedroom": 0.05, "light-study": 0.05 },
+    loadWeights: { "ac-living": 1, "ac-bedroom": 0.9, tv: 0.15, fridge: 0.2, "rice-cooker": 0.6, washer: 0.5, laptop: 0.06, fan: 0.06, "light-living": 0.05, "light-kitchen": 0.05, "light-bedroom": 0.05, "light-study": 0.05, router: 0.02, "water-heater": 1.2 },
     shadowExtent: 14,
     atmosphere: { center: [1.6, 3, 2], size: [16, 6, 8], count: 40 },
     defaultState: (l, e) => ({
       dbDoor: 0.9,
       clouds: e && e.pvGeneration < 0.35 && presetDaylight(l) > 0.5 ? 1 : 0,
-      ...Object.fromEntries(CUTAWAY_APPLIANCES.map((a) => [a.id, 1])),
+      ...Object.fromEntries([...CUTAWAY_APPLIANCES, ...CUTAWAY_EXTRA_APPLIANCES].map((a) => [a.id, 1])),
     }),
     // section view: keep the cut-open model readable at night (soft cool fill; scene lights stay the preset's)
     adjustLighting: (p) => ({ ...p, fog: { ...p.fog, near: Math.max(p.fog.near, 70), far: Math.max(p.fog.far, 220) }, ambient: { ...p.ambient, intensity: Math.max(p.ambient.intensity, 0.18 + 0.32 * p.interiorGlow) }, hemisphere: { ...p.hemisphere, intensity: Math.max(p.hemisphere.intensity, 0.38 + 0.3 * p.interiorGlow) } }),

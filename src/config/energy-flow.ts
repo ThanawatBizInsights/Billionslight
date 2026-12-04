@@ -139,4 +139,7 @@ export const ENERGY_BALANCE_LABELS_TH = {
   batteryCharge: "กำลังชาร์จแบตเตอรี่",
   batteryDischarge: "กำลังจ่ายไฟจากแบตเตอรี่",
   batteryIdle: "แบตเตอรี่",
+  requested: "ความต้องการใช้ไฟ",
+  served: "จ่ายไฟได้จริง",
+  unserved: "ส่วนที่ไม่มีไฟใช้",
 } as const;

@@ -18,6 +18,7 @@ import { rand } from "../animation/core";
 import { LightSwitch, WallSocket } from "../equipment/Electrical";
 import { PottedPlant, Palm, Shrub } from "./nature";
 import { SolarArray } from "../equipment/Solar";
+import { StandFan, WifiRouter } from "../equipment/BackupProps";
 import type { Vec3 } from "../../schemas/episode";
 
 const ROOM = { x0: -3.2, x1: 3.2, z0: -2.6, z1: 2.4, h: 2.8 };
@@ -242,11 +243,26 @@ export interface LivingRoomState {
   tv: number;
   ac: number;
   daylight: number;
+  /** Backup-circuit supply 0–1 (option `circuits: "essential"`). */
+  backupPower?: number;
+  /** Floor-lamp, fan and router switches (option `circuits: "essential"`); default 1. */
+  lamp?: number;
+  fan?: number;
+  router?: number;
 }
 
-export function LivingRoom({ state, frame, windowView }: { state: LivingRoomState; frame: number; windowView?: string }) {
+/**
+ * Option `circuits: "essential"` (EP004, additive): adds a standing fan and a Wi-Fi router, and splits the room
+ * into two circuits — the floor lamp, fan and router run from the backup (essential-load) circuit
+ * (state.backupPower, derived from the electrical engine), the ceiling lights, TV and AC from the normal house
+ * circuits (state.power). Without the option the approved room is unchanged.
+ */
+export function LivingRoom({ state, frame, windowView, circuits }: { state: LivingRoomState; frame: number; windowView?: string; circuits?: string }) {
   const on = (v: number) => v * state.power;
+  const essential = circuits === "essential";
+  const backup = (v: number) => v * Math.max(state.backupPower ?? 0, state.power);
   const lights = on(state.lights);
+  const lampOn = essential ? backup(state.lamp ?? 1) : lights;
   const planks = 14;
   return (
     <group>
@@ -322,7 +338,13 @@ export function LivingRoom({ state, frame, windowView }: { state: LivingRoomStat
         <planeGeometry args={[3.2, 2.4]} />
         <M color={C.rug} roughness={1} />
       </mesh>
-      <FloorLamp position={[1.1, 0, -2.15]} on={lights} />
+      <FloorLamp position={[1.1, 0, -2.15]} on={lampOn} />
+      {essential && (
+        <>
+          <StandFan position={[2.15, 0, -1.55]} rotation={[0, -0.75, 0]} on={backup(state.fan ?? 1)} frame={frame} />
+          <WifiRouter position={[ROOM.x1 - 0.3, 0.49, -1.2]} rotation={[0, -Math.PI / 2, 0]} on={backup(state.router ?? 1)} frame={frame} />
+        </>
+      )}
       <Box size={[0.42, 0.5, 0.42]} position={[1.1, 0.25, -1.55]} color={C.woodLight} />
       <PottedPlant position={[-2.6, 0, -2.1]} seed={13} height={1.1} />
       <PottedPlant position={[2.4, 0, -2.1]} seed={12} height={1.4} />

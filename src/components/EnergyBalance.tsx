@@ -11,7 +11,7 @@ import { deriveEnergyState } from "../engine/energy-flow/scenario";
 import { THAI_FONT_STACK } from "../engine/subtitles/fonts";
 import type { Scene } from "../schemas/episode";
 
-export type BalanceRow = "solar" | "solarAvailable" | "solarActual" | "house" | "grid" | "gridImport" | "gridExport" | "curtailed" | "battery" | "batteryCharge" | "batteryDischarge";
+export type BalanceRow = "solar" | "solarAvailable" | "solarActual" | "house" | "grid" | "gridImport" | "gridExport" | "curtailed" | "battery" | "batteryCharge" | "batteryDischarge" | "requested" | "served" | "unserved";
 
 export interface BalanceValues {
   solarAvailable: number;
@@ -22,6 +22,9 @@ export interface BalanceValues {
   curtailed: number;
   batteryCharge: number;
   batteryDischarge: number;
+  requested: number;
+  served: number;
+  unserved: number;
 }
 
 function valuesOf(k: Scene["electrical"][number]): BalanceValues {
@@ -38,6 +41,9 @@ function valuesOf(k: Scene["electrical"][number]): BalanceValues {
     curtailed: Math.max(0, Math.round((st.pvAvailableKw - st.pvUsedKw) * 100) / 100),
     batteryCharge: st.flows["inverter-to-battery"].kw,
     batteryDischarge: st.flows["battery-to-inverter"].kw,
+    requested: st.requestedDemandKw,
+    served: st.servedDemandKw,
+    unserved: Math.round((st.unservedEssentialKw + st.unservedNonEssentialKw) * 100) / 100,
   };
 }
 
@@ -63,6 +69,9 @@ export function energyBalanceAt(scene: Pick<Scene, "electrical">, frame: number)
     curtailed: mix(prev.curtailed, cur.curtailed),
     batteryCharge: mix(prev.batteryCharge, cur.batteryCharge),
     batteryDischarge: mix(prev.batteryDischarge, cur.batteryDischarge),
+    requested: mix(prev.requested, cur.requested),
+    served: mix(prev.served, cur.served),
+    unserved: mix(prev.unserved, cur.unserved),
   };
 }
 
@@ -93,6 +102,12 @@ export function EnergyBalance({ scene, rows, title, u }: { scene: Scene; rows?: 
         return { key: r, label: L.batteryCharge, value: b.batteryCharge, color: b.batteryCharge > 0.05 ? C.batteryDC : C.inactive, dim: false };
       case "batteryDischarge":
         return { key: r, label: L.batteryDischarge, value: b.batteryDischarge, color: b.batteryDischarge > 0.05 ? C.batteryDC : C.inactive, dim: false };
+      case "requested":
+        return { key: r, label: L.requested, value: b.requested, color: C.householdLoad, dim: false };
+      case "served":
+        return { key: r, label: L.served, value: b.served, color: b.served > 0.05 ? C.householdLoad : C.inactive, dim: false };
+      case "unserved":
+        return { key: r, label: L.unserved, value: b.unserved, color: C.inactive, dim: false };
       case "battery": {
         const dis = b.batteryDischarge > 0.05;
         const v = dis ? b.batteryDischarge : b.batteryCharge;
