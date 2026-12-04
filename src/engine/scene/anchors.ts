@@ -7,6 +7,7 @@
  */
 import type { Scene } from "../../schemas/episode";
 import { resolveBatterySoc } from "../energy-flow/soc";
+import { resolveGridReconnect, resolveOverloadRecovery } from "../energy-flow/transitions";
 
 export function resolveLineAnchors(scene: Scene): Scene {
   const start = (id: string | undefined) => (id ? scene.dialogue.find((d) => d.id === id)?.from : undefined);
@@ -42,4 +43,4 @@ export function applyFormat(scene: Scene, aspect: string): Scene {
 }
 
 /** Line anchors → simulated battery SOC (clocked scenes) → per-aspect overrides. */
-export const prepareScene = (scene: Scene, aspect: string): Scene => applyFormat(resolveBatterySoc(resolveLineAnchors(scene)), aspect);
+export const prepareScene = (scene: Scene, aspect: string): Scene => applyFormat(resolveBatterySoc(resolveOverloadRecovery(resolveGridReconnect(resolveLineAnchors(scene)))), aspect);

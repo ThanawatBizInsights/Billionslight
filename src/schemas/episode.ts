@@ -181,7 +181,11 @@ export const CameraTrack = z.object({
 });
 
 // --------------------------------------------------------- electrical states
-export const GridStatus = z.enum(["connected", "outage"]);
+/**
+ * "restoring": utility power is back but the inverter has not reconnected yet (it checks the grid for a
+ * configured delay); the system behaves as in an outage until it reconnects.
+ */
+export const GridStatus = z.enum(["connected", "outage", "restoring"]);
 export const InverterType = z.enum(["none", "grid-tied", "hybrid"]);
 
 /** Input description of the electrical system. Flows are DERIVED from this. */
@@ -234,11 +238,33 @@ export const ElectricalScenario = z.object({
       backupOutputConfigured: z.boolean().default(false),
       gridIsolationDevice: z.boolean().default(false),
       loadsOnBackupCircuit: z.boolean().default(false),
+      /** Configured backup (EPS) output limit in kW; default = inverterRatedKw. Separate from the battery's power limit. */
+      maxOutputKw: z.number().nonnegative().optional(),
+      /** Battery SOC (0–1) at which backup discharge stops; default = the legacy 5 % "depleted" threshold. */
+      reserveSoc: z.number().min(0).max(1).optional(),
+      /** "essential": only the backup circuit (backupLoadKw) is supplied. "whole-house": every household circuit (householdLoadKw). */
+      wiring: z.enum(["essential", "whole-house"]).optional(),
+      /** Whether PV alone may supply the backup output without battery support (model-specific). Default true (legacy). */
+      pvWithoutBattery: z.boolean().optional(),
+      /**
+       * Overload protection: the backup output stops when demand exceeds the limit. After demand falls back within the
+       * limit it restores after this many FRAMES (illustrative presentation delay; real recovery depends on the model).
+       * 0 / unset = restores at once (legacy). Resolved per scene by resolveOverloadRecovery().
+       */
+      overloadRecoveryFrames: z.number().int().nonnegative().optional(),
+      /** Latched overload state (written by resolveOverloadRecovery; may also be authored). */
+      tripped: z.boolean().optional(),
     })
     .default({ backupOutputConfigured: false, gridIsolationDevice: false, loadsOnBackupCircuit: false }),
   /** Whether export is permitted/configured for this example. */
   exportPermitted: z.boolean().default(false),
   inverterFault: z.boolean().default(false),
+  /**
+   * With gridStatus "restoring" in a clocked scene: story minutes the inverter checks the grid before it reconnects
+   * (illustrative example; real delays depend on equipment settings and utility requirements). Resolved by
+   * resolveGridReconnect(), which inserts the reconnection keyframe.
+   */
+  reconnectDelayMinutes: z.number().nonnegative().optional(),
 });
 export type ElectricalScenario = z.infer<typeof ElectricalScenario>;
 
