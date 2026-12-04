@@ -7,7 +7,7 @@
 import { useVideoConfig } from "remotion";
 import * as THREE from "three";
 import { ENERGY_FLOW_COLORS, ENERGY_FLOW_LABELS_TH, ENERGY_FLOW_LEGEND_TH, ENERGY_FLOW_OUTLINE, type EnergyFlowCategory, type EnergyFlowLabelKey } from "../../config/energy-flow";
-import { SAFE_AREA_9_16 } from "../../config/formats";
+import { SAFE_AREA_9_16, layoutUnit } from "../../config/formats";
 import { THAI_FONT_STACK } from "../subtitles/fonts";
 import type { CameraShot } from "../cameras/CameraRig";
 import type { Vec3 } from "../../schemas/episode";
@@ -43,7 +43,7 @@ function safeArea(width: number, height: number) {
 
 export function FlowLabels({ items, shot }: { items: FlowLabelItem[]; shot: CameraShot }) {
   const { width, height } = useVideoConfig();
-  const u = Math.min(height / 1920, width / 1080);
+  const u = layoutUnit(width, height);
   const sa = safeArea(width, height);
   // project, then push overlapping labels apart vertically (deterministic order)
   const placed = items
@@ -114,7 +114,7 @@ export function FlowLabels({ items, shot }: { items: FlowLabelItem[]; shot: Came
 /** Colour legend: line swatch + arrow + Thai meaning. Inactive and fault are always listed. */
 export function FlowLegend({ categories }: { categories: EnergyFlowCategory[] }) {
   const { width, height } = useVideoConfig();
-  const u = Math.min(height / 1920, width / 1080);
+  const u = layoutUnit(width, height);
   const sa = safeArea(width, height);
   return (
     <div

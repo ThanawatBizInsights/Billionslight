@@ -49,7 +49,7 @@ const balancePanel = (id, rows, extra = {}) => ({
   from: 0,
   durationInFrames: 1200,
   anchor: [0.5, 0.63],
-  layouts: { "16:9": { anchor: [0.86, 0.62] } },
+  layouts: { "16:9": { anchor: [0.12, 0.74] } },
   ...extra,
 });
 
@@ -149,7 +149,7 @@ const scenes = [
       line("narr-02", null, "อินเวอร์เตอร์จะแปลงเป็นไฟฟ้ากระแสสลับ หรือ AC ให้สอดคล้องกับระบบไฟของการไฟฟ้า", "[warmly] อินเวอร์เตอร์จะแปลงเป็นไฟฟ้ากระแสสลับ หรือ เอซี… ให้สอดคล้องกับระบบไฟของการไฟฟ้า", 10),
       line("sunny-03", "sunny", "แค่นี้ ไฟจากแสงแดดก็ใช้กับเครื่องใช้ไฟฟ้าในบ้านได้แล้วครับ!", "[excited] แค่นี้… ไฟจากแสงแดด ก็ใช้กับเครื่องใช้ไฟฟ้าในบ้านได้แล้วครับ!"),
     ],
-    overlays: [{ id: "inv-tag", kind: "label", style: "tag", text: "อินเวอร์เตอร์ · DC → AC", from: 0, onLine: "narr-02", offset: 6, durationInFrames: 170, anchor: [0.5, 0.55] }],
+    overlays: [{ id: "inv-tag", kind: "label", style: "tag", text: "อินเวอร์เตอร์ · DC → AC", from: 0, onLine: "narr-02", offset: 6, durationInFrames: 170, anchor: [0.5, 0.55], layouts: { "16:9": { anchor: [0.72, 0.42] } } }],
     claimIds: ["c-inverter-ac"],
   },
   // S04 — balanced 3 = 3

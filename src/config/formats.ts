@@ -38,3 +38,13 @@ export const FPS = 30;
  * platform UI (captions, buttons, profile strip).
  */
 export const SAFE_AREA_9_16 = { top: 0.12, bottom: 0.2, left: 0.06, right: 0.12 };
+
+/**
+ * Size unit for text and overlays (1 = the approved 9:16 design at 1080×1920).
+ * Vertical frames keep the original scale exactly. Landscape frames scale with the frame HEIGHT
+ * (0.9 × height / 1080) so subtitles, labels and panels stay readable on a phone in 16:9; the old
+ * min(h/1920, w/1080) made landscape text only 56 % of its vertical size.
+ */
+export function layoutUnit(width: number, height: number): number {
+  return height > width * 1.2 ? Math.min(height / 1920, width / 1080) : (height / 1080) * 0.9;
+}

@@ -49,12 +49,14 @@ const quality = (args.quality ?? "draft") as RenderQuality;
 if (!["draft", "preview", "final"].includes(quality)) fail(`unknown quality "${quality}"`);
 const aspect = args.aspect ?? "9:16";
 const endBefore = args["end-before"] && args["end-before"] !== "true" ? args["end-before"] : "";
-if (endBefore && quality !== "draft") fail(`--end-before is a draft-only export option (requested quality: ${quality}). Previews and finals always render the approved episode in full.`, 2);
 if (endBefore && (args.scope ?? "full") !== "full") fail("--end-before cannot be combined with --scope=<scene>", 2);
 if (endBefore && Number(args.segments ?? 1) > 1) fail("--end-before cannot be combined with --segments", 2);
 const scope = endBefore ? "main" : args.scope ?? "full";
 const outroMode = args.outro && args.outro !== "true" ? args.outro : "none";
 if (!["none", "brand"].includes(outroMode)) fail(`unknown --outro "${outroMode}" (none | brand)`, 2);
+// Previews and finals may stop before a scene only when the branded outro replaces the episode's
+// own ending (the approved delivery form: main export + outro, e.g. EP001 without "closing").
+if (endBefore && quality !== "draft" && outroMode !== "brand") fail(`--end-before on ${quality} renders needs --outro=brand (main export + branded outro); otherwise previews and finals render the approved episode in full.`, 2);
 if (outroMode === "brand" && scope !== "full" && scope !== "main") fail("--outro=brand needs the whole episode (scope full) or a main export (--end-before)", 2);
 const segments = Number(args.segments ?? 1);
 const outDir = path.resolve(root, args["out-dir"] ?? "out");
