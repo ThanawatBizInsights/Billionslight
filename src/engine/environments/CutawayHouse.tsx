@@ -477,7 +477,7 @@ export function CutawayHouse({ frame, energy, housePower, backupPower, pvGenerat
 
       {/* meter pillar, pole, outage marker */}
       <Box size={[0.45, 1.6, 0.45]} position={[EQUIP.meter[0], 0.8, EQUIP.meter[2] - 0.25]} color="#D9D5CC" />
-      <UtilityMeter position={EQUIP.meter} importing={f["grid-to-house"].active} exporting={f["inverter-to-grid"].active} powered={energy.gridConnected} />
+      <UtilityMeter position={EQUIP.meter} importing={f["grid-to-house"].active} exporting={f["inverter-to-grid"].active} powered={energy.gridAvailable} />
       <group position={EQUIP.pole}>
         <mesh position={[0, 3.6, 0]} castShadow>
           <cylinderGeometry args={[0.12, 0.16, 7.2, 6]} />
@@ -485,7 +485,7 @@ export function CutawayHouse({ frame, energy, housePower, backupPower, pvGenerat
         </mesh>
         <Box size={[1.6, 0.12, 0.12]} position={[0, 6.9, 0]} color="#6F737A" />
       </group>
-      {!energy.gridConnected && <OutageMarker position={[EQUIP.pole[0], 7.9, EQUIP.pole[2]]} frame={frame} />}
+      {!energy.gridAvailable && <OutageMarker position={[EQUIP.pole[0], 7.9, EQUIP.pole[2]]} frame={frame} />}
 
       {/* landscaping */}
       <Palm position={[-6.4, 0, 1.8]} seed={5} height={5} />

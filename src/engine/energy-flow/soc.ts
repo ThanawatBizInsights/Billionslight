@@ -73,7 +73,9 @@ export function simulateBattery(scene: Pick<Scene, "electrical" | "clock" | "dur
     const cap = bp.capacityKwh > 0 ? bp.capacityKwh : 1;
     const next = soc + ((chargeKw * bp.chargeEfficiency - dischargeKw / bp.dischargeEfficiency) * dt) / cap;
     // stop exactly at the configured limits (the engine then stops charging / discharging)
-    soc = chargeKw > 0 ? Math.min(next, bp.maxSoc) : dischargeKw > 0 ? Math.max(next, bp.minSoc) : next;
+    // in backup (grid not connected) the configured backup reserve is the floor; legacy scenes keep minSoc
+    const floor = k.scenario.gridStatus !== "connected" && k.scenario.backup?.reserveSoc !== undefined ? k.scenario.backup.reserveSoc : bp.minSoc;
+    soc = chargeKw > 0 ? Math.min(next, bp.maxSoc) : dischargeKw > 0 ? Math.max(next, floor) : next;
     soc = Math.min(1, Math.max(0, soc));
   }
   return out;
