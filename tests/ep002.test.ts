@@ -142,7 +142,7 @@ describe("line anchors, formats and the energy-balance panel", () => {
     expect(prepareScene(s, "9:16").camera).toEqual(s.camera);
     expect(renderAspect(load(), "16:9")).toBe("16:9");
     const ep1 = Episode.parse(JSON.parse(fs.readFileSync(path.join(root, "src/episodes/phase5-blackout-sunny-day.episode.json"), "utf8")));
-    expect(() => renderAspect(ep1, "16:9")).toThrow(/no 16:9 layout/);
+    expect(() => renderAspect({ ...ep1, formats: [] }, "16:9")).toThrow(/no 16:9 layout/);
   });
   it("balance panel values are derived and blend between states", () => {
     const s = resolveLineAnchors(timedScene("s05-cloud-import"));
