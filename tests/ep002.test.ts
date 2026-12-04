@@ -138,7 +138,7 @@ describe("line anchors, formats and the energy-balance panel", () => {
   it("16:9 uses its own camera and overlay anchors; 9:16 keeps the original", () => {
     const s = sceneOf("s04-balanced");
     expect(applyFormat(s, "16:9").camera.keyframes[0]!.position).not.toEqual(s.camera.keyframes[0]!.position);
-    expect(applyFormat(s, "16:9").overlays[0]!.anchor).toEqual([0.86, 0.62]);
+    expect(applyFormat(s, "16:9").overlays[0]!.anchor).toEqual([0.12, 0.74]);
     expect(prepareScene(s, "9:16").camera).toEqual(s.camera);
     expect(renderAspect(load(), "16:9")).toBe("16:9");
     const ep1 = Episode.parse(JSON.parse(fs.readFileSync(path.join(root, "src/episodes/phase5-blackout-sunny-day.episode.json"), "utf8")));

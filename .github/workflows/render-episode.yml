@@ -103,7 +103,7 @@ jobs:
           [[ "$RESOLUTION" =~ ^(auto|[0-9]{3,4}x[0-9]{3,4})$ ]] || { echo "::error::resolution must be auto or WxH"; exit 1; }
           [[ "$SEGMENTS" =~ ^[1-9]$ ]] || { echo "::error::segments must be 1-9"; exit 1; }
           [[ -z "$END_BEFORE" || "$END_BEFORE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::end_before_scene must be a scene id"; exit 1; }
-          [[ -z "$END_BEFORE" || "$QUALITY" == draft ]] || { echo "::error::end_before_scene is draft-only; previews and finals render the full approved episode"; exit 1; }
+          [[ -z "$END_BEFORE" || "$QUALITY" == draft || "$OUTRO" == brand ]] || { echo "::error::end_before_scene on previews/finals needs outro=brand (main export + branded outro)"; exit 1; }
           [[ "$MAX_CHARACTERS" =~ ^[0-9]+$ ]] || { echo "::error::max_characters must be a number"; exit 1; }
           echo "runner: $(nproc) CPUs, $(free -g | awk '/Mem/{print $2}') GB RAM, $(df -h . | awk 'NR==2{print $4}') free disk"
 

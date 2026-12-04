@@ -7,7 +7,7 @@ import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoCo
 import { SCENE_COLORS } from "../config/palette";
 import { ENERGY_FLOW_COLORS, ENERGY_FLOW_LEGEND_TH, type EnergyFlowCategory } from "../config/energy-flow";
 import { PulseSwatch } from "../engine/energy-flow/FlowLabels";
-import { SAFE_AREA_9_16 } from "../config/formats";
+import { SAFE_AREA_9_16, layoutUnit } from "../config/formats";
 import type { Scene } from "../schemas/episode";
 import { THAI_FONT_STACK } from "../engine/subtitles/fonts";
 import { EnergyBalance } from "./EnergyBalance";
@@ -33,7 +33,7 @@ type Overlay = Scene["overlays"][number];
 
 function useUnit() {
   const { height, width } = useVideoConfig();
-  return Math.min(height / 1920, width / 1080);
+  return layoutUnit(width, height);
 }
 
 function fadeFor(frame: number, o: Overlay) {

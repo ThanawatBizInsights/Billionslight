@@ -194,13 +194,13 @@ describe("draft main export (end before a scene)", async () => {
     expect(out).toContain("2\n00:01:13,500 --> 00:01:14,933\nB");
     expect(out).not.toContain("C");
   });
-  it("is refused for previews and finals (approved episode always renders in full)", async () => {
+  it("is refused for previews and finals without the branded outro", async () => {
     const { spawnSync } = await import("node:child_process");
     const out = fs.mkdtempSync(path.join(os.tmpdir(), "bl-eb-"));
     for (const q of ["preview", "final"]) {
       const r = spawnSync("npx", ["tsx", "scripts/cloud/render-job.ts", "--episode=phase5-blackout-sunny-day", `--quality=${q}`, "--end-before=closing", `--out-dir=${out}`], { cwd: root, encoding: "utf8" });
       expect(r.status).toBe(2);
-      expect(r.stderr).toMatch(/draft-only/);
+      expect(r.stderr).toMatch(/needs --outro=brand/);
     }
   }, 60_000);
 });
