@@ -274,6 +274,12 @@ export const ElectricalStateKeyframe = z.object({
   scenario: ElectricalScenario,
   /** Frames over which visual intensity cross-fades to the new state. */
   transitionFrames: z.number().int().nonnegative().default(10),
+  /**
+   * Transfer to backup (grid-connected → isolated backup): frames during which the backup output is NOT yet
+   * energised after the grid connection opened, shown as a short dark gap with a brief flicker. No switch-over
+   * time is implied (it varies by equipment). 0 / unset = no gap (legacy).
+   */
+  transferFrames: z.number().int().nonnegative().optional(),
 });
 
 // ----------------------------------------------------------------- dialogue
@@ -364,11 +370,11 @@ export const SubtitleSettings = z
   })
   .default({ enabled: true, maxCharsPerLine: 26, maxLines: 2, speakerNames: false });
 
-export const EnergyBalanceRow = z.enum(["solar", "solarAvailable", "solarActual", "house", "grid", "gridImport", "gridExport", "curtailed", "battery", "batteryCharge", "batteryDischarge"]);
+export const EnergyBalanceRow = z.enum(["solar", "solarAvailable", "solarActual", "house", "grid", "gridImport", "gridExport", "curtailed", "battery", "batteryCharge", "batteryDischarge", "requested", "served", "unserved"]);
 const Anchor = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 export const OverlayItem = z.object({
   id: z.string(),
-  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards"]),
+  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card"]),
   text: z.string().optional(),
   from: Frame,
   ...LineAnchor,
@@ -384,6 +390,14 @@ export const OverlayItem = z.object({
   cards: z
     .array(z.object({ title: z.string(), text: z.string().default(""), color: z.enum(["solarDC", "utilityGridAC", "batteryDC", "inverterAC", "householdLoad", "inactive", "fault"]).optional() }))
     .optional(),
+  /**
+   * power-cards: appliance power cards that stack into a total (kW illustrative). `from` / `off` are frames
+   * relative to the overlay start (or onLine anchors resolved by the builder). The TOTAL shown is the engine's
+   * requested demand at that frame; tests check that the active cards add up to it.
+   */
+  items: z.array(z.object({ label: z.string(), kw: z.number().nonnegative(), from: z.number().int().nonnegative().default(0), off: z.number().int().nonnegative().optional() })).optional(),
+  /** load-groups: appliances on the backup (essential) circuit vs the other circuits; status from the engine. */
+  groups: z.object({ essential: z.array(z.string()), other: z.array(z.string()) }).optional(),
   /** Per-aspect layout (e.g. a different anchor in 16:9); unlisted aspects use `anchor`. */
   layouts: z.record(z.string(), z.object({ anchor: Anchor.optional(), hidden: z.boolean().optional() })).optional(),
 });
