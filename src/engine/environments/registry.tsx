@@ -126,7 +126,7 @@ export const ENVIRONMENTS: Record<string, EnvironmentDefinition> = {
     atmosphere: { center: [-0.3, 1.4, 0], size: [5, 2.4, 4], count: 30 },
     adjustLighting: interiorLighting,
     defaultState: (l, e) => ({ power: e?.housePower ?? 1, lights: lightsFor(l), tv: 0, ac: 0, daylight: presetDaylight(l) }),
-    render: ({ frame, state }) => <LivingRoom frame={frame} state={{ power: state.power!, lights: state.lights!, tv: state.tv!, ac: state.ac!, daylight: state.daylight! }} />,
+    render: ({ frame, state, options }) => <LivingRoom frame={frame} windowView={typeof options.windowView === "string" ? options.windowView : undefined} state={{ power: state.power!, lights: state.lights!, tv: state.tv!, ac: state.ac!, daylight: state.daylight! }} />,
   },
   "garage-service-area": {
     id: "garage-service-area",

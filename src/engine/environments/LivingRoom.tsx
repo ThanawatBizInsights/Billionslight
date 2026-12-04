@@ -17,6 +17,7 @@ import { RoundedBox } from "@react-three/drei";
 import { rand } from "../animation/core";
 import { LightSwitch, WallSocket } from "../equipment/Electrical";
 import { PottedPlant, Palm, Shrub } from "./nature";
+import { SolarArray } from "../equipment/Solar";
 import type { Vec3 } from "../../schemas/episode";
 
 const ROOM = { x0: -3.2, x1: 3.2, z0: -2.6, z1: 2.4, h: 2.8 };
@@ -189,8 +190,32 @@ function CeilingLight({ position, on }: { position: Vec3; on: number }) {
   );
 }
 
+/**
+ * Optional view variant (scene option `windowView: "solar-roof"`): the home's own single-storey wing
+ * beyond the window with a sunlit rooftop PV array. Off by default (the approved room is unchanged).
+ */
+function SolarRoofWing({ daylight }: { daylight: number }) {
+  const pitch = 0.42;
+  return (
+    <group position={[0.6, 0, -3.4]}>
+      <mesh position={[0, 0.8, 0]} castShadow receiveShadow>
+        <boxGeometry args={[7.5, 1.6, 3.0]} />
+        <M color="#EFE6D8" />
+      </mesh>
+      {/* pitched roof facing the window, low enough to be seen through it */}
+      <group position={[0, 2.05, 0.4]} rotation={[pitch, 0, 0]}>
+        <mesh castShadow receiveShadow>
+          <boxGeometry args={[7.9, 0.14, 3.8]} />
+          <M color="#8A5A3C" />
+        </mesh>
+        <SolarArray rows={2} cols={6} position={[0, 0.13, 0.05]} generation={daylight} />
+      </group>
+    </group>
+  );
+}
+
 /** Garden view beyond the window (tinted by daylight). */
-function GardenView({ daylight }: { daylight: number }) {
+function GardenView({ daylight, solarRoof = false }: { daylight: number; solarRoof?: boolean }) {
   const sky = daylight > 0.5 ? "#BFE0F5" : daylight > 0.15 ? "#3A5486" : "#121C36";
   return (
     <group position={[-1.6, 0, ROOM.z0 - 2.2]}>
@@ -206,6 +231,7 @@ function GardenView({ daylight }: { daylight: number }) {
       <Palm position={[1.9, 0, -2.0]} seed={42} height={4.2} />
       <Shrub position={[0.2, 0, -0.6]} seed={43} scale={1.4} />
       <Shrub position={[-2.8, 0, -0.4]} seed={44} scale={1.1} />
+      {solarRoof && <SolarRoofWing daylight={daylight} />}
     </group>
   );
 }
@@ -218,7 +244,7 @@ export interface LivingRoomState {
   daylight: number;
 }
 
-export function LivingRoom({ state, frame }: { state: LivingRoomState; frame: number }) {
+export function LivingRoom({ state, frame, windowView }: { state: LivingRoomState; frame: number; windowView?: string }) {
   const on = (v: number) => v * state.power;
   const lights = on(state.lights);
   const planks = 14;
@@ -263,7 +289,7 @@ export function LivingRoom({ state, frame }: { state: LivingRoomState; frame: nu
           </mesh>
         ))}
       </group>
-      <GardenView daylight={state.daylight} />
+      <GardenView daylight={state.daylight} solarRoof={windowView === "solar-roof"} />
 
       {/* TV wall (right): console, TV, AC */}
       <Box size={[0.42, 0.45, 2.2]} position={[ROOM.x1 - 0.3, 0.225, -0.3]} color={C.woodLight} />
