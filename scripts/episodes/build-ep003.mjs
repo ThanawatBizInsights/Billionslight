@@ -66,8 +66,8 @@ const CUTAWAY_LABELS_9x16 = { labelAnchors: { "inverter-house": [6.4, 1.9, -2.8]
 
 const clockBadge = (extra = {}) => ({ id: "clock", kind: "clock-badge", from: 0, durationInFrames: 1800, anchor: [0.5, 0.0], layouts: { "16:9": { anchor: [0.5, 0.02] } }, ...extra });
 // compact gauge just above the subtitles, below the cutaway's ground floor
-const gauge = (extra = {}) => ({ id: "gauge", kind: "battery-gauge", style: "compact", from: 0, durationInFrames: 1800, anchor: [0.5, 0.75], layouts: { "16:9": { anchor: [0.84, 0.55] } }, ...extra });
-const tag = (id, text, onLine, offset, durationInFrames, anchor = [0.5, 0.04]) => ({ id, kind: "label", style: "tag-large", text, from: 0, onLine, offset, durationInFrames, anchor, layouts: { "16:9": { anchor: [0.5, 0.82] } } });
+const gauge = (extra = {}) => ({ id: "gauge", kind: "battery-gauge", style: "compact", from: 0, durationInFrames: 1800, anchor: [0.5, 0.75], layouts: { "16:9": { anchor: [0.12, 0.45] } }, ...extra });
+const tag = (id, text, onLine, offset, durationInFrames, anchor = [0.5, 0.04]) => ({ id, kind: "label", style: "tag-large", text, from: 0, onLine, offset, durationInFrames, anchor, layouts: { "16:9": { anchor: [0.5, 0.06] } } });
 
 const scenes = [
   // S01 — hook: afternoon turns to night, the house lights come on
@@ -153,7 +153,7 @@ const scenes = [
       tag("tag-inv", "ไฮบริดอินเวอร์เตอร์\nแบตเตอรี่", "narr-01", 110, 62),
       tag("tag-load", "เครื่องใช้ไฟฟ้าในบ้าน", "narr-01", 180, 52),
       tag("tag-grid", "มิเตอร์ไฟฟ้า\nไฟจากการไฟฟ้า", "narr-01", 240, 70),
-      { id: "spec", kind: "label", style: "tag-large", text: "ตัวอย่างแบตเตอรี่\nความจุ 10 kWh · ชาร์จ/จ่าย 5 kW", from: 0, onLine: "sunny-02", offset: 10, durationInFrames: 600, untilLine: "sunny-03", anchor: [0.5, 0.76], layouts: { "16:9": { anchor: [0.5, 0.82] } } },
+      { id: "spec", kind: "label", style: "tag-large", text: "ตัวอย่างแบตเตอรี่\nความจุ 10 kWh · ชาร์จ/จ่าย 5 kW", from: 0, onLine: "sunny-02", offset: 10, durationInFrames: 600, untilLine: "sunny-03", anchor: [0.5, 0.76], layouts: { "16:9": { anchor: [0.26, 0.74] } } },
       {
         id: "kw-kwh",
         kind: "summary-cards",
@@ -162,7 +162,7 @@ const scenes = [
         offset: 4,
         durationInFrames: 400,
         anchor: [0.5, 0.74],
-        layouts: { "16:9": { anchor: [0.5, 0.74] } },
+        layouts: { "16:9": { anchor: [0.27, 0.72] } },
         cards: [
           { title: "kW", text: "กำลังไฟฟ้า (ชาร์จ/จ่ายได้เร็วแค่ไหน)", color: "solarDC" },
           { title: "kWh", text: "ปริมาณพลังงาน (เก็บไว้ได้เท่าไร)", color: "batteryDC" },
@@ -186,6 +186,16 @@ const scenes = [
         { from: 0, onLine: "narr-02", offset: 100, preset: "slow-dolly-in", subject: "battery", params: { distance: 3.4, height: 0.5, azimuth: -0.15 }, labels: false },
       ],
     },
+    formats: {
+      "16:9": {
+        camera: {
+          shots: [
+            { from: 0, preset: "orbit-around-equipment", subject: [-0.85, 0.95, -2.9], params: { distance: 4.8, height: 0.3, azimuth: 0, fov: 40, orbit: 0 }, labels: false },
+            { from: 0, onLine: "narr-02", offset: 100, preset: "slow-dolly-in", subject: "battery", params: { distance: 3.4, height: 0.5, azimuth: -0.15 }, labels: false },
+          ],
+        },
+      },
+    },
     electrical: [key(hybrid(5, 3, SOC.s03a))],
     clock: [{ frame: 0, time: "10:00" }, { frame: 240, time: "11:00" }],
     energyFlow: { labels: false },
@@ -194,8 +204,8 @@ const scenes = [
     ],
     overlays: [
       gauge({ anchor: [0.5, 0.12] }),
-      { id: "s03-inv", kind: "label", style: "tag-large", text: "ไฮบริดอินเวอร์เตอร์", from: 6, durationInFrames: 104, anchor: [0.22, 0.57] },
-      { id: "s03-bat", kind: "label", style: "tag-large", text: "แบตเตอรี่", from: 12, durationInFrames: 98, anchor: [0.76, 0.45] },
+      { id: "s03-inv", kind: "label", style: "tag-large", text: "ไฮบริดอินเวอร์เตอร์", from: 6, durationInFrames: 104, anchor: [0.22, 0.57], layouts: { "16:9": { anchor: [0.22, 0.3] } } },
+      { id: "s03-bat", kind: "label", style: "tag-large", text: "แบตเตอรี่", from: 12, durationInFrames: 98, anchor: [0.76, 0.45], layouts: { "16:9": { anchor: [0.8, 0.61] } } },
     ],
     claimIds: ["c-day-surplus"],
   },
@@ -288,7 +298,7 @@ const scenes = [
         { from: 0, onLine: "sunny-06", offset: 70, ...CUT_WIDE_SHOT },
       ],
     },
-    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
+    formats: { "9:16": CUTAWAY_LABELS_9x16 },
     electrical: [key(hybrid(0, 2, SOC.s05b))],
     clock: [{ frame: 0, time: "19:20" }, { frame: 260, time: "20:30" }],
     energyFlow: { labels: true, pathScale: 1.8 },
@@ -310,7 +320,7 @@ const scenes = [
         { from: 0, onLine: "narr-04", offset: 40, ...CUT_WIDE_SHOT },
       ],
     },
-    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
+    formats: { "9:16": CUTAWAY_LABELS_9x16 },
     electrical: [key(hybrid(0, 2, SOC.s06))],
     // the reserve is reached ≈ 20:41, timed to land while the narrator explains it
     clock: [{ frame: 0, time: "20:30" }, { frame: 0, onLine: "narr-04", offset: 90, time: "20:42" }, { frame: 420, time: "21:00" }],
