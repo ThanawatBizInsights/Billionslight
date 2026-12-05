@@ -156,7 +156,7 @@ export function BackupCapacity({ scene, u, text }: { scene: Scene; u: number; te
 }
 
 // ------------------------------------------------------------------ appliance power cards
-export function powerCardsAt(o: Pick<Overlay, "items" | "from">, frame: number) {
+export function powerCardsAt(o: { from: number; items?: { label: string; kw: number; from: number; off?: number }[] }, frame: number) {
   const local = frame - o.from;
   return (o.items ?? []).map((it) => ({ ...it, shown: local >= it.from, on: local >= it.from && (it.off === undefined || local < it.off) }));
 }
@@ -226,7 +226,8 @@ export function runtimeAt(scene: Pick<Scene, "electrical" | "socTrack">, o: Pick
   if (!k) return null;
   const bp = batteryParams(k.scenario.battery);
   const bk = backupParams(k.scenario);
-  const startSoc = socAt(scene, o.from) ?? bp.stateOfCharge;
+  // the worked example starts from the scene's start (e.g. 18:00 at 100 %), not from the moment the card appears
+  const startSoc = socAt(scene, 0) ?? bp.stateOfCharge;
   const reserve = k.scenario.backup?.reserveSoc ?? bp.minSoc;
   const loadKw = bk.wiring === "whole-house" ? k.scenario.householdLoadKw : k.scenario.backupLoadKw;
   return { ...backupRuntime({ capacityKwh: bp.capacityKwh, startSoc, reserveSoc: reserve, dischargeEfficiency: bp.dischargeEfficiency, loadKw }), capacityKwh: bp.capacityKwh, startSoc, reserve, eff: bp.dischargeEfficiency, loadKw };

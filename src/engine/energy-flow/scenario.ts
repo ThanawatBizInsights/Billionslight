@@ -275,7 +275,9 @@ export function deriveEnergyState(s: ElectricalScenario): EnergyState {
   const wholeHouse = bk.wiring === "whole-house";
   const demand = wholeHouse ? s.householdLoadKw : s.backupLoadKw;
   const nonBackupKw = wholeHouse ? 0 : Math.max(0, s.householdLoadKw - s.backupLoadKw);
-  const off = (status: BackupStatus, mode: InverterMode = "standby", extra: Partial<EnergyState> = {}) => {
+  const off = (st: BackupStatus, mode: InverterMode = "standby", extra: Partial<EnergyState> = {}) => {
+    // grid back but not yet reconnected: the system is waiting for the grid check, not for the battery
+    const status: BackupStatus = gridAvailable && (st === "reserve-reached" || st === "insufficient") ? "grid-checking" : st;
     const charge = mode !== "fault" && hasBattery && battery.stateOfCharge < battery.maxSoc - SOC_EPS ? Math.max(0, Math.min(pvAvailableKw, battery.maxChargeKw, inv)) : 0;
     set("pv-to-inverter", charge);
     set("inverter-to-battery", charge);

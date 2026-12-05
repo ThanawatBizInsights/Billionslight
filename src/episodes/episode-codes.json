@@ -28,6 +28,15 @@
       "language": "TH",
       "titleTh": "ระบบโซลาร์เซลล์ Hybrid ทำงานอย่างไร?",
       "titleEn": "How Does a Hybrid Solar System Work?"
+    },
+    "ep004-hybrid-blackout": {
+      "code": "EP004",
+      "tag": "Hybrid_Blackout",
+      "category": "Hybrid",
+      "topic": "Hybrid system with a battery during a grid outage (isolation, essential-load backup, limit, runtime, reconnection)",
+      "language": "TH",
+      "titleTh": "ไฟดับแล้ว ระบบ Hybrid ยังจ่ายไฟให้บ้านได้ไหม?",
+      "titleEn": "Can a Hybrid Solar System Power My Home in a Blackout?"
     }
   }
 }
