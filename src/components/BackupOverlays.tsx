@@ -80,11 +80,11 @@ export function GridStatus({ scene, u, text }: { scene: Scene; u: number; text?:
     <div style={{ fontFamily: THAI_FONT_STACK, background: PANEL, borderRadius: 20 * u, padding: `${14 * u}px ${26 * u}px`, display: "flex", flexDirection: "column", gap: 8 * u, boxShadow: `0 ${6 * u}px ${18 * u}px rgba(0,0,0,0.25)` }}>
       <div style={{ display: "flex", alignItems: "center", gap: 14 * u }}>
         <Dot color={color} u={u} />
-        <span style={{ color: "#F8FAFC", fontSize: 34 * u, fontWeight: 800 }}>{text ?? GRID_TH[g.phase]}</span>
+        <span style={{ color: "#F8FAFC", fontSize: 34 * u, fontWeight: 800 }}>{g.phase === "checking" && text ? text : GRID_TH[g.phase]}</span>
       </div>
       {g.phase === "checking" && mm !== null ? (
         <div style={{ color: "#CBD5E1", fontSize: 28 * u, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
-          ตัวอย่าง {g.delayMin ?? 5} นาที · เหลือ {Math.floor(mm)}:{String(Math.floor((mm % 1) * 60)).padStart(2, "0")} (เวลาจำลอง)
+          {text ? "" : `ตัวอย่าง ${g.delayMin ?? 5} นาที · `}เหลือ {Math.floor(mm)}:{String(Math.floor((mm % 1) * 60)).padStart(2, "0")} (เวลาจำลอง)
         </div>
       ) : null}
       <div style={{ display: "flex", alignItems: "center", gap: 14 * u }}>
@@ -150,7 +150,13 @@ export function BackupCapacity({ scene, u, text }: { scene: Scene; u: number; te
         <span style={{ color: g.over ? C.fault : "#F8FAFC", fontSize: 34 * u, fontWeight: 800 }}>ต้องการ {kw(g.demandKw)}</span>
         <span style={{ color: "#F8FAFC", fontSize: 30 * u, fontWeight: 700 }}>ขีดจำกัด (ตัวอย่าง) {kw(g.limitKw)}</span>
       </div>
-      {g.over ? <div style={{ color: C.fault, fontSize: 30 * u, fontWeight: 800 }}>เกินขีดจำกัด · ระบบตัวอย่างหยุดจ่ายไฟสำรอง</div> : null}
+      {g.over ? (
+        <div style={{ color: C.fault, fontSize: 30 * u, fontWeight: 800 }}>เกินขีดจำกัด · ระบบตัวอย่างหยุดจ่ายไฟสำรอง</div>
+      ) : g.status === "overload-recovering" ? (
+        <div style={{ color: "#CBD5E1", fontSize: 30 * u, fontWeight: 800 }}>อยู่ในขีดจำกัดแล้ว · รอระบบกลับมาจ่ายไฟ (ตัวอย่าง)</div>
+      ) : g.status === "backup-active" ? (
+        <div style={{ color: C.inverterAC, fontSize: 30 * u, fontWeight: 800 }}>อยู่ในขีดจำกัด · จ่ายไฟสำรองได้</div>
+      ) : null}
     </div>
   );
 }

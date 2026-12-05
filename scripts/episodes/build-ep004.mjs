@@ -76,8 +76,10 @@ const CUT_WIDE_SHOT = { preset: "interior-cutaway", subject: [2.5, -2.2, 0.5], p
 const CUT_WIDE_16x9 = { frame: 0, position: [15.2, 16.8, 31.5], target: [2.2, 1.6, 0.2], fov: 30 };
 const CUTAWAY_LABELS_9x16 = { labelAnchors: { "inverter-house": [6.4, 1.9, -2.8], "inverter-backup": [6.4, 1.9, -2.8], battery: [7.0, 0.3, -1.0], grid: [9.3, 0.4, 2.6] } };
 const FLOW = { labels: true, pathScale: 1.8 };
-/** Living room, wide: sofa, TV, AC, floor lamp, standing fan and router all in frame (planned numerically). */
-const LIVING_WIDE = { preset: "orbit-around-equipment", subject: [1.5, 1.15, -1.0], params: { distance: 5.43, height: 0.45, azimuth: -0.672, fov: 55, orbit: 0 } };
+/** Living room, wide (9:16): Ton on the sofa, ceiling pendant, floor lamp and standing fan in frame (planned numerically). */
+const LIVING_WIDE = { preset: "orbit-around-equipment", subject: [0.35, 1.1, -1.5], params: { distance: 6.04, height: 0.2, azimuth: 0.04, fov: 56, orbit: 0 } };
+/** S05: same room, camera raised so both characters sit below the overlay stack (9:16). */
+const LIVING_S05 = { preset: "orbit-around-equipment", subject: [1.4, 1.85, -1.0], params: { distance: 5.08, height: 0.05, azimuth: -0.64, fov: 55, orbit: 0 } };
 const LIVING_WIDE_16x9 = { preset: "orbit-around-equipment", subject: [1.3, 1.15, -1.0], params: { distance: 6.0, height: 0.6, azimuth: -0.62, fov: 50, orbit: 0 } };
 const TON_SOFA = { frame: 0, position: [-1.1, 0, -1.35], rotationY: 0.5 };
 const SIT = { clip: "sit", from: 0, durationInFrames: 2400, blendFrames: 1, params: { seatHeight: 0.56 } };
@@ -118,7 +120,7 @@ const scenes = [
       {
         castId: "ton",
         keyframes: [TON_SOFA],
-        clips: [SIT, { clip: "surprised", from: 52, durationInFrames: 40 }, { clip: "open-hands", from: 0, onLine: "ton-01", offset: 30, durationInFrames: 60 }],
+        clips: [SIT, { clip: "open-hands", from: 0, onLine: "ton-01", offset: 30, durationInFrames: 60 }],
         expression: [{ frame: 0, expression: "happy" }, { frame: 50, expression: "surprised" }, { frame: 0, onLine: "sunny-01", offset: 30, expression: "curious" }],
         lookAt: [{ frame: 0, target: "tv" }, { frame: 56, target: "floorLamp" }, { frame: 0, onLine: "sunny-01", target: { castId: "sunny" } }],
       },
@@ -165,7 +167,7 @@ const scenes = [
     dialogue: [
       line("narr-01", null, "ในสภาวะปกติ ระบบ Hybrid จะจัดการพลังงานจากโซลาร์เซลล์ แบตเตอรี่ และไฟฟ้าจากการไฟฟ้า เพื่อจ่ายให้กับเครื่องใช้ไฟฟ้าภายในบ้าน", "[warmly] ในสภาวะปกติ ระบบไฮบริดจะจัดการพลังงานจากโซลาร์เซลล์ แบตเตอรี่ และไฟฟ้าจากการไฟฟ้า เพื่อจ่ายให้กับเครื่องใช้ไฟฟ้าภายในบ้าน", 20),
     ],
-    overlays: [clockBadge({ text: "ก่อนไฟดับ" }), gauge(), gridStatus({ anchor: [0.5, 0.1] })],
+    overlays: [gauge({ text: "ก่อนไฟดับ · ระดับพลังงานแบตเตอรี่" })],
     claimIds: ["c-normal-operation"],
   },
   // S03a — outage at 13:00: anti-islanding, isolation, backup (cutaway, cable-following camera)
@@ -256,7 +258,6 @@ const scenes = [
       line("sunny-03", "sunny", "ใช่ครับ ถ้าเครื่องใช้ไฟฟ้าเหล่านั้นต่อกับวงจรสำรอง และกำลังไฟรวมไม่เกินความสามารถของระบบ", "[warmly] ใช่ครับ! ถ้าเครื่องใช้ไฟฟ้าเหล่านั้นต่อกับวงจรสำรอง และกำลังไฟรวม ไม่เกินความสามารถของระบบ"),
     ],
     overlays: [
-      clockBadge(),
       gauge(),
       {
         id: "groups",
@@ -265,11 +266,13 @@ const scenes = [
         onLine: "ton-02",
         offset: 10,
         durationInFrames: 2400,
-        anchor: [0.5, 0.13],
+        untilAfterLine: "sunny-03",
+        untilOffset: 45,
+        anchor: [0.5, 0.53],
         layouts: { "16:9": { anchor: [0.83, 0.3] } },
         groups: { essential: ["ตู้เย็น", "ไฟบางดวง", "พัดลม", "Wi-Fi"], other: ["แอร์", "ทีวี", "เครื่องทำน้ำอุ่น", "ไฟเพดาน"] },
       },
-      { id: "curtail", kind: "energy-balance", rows: ["solarAvailable", "solarActual", "curtailed"], text: "แบตเตอรี่เต็ม · ใช้แสงอาทิตย์ได้ไม่หมด (ตัวอย่าง)", from: 0, afterLine: "sunny-03", offset: 50, durationInFrames: 2400, anchor: [0.5, 0.56], layouts: { "16:9": { anchor: [0.17, 0.2] } } },
+      { id: "curtail", kind: "energy-balance", rows: ["solarAvailable", "solarActual", "curtailed"], text: "แบตเตอรี่เต็ม · ใช้แสงอาทิตย์ได้ไม่หมด (ตัวอย่าง)", from: 0, afterLine: "sunny-03", offset: 50, durationInFrames: 2400, anchor: [0.5, 0.53], layouts: { "16:9": { anchor: [0.17, 0.2] } } },
     ],
     tailFrames: 110,
     claimIds: ["c-essential-loads", "c-curtail"],
@@ -283,11 +286,7 @@ const scenes = [
     environment: { id: "living-room", states: [{ frame: 0, values: { tv: 0, ac: 0, lights: 1 }, transitionFrames: 0 }, { frame: 0, onLine: "ton-03", offset: 40, values: { ac: 1 }, transitionFrames: 6 }] },
     lighting: { preset: "midday-sun" },
     camera: {
-      shots: [
-        { from: 0, ...LIVING_WIDE, labels: false },
-        { from: 0, onLine: "sunny-05", preset: "two-character", subject: { castId: "sunny" }, subject2: { castId: "ton" }, params: { side: -1 }, labels: false },
-        { from: 0, afterLine: "sunny-05", offset: 0, ...LIVING_WIDE, labels: false },
-      ],
+      shots: [{ from: 0, ...LIVING_S05, labels: false }],
     },
     formats: {
       "16:9": {
@@ -303,7 +302,7 @@ const scenes = [
     characters: [
       {
         castId: "ton",
-        keyframes: [{ frame: 0, position: [1.9, 0, -0.6], rotationY: 1.3 }],
+        keyframes: [{ frame: 0, position: [2.15, 0, -0.7], rotationY: -1.1 }],
         clips: [
           { clip: "operate-switch", from: 0, onLine: "ton-03", offset: 30, durationInFrames: 40, params: { target: "airConditioner" } },
           { clip: "scratch-head", from: 0, onLine: "sunny-05", offset: 50, durationInFrames: 60 },
@@ -314,7 +313,7 @@ const scenes = [
       },
       {
         castId: "sunny",
-        keyframes: [{ frame: 0, position: [0.2, 0, 0.4], rotationY: 0.9 }],
+        keyframes: [{ frame: 0, position: [0.95, 0, -0.7], rotationY: 1.1 }],
         clips: [{ clip: "shake-head", from: 0, onLine: "sunny-05", offset: 4, durationInFrames: 40 }, { clip: "explain", from: 0, onLine: "sunny-05", offset: 50, durationInFrames: 90 }, { clip: "thumbs-up", from: 0, afterLine: "sunny-05", offset: 60, durationInFrames: 50 }],
         expression: [{ frame: 0, expression: "happy" }],
         lookAt: [{ frame: 0, target: { castId: "ton" } }],
@@ -335,7 +334,8 @@ const scenes = [
     ],
     overlays: [
       // owner D2 wording; stays the whole scene so the example can never be mistaken for the story house
-      { id: "example", kind: "label", style: "tag-large", text: "ตัวอย่างระบบสำรองไฟทั้งบ้าน — กำลังจ่ายสูงสุด 5 kW\n(ตัวอย่างแยก ไม่ใช่วงจรของบ้านในเรื่อง)", from: 0, durationInFrames: 2400, anchor: [0.5, 0.02], layouts: { "16:9": { anchor: [0.5, 0.04] } } },
+      { id: "example", kind: "label", style: "tag-large", text: "ตัวอย่างระบบสำรองไฟทั้งบ้าน\nกำลังจ่ายสูงสุด 5 kW", from: 0, durationInFrames: 2400, anchor: [0.5, 0.0], layouts: { "16:9": { anchor: [0.5, 0.03] } } },
+      { id: "separate", kind: "label", style: "tag", text: "ตัวอย่างแยก · ไม่ใช่วงจรของบ้านในเรื่อง", from: 0, durationInFrames: 2400, untilLine: "sunny-05", anchor: [0.5, 0.105], layouts: { "16:9": { anchor: [0.5, 0.16] } } },
       {
         id: "cards",
         kind: "power-cards",
@@ -343,7 +343,7 @@ const scenes = [
         onLine: "ton-03",
         offset: 0,
         durationInFrames: 2400,
-        anchor: [0.5, 0.17],
+        anchor: [0.5, 0.25],
         layouts: { "16:9": { anchor: [0.18, 0.3] } },
         items: [
           { label: "เครื่องใช้ไฟฟ้าจำเป็น", kw: ESSENTIAL_KW, from: 0 },
@@ -351,9 +351,8 @@ const scenes = [
           { label: "เครื่องทำน้ำอุ่น", kw: 3.5, onLine: "ton-03", offset: 75, offAfterLine: "sunny-05", offOffset: 20 },
         ],
       },
-      { id: "cap", kind: "backup-capacity", from: 0, onLine: "ton-03", offset: 0, durationInFrames: 2400, anchor: [0.5, 0.42], layouts: { "16:9": { anchor: [0.82, 0.3] } } },
-      { id: "status", kind: "backup-status", from: 0, onLine: "ton-03", offset: 70, durationInFrames: 2400, anchor: [0.5, 0.52], layouts: { "16:9": { anchor: [0.82, 0.46] } } },
-      { id: "depends", kind: "label", style: "tag", text: "การตัด/กลับมาจ่ายไฟ ขึ้นอยู่กับรุ่นอินเวอร์เตอร์และการตั้งค่า", from: 0, onLine: "sunny-05", offset: 60, durationInFrames: 2400, anchor: [0.5, 0.62], layouts: { "16:9": { anchor: [0.5, 0.86] } } },
+      { id: "cap", kind: "backup-capacity", from: 0, onLine: "ton-03", offset: 0, durationInFrames: 2400, anchor: [0.5, 0.485], layouts: { "16:9": { anchor: [0.82, 0.3] } } },
+      { id: "depends", kind: "label", style: "tag", text: "การตัด/กลับมาจ่ายไฟ ขึ้นอยู่กับรุ่นอินเวอร์เตอร์และการตั้งค่า", from: 0, onLine: "sunny-05", offset: 0, durationInFrames: 2400, anchor: [0.5, 0.105], layouts: { "16:9": { anchor: [0.5, 0.16] } } },
     ],
     audio: [
       { id: "click1", kind: "sfx", asset: "sfx-switch-click", from: 0, onLine: "ton-03", offset: 40, volume: 0.4, duckUnderDialogue: false },
@@ -392,7 +391,6 @@ const scenes = [
       line("narr-06", null, "เมื่อถึงระดับสำรองขั้นต่ำ ระบบในตัวอย่างนี้จะหยุดจ่ายไฟสำรอง", "เมื่อถึงระดับสำรองขั้นต่ำ… ระบบในตัวอย่างนี้จะหยุดจ่ายไฟสำรอง"),
     ],
     overlays: [
-      clockBadge(),
       gauge(),
       { id: "runtime", kind: "runtime-card", text: "ไฟสำรองใช้ได้นานเท่าไร? (ตัวอย่าง · เริ่ม 18:00)", from: 0, onLine: "narr-05", offset: 0, durationInFrames: 2400, untilLine: "narr-06", anchor: [0.5, 0.12], layouts: { "16:9": { anchor: [0.5, 0.14] } } },
       backupBadge({ from: 0, onLine: "narr-06", offset: 0, anchor: [0.5, 0.14] }),
@@ -425,7 +423,7 @@ const scenes = [
       line("narr-07", null, "เมื่อไฟฟ้ากลับมา ระบบจะตรวจสอบโครงข่ายก่อน แล้วจึงกลับเข้าสู่การทำงานตามปกติเมื่อเงื่อนไขครบถ้วน", "เมื่อไฟฟ้ากลับมา… ระบบจะตรวจสอบโครงข่ายก่อน แล้วจึงกลับเข้าสู่การทำงานตามปกติ เมื่อเงื่อนไขครบถ้วน", 30),
       line("sunny-08", "sunny", "ระบบที่ออกแบบและติดตั้งอย่างเหมาะสม จึงจัดการพลังงานและไฟสำรองได้อย่างปลอดภัยครับ", "[warmly] ระบบที่ออกแบบและติดตั้งอย่างเหมาะสม จึงจัดการพลังงานและไฟสำรองได้อย่างปลอดภัยครับ", 10),
     ],
-    overlays: [clockBadge(), gauge(), gridStatus({ anchor: [0.5, 0.1], text: "ตรวจสอบโครงข่าย · ตัวอย่าง 5 นาที" })],
+    overlays: [gauge(), gridStatus({ anchor: [0.5, 0.06], text: "ตรวจสอบโครงข่าย · ตัวอย่าง 5 นาที" })],
     audio: [{ id: "up", kind: "sfx", asset: "sfx-power-up", from: 0, afterLine: "narr-07", offset: 0, volume: 0.3, duckUnderDialogue: false }],
     tailFrames: 40,
     claimIds: ["c-reconnect-check", "c-design-install"],

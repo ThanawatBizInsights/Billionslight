@@ -158,7 +158,8 @@ describe("EP004 electrical rules", () => {
     const s = S("s05-whole-house-example");
     expect(s.electrical.every((k) => k.scenario.backup?.wiring === "whole-house")).toBe(true);
     const label = s.overlays.find((o) => o.id === "example")!;
-    expect(label.text).toContain("ตัวอย่างระบบสำรองไฟทั้งบ้าน — กำลังจ่ายสูงสุด 5 kW");
+    expect(label.text).toBe("ตัวอย่างระบบสำรองไฟทั้งบ้าน\nกำลังจ่ายสูงสุด 5 kW");
+    expect(s.overlays.find((o) => o.id === "separate")!.text).toContain("ไม่ใช่วงจรของบ้านในเรื่อง");
     expect(label.durationInFrames).toBeGreaterThanOrEqual(s.durationInFrames);
     const cards = s.overlays.find((o) => o.kind === "power-cards")!;
     const keys = s.electrical;
