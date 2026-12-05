@@ -6,7 +6,7 @@ Updated: 2026-12-05 · 154 assets · reference files live (git-ignored) under `p
 
 | Status | Count |
 |---|---|
-| approved | 95 |
+| approved | 96 |
 | reserved | 1 |
 | missing-reference | 8 |
 | deferred | 2 |
@@ -14,7 +14,7 @@ Updated: 2026-12-05 · 154 assets · reference files live (git-ignored) under `p
 | reference-supplied | 32 |
 | reference-only | 3 |
 | in-progress | 2 |
-| awaiting-visual-approval | 8 |
+| awaiting-visual-approval | 7 |
 
 ## character
 
@@ -388,7 +388,7 @@ Updated: 2026-12-05 · 154 assets · reference files live (git-ignored) under `p
 | `billionslight-logo` | Official Billionslight logo (horizontal & stacked) (แสงพันล้าน) | reference-supplied | 2d-overlay | 5 |  | billionslight-logo-horizontal.png transparent PNG 1028×283; billionslight-logo-stacked.png transparent PNG 663×645; logo-brand-sheet.jpg designer brand sheet (final.jpg): colour codes, lock-ups, concept; logo-master.pdf master final.pdf (same one-page sheet, vector) |
 | `partner-brand-logos` | Third-party brand logos (distributed brands) | reference-only | none | 1 |  | ; fb-cover.png |
 | `brand-outro` | Owner's branded outro (9:16 original + 16:9 recomposition) | approved | 2d-overlay | 6 |  | — |
-| `scene-cover` | Single-scene cover (4:5, 9:16, 16:9) | awaiting-visual-approval | 2d-overlay | 6 |  | — |
+| `scene-cover` | Single-scene cover (4:5, 9:16, 16:9) | approved | 2d-overlay | 6 |  | — |
 
 **`billionslight-logo`**
 - Palette: orange `#FF5E1F` (official), blue `#1B28CE` (official), navy `#21409A` (official)
@@ -402,7 +402,7 @@ Updated: 2026-12-05 · 154 assets · reference files live (git-ignored) under `p
 **`brand-outro`** — Owner-supplied outro, appended by render input outro=brand (src/config/brand-outro.ts). 9:16 = original, unchanged (owner 2026-11-30; replacement later; its AI sign shows an incorrect phone number). 16:9 = BrandOutroLandscape (phone 062-156-6632). Lumi/Nutty approved here only. Private: reaches runners via the encrypted asset vault.
 - Implementation: `src/config/brand-outro.ts`
 
-**`scene-cover`** — Real 3D frame + official logo PNG (unmodified) + headline; EP004 D10.
+**`scene-cover`** — Real 3D frame + official logo PNG (unmodified) + headline; EP004 D10. EP004 covers v2 (brighter night, living + upper backup rooms lit) approved by the owner 2026-12-05.
 - Implementation: `src/compositions/SceneCover.tsx`
 
 ## visual-language
