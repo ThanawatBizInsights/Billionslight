@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-27",
+  "updated": "2026-12-05",
   "referenceRoot": "public/assets/references/drive",
   "assets": [
     {
@@ -3440,6 +3440,115 @@
       "palette": {},
       "notes": "Owner decision 2026-11-30: approved voices, logo PNGs and the outro as one AES-256-GCM file on orphan branch asset-vault; decrypted and checksum-verified before rendering.",
       "implementation": "scripts/cloud/vault.mjs",
+      "issues": [],
+      "animationCapabilities": []
+    },
+    {
+      "id": "wifi-router",
+      "name": "Wi-Fi router (essential load)",
+      "category": "appliance",
+      "status": "awaiting-visual-approval",
+      "modelType": "procedural-mesh",
+      "phase": 6,
+      "references": [],
+      "palette": {},
+      "notes": "EP004 D5 prop variant; LEDs from EQUIPMENT_INDICATOR_COLORS.",
+      "implementation": "src/engine/equipment/BackupProps.tsx",
+      "issues": [],
+      "animationCapabilities": [
+        "on-off-state",
+        "power-indicator"
+      ]
+    },
+    {
+      "id": "water-heater",
+      "name": "Instant water heater (3.5 kW example load)",
+      "category": "appliance",
+      "status": "awaiting-visual-approval",
+      "modelType": "procedural-mesh",
+      "phase": 6,
+      "references": [],
+      "palette": {},
+      "notes": "EP004 D5; used in the S05 whole-house overload example.",
+      "implementation": "src/engine/equipment/BackupProps.tsx",
+      "issues": [],
+      "animationCapabilities": [
+        "on-off-state",
+        "power-indicator"
+      ]
+    },
+    {
+      "id": "stand-fan-v2",
+      "name": "Standing fan (low-poly, rotating blades)",
+      "category": "appliance",
+      "status": "awaiting-visual-approval",
+      "modelType": "procedural-mesh",
+      "phase": 6,
+      "references": [],
+      "palette": {},
+      "notes": "EP004 D5 variant of standing-fan (frame-based blade rotation).",
+      "implementation": "src/engine/equipment/BackupProps.tsx",
+      "issues": [],
+      "animationCapabilities": [
+        "on-off-state"
+      ]
+    },
+    {
+      "id": "essential-load-board",
+      "name": "Essential-load (backup) distribution board",
+      "category": "equipment",
+      "status": "awaiting-visual-approval",
+      "modelType": "procedural-mesh",
+      "phase": 6,
+      "references": [],
+      "palette": {},
+      "notes": "EP004 D5; separate backup board, powered indicator; not wiring instructions.",
+      "implementation": "src/engine/equipment/BackupProps.tsx",
+      "issues": [],
+      "animationCapabilities": [
+        "on-off-state",
+        "power-indicator"
+      ]
+    },
+    {
+      "id": "neighbour-street",
+      "name": "Neighbouring houses + street (night blackout)",
+      "category": "environment",
+      "status": "awaiting-visual-approval",
+      "modelType": "procedural-environment",
+      "phase": 6,
+      "references": [],
+      "palette": {},
+      "notes": "modern-thai-house option neighbours:true; backupRooms lights only selected windows.",
+      "implementation": "src/engine/environments/Neighbours.tsx",
+      "issues": [],
+      "animationCapabilities": []
+    },
+    {
+      "id": "backup-overlays",
+      "name": "Backup overlays: grid status, backup badge, capacity gauge, power cards, load groups, runtime card",
+      "category": "visual-language",
+      "status": "awaiting-visual-approval",
+      "modelType": "2d-overlay",
+      "phase": 6,
+      "references": [],
+      "palette": {},
+      "notes": "Values derived from the rules engine per frame (EP004 D6/D7).",
+      "implementation": "src/components/BackupOverlays.tsx",
+      "issues": [],
+      "animationCapabilities": []
+    },
+    {
+      "id": "scene-cover",
+      "name": "Single-scene cover (4:5, 9:16, 16:9)",
+      "category": "branding",
+      "status": "awaiting-visual-approval",
+      "modelType": "2d-overlay",
+      "phase": 6,
+      "references": [],
+      "palette": {},
+      "notes": "Real 3D frame + official logo PNG (unmodified) + headline; EP004 D10.",
+      "implementation": "src/compositions/SceneCover.tsx",
       "issues": [],
       "animationCapabilities": []
     }

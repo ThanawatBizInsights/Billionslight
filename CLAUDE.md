@@ -405,6 +405,17 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   approves the dry run and samples; D6 research access (ERC/MEA/PEA/manufacturers); D7 reusable
   battery gauge, clock badge, summary cards, cable-following camera, SOC over time, day-to-night
   transitions; D8 covers from real EP003 3D renders after the visuals are approved.
+- **EP004** `ep004-hybrid-blackout` (tag `Hybrid_Blackout`) — Stage 2 decisions D1–D10 approved 2026-12-04;
+  built by `scripts/episodes/build-ep004.mjs`, validated by `tests/ep004.test.ts` (SOC timeline 12:55 50 % →
+  16:16 100 % → reserve 20 % at 01:36; grid check 03:00 → reconnect 03:05). Generic engine additions
+  (backward compatible, EP001–EP003 states and frames verified identical): backup output limit, reserve SOC,
+  overload + recovery (`overloadRecoveryFrames`), essential/whole-house wiring, grid restoring +
+  `reconnectDelayMinutes`, transfer gap (`transferFrames`), `afterLine` anchors, scene `tailFrames`,
+  overlays `grid-status`/`backup-badge`/`backup-capacity`/`power-cards`/`load-groups`/`runtime-card`
+  (`src/components/BackupOverlays.tsx`), props router / water heater / fan / essential-load board
+  (`BackupProps.tsx`), `neighbours` + `backupRooms` street option, `SceneCover` compositions. All
+  awaiting visual approval. Voice dry run (ton-01, sunny-01, narr-05) generated 2026-12-05, 314 characters.
+  Full paid narration and the draft render wait for the owner.
 - **EP002** `ep002-ongrid-basics`: built by `scripts/episodes/build-ep002.mjs`; timing lock
   in `src/episodes/timing/`. Final v01 (9:16) approved by the owner 2026-12-01 and delivered as is.
   Claims stay `needs-human-review` until the owner reviews `docs/episodes/ep002-claims-review.md`.
