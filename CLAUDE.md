@@ -414,8 +414,9 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   overlays `grid-status`/`backup-badge`/`backup-capacity`/`power-cards`/`load-groups`/`runtime-card`
   (`src/components/BackupOverlays.tsx`), props router / water heater / fan / essential-load board
   (`BackupProps.tsx`), `neighbours` + `backupRooms` street option, `SceneCover` compositions. All
-  awaiting visual approval. Voice dry run (ton-01, sunny-01, narr-05) generated 2026-12-05, 314 characters.
-  Full paid narration and the draft render wait for the owner.
+  approved by the owner 2026-12-05 (voices, visuals, covers v2). Real voices: 18 lines, 1,723 characters,
+  153.5 s (timing lock + vault v4). Scene `lighting.overrides` now apply (numbers replace, objects merge).
+  Next gate: the EP004 9:16 draft 480p review.
 - **EP002** `ep002-ongrid-basics`: built by `scripts/episodes/build-ep002.mjs`; timing lock
   in `src/episodes/timing/`. Final v01 (9:16) approved by the owner 2026-12-01 and delivered as is.
   Claims stay `needs-human-review` until the owner reviews `docs/episodes/ep002-claims-review.md`.
