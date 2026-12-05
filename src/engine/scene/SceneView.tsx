@@ -115,7 +115,31 @@ export function sampleLighting(scene: Scene, frame: number): LightingPreset {
     if (frame < t.frame) break;
     cur = blendPresets(cur, getLightingPreset(t.preset), progress(frame, t.frame, t.frame + t.transitionFrames, "easeInOut"));
   }
-  return cur;
+  return applyLightingOverrides(cur, scene.lighting.overrides);
+}
+
+/**
+ * Per-scene lighting overrides (`lighting.overrides`), merged onto the sampled preset: numbers replace
+ * numbers (e.g. `exposure`, `interiorGlow`), objects merge one level deep (e.g. `{ ambient: { intensity } }`).
+ * Unknown keys and wrong types are ignored. Empty overrides (the default) return the preset unchanged.
+ */
+export function applyLightingOverrides(p: LightingPreset, overrides: Record<string, unknown> | undefined): LightingPreset {
+  if (!overrides || Object.keys(overrides).length === 0) return p;
+  const out: Record<string, unknown> = { ...p };
+  for (const [k, v] of Object.entries(overrides)) {
+    const base = (p as unknown as Record<string, unknown>)[k];
+    if (base === undefined) continue;
+    if (typeof base === "number" && typeof v === "number") out[k] = v;
+    else if (typeof base === "string" && typeof v === "string") out[k] = v;
+    else if (base && typeof base === "object" && !Array.isArray(base) && v && typeof v === "object" && !Array.isArray(v)) {
+      const merged: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+      for (const [kk, vv] of Object.entries(v as Record<string, unknown>)) {
+        if (kk in merged && typeof merged[kk] === typeof vv) merged[kk] = vv;
+      }
+      out[k] = merged;
+    }
+  }
+  return out as unknown as LightingPreset;
 }
 
 /** Environment state: defaults, then each state keyframe cross-faded in order. */
