@@ -385,6 +385,9 @@ export const OverlayItem = z.object({
   durationInFrames: z.number().int().positive(),
   /** End when this dialogue line starts (overrides durationInFrames once timing is known). */
   untilLine: z.string().optional(),
+  /** End when this dialogue line ENDS (+ untilOffset). */
+  untilAfterLine: z.string().optional(),
+  untilOffset: z.number().int().default(0),
   /** Normalised safe-area position 0–1. */
   anchor: Anchor.default([0.5, 0.15]),
   style: AssetId.optional(),

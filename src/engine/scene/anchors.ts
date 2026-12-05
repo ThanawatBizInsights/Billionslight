@@ -51,7 +51,7 @@ export function resolveLineAnchors(scene: Scene): Scene {
     environment: { ...scene.environment, states: scene.environment.states.map((s) => at(s, "frame")).sort((a, b) => a.frame - b.frame) },
     overlays: scene.overlays.map((o) => {
       const r = items(at(o, "from"));
-      const end = start(o.untilLine);
+      const end = o.untilAfterLine ? lineAnchorFrame(scene.dialogue, { afterLine: o.untilAfterLine, offset: o.untilOffset }) : start(o.untilLine);
       return end !== undefined && end > r.from ? { ...r, durationInFrames: end - r.from } : r;
     }),
     audio: scene.audio.map((c) => at(c, "from")),
