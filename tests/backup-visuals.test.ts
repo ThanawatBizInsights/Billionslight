@@ -60,3 +60,24 @@ describe("overlay maths", () => {
     expect(sum(90)).toBe(2.5);
   });
 });
+
+import { lineAnchorFrame, resolveLineAnchors } from "../src/engine/scene/anchors";
+import { applyDialogueTiming } from "../src/engine/audio/timing";
+describe("afterLine anchors (generic)", () => {
+  const dialogue = [{ id: "a", from: 10, durationInFrames: 50 }, { id: "b", from: 70, durationInFrames: 40 }];
+  it("afterLine = line end + offset; onLine = start + offset", () => {
+    expect(lineAnchorFrame(dialogue, { afterLine: "b", offset: 8 })).toBe(118);
+    expect(lineAnchorFrame(dialogue, { onLine: "a", offset: 5 })).toBe(15);
+    expect(lineAnchorFrame(dialogue, { offset: 5 })).toBeUndefined();
+  });
+  it("power-card items resolve to overlay-relative frames", () => {
+    const scene = { dialogue, electrical: [], lighting: { transitions: [] }, environment: { states: [] }, audio: [], clock: [], overlays: [{ id: "p", kind: "power-cards", from: 0, onLine: "a", offset: 0, durationInFrames: 200, items: [{ label: "x", kw: 3.5, from: 0, onLine: "a", offset: 20, offAfterLine: "b", offOffset: 10, offset_: 0 }] }] } as never;
+    const r = resolveLineAnchors(scene);
+    expect(r.overlays[0]!.from).toBe(10);
+    expect(r.overlays[0]!.items![0]).toMatchObject({ from: 20, off: 110 });
+  });
+  it("tailFrames keeps a hold after the last line", () => {
+    const ep = { fps: 30, scenes: [{ id: "s", durationInFrames: 10, tailFrames: 90, dialogue: [{ id: "a", from: 0, durationInFrames: 60 }] }] } as never;
+    expect((applyDialogueTiming(ep) as { scenes: { durationInFrames: number }[] }).scenes[0]!.durationInFrames).toBe(150);
+  });
+});

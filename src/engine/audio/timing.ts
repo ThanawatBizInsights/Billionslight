@@ -30,7 +30,7 @@ export function applyDialogueTiming(ep: Episode, tail = DIALOGUE_TAIL_FRAMES): E
   const scenes = ep.scenes.map((s) => {
     const dialogue = layoutSceneDialogue(s, ep.fps);
     const end = dialogue.reduce((m, d) => Math.max(m, d.from + (d.durationInFrames ?? 0)), 0);
-    return { ...s, dialogue, durationInFrames: Math.max(s.durationInFrames, end > 0 ? end + tail : 0) };
+    return { ...s, dialogue, durationInFrames: Math.max(s.durationInFrames, end > 0 ? end + (s.tailFrames ?? tail) : 0) };
   });
   return { ...ep, scenes };
 }

@@ -24,6 +24,7 @@ import { LightingRig } from "../lighting/LightingRig";
 import { blendPresets, getLightingPreset, type LightingPreset } from "../lighting/presets";
 import { sampleElectrical, sampleFlowLinks } from "../energy-flow/timeline";
 import { socAt } from "../energy-flow/soc";
+import { lineAnchorFrame } from "./anchors";
 import { mouthForCast } from "../audio/lipsync";
 import { EnergyFlowPath } from "../energy-flow/EnergyFlowPath";
 import { FlowLabels, FlowLegend, type FlowLabelItem } from "../energy-flow/FlowLabels";
@@ -155,9 +156,8 @@ export function batterySocAt(scene: Scene, frame: number): number | undefined {
 /** The camera.shots[] entry active at a frame (onLine resolved), if the scene uses a shot list. */
 export function activeShotSpec(scene: Scene, frame: number) {
   if (scene.camera.keyframes.length > 0) return undefined;
-  const lineStart = (id: string) => scene.dialogue.find((d) => d.id === id)?.from;
   return scene.camera.shots
-    .map((sh) => ({ ...sh, from: sh.onLine !== undefined ? Math.max(0, (lineStart(sh.onLine) ?? sh.from) + (sh.offset ?? 0)) : sh.from }))
+    .map((sh) => ({ ...sh, from: lineAnchorFrame(scene.dialogue, sh) ?? sh.from }))
     .sort((a, b) => a.from - b.from)
     .filter((sh) => sh.from <= frame)
     .pop();
@@ -169,8 +169,7 @@ export function activeShotSpec(scene: Scene, frame: number) {
  */
 export function sampleSceneCamera(scene: Scene, episode: Episode, env: EnvironmentDefinition, frame: number, aspect: number): CameraShot {
   if (scene.camera.keyframes.length > 0) return sampleCamera(cameraKeysForScene(scene, env.focus), frame);
-  const lineStart = (id: string) => scene.dialogue.find((d) => d.id === id)?.from;
-  const shots = scene.camera.shots.map((sh) => ({ ...sh, from: sh.onLine !== undefined ? Math.max(0, (lineStart(sh.onLine) ?? sh.from) + (sh.offset ?? 0)) : sh.from })).sort((a, b) => a.from - b.from);
+  const shots = scene.camera.shots.map((sh) => ({ ...sh, from: lineAnchorFrame(scene.dialogue, sh) ?? sh.from })).sort((a, b) => a.from - b.from);
   const active = shots.filter((sh) => sh.from <= frame).pop();
   const spec = active ?? (scene.camera.preset && SHOTS[scene.camera.preset] ? { from: 0, preset: scene.camera.preset, subject: scene.camera.subject, subject2: scene.camera.subject2, params: scene.camera.params } : null);
   if (!spec) return sampleCamera(cameraKeysForScene(scene, env.focus), frame);
@@ -241,11 +240,10 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
 
     // resolve pointAt targets to character-local yaw/pitch (from the shoulder)
     // anchor clips / expression keys to dialogue lines (they follow real audio timing)
-    const lineFrom = (id?: string) => (id ? scene.dialogue.find((d) => d.id === id)?.from : undefined);
     t = {
       ...t,
-      clips: t.clips.map((c) => (c.onLine !== undefined && lineFrom(c.onLine) !== undefined ? { ...c, from: Math.max(0, lineFrom(c.onLine)! + c.offset) } : c)),
-      expression: t.expression.map((e) => (e.onLine !== undefined && lineFrom(e.onLine) !== undefined ? { ...e, frame: Math.max(0, lineFrom(e.onLine)! + e.offset) } : e)),
+      clips: t.clips.map((c) => { const f = lineAnchorFrame(scene.dialogue, c); return f !== undefined ? { ...c, from: f } : c; }),
+      expression: t.expression.map((e) => { const f = lineAnchorFrame(scene.dialogue, e); return f !== undefined ? { ...e, frame: f } : e; }),
     };
     // dialogue sync: a speaking line adds subtle talking head motion unless the author placed a talk clip
     const autoTalk = scene.dialogue

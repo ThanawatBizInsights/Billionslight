@@ -26,7 +26,7 @@ const Frame = z.number().int().nonnegative();
  * Start at a dialogue line (follows real audio timing) instead of a fixed frame:
  * frame = line.from + offset. Resolved by resolveLineAnchors() before rendering.
  */
-const LineAnchor = { onLine: z.string().optional(), offset: z.number().int().default(0) };
+const LineAnchor = { onLine: z.string().optional(), offset: z.number().int().default(0), afterLine: z.string().optional() };
 
 // ------------------------------------------------------------------- formats
 export const AspectRatio = z.enum(["9:16", "16:9", "4:5", "1:1"]);
@@ -89,6 +89,8 @@ export const AnimationClipRef = z.object({
   /** Start when this dialogue line starts (+ `offset` frames); follows real audio timing. */
   onLine: z.string().optional(),
   offset: z.number().int().default(0),
+  /** Start after this dialogue line ENDS (+ offset). */
+  afterLine: z.string().optional(),
   durationInFrames: z.number().int().positive(),
   /** Blend-in / blend-out length in frames. */
   blendFrames: z.number().int().nonnegative().default(8),
@@ -101,7 +103,7 @@ export const CharacterTrack = z.object({
   keyframes: z.array(CharacterKeyframe).min(1),
   clips: z.array(AnimationClipRef).default([]),
   expression: z
-    .array(z.object({ frame: Frame, onLine: z.string().optional(), offset: z.number().int().default(0), expression: AssetId, easing: EasingName.default("easeInOut") }))
+    .array(z.object({ frame: Frame, onLine: z.string().optional(), afterLine: z.string().optional(), offset: z.number().int().default(0), expression: AssetId, easing: EasingName.default("easeInOut") }))
     .default([]),
   /** Blend a walk cycle automatically whenever the character moves (gait synced to distance). */
   autoWalk: z.boolean().default(true),
@@ -160,6 +162,8 @@ export const CameraShotSpec = z.object({
   onLine: z.string().optional(),
   /** Frames after the line starts (with onLine). */
   offset: z.number().int().default(0),
+  /** Start after this dialogue line ENDS (+ offset) instead of at its start. */
+  afterLine: z.string().optional(),
   preset: AssetId,
   subject: CameraSubject.optional(),
   subject2: CameraSubject.optional(),
@@ -395,7 +399,23 @@ export const OverlayItem = z.object({
    * relative to the overlay start (or onLine anchors resolved by the builder). The TOTAL shown is the engine's
    * requested demand at that frame; tests check that the active cards add up to it.
    */
-  items: z.array(z.object({ label: z.string(), kw: z.number().nonnegative(), from: z.number().int().nonnegative().default(0), off: z.number().int().nonnegative().optional() })).optional(),
+  items: z
+    .array(
+      z.object({
+        label: z.string(),
+        kw: z.number().nonnegative(),
+        from: z.number().int().nonnegative().default(0),
+        off: z.number().int().nonnegative().optional(),
+        /** Line anchors for `from` / `off` (resolved to overlay-relative frames by resolveLineAnchors). */
+        onLine: z.string().optional(),
+        afterLine: z.string().optional(),
+        offset: z.number().int().default(0),
+        offOnLine: z.string().optional(),
+        offAfterLine: z.string().optional(),
+        offOffset: z.number().int().default(0),
+      }),
+    )
+    .optional(),
   /** load-groups: appliances on the backup (essential) circuit vs the other circuits; status from the engine. */
   groups: z.object({ essential: z.array(z.string()), other: z.array(z.string()) }).optional(),
   /** Per-aspect layout (e.g. a different anchor in 16:9); unlisted aspects use `anchor`. */
@@ -409,6 +429,8 @@ export const Scene = z.object({
   description: z.string().optional(),
   durationInFrames: z.number().int().positive(),
   /** Minimum duration; real speech timing may extend a scene, never shrink speech. */
+  /** Frames kept after the last line ends when speech extends the scene (default DIALOGUE_TAIL_FRAMES). */
+  tailFrames: z.number().int().nonnegative().optional(),
   environment: z.object({
     id: AssetId,
     variant: z.string().optional(),
