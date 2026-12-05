@@ -26,12 +26,26 @@
         "options": {
           "neighbours": true,
           "backupRooms": [
-            "living"
+            "living",
+            "upper"
           ]
         }
       },
       "lighting": {
-        "preset": "night"
+        "preset": "night",
+        "overrides": {
+          "exposure": 1.45,
+          "interiorGlow": 1.9,
+          "ambient": {
+            "intensity": 0.32
+          },
+          "hemisphere": {
+            "intensity": 0.62
+          },
+          "fill": {
+            "intensity": 0.55
+          }
+        }
       },
       "camera": {
         "keyframes": [
@@ -152,12 +166,26 @@
         "options": {
           "neighbours": true,
           "backupRooms": [
-            "living"
+            "living",
+            "upper"
           ]
         }
       },
       "lighting": {
-        "preset": "night"
+        "preset": "night",
+        "overrides": {
+          "exposure": 1.45,
+          "interiorGlow": 1.9,
+          "ambient": {
+            "intensity": 0.32
+          },
+          "hemisphere": {
+            "intensity": 0.62
+          },
+          "fill": {
+            "intensity": 0.55
+          }
+        }
       },
       "camera": {
         "keyframes": [
@@ -278,12 +306,26 @@
         "options": {
           "neighbours": true,
           "backupRooms": [
-            "living"
+            "living",
+            "upper"
           ]
         }
       },
       "lighting": {
-        "preset": "night"
+        "preset": "night",
+        "overrides": {
+          "exposure": 1.45,
+          "interiorGlow": 1.9,
+          "ambient": {
+            "intensity": 0.32
+          },
+          "hemisphere": {
+            "intensity": 0.62
+          },
+          "fill": {
+            "intensity": 0.55
+          }
+        }
       },
       "camera": {
         "keyframes": [
@@ -407,7 +449,13 @@
         }
       },
       "lighting": {
-        "preset": "night"
+        "preset": "night",
+        "overrides": {
+          "exposure": 1.4,
+          "ambient": {
+            "intensity": 0.34
+          }
+        }
       },
       "camera": {
         "keyframes": [
