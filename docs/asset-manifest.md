@@ -2,7 +2,7 @@
 
 _Generated from `src/assets/asset-manifest.json` by `node scripts/manifest-report.mjs` — edit the JSON, not this file._
 
-Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
+Updated: 2026-12-05 · 154 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
 
 | Status | Count |
 |---|---|
@@ -14,7 +14,7 @@ Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `p
 | reference-supplied | 32 |
 | reference-only | 3 |
 | in-progress | 2 |
-| awaiting-visual-approval | 1 |
+| awaiting-visual-approval | 8 |
 
 ## character
 
@@ -79,6 +79,7 @@ Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `p
 | `review-studio` | Review studio (identity sheets, scale ruler, seats) | in-progress | procedural-environment | 2 |  | — |
 | `gable-house-prototype` | Phase 1 gable-roof house prototype | superseded | procedural-environment | 1 |  | — |
 | `energy-cutaway-house` | ENV04 Energy cutaway house | approved | procedural-environment | 3 |  | — |
+| `neighbour-street` | Neighbouring houses + street (night blackout) | awaiting-visual-approval | procedural-environment | 6 |  | — |
 
 **`modern-thai-house`** — Rebuilt to board 05 ENV01: flat-roof two-storey block, recessed glazing with lit interiors, terrace planters, tilted PV array on racks, garage/service wing, utility meter on a separate boundary-wall pillar, tropical landscaping. Day/golden/night/blackout via lighting presets + power state.
 - Palette: concrete `#D9D6CF` (estimated), render-white `#F2EFE8` (estimated), window-frame `#2A2A2E` (estimated), interior-warm `#F59E0B` (sheet-swatch), pv-glass `#1E3A8A` (estimated), foliage `#4E8C3A` (estimated)
@@ -108,6 +109,9 @@ Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `p
 - Animation: energy-flows, appliance-states, backup-circuit, outage-marker, clouds
 - Implementation: `src/engine/environments/CutawayHouse.tsx`
 
+**`neighbour-street`** — modern-thai-house option neighbours:true; backupRooms lights only selected windows.
+- Implementation: `src/engine/environments/Neighbours.tsx`
+
 ## equipment
 
 | ID | Name | Status | Model | Phase | Scale | Reference |
@@ -127,6 +131,7 @@ Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `p
 | `microinverter` | Microinverter | reference-supplied | procedural-mesh | 3 | 0.25 m (real-world-typical) | vendor-microinverter.webp; micro-inverter-2-panel.webp; micro-inverter-4-panel.webp |
 | `cables` | Electrical cables / conduit routes | reference-supplied | procedural-mesh | 3 |  | 05-solar-house-environment-sheet.png ENV05 |
 | `light-switch` | Light switch | approved | procedural-mesh | 2 |  | — |
+| `essential-load-board` | Essential-load (backup) distribution board | awaiting-visual-approval | procedural-mesh | 6 |  | — |
 
 **`pv-panel`**
 - Animation: generation-sheen, irradiance-driven
@@ -188,6 +193,10 @@ Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `p
 - Animation: on-off-rocker
 - Implementation: `src/engine/equipment/Electrical.tsx`
 
+**`essential-load-board`** — EP004 D5; separate backup board, powered indicator; not wiring instructions.
+- Animation: on-off-state, power-indicator
+- Implementation: `src/engine/equipment/BackupProps.tsx`
+
 ## appliance
 
 | ID | Name | Status | Model | Phase | Scale | Reference |
@@ -203,6 +212,9 @@ Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `p
 | `floor-lamp` | Floor lamp | approved | procedural-mesh | 2 |  | 02-cinematic-reference-board.png §07 living room |
 | `ceiling-light` | Ceiling light | approved | procedural-mesh | 2 |  | 02-cinematic-reference-board.png §07 living room |
 | `socket` | Household socket | approved | procedural-mesh | 3 |  | — |
+| `wifi-router` | Wi-Fi router (essential load) | awaiting-visual-approval | procedural-mesh | 6 |  | — |
+| `water-heater` | Instant water heater (3.5 kW example load) | awaiting-visual-approval | procedural-mesh | 6 |  | — |
+| `stand-fan-v2` | Standing fan (low-poly, rotating blades) | awaiting-visual-approval | procedural-mesh | 6 |  | — |
 
 **`air-conditioner`**
 - Animation: on-off-state, power-indicator
@@ -241,6 +253,18 @@ Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `p
 **`socket`**
 - Animation: on-off-state, power-indicator
 - Implementation: `src/engine/equipment/Electrical.tsx`
+
+**`wifi-router`** — EP004 D5 prop variant; LEDs from EQUIPMENT_INDICATOR_COLORS.
+- Animation: on-off-state, power-indicator
+- Implementation: `src/engine/equipment/BackupProps.tsx`
+
+**`water-heater`** — EP004 D5; used in the S05 whole-house overload example.
+- Animation: on-off-state, power-indicator
+- Implementation: `src/engine/equipment/BackupProps.tsx`
+
+**`stand-fan-v2`** — EP004 D5 variant of standing-fan (frame-based blade rotation).
+- Animation: on-off-state
+- Implementation: `src/engine/equipment/BackupProps.tsx`
 
 ## lighting-preset
 
@@ -364,6 +388,7 @@ Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `p
 | `billionslight-logo` | Official Billionslight logo (horizontal & stacked) (แสงพันล้าน) | reference-supplied | 2d-overlay | 5 |  | billionslight-logo-horizontal.png transparent PNG 1028×283; billionslight-logo-stacked.png transparent PNG 663×645; logo-brand-sheet.jpg designer brand sheet (final.jpg): colour codes, lock-ups, concept; logo-master.pdf master final.pdf (same one-page sheet, vector) |
 | `partner-brand-logos` | Third-party brand logos (distributed brands) | reference-only | none | 1 |  | ; fb-cover.png |
 | `brand-outro` | Owner's branded outro (9:16 original + 16:9 recomposition) | approved | 2d-overlay | 6 |  | — |
+| `scene-cover` | Single-scene cover (4:5, 9:16, 16:9) | awaiting-visual-approval | 2d-overlay | 6 |  | — |
 
 **`billionslight-logo`**
 - Palette: orange `#FF5E1F` (official), blue `#1B28CE` (official), navy `#21409A` (official)
@@ -376,6 +401,9 @@ Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `p
 
 **`brand-outro`** — Owner-supplied outro, appended by render input outro=brand (src/config/brand-outro.ts). 9:16 = original, unchanged (owner 2026-11-30; replacement later; its AI sign shows an incorrect phone number). 16:9 = BrandOutroLandscape (phone 062-156-6632). Lumi/Nutty approved here only. Private: reaches runners via the encrypted asset vault.
 - Implementation: `src/config/brand-outro.ts`
+
+**`scene-cover`** — Real 3D frame + official logo PNG (unmodified) + headline; EP004 D10.
+- Implementation: `src/compositions/SceneCover.tsx`
 
 ## visual-language
 
@@ -390,6 +418,7 @@ Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `p
 | `cloud-render-pipeline` | Cloud render pipeline (GitHub Actions + quality checks) | approved | data-preset | 6 |  | — |
 | `drive-storage` | Google Drive production storage (drive.file) | superseded | data-preset | 6 |  | — |
 | `asset-vault` | Encrypted asset vault (cloud runners) | approved | data-preset | 6 |  | — |
+| `backup-overlays` | Backup overlays: grid status, backup badge, capacity gauge, power cards, load groups, runtime card | awaiting-visual-approval | 2d-overlay | 6 |  | — |
 
 **`energy-flow-language`** —  Superseded palette: see energy-flow-standard (V3).
 - Palette: solarDC `#FBBF24` (official), utilityGridAC `#3B82F6` (official), batteryDC `#22C55E` (official), inverterAC `#22D3EE` (official), householdLoad `#F8FAFC` (official), inactive `#64748B` (official), fault `#EF4444` (official)
@@ -427,6 +456,9 @@ Updated: 2026-11-27 · 147 assets · reference files live (git-ignored) under `p
 
 **`asset-vault`** — Owner decision 2026-11-30: approved voices, logo PNGs and the outro as one AES-256-GCM file on orphan branch asset-vault; decrypted and checksum-verified before rendering.
 - Implementation: `scripts/cloud/vault.mjs`
+
+**`backup-overlays`** — Values derived from the rules engine per frame (EP004 D6/D7).
+- Implementation: `src/components/BackupOverlays.tsx`
 
 ## animation-clip
 
