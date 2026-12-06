@@ -35,7 +35,70 @@ fps = frames ÷ frame-rendering seconds. "Render step" includes encode and outro
 - CPU model varies between runs; EPYC 9V74 runners were the slowest (1.40–1.58 fps at 1080p).
 - Total Actions time for the 21 render runs (2026-11-29 → 2026-12-06): 370 job-minutes, $0.
 
-## Stage C benchmarks
+## Stage C benchmarks (measured 2026-12-06, commit 41c955f)
 
-Concurrency (1–4) and parallel-machine (1 / 2 / 4) results are added here once the owner has reviewed
-them. Workflows: `render-benchmark.yml`, `render-parallel.yml` (prototype, not the default).
+No paid credits, no finals, no paid runners; EP004 approved voices + timing lock (vault v5, pinned).
+
+### Concurrency on one runner (`render-benchmark.yml`, run 47642320443, preview 720p)
+
+All four scenes ran on AMD EPYC 7763 runners (4 vCPU, 16 GB). Software GL (swangle) already loads the CPU
+to 84–91 % at concurrency 1.
+
+| Scene | Frames | c1 fps | c2 fps | c3 fps | c4 fps | Peak RAM c1 → c4 |
+|---|---:|---:|---:|---:|---:|---|
+| s01-hook | 506 | 2.15 | **2.21** | 2.15 | 2.12 | 2.9 → 2.3 GB |
+| s03b-backup | 316 | 2.07 | **2.12** | 2.07 | 2.03 | 2.9 → 2.9 GB |
+| s04-essential | 521 | 1.94 | **2.10** | 2.06 | 2.03 | 5.2 → 5.8 GB |
+| s07-grid-returns | 494 | 2.05 | **2.18** | 2.14 | 2.11 | 4.9 → 5.6 GB |
+
+Concurrency 2 is best (+3–8 % over 1); 3 and 4 are slower and use more memory. Keep `RENDER_CONCURRENCY=2`.
+Videos are not bit-identical between levels or runs (software-GL rounding); see quality below.
+
+### EP004 preview on 1, 2 and 4 machines (4,842 frames incl. outro)
+
+| | Single (render-episode) | Parallel ×2 | Parallel ×4 |
+|---|---|---|---|
+| Run | 47642322536 | 47642324300 | 47642326423 |
+| Runner CPU(s) | Xeon 6975P-C | EPYC 7763 + EPYC 9V45 | 4 × Xeon 6975P-C |
+| Workflow wall time | **23 min 37 s** | 24 min 20 s | **12 min 48 s** |
+| Slowest render leg | 1,251 s (3.68 fps) | 1,102 s (2.13 fps, slow CPU) | 358 s (3.39 fps) |
+| Setup per leg | ≈ 90 s (workflow − job wall) | 38 s | 54–70 s |
+| Transfer (segments → assembler) | — | 5 s | 2 s |
+| Assembly: audio / join / outro | — / — / 50 s | 124 / 9 / 49 s | 162 / 12 / 67 s |
+| Job-minutes (sum of jobs) | 23.6 | 34.5 | 32.4 |
+| Peak RAM per machine | 7.1 GB | 6.9 GB | 6.8 GB |
+| Avg CPU per render machine | 96 % | 96–97 % | 94 % |
+| Quality checks | 15/15 | 15/15 | 15/15 |
+
+Actions minutes cost $0 (public repository, standard runners).
+
+### Output quality (compare-videos.mjs, against the single-machine render)
+
+| Comparison | Frames | SSIM avg / min | PSNR avg / min | Joins | Audio sync |
+|---|---|---|---|---|---|
+| Single v01 vs single v02 (run-to-run noise) | 4842 = 4842 | 0.9990 / 0.9948 | 53.1 / 44.3 dB | — | 0 ms |
+| Parallel ×2 vs single | 4842 = 4842 | 0.9975 / 0.9911 | 48.5 / 43.7 dB | 1 join, not worse than neighbours | 0 ms |
+| Parallel ×4 vs single | 4842 = 4842 | 0.9971 / 0.9888 | 48.2 / 42.8 dB | 3 joins, not worse than neighbours | 0 ms |
+
+The lowest-SSIM frames (1476–1481) are inside a cross-fade, mid-segment, not at a join. Differences are
+edge-level compression noise, invisible at normal viewing (amplified ×12 in the review frames).
+
+### Failure recovery (run 47643608665, draft, 4 runners, segment 2 forced to fail once)
+
+Attempt 1: segment 2 failed, segments 0/1/3 succeeded, assembly was skipped (no partial video).
+"Re-run failed jobs" (attempt 2) re-rendered only segment 2 (3 min 51 s) and reused the other three
+segment artifacts; assembly passed all checks (4,604 frames, A/V offset 0 ms). Extra cost of one failed
+segment ≈ 8 min (re-render + assembly) instead of a full re-render.
+
+### Findings
+
+1. Four machines cut a preview from ≈ 24 to ≈ 13 minutes (1.85×) at +37 % job-minutes, with quality
+   equal to normal run-to-run variation.
+2. Runner hardware varies 2× (EPYC 7763 ≈ 2.1 fps vs Xeon 6975P-C ≈ 3.7 fps vs EPYC 9V74 ≈ 6.5 fps at
+   480p); the slowest leg sets the wall time. Two machines gained nothing in this run because one leg got
+   a slow CPU. More, shorter legs reduce that risk.
+3. Assembly is serial: audio (124–162 s) + outro (49–67 s). Rendering audio in its own parallel leg would
+   save ≈ 2–2.5 more minutes.
+
+`render-episode.yml` stays the production workflow and the fallback. Parallel rendering is a prototype
+for drafts and previews and is not the default until the owner approves.
