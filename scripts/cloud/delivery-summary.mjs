@@ -13,6 +13,7 @@ const read = (f) => (fs.existsSync(path.join(outDir, f)) ? JSON.parse(fs.readFil
 const job = read("job.json") ?? {};
 const report = read("report.json") ?? {};
 const art = read("artifact.json") ?? {};
+const man = read("production-manifest.json");
 const runUrl = `${process.env.GITHUB_SERVER_URL ?? "https://github.com"}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`;
 const now = Date.now();
 const expires = (days) => (days ? new Date(now + days * 86400000).toISOString().slice(0, 10) : "–");
@@ -26,7 +27,10 @@ const d = {
   aspect: job.aspect,
   scope: job.scope,
   runUrl,
-  artifact: { name: art.name, url: args["artifact-url"] || null, retentionDays: art.retentionDays, expires: expires(art.retentionDays), media: art.mediaState },
+  // real expiry from the GitHub API (production manifest) when available; otherwise computed from the retention
+  artifact: { name: art.name, url: args["artifact-url"] || null, retentionDays: art.retentionDays, expires: man?.artifact?.expiresAt ? man.artifact.expiresAt.slice(0, 10) : expires(art.retentionDays), expiresVerified: Boolean(man?.artifact?.expiresAt), media: art.mediaState },
+  sourceCommit: man?.source?.commit ?? process.env.GITHUB_SHA ?? null,
+  vaultCommit: man?.vault?.commit ?? null,
   reports: { name: art.reportsName, url: args["reports-url"] || null, retentionDays: art.reportsRetentionDays, expires: expires(art.reportsRetentionDays) },
   durationSec: report.render?.durationSec ?? null,
   fileSizeMb: videoBytes ? +(videoBytes / 1048576).toFixed(1) : null,
@@ -45,7 +49,8 @@ const md = [
   "|---|---|",
   `| Episode | ${d.episode} (\`${d.internalId}\`)${d.scope && d.scope !== "full" ? ` · ${d.scope === "main" ? "main video" : `scene \`${d.scope}\``}` : ""} |`,
   `| Video artifact | ${d.artifact.url ? `[**${d.artifact.name}**](${d.artifact.url})` : `**${d.artifact.name}** (see Artifacts below)`} — ${d.artifact.media === "encrypted" ? "🔒 encrypted" : d.artifact.media === "withheld" ? "🔒 media withheld" : "MP4 + thumbnail + script + subtitles"} |`,
-  `| Expires | **${d.artifact.expires}** (${d.artifact.retentionDays} days) — download and archive before then |`,
+  `| Expires | **${d.artifact.expires}** (${d.artifact.retentionDays} days${d.artifact.expiresVerified ? ", from GitHub" : ", computed"}) — download and archive before then |`,
+  `| Source · vault | \`${String(d.sourceCommit ?? "–").slice(0, 7)}\` · ${d.vaultCommit ? `\`${d.vaultCommit.slice(0, 7)}\` (pinned)` : "no vault"} |`,
   `| Reports artifact | ${d.reports.url ? `[${d.reports.name}](${d.reports.url})` : d.reports.name} — expires ${d.reports.expires} (${d.reports.retentionDays} days) |`,
   `| Duration | ${d.durationSec ?? "–"} s |`,
   `| File size | ${d.fileSizeMb ?? "–"} MB |`,

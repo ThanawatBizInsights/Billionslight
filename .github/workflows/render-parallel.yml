@@ -1,0 +1,258 @@
+# Billionslight — PARALLEL render PROTOTYPE (Phase 6 Stage C). MANUAL trigger only.
+# NOT the production default: render-episode.yml stays the delivery workflow until the owner approves
+# the benchmark results. Drafts and previews only — finals are refused here.
+#
+#   prepare      validate inputs, typecheck + tests ONCE, compute the frame ranges
+#   segment × N  each runner renders one contiguous frame range (video only) at the same source
+#                commit and the same pinned vault; the segment is encrypted (BLENC2) and uploaded
+#                as a 1-day artifact
+#   assemble     downloads + decrypts the segments, verifies each frame count, joins them, renders the
+#                audio ONCE, appends the outro, runs the full QC, packages (narrator media encrypted)
+# Failure recovery: "Re-run failed jobs" re-renders only the failed segment(s); finished segments are
+# reused from the same run.
+name: Render episode (parallel prototype)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode internal ID"
+        required: true
+        default: ep004-hybrid-blackout
+      quality:
+        description: "draft 480p · preview 720p (finals are not allowed in the prototype)"
+        type: choice
+        options: [preview, draft]
+        default: preview
+      aspect:
+        type: choice
+        options: ["9:16", "16:9"]
+        default: "9:16"
+      runners:
+        description: "Parallel render machines"
+        type: choice
+        options: ["2", "4", "3", "6", "8"]
+        default: "4"
+      concurrency:
+        description: "Chromium render tabs per machine"
+        type: choice
+        options: ["2", "1", "3", "4"]
+        default: "2"
+      outro:
+        type: choice
+        options: [brand, none]
+        default: brand
+      fail_segment:
+        description: "TEST ONLY: make this segment index fail on the first attempt (-1 = off) to prove re-run recovery"
+        default: "-1"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: render-parallel-${{ inputs.episode }}-${{ inputs.quality }}-${{ inputs.aspect }}
+  cancel-in-progress: false
+
+env:
+  EPISODE: ${{ inputs.episode }}
+  QUALITY: ${{ inputs.quality }}
+  ASPECT: ${{ inputs.aspect }}
+  RUNNERS: ${{ inputs.runners }}
+  OUTRO: ${{ inputs.outro }}
+  RENDER_CONCURRENCY: ${{ inputs.concurrency }}
+  RENDER_GL: swangle
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      started: ${{ steps.plan.outputs.started }}
+    steps:
+      - name: Validate inputs
+        id: plan
+        env:
+          FAIL_SEG: ${{ inputs.fail_segment }}
+        run: |
+          echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
+          [[ "$EPISODE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::episode id must be kebab-case"; exit 1; }
+          [[ "$QUALITY" == draft || "$QUALITY" == preview ]] || { echo "::error::the prototype renders drafts and previews only"; exit 1; }
+          [[ "$RUNNERS" =~ ^[2-8]$ ]] || { echo "::error::runners must be 2-8"; exit 1; }
+          [[ "$FAIL_SEG" =~ ^-?[0-9]+$ ]] || { echo "::error::fail_segment must be a number"; exit 1; }
+          echo "matrix=$(node -e 'console.log(JSON.stringify([...Array(Number(process.argv[1])).keys()]))' "$RUNNERS")" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Typecheck + tests (once per run, not per machine)
+        run: npm run typecheck && npm test
+
+  segment:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        index: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - run: echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: System packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev \
+            libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 \
+            libpango-1.0-0 libcairo2 libcups2
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npx remotion browser ensure
+      - name: Restore private assets (pinned encrypted vault)
+        env:
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: |
+          node scripts/cloud/vault-fetch.mjs --out=out
+          echo "SETUP_SEC=$(( $(date +%s) - T0 ))" >> "$GITHUB_ENV"
+      - name: Test-only failure injection
+        if: ${{ inputs.fail_segment == format('{0}', matrix.index) && github.run_attempt == '1' }}
+        run: |
+          echo "::warning::fail_segment=${{ matrix.index }}: failing on purpose on attempt 1 to test re-run recovery"
+          exit 1
+      - name: Render segment ${{ matrix.index }} of ${{ inputs.runners }}
+        run: |
+          npx tsx scripts/cloud/render-job.ts --episode="$EPISODE" --quality="$QUALITY" --aspect="$ASPECT" --segment="${{ matrix.index }}/$RUNNERS" --out-dir=out
+      - name: Encrypt segment (BLENC2) + leg metrics
+        env:
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+          IDX: ${{ matrix.index }}
+        run: |
+          mkdir -p seg
+          f=$(printf 'seg-%02d.mp4' "$IDX")
+          echo "$f" | node scripts/cloud/encrypt-files.mjs out seg
+          node -e '
+            const j=require("./out/job.json"); const fs=require("fs");
+            fs.writeFileSync(`seg/leg-${process.argv[1]}.json`, JSON.stringify({index:+process.argv[1], range:j.segment.range, frames:j.segmentFrames,
+              setupSec:+process.env.SETUP_SEC, renderSec:j.attempts.reduce((s,a)=>s+a.seconds,0), jobWallSec:j.timing.jobWallSec,
+              fps:j.renders[0]?.frames && j.renders[0]?.framesRenderedSec ? +(j.renders[0].frames/j.renders[0].framesRenderedSec).toFixed(2) : null,
+              resources:j.resources, attempts:j.attempts, runAttempt:process.env.GITHUB_RUN_ATTEMPT, finishedAt:new Date().toISOString()}, null, 2));' "$IDX"
+          cat "seg/leg-$IDX.json"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: SEG_${{ github.run_id }}_${{ matrix.index }}
+          path: seg
+          retention-days: 1
+          compression-level: 0
+
+  assemble:
+    needs: [prepare, segment]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - run: echo "T0=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: System packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev \
+            libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 \
+            libpango-1.0-0 libcairo2 libcups2
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - run: npx remotion browser ensure
+      - name: Restore private assets (pinned encrypted vault)
+        env:
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: |
+          node scripts/cloud/vault-fetch.mjs --out=out
+          echo "SETUP_SEC=$(( $(date +%s) - T0 ))" >> "$GITHUB_ENV"
+      - name: Download + decrypt segments
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: |
+          t=$(date +%s)
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -p "SEG_${GITHUB_RUN_ID}_*" -D "$RUNNER_TEMP/dl"
+          echo "TRANSFER_SEC=$(( $(date +%s) - t ))" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/segs" out/legs
+          for f in "$RUNNER_TEMP"/dl/*/seg-*.mp4.blenc; do node scripts/cloud/decrypt-output.mjs "$f" "$RUNNER_TEMP/segs/$(basename "${f%.blenc}")"; done
+          cp "$RUNNER_TEMP"/dl/*/leg-*.json out/legs/
+          ls -la "$RUNNER_TEMP/segs"
+      - name: Assemble (join, audio once, outro)
+        run: |
+          t=$(date +%s)
+          npx tsx scripts/cloud/render-job.ts --episode="$EPISODE" --quality="$QUALITY" --aspect="$ASPECT" --segments="$RUNNERS" --assemble="$RUNNER_TEMP/segs" --outro="$OUTRO" --out-dir=out
+          echo "ASSEMBLE_SEC=$(( $(date +%s) - t ))" >> "$GITHUB_ENV"
+      - name: Quality checks
+        id: qc
+        continue-on-error: true
+        run: npx tsx scripts/cloud/quality-check.ts out
+      - name: Package (versioned; narrator media encrypted)
+        id: pkg
+        if: ${{ !cancelled() && hashFiles('out/job.json') != '' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: |
+          base=$(node -e 'const j=require("./out/job.json"); process.stdout.write((j.base || ("BL_" + j.episode)) + "_PAR" + process.env.RUNNERS)')
+          node -e 'const f="./out/job.json";const j=require(f);j.base=j.base+"_PAR"+process.env.RUNNERS;require("fs").writeFileSync(f,JSON.stringify(j,null,2))'
+          version=$(node scripts/cloud/next-version.mjs "$base")
+          node scripts/cloud/package-artifact.mjs out --version="$version" --github-output="$GITHUB_OUTPUT"
+      - name: Upload video artifact
+        id: upload
+        if: ${{ !cancelled() && steps.pkg.outcome == 'success' && steps.qc.outcome == 'success' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ${{ steps.pkg.outputs.name }}
+          path: out/deliver/${{ steps.pkg.outputs.name }}
+          retention-days: ${{ steps.pkg.outputs.retention }}
+          compression-level: 0
+      - name: Parallel summary + production manifest
+        if: ${{ !cancelled() && steps.pkg.outcome == 'success' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          STARTED: ${{ needs.prepare.outputs.started }}
+        run: |
+          R="out/reports/${{ steps.pkg.outputs.reports_name }}"
+          node scripts/cloud/production-manifest.mjs out --artifact-id="$ARTIFACT_ID" --artifact-url="$ARTIFACT_URL" --started="$STARTED" --reports-dir="$R"
+          node -e '
+            const fs=require("fs"); const legs=fs.readdirSync("out/legs").sort().map(f=>JSON.parse(fs.readFileSync("out/legs/"+f)));
+            const j=require("./out/job.json");
+            const s={schema:"billionslight.parallel-summary/1", runners:legs.length, concurrencyPerRunner:+process.env.RENDER_CONCURRENCY,
+              workflowWallSec:Math.round(Date.now()/1000-Number(process.env.STARTED)), legs,
+              slowestLegSec:Math.max(...legs.map(l=>l.jobWallSec+l.setupSec)), assembly:{setupSec:+process.env.SETUP_SEC, transferSec:+process.env.TRANSFER_SEC, assembleSec:+process.env.ASSEMBLE_SEC, attempts:j.attempts, resources:j.resources}};
+            fs.writeFileSync(process.argv[1]+"/ParallelSummary.json", JSON.stringify(s,null,2)); console.log(JSON.stringify({wall:s.workflowWallSec, slowestLeg:s.slowestLegSec, assembly:s.assembly.assembleSec, transfer:s.assembly.transferSec}));' "$R"
+          node scripts/cloud/delivery-summary.mjs out --artifact-url="$ARTIFACT_URL" --started="$STARTED" > out/delivery.md
+          cp out/delivery.json out/delivery.md "$R/"
+          cat out/delivery.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload reports artifact
+        if: ${{ !cancelled() && steps.pkg.outcome == 'success' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ${{ steps.pkg.outputs.reports_name }}
+          path: out/reports/${{ steps.pkg.outputs.reports_name }}
+          retention-days: ${{ steps.pkg.outputs.reports_retention }}
+      - name: Fail on failed quality checks
+        if: steps.qc.outcome == 'failure'
+        run: |
+          echo "::error::quality checks failed"
+          exit 1

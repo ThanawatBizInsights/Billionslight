@@ -73,3 +73,11 @@ public/assets/thumbnails/
 # EP003 local work files (timed episodes, candidate frames)
 renders/EP003-work/
 renders/EP003-review/candidates/
+
+# Phase 6 (2026-12-06): no generated or private media anywhere in the public repo
+*.mp3
+*.flac
+*.ogg
+*.opus
+*.webm
+*.mkv

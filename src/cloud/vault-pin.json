@@ -1,0 +1,13 @@
+{
+  "comment": "Production renders restore THIS asset-vault commit (never the branch head). Change only after the new vault passed vault-check, and record why. Phase 6 Stage B, 2026-12-06.",
+  "version": 5,
+  "commit": "ea60a17dce1b1f815a4ea85c0465c54476be36bf",
+  "format": "BLENC2+BLVAULT1",
+  "sha256": "ddcc8d4228e0f95db98d0f59662b8f3c090a06512ca0945ddbba30a1e8826cf6",
+  "archiveSha256": "42361d311e00f8b0755ab3a278e9275de04f6ba5aaa0ee9e57badd0da47d169b",
+  "files": 328,
+  "history": [
+    { "version": 4, "commit": "7843b52", "format": "BLENC1+BLVAULT1", "sha256": "a61e6d126705154f96932ad0b1a47f18ae0b23d69d6b8f4536941b2b9d9004b3", "note": "EP004 final delivered with it (run 47600788444)" },
+    { "version": 5, "commit": "ea60a17", "format": "BLENC2+BLVAULT1", "sha256": "ddcc8d4228e0f95db98d0f59662b8f3c090a06512ca0945ddbba30a1e8826cf6", "note": "re-wrap of v4, identical archive 42361d31…; verified locally 2026-12-06" }
+  ]
+}

@@ -20,7 +20,7 @@ other storage account is used (owner decision, 2026-11-30).
 | 7 | Revisions | Claude | repo |
 | 8 | **Preview** 720p when needed (kept 14 days) | Claude starts it | GitHub Actions |
 | 9 | **Approve the final**: start it yourself, or approve the waiting `final-approval` gate | You | GitHub app |
-| 10 | **Final** 1080p (9:16, then 16:9) + Thai `.srt` + thumbnail (kept 30 days) | GitHub Actions | run page |
+| 10 | **Final** 1080p (9:16, then 16:9) + Thai `.srt` + thumbnail (kept 90 days) | GitHub Actions | run page |
 | 11 | Download and archive | You | Mac / iPad |
 
 ## Downloading a video (Mac or iPad)

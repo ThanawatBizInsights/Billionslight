@@ -4,6 +4,9 @@
 # The repository is PUBLIC: logs, summaries and artifacts are readable by anyone signed in to
 # GitHub, so this workflow never prints secrets and never attaches media containing the private
 # (cloned) narrator voice unencrypted.
+# Phase 6 Stage B (2026-12-06): actions pinned to commit SHAs, the asset vault pinned to the commit in
+# src/cloud/vault-pin.json, finals refuse to start unless final-approval really pauses for the owner,
+# NO paid voice generation here (see voice-generate.yml), production manifest in every REPORT artifact.
 name: Render episode
 
 on:
@@ -31,14 +34,6 @@ on:
         type: choice
         options: ["2", "1", "3", "4"]
         default: "2"
-      voiceover:
-        description: "reuse = approved voices only · regenerate = PAID ElevenLabs for uncached lines (owner approval)"
-        type: choice
-        options: [reuse, regenerate]
-        default: reuse
-      max_characters:
-        description: "Paid character budget (only with regenerate; 0 = refuse any paid call)"
-        default: "0"
       scope:
         description: "full, or one scene id for a short test render (kept 3 days)"
         default: full
@@ -63,9 +58,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Fail closed: a final may only start when final-approval really has a required reviewer
+  # (owner D1, 2026-12-06 — the audit found the gate passing without one).
+  check-gate:
+    if: inputs.quality == 'final'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          sparse-checkout: scripts/cloud
+      - name: Verify the final-approval gate pauses for the owner
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/cloud/check-approval-gate.mjs --environment=final-approval
+
   # Final renders pause here until the owner approves (Settings → Environments →
   # final-approval → Required reviewers). Draft/preview skip this job.
   approve-final:
+    needs: check-gate
     if: inputs.quality == 'final'
     runs-on: ubuntu-24.04
     environment: final-approval
@@ -77,7 +88,7 @@ jobs:
 
   render:
     needs: approve-final
-    if: ${{ !cancelled() && (needs.approve-final.result == 'success' || needs.approve-final.result == 'skipped') }}
+    if: ${{ !cancelled() && (needs.approve-final.result == 'success' || (inputs.quality != 'final' && needs.approve-final.result == 'skipped')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
@@ -89,8 +100,6 @@ jobs:
       SCOPE: ${{ inputs.scope }}
       SEGMENTS: ${{ inputs.segments }}
       END_BEFORE: ${{ inputs.end_before_scene }}
-      VOICEOVER: ${{ inputs.voiceover }}
-      MAX_CHARACTERS: ${{ inputs.max_characters }}
       OUTRO: ${{ inputs.outro }}
       RENDER_CONCURRENCY: ${{ inputs.concurrency }}
       RENDER_GL: swangle
@@ -104,36 +113,14 @@ jobs:
           [[ "$SEGMENTS" =~ ^[1-9]$ ]] || { echo "::error::segments must be 1-9"; exit 1; }
           [[ -z "$END_BEFORE" || "$END_BEFORE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::end_before_scene must be a scene id"; exit 1; }
           [[ -z "$END_BEFORE" || "$QUALITY" == draft || "$OUTRO" == brand ]] || { echo "::error::end_before_scene on previews/finals needs outro=brand (main export + branded outro)"; exit 1; }
-          [[ "$MAX_CHARACTERS" =~ ^[0-9]+$ ]] || { echo "::error::max_characters must be a number"; exit 1; }
           echo "runner: $(nproc) CPUs, $(free -g | awk '/Mem/{print $2}') GB RAM, $(df -h . | awk 'NR==2{print $4}') free disk"
 
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
           cache: npm
-
-      # Approved voices, the owner's outro and the logo files are private (git-ignored). They
-      # come from ONE encrypted file on the orphan branch `asset-vault`, decrypted here with the
-      # ARTIFACT_PASSPHRASE secret and checksum-verified BEFORE anything is rendered.
-      - name: Restore private assets (encrypted vault)
-        env:
-          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
-        run: |
-          if [ -z "$ARTIFACT_PASSPHRASE" ]; then
-            if [ "$QUALITY" = final ] || [ "$OUTRO" = brand ]; then
-              echo "::error::ARTIFACT_PASSPHRASE secret is not set — finals and the branded outro need the encrypted asset vault"; exit 1
-            fi
-            echo "::warning::ARTIFACT_PASSPHRASE secret is not set — rendering with placeholder voices and without the logo/outro files"
-            exit 0
-          fi
-          git fetch --no-tags --depth=1 origin asset-vault
-          mkdir -p "$RUNNER_TEMP/vault"
-          git show FETCH_HEAD:vault/assets.blenc > "$RUNNER_TEMP/vault/assets.blenc"
-          git show FETCH_HEAD:vault/vault.json > "$RUNNER_TEMP/vault/vault.json"
-          node scripts/cloud/vault.mjs unpack --in="$RUNNER_TEMP/vault/assets.blenc" --manifest="$RUNNER_TEMP/vault/vault.json"
-          rm -rf "$RUNNER_TEMP/vault"
 
       - name: System packages (ffmpeg + Chromium libraries)
         run: |
@@ -145,10 +132,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
 
       - name: Cache Remotion's Chrome Headless Shell
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: node_modules/.remotion
-          key: remotion-browser-${{ runner.os }}-4.0.547
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
 
       - name: Chrome Headless Shell
         run: npx remotion browser ensure
@@ -156,19 +143,28 @@ jobs:
       - name: Typecheck + tests
         run: npm run typecheck && npm test
 
-      - name: Voiceover — PAID ElevenLabs (regenerate only; dry run first, then budget-limited)
-        if: inputs.voiceover == 'regenerate'
+      # Approved voices, the owner's outro and the logo files are private (git-ignored). They come
+      # from ONE encrypted file at the asset-vault commit PINNED in src/cloud/vault-pin.json, decrypted
+      # and checksum-verified here — AFTER npm ci and the tests, so no dependency install script ever
+      # runs while private assets are on disk. Paid voice generation is NOT in this workflow.
+      - name: Restore private assets (pinned encrypted vault)
         env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_ALLOW_PAID_CALLS: "true"
-          ELEVENLABS_VOICE_SUNNY: ${{ secrets.ELEVENLABS_VOICE_SUNNY }}
-          ELEVENLABS_VOICE_HOMEOWNER: ${{ secrets.ELEVENLABS_VOICE_HOMEOWNER }}
-          ELEVENLABS_VOICE_NARRATOR: ${{ secrets.ELEVENLABS_VOICE_NARRATOR }}
-          ELEVENLABS_MODEL_ID: eleven_v4
-          ELEVENLABS_LANGUAGE_CODE: th
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
         run: |
-          npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=elevenlabs --dry-run
-          npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=elevenlabs --confirm-paid --max-characters="$MAX_CHARACTERS" --out=out/paid-timed.json
+          if [ -z "$ARTIFACT_PASSPHRASE" ]; then
+            if [ "$QUALITY" = final ] || [ "$OUTRO" = brand ]; then
+              echo "::error::ARTIFACT_PASSPHRASE secret is not set — finals and the branded outro need the encrypted asset vault"; exit 1
+            fi
+            echo "::warning::ARTIFACT_PASSPHRASE secret is not set — rendering with placeholder voices and without the logo/outro files"
+            exit 0
+          fi
+          node scripts/cloud/vault-fetch.mjs --out=out
+
+      - name: Record the approval gate (finals)
+        if: inputs.quality == 'final'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/cloud/check-approval-gate.mjs --environment=final-approval --report-only --out=out/approval-gate.json
 
       - name: Render
         timeout-minutes: 120
@@ -196,13 +192,21 @@ jobs:
       - name: Upload video artifact
         id: upload
         if: ${{ !cancelled() && steps.pkg.outcome == 'success' && steps.qc.outcome == 'success' }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: ${{ steps.pkg.outputs.name }}
           path: out/deliver/${{ steps.pkg.outputs.name }}
           retention-days: ${{ steps.pkg.outputs.retention }}
           compression-level: 0 # MP4 is already compressed
           if-no-files-found: warn
+
+      - name: Production manifest (checksums, versions, vault commit, real expiry)
+        if: ${{ !cancelled() && steps.pkg.outcome == 'success' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: node scripts/cloud/production-manifest.mjs out --artifact-id="$ARTIFACT_ID" --artifact-url="$ARTIFACT_URL" --started="$STARTED" --reports-dir="out/reports/${{ steps.pkg.outputs.reports_name }}"
 
       - name: Delivery summary (written into the reports artifact)
         if: ${{ !cancelled() && steps.pkg.outcome == 'success' }}
@@ -215,7 +219,7 @@ jobs:
       - name: Upload reports artifact
         id: upload_reports
         if: ${{ !cancelled() && steps.pkg.outcome == 'success' }}
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: ${{ steps.pkg.outputs.reports_name }}
           path: out/reports/${{ steps.pkg.outputs.reports_name }}

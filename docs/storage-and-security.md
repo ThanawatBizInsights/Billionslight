@@ -8,7 +8,7 @@ code. GitHub Actions artifacts deliver videos temporarily, and the owner downloa
 | What | Where | Never |
 |---|---|---|
 | Code, episode JSON, schemas, timing locks, docs | GitHub (**public** repository) | media, credentials, cloned-voice audio |
-| Rendered videos, thumbnails, scripts, reports | GitHub Actions **artifacts**, kept 3–30 days, then archived by the owner | plain artifacts containing the cloned voice |
+| Rendered videos, thumbnails, scripts, reports | GitHub Actions **artifacts**, kept 3–90 days, then archived by the owner | plain artifacts containing the cloned voice |
 | Credentials | GitHub Actions secrets; the Claude cloud environment credential (ElevenLabs proxy); local `.env` | source code, logs, reports, chat |
 | Approved voice cache, logo PNGs, owner's outro | git-ignored locally; encrypted vault on branch `asset-vault` (see "Persistent assets") | the public repository in plain form |
 
@@ -20,15 +20,18 @@ code. GitHub Actions artifacts deliver videos temporarily, and the owner downloa
   - Reports and summaries are sanitized (`scripts/cloud/sanitize.mjs`).
   - The voice cache is never stored in `actions/cache`, because pull requests from forks can read the default branch's caches.
   - Workflows run only on `workflow_dispatch` (people with write access). Inputs are validated and passed through `env`.
-- **Paid calls:** ElevenLabs runs only with `voiceover=regenerate`: a dry run first, then capped by `max_characters` (`0` refuses).
-- **Final renders:** they wait in the `final-approval` environment. The owner must add themself as a required reviewer in Settings → Environments; without a reviewer, GitHub does not pause.
+- **Paid calls:** only in `voice-generate.yml` ([voice-generation.md](voice-generation.md)): dry run, owner-approved character count, budget, `voice-approval` environment. Render workflows never get the key.
+- **Final renders:** they wait in the `final-approval` environment, and since 2026-12-06 a `check-gate` job refuses to start a final unless that environment has a required reviewer (`scripts/cloud/check-approval-gate.mjs`). The owner adds himself in Settings → Environments → final-approval.
+- **Supply chain:** every action is pinned to a full commit SHA (version in a comment); workflows have read-only `contents` permission; the vault is decrypted only after `npm ci` and the tests.
+- **Branch protection:** recommended settings in [security/branch-protection.md](security/branch-protection.md) (owner applies them).
 
 ## Required secrets
 
 | Secret | Needed for |
 |---|---|
 | `ARTIFACT_PASSPHRASE` | decrypting the asset vault (approved voices, logos, outro) and encrypting delivered media that contains the cloned narrator voice. Without it, such media is withheld and finals cannot run |
-| `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_SUNNY`, `…_HOMEOWNER`, `…_NARRATOR` | only paid `voiceover=regenerate` runs in Actions |
+| `ELEVENLABS_API_KEY` | only the paid `generate` job of `voice-generate.yml` |
+| `ELEVENLABS_VOICE_SUNNY`, `…_HOMEOWNER`, `…_NARRATOR` | `voice-generate.yml` (dry run + generate) |
 
 **Not required any more:** `GDRIVE_CLIENT_ID`, `GDRIVE_CLIENT_SECRET`, `GDRIVE_REFRESH_TOKEN`,
 `GDRIVE_ROOT_FOLDER_ID`, `GDRIVE_ALLOWED_EMAILS`. If any were added, they can be deleted from the
@@ -46,15 +49,24 @@ encrypted file** on the orphan branch `asset-vault` (`vault/assets.blenc` + `vau
 | Owner's branded outro 9:16 (original, unchanged) + 16:9 recomposition + Sunny outro line | no | `outro=brand` renders |
 | Building photo crop (licence plates censored; the uncensored photo is never packed) | no | 16:9 outro |
 
-- Encryption: AES-256-GCM, key = scrypt(`ARTIFACT_PASSPHRASE`) (`scripts/cloud/encrypt-outputs.mjs`).
+- Encryption (`scripts/cloud/encrypt-outputs.mjs`): **BLENC2** since 2026-12-06 — AES-256-GCM, key =
+  scrypt(`ARTIFACT_PASSPHRASE`, N=2^17, r=8, p=1), with the KDF parameters and a context label (vault:
+  `billionslight-vault`; artifacts: the file name) authenticated as AAD, so parameters cannot be
+  downgraded and one encrypted file cannot be swapped for another. **BLENC1** (N=2^15, vault v1–v4 and
+  artifacts delivered before 2026-12-06) still decrypts unchanged. The passphrase was not changed.
   Inside: a `BLVAULT1` archive with a SHA-256 per file (`scripts/cloud/vault.mjs`). File names are
   inside the encrypted part; `vault.json` holds only size, SHA-256 and file count.
-- The render workflow decrypts it in **Restore private assets** before rendering, verifies the
-  blob against `vault.json` and every file's checksum, and writes only under `public/assets/`.
+- **Pinned:** renders restore only the commit in `src/cloud/vault-pin.json` (v5 `ea60a17`, BLENC2 re-wrap of
+  v4 with an identical archive) and check its SHA-256 against the pin and `vault.json`, then every file's
+  checksum; files are written only under `public/assets/` (mode 0600). The commit is recorded in each
+  production manifest. Change the pin only after **Vault check** passed for the new commit.
   Without the secret: drafts/previews continue with placeholder voices (warning); finals and
   `outro=brand` stop.
-- **Vault check** workflow (`vault-check.yml`, manual): decrypts and verifies without writing or
-  rendering — run it after setting or changing the secret.
+- **Vault check** workflow (`vault-check.yml`, manual): decrypts and verifies the pinned commit (or an
+  explicit commit, input `commit`) without writing or rendering, and reports whether `final-approval`
+  pauses for the owner — run it after setting or changing the secret and before changing the pin.
+- Re-wrap an existing vault in the current format without changing its contents:
+  `node scripts/cloud/vault.mjs rewrap --in=<old assets.blenc> --manifest=<old vault.json> --out=<dir> --passphrase-file=…`.
 - Update the vault after new approved voices: `node scripts/cloud/vault.mjs pack --out=<dir>
   --passphrase-file=.secrets/ARTIFACT_PASSPHRASE.txt`, then commit the two files to `asset-vault`
   (a new commit; never rewrite that branch).
@@ -62,11 +74,18 @@ encrypted file** on the orphan branch `asset-vault` (`vault/assets.blenc` + `vau
 
 ## Git history
 
-- Commit `d2c7689` contains 9 audio-audit WAVs, including a cloned-narrator sample. The owner decided to leave them (2026-11-28).
+- Commit `d2c7689` contains 9 audio-audit WAVs; `B-dialogue-only-full.wav` includes ≈ 2.4 s of the
+  cloned narrator (line `narrator-01`). The owner left them (2026-11-28) and asked for an investigation
+  before any rewrite (2026-12-06): [security/git-history-audio.md](security/git-history-audio.md).
+- `tests/workflow-security.test.ts` fails if any audio, video or encrypted media is tracked.
 - No API keys, OAuth tokens, refresh tokens, Drive IDs or the narrator's voice ID are in any commit.
 - The removed Google Drive code stays in history. It contains no credentials.
 
 ## Retention
 
+Owner policy (D4, 2026-12-06): scene tests 3 days · drafts 7 · previews 14 · **finals 90** · reports 90 ·
+parallel segments 1. GitHub caps retention at the repository's maximum (Settings → Actions → General →
+Artifact and log retention; public repositories allow up to 90). The manifest and job summary show the
+real expiry date returned by GitHub. Existing artifacts keep their original expiry.
 GitHub deletes artifacts automatically at the end of their retention period. Nothing else is
 deleted automatically.

@@ -3,6 +3,10 @@
 Owner decisions:
 - 2026-11-29: cloud rendering approved.
 - 2026-11-30: **no external storage**. Videos are delivered as GitHub Actions artifacts, and the owner downloads and archives them.
+- 2026-12-06 (Phase 6 Stage B): actions pinned to commit SHAs; the asset vault pinned to one commit
+  (`src/cloud/vault-pin.json`); finals refuse to start unless `final-approval` really pauses; paid voices
+  moved to a separate workflow ([voice-generation.md](voice-generation.md)); a production manifest in every
+  REPORT artifact; finals and reports kept 90 days.
 
 Rendering runs on GitHub-hosted Ubuntu runners; no MacBook is needed. Security rules are in
 [storage-and-security.md](storage-and-security.md). The day-to-day loop, including iPad steps, is in
@@ -21,8 +25,6 @@ GitHub lists the Run button for workflows on the default branch.
 | `aspect` | `9:16` · `16:9` | refused unless the episode has a layout for that aspect |
 | `resolution` | `auto` or `WxH` | same aspect ratio, even numbers |
 | `concurrency` | 2 (default), 1, 3, 4 | Chromium tabs; one automatic retry at 1, only after an out-of-memory failure |
-| `voiceover` | `reuse` · `regenerate` | `regenerate` makes **paid** ElevenLabs calls for uncached lines: a dry run first, then capped by the `max_characters` budget |
-| `max_characters` | number | `0` refuses any paid call |
 | `scope` | `full` or a scene ID | scene IDs are short test renders, kept 3 days |
 | `end_before_scene` | scene ID or empty | **draft only**: the main video ends on the frame before that scene (e.g. `closing`); tagged `_MAIN` |
 | `segments` | 1–9 | full episode in N video segments plus one audio track |
@@ -40,9 +42,14 @@ scale and sampling change (`src/config/formats.ts`).
 
 ## What a run does
 
+0. **Finals only:** `check-gate` reads the `final-approval` environment and fails unless it has a required
+   reviewer (and "Prevent self-review" is off, so the owner can approve). Then `approve-final` waits for the owner.
 1. Validates the inputs and passes them to shell steps through `env` (never interpolated).
 2. Installs ffmpeg and the Chromium libraries, runs `npm ci` and `npx remotion browser ensure`, then typecheck and the test suite.
-3. Optional **paid voiceover** step (`regenerate`).
+3. **Restore private assets** (`scripts/cloud/vault-fetch.mjs`): the asset-vault commit pinned in
+   `src/cloud/vault-pin.json`, SHA-256 checked against the pin and `vault.json`, decrypted and every file
+   verified — only now, after `npm ci` and the tests, so no install script runs while private files are on
+   disk. No paid voice step exists in this workflow.
 4. **Render** with `scripts/cloud/render-job.ts`:
    - WebGL: software (`RENDER_GL=swangle`).
    - Memory and temporary disk are sampled across the whole machine.
@@ -55,9 +62,13 @@ scale and sampling change (`src/config/formats.ts`).
    - Deliverables, one copy each: MP4, thumbnail, Thai script (`_Script.md`), subtitles (`.th.srt`, full episodes). No −14 LUFS copy (owner, 2026-12-01). The thumbnail is the owner's artwork from `public/assets/thumbnails/` when present, otherwise a video frame.
    - Reports: render report JSON, human summary, quality validation JSON and delivery summary, all sanitized.
    - Media containing the private narrator voice is **encrypted** with `ARTIFACT_PASSPHRASE`; without the passphrase it is **withheld**.
-7. **Upload** with `actions/upload-artifact@v6`:
+7. **Upload** with `actions/upload-artifact` (pinned SHA):
    - the video artifact (only if the quality checks pass);
-   - the reports artifact (always).
+   - the reports artifact (always), including `…_ProductionManifest.json`
+     (`scripts/cloud/production-manifest.mjs`): source commit, vault commit + checksums, episode and
+     timing-lock checksums, per-line approved-audio checksums, render parameters, Node / Remotion / three /
+     Chrome / ffmpeg versions, output SHA-256, QC results, run + artifact IDs, approval record and the
+     **real expiry date from GitHub**. No voice IDs or secrets (the script refuses to write one).
 8. **Job summary**: episode, quality, run URL, artifact download link, duration, file size, render time, peak memory, Actions minutes, **expiry date** and warnings.
 
 ## Artifact naming and retention
@@ -67,8 +78,10 @@ scale and sampling change (`src/config/formats.ts`).
 | Test render (one scene) | `BL_EP002_OnGrid_Basics_TH_9x16_DRAFT_SCN-s04-balanced_v01` | 3 days |
 | Draft | `BL_EP002_OnGrid_Basics_TH_9x16_DRAFT_v01` | 7 days |
 | Preview | `BL_EP002_OnGrid_Basics_TH_9x16_PREVIEW_v01` | 14 days |
-| Final | `BL_EP002_OnGrid_Basics_TH_9x16_FINAL_v01`, `…_16x9_FINAL_v01` | 30 days |
-| Reports (any) | `…_v01_REPORT` | 30 days |
+| Final | `BL_EP002_OnGrid_Basics_TH_9x16_FINAL_v01`, `…_16x9_FINAL_v01` | **90 days** (owner D4, 2026-12-06) |
+| Reports (any) | `…_v01_REPORT` | 90 days |
+| Parallel-prototype segments (encrypted) | `SEG_<run>_<i>` | 1 day |
+| Concurrency benchmark | `BENCH_<run>_<scene>` | 3 days |
 
 Artifacts are **temporary delivery, not storage**: GitHub deletes them on the expiry date. Public
 repositories allow up to 90 days. Versions are never reused, even after an artifact expires.
@@ -98,7 +111,8 @@ repositories, and artifact storage is free for public repositories. Measurements
 ## Private and approved assets on the runner
 
 Approved voices, the official logo PNGs and the owner's outro come from the encrypted asset vault
-(branch `asset-vault`), decrypted with the `ARTIFACT_PASSPHRASE` secret before rendering. See
+at the commit pinned in `src/cloud/vault-pin.json` (branch `asset-vault`, v5 = BLENC2), decrypted with
+the `ARTIFACT_PASSPHRASE` secret right before rendering. See
 "Persistent assets" in [storage-and-security.md](storage-and-security.md). Run **Actions → Vault
 check** once after setting the secret.
 
@@ -109,3 +123,12 @@ the owner's original video, unchanged; 16:9 = the native recomposition. Sunny's 
 the outro's own audio, and the episode's music bed continues under it (`scripts/edit/append-outro.mjs`,
 one encode, one AAC track). Quality checks expect main + outro frames, check A/V sync on the main
 part and report the join (`outro` check). Works with the whole episode or a draft main export.
+
+## Stage C prototypes (not the default)
+
+- `render-benchmark.yml` — renders chosen scenes at concurrency 1–4 **on the same runner per scene** and
+  checks the frames are identical at every level.
+- `render-parallel.yml` — drafts/previews only: `prepare` (tests once) → N `segment` runners (each renders
+  one contiguous frame range, encrypted 1-day artifact) → `assemble` (frame-count check per segment, join,
+  audio rendered once, outro, full QC, package, manifest + `ParallelSummary.json`). "Re-run failed jobs"
+  re-renders only failed segments. `render-episode.yml` remains the production workflow.

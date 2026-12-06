@@ -9,7 +9,8 @@
  *   <outDir>/reports/<NAME>_REPORT/   render report JSON, human summary, quality validation (sanitized)
  * NAME = BL_EP002_OnGrid_Basics_TH_9x16_DRAFT_v01 (scene tests add _SCN-<id>, draft main exports _MAIN).
  *
- * Retention (days, owner policy 2026-11-30): test 3 · draft 7 · preview 14 · final 30 · reports 30.
+ * Retention (days, owner policy 2026-12-06, D4): test 3 · draft 7 · preview 14 · final 90 · reports 90 ·
+ * parallel-render segments 1 (intermediates, deleted with the run's artifacts).
  * The repository is PUBLIC: anyone signed in to GitHub can download artifacts. Media that contains the
  * private (cloned) narrator voice is encrypted with ARTIFACT_PASSPHRASE; without it, the media is withheld.
  */
@@ -18,7 +19,7 @@ import path from "node:path";
 import { encrypt } from "./encrypt-outputs.mjs";
 import { sanitizeReport } from "./sanitize.mjs";
 
-export const RETENTION_DAYS = { test: 3, draft: 7, preview: 14, final: 30, reports: 30 };
+export const RETENTION_DAYS = { test: 3, draft: 7, preview: 14, final: 90, reports: 90, segment: 1 };
 
 export function retentionClass(job) {
   if (job.scope && job.scope !== "full" && job.scope !== "main") return "test";
@@ -80,7 +81,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       fs.copyFileSync(src, dest);
       mediaState = "plain";
     } else if (pass.length >= 16) {
-      fs.writeFileSync(dest + ".blenc", encrypt(fs.readFileSync(src), pass));
+      fs.writeFileSync(dest + ".blenc", encrypt(fs.readFileSync(src), pass, { context: path.basename(dest) }));
       mediaState = "encrypted";
     } else {
       mediaState = "withheld";

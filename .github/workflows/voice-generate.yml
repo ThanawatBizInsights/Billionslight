@@ -1,0 +1,158 @@
+# Billionslight — PAID voice generation (ElevenLabs). MANUAL trigger only. Separate from rendering
+# (owner D2, 2026-12-06): render workflows never receive the ElevenLabs key and never spend credits.
+#
+#   1. mode=dry-run  → counts billable characters for uncached lines (no key, no cost) and stops.
+#   2. Owner reviews the count in Claude and approves the paid run.
+#   3. mode=generate with expected_characters = the approved dry-run count and a max_characters budget
+#      → waits in the `voice-approval` environment (owner = required reviewer; the job refuses to
+#      start if that environment does not pause) → generates ONLY uncached lines with the approved
+#      cast (secrets ELEVENLABS_VOICE_*; model eleven_v4, language th) → per-line cache → timing
+#      check → a NEW encrypted vault candidate (BLENC2) uploaded as a 3-day artifact.
+#   4. Claude decrypts the takes in the session for listening; after the owner approves, the
+#      candidate is pushed as a new asset-vault commit and pinned (src/cloud/vault-pin.json).
+# This workflow has read-only repository permissions: it can never change the vault itself.
+name: Voice generation (paid, owner-approved)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode internal ID (src/episodes/<id>.episode.json)"
+        required: true
+      mode:
+        description: "dry-run = count characters only (free) · generate = PAID, needs approval"
+        type: choice
+        options: [dry-run, generate]
+        default: dry-run
+      expected_characters:
+        description: "generate only: the billable character count the owner approved from the dry run"
+        default: "0"
+      max_characters:
+        description: "generate only: hard budget; the run refuses to bill more (0 = refuse)"
+        default: "0"
+      regenerate:
+        description: "optional: comma-separated line IDs to regenerate (only on the owner's request)"
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: voice-${{ inputs.episode }}
+  cancel-in-progress: false
+
+env:
+  EPISODE: ${{ inputs.episode }}
+  REGENERATE: ${{ inputs.regenerate }}
+  ELEVENLABS_MODEL_ID: eleven_v4
+  ELEVENLABS_LANGUAGE_CODE: th
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      billable: ${{ steps.count.outputs.billable }}
+    steps:
+      - name: Validate inputs
+        env:
+          EXPECTED: ${{ inputs.expected_characters }}
+          MAX: ${{ inputs.max_characters }}
+        run: |
+          [[ "$EPISODE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::episode id must be kebab-case"; exit 1; }
+          [[ -z "$REGENERATE" || "$REGENERATE" =~ ^[a-z0-9-]+(,[a-z0-9-]+)*$ ]] || { echo "::error::regenerate must be line ids"; exit 1; }
+          [[ "$EXPECTED" =~ ^[0-9]+$ && "$MAX" =~ ^[0-9]+$ ]] || { echo "::error::character counts must be numbers"; exit 1; }
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Restore approved voices (pinned encrypted vault)
+        env:
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: node scripts/cloud/vault-fetch.mjs --out=out
+      - name: Dry run — billable characters (no key, no cost)
+        id: count
+        env:
+          ELEVENLABS_VOICE_SUNNY: ${{ secrets.ELEVENLABS_VOICE_SUNNY }}
+          ELEVENLABS_VOICE_HOMEOWNER: ${{ secrets.ELEVENLABS_VOICE_HOMEOWNER }}
+          ELEVENLABS_VOICE_NARRATOR: ${{ secrets.ELEVENLABS_VOICE_NARRATOR }}
+        run: |
+          npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=elevenlabs --dry-run ${REGENERATE:+--regenerate=$REGENERATE} | tee out/dry-run.txt
+          n=$(sed -n 's/^dry run: \([0-9]*\) characters would be billed.*/\1/p' out/dry-run.txt | tail -1)
+          [[ "$n" =~ ^[0-9]+$ ]] || { echo "::error::could not read the dry-run character count"; exit 1; }
+          echo "billable=$n" >> "$GITHUB_OUTPUT"
+          { echo "### Voice dry run — $EPISODE"; echo; echo "**$n billable characters** (≈ $n ElevenLabs credits on eleven_v4). Nothing was generated."; echo; echo '```'; grep -E '^\s+\S+/' out/dry-run.txt || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  check-gate:
+    if: inputs.mode == 'generate'
+    needs: dry-run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          sparse-checkout: scripts/cloud
+      - name: Verify voice-approval pauses for the owner
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/cloud/check-approval-gate.mjs --environment=voice-approval
+      - name: Budget check
+        env:
+          EXPECTED: ${{ inputs.expected_characters }}
+          MAX: ${{ inputs.max_characters }}
+          BILLABLE: ${{ needs.dry-run.outputs.billable }}
+        run: |
+          [ "$BILLABLE" -gt 0 ] || { echo "::error::nothing to generate (all lines cached)"; exit 1; }
+          [ "$EXPECTED" = "$BILLABLE" ] || { echo "::error::dry run now counts $BILLABLE characters, but $EXPECTED were approved — run a new dry run and ask the owner again"; exit 1; }
+          [ "$BILLABLE" -le "$MAX" ] || { echo "::error::$BILLABLE characters exceed the $MAX budget"; exit 1; }
+          echo "Approved: $BILLABLE characters within a $MAX budget." >> "$GITHUB_STEP_SUMMARY"
+
+  generate:
+    needs: [dry-run, check-gate]
+    if: inputs.mode == 'generate'
+    runs-on: ubuntu-24.04
+    environment: voice-approval
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Restore approved voices (pinned encrypted vault)
+        env:
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: |
+          node scripts/cloud/vault-fetch.mjs --out=out
+          ls public/assets/audio/cache | sort > out/cache-before.txt
+      - name: PAID generation (uncached lines only, budget-capped)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_ALLOW_PAID_CALLS: "true"
+          ELEVENLABS_VOICE_SUNNY: ${{ secrets.ELEVENLABS_VOICE_SUNNY }}
+          ELEVENLABS_VOICE_HOMEOWNER: ${{ secrets.ELEVENLABS_VOICE_HOMEOWNER }}
+          ELEVENLABS_VOICE_NARRATOR: ${{ secrets.ELEVENLABS_VOICE_NARRATOR }}
+          MAX: ${{ inputs.expected_characters }}
+        run: npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=elevenlabs --confirm-paid --max-characters="$MAX" ${REGENERATE:+--regenerate=$REGENERATE} --out=out/timed.json
+      - name: Verify every line is cached + timing report
+        run: |
+          npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=cache --out=out/timed-cache.json | tee out/timing.txt
+          node scripts/audio/timing-diff.mjs out/timed-cache.json "src/episodes/timing/$EPISODE.timing.json" >> "$GITHUB_STEP_SUMMARY" || true
+      - name: New encrypted vault candidate (BLENC2) + encrypted listening copies
+        env:
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: |
+          node scripts/cloud/vault.mjs pack --out=out/candidate
+          ls public/assets/audio/cache | sort > out/cache-after.txt
+          comm -13 out/cache-before.txt out/cache-after.txt | grep '\.wav$' > out/new-takes.txt || true
+          node scripts/cloud/encrypt-files.mjs public/assets/audio/cache out/candidate/takes < out/new-takes.txt
+          cp out/timing.txt out/candidate/ && echo "$(wc -l < out/new-takes.txt) new takes" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: VOICE_${{ inputs.episode }}_${{ github.run_id }}_VAULT_CANDIDATE
+          path: out/candidate
+          retention-days: 3

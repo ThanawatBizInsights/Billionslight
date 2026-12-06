@@ -14,6 +14,12 @@
  *   concurrency 1, and only after an out-of-memory failure.
  * - Measures wall time, peak system memory (Node + Chromium + ffmpeg), temp disk.
  * - Writes <out>/job.json for quality-check.ts and package-artifact.mjs. Never uploads.
+ *
+ * Parallel prototype (Phase 6 Stage C — NOT the production default):
+ *   --segment=<i>/<N>       render ONLY frame range i of N (muted video) → <out>/seg-<ii>.mp4 + job.json
+ *   --assemble=<dir> --segments=N   join seg-00…seg-<N-1>.mp4 from <dir> (each frame-count verified
+ *                           against the same segmentRanges), render the audio once, then outro /
+ *                           subtitles / thumbnail exactly as a single-machine render.
  */
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -59,6 +65,16 @@ if (!["none", "brand"].includes(outroMode)) fail(`unknown --outro "${outroMode}"
 if (endBefore && quality !== "draft" && outroMode !== "brand") fail(`--end-before on ${quality} renders needs --outro=brand (main export + branded outro); otherwise previews and finals render the approved episode in full.`, 2);
 if (outroMode === "brand" && scope !== "full" && scope !== "main") fail("--outro=brand needs the whole episode (scope full) or a main export (--end-before)", 2);
 const segments = Number(args.segments ?? 1);
+const segmentArg = args.segment && args.segment !== "true" ? args.segment : "";
+const assembleDir = args.assemble && args.assemble !== "true" ? path.resolve(root, args.assemble) : "";
+let segmentIndex = -1, segmentCount = 0;
+if (segmentArg) {
+  const m = /^(\d+)\/(\d+)$/.exec(segmentArg);
+  if (!m || Number(m[1]) >= Number(m[2]) || Number(m[2]) < 1 || Number(m[2]) > 16) fail("--segment must be <i>/<N> with 0 ≤ i < N ≤ 16", 2);
+  [segmentIndex, segmentCount] = [Number(m![1]), Number(m![2])];
+  if (scope !== "full") fail("--segment needs the whole episode (scope full)", 2);
+}
+if (assembleDir && (segments < 2 || scope !== "full")) fail("--assemble needs --segments=N (N ≥ 2) and scope full", 2);
 const outDir = path.resolve(root, args["out-dir"] ?? "out");
 const work = path.join(outDir, "work");
 fs.mkdirSync(work, { recursive: true });
@@ -93,10 +109,23 @@ const baselineMemMb = memUsedMb();
 const baselineDiskMb = freeDiskMb();
 let peakMemMb = baselineMemMb;
 let minDiskMb = baselineDiskMb;
+// whole-machine CPU utilisation from /proc/stat (busy share of all cores), sampled every second
+const cpuTimes = () => {
+  const f = (fs.readFileSync("/proc/stat", "utf8").split("\n")[0] ?? "").trim().split(/\s+/).slice(1).map(Number);
+  return { idle: (f[3] ?? 0) + (f[4] ?? 0), total: f.reduce((a, b) => a + b, 0) };
+};
+let lastCpu = cpuTimes();
+const cpu0 = lastCpu;
+let peakCpu = 0;
 const sampler = setInterval(() => {
   peakMemMb = Math.max(peakMemMb, memUsedMb());
   minDiskMb = Math.min(minDiskMb, freeDiskMb());
+  const c = cpuTimes();
+  const dt = c.total - lastCpu.total;
+  if (dt > 0) peakCpu = Math.max(peakCpu, 1 - (c.idle - lastCpu.idle) / dt);
+  lastCpu = c;
 }, 1000);
+const avgCpu = () => { const c = cpuTimes(); return c.total > cpu0.total ? 1 - (c.idle - cpu0.idle) / (c.total - cpu0.total) : 0; };
 
 const tJob = Date.now();
 const warnings: string[] = [];
@@ -182,7 +211,11 @@ function writeJob(extra: Record<string, unknown> = {}) {
       cpuModel: os.cpus()[0]?.model,
       totalMemoryGb: +(os.totalmem() / 1e9).toFixed(1),
       concurrencyRequested: concurrency0,
+      avgCpuPercent: Math.round(avgCpu() * 100),
+      peakCpuPercent: Math.round(peakCpu * 100),
     },
+    segment: segmentArg ? { index: segmentIndex, count: segmentCount, range } : undefined,
+    assembledFrom: assembleDir ? path.relative(outDir, assembleDir) : undefined,
     github: process.env.GITHUB_RUN_ID ? { runId: process.env.GITHUB_RUN_ID, runAttempt: process.env.GITHUB_RUN_ATTEMPT, sha: process.env.GITHUB_SHA, ref: process.env.GITHUB_REF_NAME, runner: process.env.RUNNER_NAME } : undefined,
     ...extra,
   };
@@ -209,10 +242,34 @@ if (endBefore) {
   log(`▶ draft main export: frames 0–${range![1]} (${((range![1] + 1) / timed.fps).toFixed(2)} s) = ${kept.join(" → ")}; excluded from "${endBefore}" on\n`);
 }
 const video = path.join(outDir, `${base}.mp4`);
+const frameCount = (f: string) => Number(spawnSync("ffprobe", ["-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", f], { encoding: "utf8" }).stdout.trim() || -1);
+if (segmentIndex >= 0) {
+  // one leg of a parallel render: video only, no audio / outro / subtitles / thumbnail
+  const r = segmentRanges(total, segmentCount)[segmentIndex]!;
+  range = r;
+  const f = path.join(outDir, `seg-${String(segmentIndex).padStart(2, "0")}.mp4`);
+  renderMetrics.push(await renderWithRetry(`segment-${segmentIndex + 1}/${segmentCount}`, [`--frames=${r[0]}-${r[1]}`, "--muted", `--out=${path.relative(root, f)}`]));
+  const n = frameCount(f);
+  if (n !== r[1] - r[0] + 1) fail(`segment ${segmentIndex} has ${n} frames, expected ${r[1] - r[0] + 1}`);
+  files.push({ path: f, ext: ".mp4", kind: "segment", mimeType: "video/mp4" });
+  clearInterval(sampler);
+  const j = writeJob({ segmentFrames: n, totalFrames: total });
+  log(`\n✔ segment ${segmentIndex + 1}/${segmentCount}: frames ${r[0]}–${r[1]} (${n}) in ${j.timing.jobWallSec}s, avg CPU ${j.resources.avgCpuPercent}%\n`);
+  process.exit(0);
+}
 if (segments > 1 && !range) {
   const parts = segmentRanges(total, segments);
   const segFiles: string[] = [];
   for (const [i, [a, b]] of parts.entries()) {
+    if (assembleDir) {
+      // parallel prototype: segments rendered on other runners — verify each one's frame count
+      const f = path.join(assembleDir, `seg-${String(i).padStart(2, "0")}.mp4`);
+      if (!fs.existsSync(f)) fail(`segment ${i} is missing (${path.relative(root, f)})`);
+      const n = frameCount(f);
+      if (n !== b - a + 1) fail(`segment ${i} has ${n} frames, expected ${b - a + 1} (frames ${a}–${b})`);
+      segFiles.push(f);
+      continue;
+    }
     const f = path.join(work, `seg-${String(i).padStart(2, "0")}.mp4`);
     renderMetrics.push(await renderWithRetry(`segment-${i + 1}/${parts.length}`, [`--frames=${a}-${b}`, "--muted", `--out=${path.relative(root, f)}`]));
     segFiles.push(f);
@@ -233,6 +290,9 @@ if (segments > 1 && !range) {
     if (r.status !== 0) fail("joining segments failed");
   }
   attempts.push({ step: "join", concurrency: 0, exitCode: 0, signal: null, seconds: +((Date.now() - t0) / 1000).toFixed(1) });
+  const joinedFrames = frameCount(video);
+  if (joinedFrames !== total) fail(`joined video has ${joinedFrames} frames, expected ${total} (gap or duplicate at a segment boundary)`);
+  log(`▶ joined ${parts.length} segments: ${joinedFrames} frames = timeline (no gaps, no duplicates)\n`);
 } else {
   renderMetrics.push(await renderWithRetry("render", [...(range ? [`--frames=${range[0]}-${range[1]}`] : []), `--out=${path.relative(root, video)}`]));
 }

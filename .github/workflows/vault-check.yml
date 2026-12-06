@@ -1,10 +1,16 @@
-# Checks that this repository's ARTIFACT_PASSPHRASE secret decrypts the encrypted asset vault
-# (branch `asset-vault`) and that every file's checksum matches. Writes nothing, renders nothing,
-# prints only counts and sizes. MANUAL trigger only. Takes well under a minute.
+# Checks that this repository's ARTIFACT_PASSPHRASE secret decrypts the encrypted asset vault and that
+# every file's checksum matches — by default the commit PINNED in src/cloud/vault-pin.json, or an
+# explicit asset-vault commit (to verify a new vault BEFORE it is pinned). Also reports whether the
+# final-approval gate pauses for the owner. Writes nothing, renders nothing, prints only counts and
+# sizes. MANUAL trigger only. Takes well under a minute.
 name: Vault check
 
 on:
   workflow_dispatch:
+    inputs:
+      commit:
+        description: "pinned = src/cloud/vault-pin.json, or a full 40-character asset-vault commit SHA"
+        default: pinned
 
 permissions:
   contents: read
@@ -14,17 +20,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: 22
       - name: Decrypt + verify the asset vault (nothing written)
         env:
           ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+          COMMIT: ${{ inputs.commit }}
         run: |
           [ -n "$ARTIFACT_PASSPHRASE" ] || { echo "::error::ARTIFACT_PASSPHRASE repository secret is not set (Settings → Secrets and variables → Actions)"; exit 1; }
-          git fetch --no-tags --depth=1 origin asset-vault
-          mkdir -p "$RUNNER_TEMP/vault"
-          git show FETCH_HEAD:vault/assets.blenc > "$RUNNER_TEMP/vault/assets.blenc"
-          git show FETCH_HEAD:vault/vault.json > "$RUNNER_TEMP/vault/vault.json"
-          node scripts/cloud/vault.mjs unpack --in="$RUNNER_TEMP/vault/assets.blenc" --manifest="$RUNNER_TEMP/vault/vault.json" --verify-only | tee -a "$GITHUB_STEP_SUMMARY"
+          [[ "$COMMIT" == pinned || "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::commit must be 'pinned' or a full SHA"; exit 1; }
+          node scripts/cloud/vault-fetch.mjs --commit="$COMMIT" --verify-only --out="$RUNNER_TEMP/v" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Report the final-approval gate (does not block)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/cloud/check-approval-gate.mjs --environment=final-approval --report-only

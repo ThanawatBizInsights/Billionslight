@@ -211,8 +211,8 @@ describe("artifact delivery (no external storage)", async () => {
   const { spawnSync } = await import("node:child_process");
   const base = "BL_EP002_OnGrid_Basics_TH_9x16_DRAFT";
 
-  it("retention: test 3 · draft 7 · preview 14 · final 30 · reports 30", () => {
-    expect(RETENTION_DAYS).toEqual({ test: 3, draft: 7, preview: 14, final: 30, reports: 30 });
+  it("retention: test 3 · draft 7 · preview 14 · final 90 · reports 90 · segment 1 (owner D4, 2026-12-06)", () => {
+    expect(RETENTION_DAYS).toEqual({ test: 3, draft: 7, preview: 14, final: 90, reports: 90, segment: 1 });
     expect(retentionClass({ quality: "draft", scope: "blackout" })).toBe("test");
     expect(retentionClass({ quality: "draft", scope: "main" })).toBe("draft");
     expect(retentionClass({ quality: "preview", scope: "full" })).toBe("preview");

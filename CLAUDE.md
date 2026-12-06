@@ -27,7 +27,11 @@ full-resolution final MP4 per approved aspect ratio (standard mix — no −14 L
 Thai `.srt` and the thumbnail as separate files. Owner thumbnails:
 `public/assets/thumbnails/<episodeId>_<9x16|16x9>.jpg` (private, in the asset vault).
 **Cloud rendering: APPROVED (2026-11-29); simplified 2026-11-30 — NO Google Drive / external
-storage; delivery = GitHub Actions artifacts** — see "Cloud production" below. **Next: Phase 6 — Studio UI** (not started).
+storage; delivery = GitHub Actions artifacts** — see "Cloud production" below.
+**Phase 6 (renumbered by the owner 2026-12-06): rendering workflow audit + optimisation.** Stage A audit
+done; Stage B (security + reproducibility) and Stage C (benchmarks) approved 2026-12-06 with decisions D1–D6
+(see "Phase 6 hardening" below). Parallel rendering is NOT the default until the owner approves results.
+The Studio UI comes later.
 **Energy-flow style V3 (travelling pulse, Variant B): APPROVED** by the owner
 (2026-11-27) as the permanent style, and its implementation previews
 (`renders/energy-flow-review/v3/`) are APPROVED. Equipment indicator LEDs were
@@ -218,7 +222,8 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
   The Intel MacBook is not needed. Finals wait for the owner in the `final-approval` environment.
 - **Delivery = GitHub Actions artifacts** (`actions/upload-artifact@v6`), named
   `BL_EP002_OnGrid_Basics_TH_9x16_DRAFT_v01` (versions never reused), plus a `…_REPORT` artifact.
-  Retention: test 3 · draft 7 · preview 14 · final 30 · reports 30 days. Artifacts are temporary.
+  Retention (owner D4, 2026-12-06): test 3 · draft 7 · preview 14 · final 90 · reports 90 · parallel segments 1
+  day. Artifacts are temporary; show the real expiry (production manifest) on the dashboard.
   After each run, report: run URL, artifact link, duration, size, render time, peak RAM, Actions
   minutes, expiry date and warnings.
 - Presets: draft 480×854, preview 720×1280, final 1080×1920 (16:9: 854×480 / 1280×720 /
@@ -245,7 +250,35 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
   phone number on the AI sign — do not edit it); 16:9 = `BrandOutroLandscape` (correct phone
   062-156-6632). EP001 stays as delivered.
 - Stop for the owner only for: account authorization, expanded permissions, paid services,
-  pull-request merging, final-render approval, storage decisions.
+  pull-request merging, final-render approval, storage decisions, git-history rewrites, secret rotation,
+  repository visibility, branch-protection changes, production-default changes.
+
+## Phase 6 hardening (owner D1–D6, 2026-12-06)
+
+- **Actions pinned to commit SHAs** (`# vN` comment); workflows read-only; `tests/workflow-security.test.ts`
+  enforces pins, no write permission, no ElevenLabs key in render workflows, pinned vault, no tracked media.
+- **Pinned vault:** renders restore ONLY the commit in `src/cloud/vault-pin.json` via
+  `scripts/cloud/vault-fetch.mjs` (after `npm ci` + tests). Vault v5 `ea60a17` = BLENC2 re-wrap of v4
+  (identical archive). Change the pin only after `vault-check.yml` (input `commit`) passed. Never delete old
+  vault commits; never rewrite `asset-vault`.
+- **Encryption BLENC2:** scrypt N=2^17, authenticated header + context label (vault `billionslight-vault`,
+  artifacts = file name). BLENC1 still decrypts. Passphrase unchanged; never rotate without approval.
+- **Approval gates fail closed:** `scripts/cloud/check-approval-gate.mjs` runs before finals
+  (`final-approval`) and paid voices (`voice-approval`). Verify the gate (Vault check reports it) before
+  any final. Never bypass.
+- **Paid voices only in `voice-generate.yml`** (dry run → owner approves the exact count → budget →
+  `voice-approval` → per-line cache → encrypted vault candidate artifact → owner listens → Claude publishes a
+  new vault commit + pin). Render workflows never spend credits. Guide: `docs/voice-generation.md`.
+- **Production manifest** (`scripts/cloud/production-manifest.mjs`) in every REPORT artifact: source SHA,
+  vault commit, episode/timing-lock/audio checksums, versions, params, output SHA-256, QC, run/artifact IDs,
+  approval, real expiry. Public-safe (refuses to write voice IDs / secrets).
+- **Stage C prototypes:** `render-benchmark.yml` (concurrency 1–4 per scene, same runner) and
+  `render-parallel.yml` (drafts/previews only; `render-job.ts --segment=i/N` / `--assemble=<dir>`;
+  `scripts/cloud/compare-videos.mjs` checks frames, boundaries, audio sync). `render-episode.yml` stays the
+  production workflow and fallback.
+- **Git history:** `d2c7689` holds 9 WAVs incl. ≈ 2.4 s of the cloned narrator — see
+  `docs/security/git-history-audio.md`. No rewrite without the owner's separate approval.
+- **Branch protection:** recommended settings in `docs/security/branch-protection.md` (not applied yet).
 
 ## Useful commands
 
