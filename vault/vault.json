@@ -1,8 +1,19 @@
 {
-  "format": "BLENC1+BLVAULT1",
+  "format": "BLENC2+BLVAULT1",
+  "kdf": {
+    "name": "scrypt",
+    "logN": 17,
+    "r": 8,
+    "p": 1
+  },
   "files": 328,
   "contentBytes": 51854650,
-  "bytes": 51906909,
-  "sha256": "a61e6d126705154f96932ad0b1a47f18ae0b23d69d6b8f4536941b2b9d9004b3",
-  "packedAt": "2026-12-05T02:23:04.536Z"
+  "archiveSha256": "42361d311e00f8b0755ab3a278e9275de04f6ba5aaa0ee9e57badd0da47d169b",
+  "bytes": 51906933,
+  "sha256": "ddcc8d4228e0f95db98d0f59662b8f3c090a06512ca0945ddbba30a1e8826cf6",
+  "rewrappedFrom": {
+    "format": "BLENC1",
+    "sha256": "a61e6d126705154f96932ad0b1a47f18ae0b23d69d6b8f4536941b2b9d9004b3"
+  },
+  "packedAt": "2026-12-06T10:53:12.499Z"
 }
