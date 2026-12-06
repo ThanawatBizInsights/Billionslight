@@ -51,7 +51,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: render-parallel-${{ inputs.episode }}-${{ inputs.quality }}-${{ inputs.aspect }}
+  group: render-parallel-${{ inputs.episode }}-${{ inputs.quality }}-${{ inputs.aspect }}-${{ inputs.runners }}-${{ inputs.fail_segment }}
   cancel-in-progress: false
 
 env:
