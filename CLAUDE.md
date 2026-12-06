@@ -416,10 +416,12 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   (`BackupProps.tsx`), `neighbours` + `backupRooms` street option, `SceneCover` compositions. All
   approved by the owner 2026-12-05 (voices, visuals, covers v2). Real voices: 18 lines, 1,723 characters,
   153.5 s (timing lock + vault v4). Scene `lighting.overrides` now apply (numbers replace, objects merge).
-  EP004 9:16 draft 480p v01 delivered 2026-12-05 (run 47467328727) — next gate: owner review → preview 720p.
+  EP004 9:16: draft approved 2026-12-06, preview v01 approved, FINAL v01 delivered 2026-12-06 (run 47600788444,
+  161.4 s incl. outro, artifact until 2027-01-05); social copy `docs/episodes/ep004-social.md`; owner thumbnails =
+  approved covers. 16:9 version not started.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
-  the owner approved both previews. Environment network allows the GitHub artifact blob hosts sa13/sa14/sa19
-  (download + decrypt for delivery in Claude); other shards may need adding.
+  the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa20
+  (download + decrypt for delivery in Claude).
 - **EP002** `ep002-ongrid-basics`: built by `scripts/episodes/build-ep002.mjs`; timing lock
   in `src/episodes/timing/`. Final v01 (9:16) approved by the owner 2026-12-01 and delivered as is.
   Claims stay `needs-human-review` until the owner reviews `docs/episodes/ep002-claims-review.md`.
