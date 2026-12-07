@@ -102,3 +102,47 @@ segment ≈ 8 min (re-render + assembly) instead of a full re-render.
 
 `render-episode.yml` stays the production workflow and the fallback. Parallel rendering is a prototype
 for drafts and previews and is not the default until the owner approves.
+
+## Default path + parallel audio (owner D1/D2, measured 2026-12-07)
+
+EP004 9:16 preview through `render-episode.yml` with `engine=auto` (the new default): `plan` → `parallel`
+(4 segment runners + 1 audio leg) → `assemble`. Run 47745104672, commit 1dcc532, artifact
+`BL_EP004_Hybrid_Blackout_TH_9x16_PREVIEW_v03` (kept until 2026-12-21).
+
+| | Single (render-episode, before) | Parallel ×4, audio in assembly (Stage C) | **Parallel ×4 + audio leg (default now)** |
+|---|---|---|---|
+| Run | 47642322536 | 47642326423 | **47745104672** |
+| Workflow wall time | 23 min 37 s | 12 min 48 s | **12 min 9 s** run time (−49 % vs single) |
+| Slowest render leg | 1,251 s | 358 s | 500 s (an EPYC 7763 leg, 2.40 fps; the Xeon legs ran 324–360 s) |
+| Audio | inside the render | 162 s inside assembly | **120 s on its own runner, beside the segments** |
+| Assembly: audio / join / outro | — / — / 50 s | 162 / 12 / 67 s | **0 / 9 / 48 s** (assemble job 2 min 24 s) |
+| Job-minutes (sum of jobs) | 23.6 | 32.4 | 36.8 |
+| Quality checks | 15/15 | 15/15 | **15/15** |
+
+The parallel-runner CPU mix (Xeon 6975P-C / EPYC 9V74 / EPYC 7763) decides the slowest leg; the audio leg removed
+≈ 2.7 min from the critical path, which a slow leg partly ate back in this run. On four equal Xeon legs the
+expected wall time is ≈ 10 min.
+
+### Audio and sync (D2)
+
+| Check | Result |
+|---|---|
+| Audio source used | `parallel-audio-leg` — timed-episode hash, file SHA-256 and duration (153.467 s = 4,604 frames) verified before use |
+| Same sound as rendering it in the assembly? | **Bit-identical** decoded PCM vs the Stage C ×4 render (audio rendered inside the assembly) |
+| vs single-machine render | loudness identical (−20.2 LUFS integrated, LRA 7.0 LU, true peak −2.3 dBFS); residual −61.6 dB RMS (run-to-run single v01/v02: −68.3 dB); cross-correlation 1.00, offset 0 ms |
+| A/V sync (QC) | dialogue offset +0 ms, correlation 0.90 |
+| Subtitles | `.th.srt` byte-identical to single v02 |
+| Duration | 4,842 frames = 161.400 s (episode 153.467 s + outro 238 frames) |
+| Voices | approved cache only (QC `voices`); no ElevenLabs call — the audio leg has no key and the workflow test forbids it |
+| Video | SSIM 0.9975 avg / 0.9888 min, PSNR 48.6 / 42.8 dB vs single; 3 joins, none worse than their neighbours |
+
+### Automatic recovery (run 47744851968, draft, segment 1 forced to fail once)
+
+Segment 1 failed at 03:49; the other segments and the audio leg finished; `segment-retry` found only
+`SEG_…_1` missing and re-rendered it (4 min 50 s; the other three retry legs exited in seconds); assemble
+passed QC and delivered `…_DRAFT_RECOV4_v01`. No manual re-run. Total 11 min 22 s.
+
+Fix found by this test (commit d6d0d6d): a recovered segment failure still marked the `parallel` call as failed,
+which would have started the single-machine fallback needlessly. The fallback now starts only when
+`render-parallel.yml` did not report `delivered=true`. The automatic fallback itself was observed starting in
+run 47743425589 (parallel QC failed → `render` started at 03:48:32; cancelled after the check).
