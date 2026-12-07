@@ -1,100 +1,111 @@
-# Private narrator voice in git history — remediation plan (owner D4, 2026-12-07)
+# Private narrator voice in git history — remediation plan (owner D4 2026-12-07; revision 2)
 
-Status: **plan + isolated dry run done. Nothing has been rewritten or force-pushed.** The rewrite waits
-for the owner's final confirmation. Read with `git-history-audio.md` (the D5 investigation).
+Status: **approved in principle; fresh backup + fresh dry run done 2026-12-07 04:15 UTC. Nothing has been
+rewritten or force-pushed.** Execution starts only after the owner replies **"confirm history rewrite"**.
+Read with `git-history-audio.md` (the investigation).
 
-## 1. What is affected
+## 1. What is affected (re-checked 2026-12-07 04:10 UTC)
 
 | Item | Value |
 |---|---|
 | Files | 9 WAVs under `renders/phase-4-review/audio-audit/` (≈ 9 MB) — `B-dialogue-only-full.wav` holds ≈ 2.4 s of the owner's earlier cloned narrator; 8 hold Sunny / Ton ElevenLabs library voices |
 | Git objects | 9 blobs: `67634a30` (narrator mix), `bf3b8323`, `6975ef42`, `c7d66b11`, `cead5299` (Sunny), `2e558297`, `34554cb2`, `3bb05cf6`, `9e6f1b9c` (Ton) |
-| Commits | added in `d2c7689`, untracked in `26bc3cc` (2026-11-28); present in the tree of `d2c7689` only |
-| Branches | `main` and the default branch `claude/sleepy-hamilton-8kxdx4` contain `d2c7689`; `asset-vault` (orphan) does **not** |
-| Tags / releases | none |
-| Pull requests | #1 (open, default branch → main): `refs/pull/1/head` and `refs/pull/1/merge` contain `d2c7689` |
-| Forks | 0 (2026-12-07); stars 0, watchers 0 |
-| Other media in history | none — the only other binaries are the 5 encrypted vault packs on `asset-vault` (intended) |
+| Commits | added in `d2c7689`, untracked in `26bc3cc` (2026-11-28); in the tree of `d2c7689` only |
+| Branches | `main` (`c103f96`) and the default branch `claude/sleepy-hamilton-8kxdx4` (`540491d`) contain `d2c7689`; `asset-vault` (`ea60a17`, orphan) does **not** |
+| Tags / releases | none / none |
+| Pull requests | #1 only (open, default branch → `main`): `refs/pull/1/head` and `refs/pull/1/merge` contain `d2c7689` |
+| Forks | 0; repository public |
+| Other media in history | none — the only other binaries are the encrypted vault packs on `asset-vault` (intended) |
 
-## 2. Remove the other 8 WAVs as well? — recommended: yes
+All 9 WAVs are removed (owner-approved recommendation): nothing uses them and raw library-voice clips do not
+belong in a public repository. The 3 small text files beside them (`.th.srt`, `segments.json`,
+`v3-timed.json`) are still tracked and stay.
 
-They are raw test takes of ElevenLabs library voices. Nothing uses them (they were untracked the same
-day), and whether raw library-voice clips may sit in a public repository has not been verified. Removing
-them in the same rewrite costs nothing extra. The 3 small text files beside them (`.th.srt`,
-`segments.json`, `v3-timed.json`) are still tracked today and stay; `dialogue-only.props.json` (cache keys
-only, no voice IDs) stays in history.
+## 2. Recovery backup (fresh, encrypted, verified — 2026-12-07 04:15 UTC)
 
-## 3. Exposure outside the branches
+| Backup | Content | Size | Verified |
+|---|---|---|---|
+| `billionslight-rewritten-branches-pre-rewrite-2026-12-07.bundle.blenc` | `main` + default branch, full history incl. the 9 WAVs | 6.2 MB | decrypts byte-identical (SHA-256); `git clone` restores head `540491d`, `main` `c103f96`, 9 WAVs |
+| `billionslight-pre-rewrite-2026-12-07.bundle.blenc` | every ref incl. `asset-vault` and PR refs | 210 MB | same checks + vault commit `ea60a17` present, `git fsck` clean |
 
-- **Pull request #1:** its head ref follows the branch, so after the force-push it points at the new
-  history. The PR timeline keeps a "force-pushed" entry whose old commits stay viewable by SHA until
-  GitHub removes them. Repository owners cannot delete `refs/pull/*` themselves.
-- **Old commits by SHA / raw URLs:** GitHub keeps unreachable objects for an unspecified time; anyone who
-  knows an old SHA can still open it until GitHub Support purges them.
-- **Workflow run pages** show old head SHAs (text only; no audio).
-- **Clones made by others:** cannot be known or recalled (0 forks; the repository is public).
-- **Search engines / archives:** WAV files are not indexed by GitHub code search; third-party archives
-  are unknown.
-- After the rewrite the owner files a GitHub Support request ("remove sensitive data": the 9 blob SHAs
-  above, PR #1, cached views). That is the only way to purge the PR timeline and unreachable objects.
+- BLENC2 (scrypt 2^17, AES-256-GCM, context = file name), key = the existing `ARTIFACT_PASSPHRASE`.
+- The compact backup is delivered **only** as a private attachment in the owner's Claude conversation; never
+  in the repository, an Actions artifact or any other service. The plaintext bundles were deleted after
+  encryption. The full backup stays in the session scratchpad until the work is verified (the vault is not
+  rewritten and remains on GitHub).
+- A new bundle is made again immediately before the push if any branch moved after this backup.
 
-## 4. Recovery backup (encrypted)
+**Recovery procedure** (tested):
+```
+ARTIFACT_PASSPHRASE=… node scripts/cloud/decrypt-output.mjs billionslight-rewritten-branches-pre-rewrite-2026-12-07.bundle.blenc
+git clone billionslight-rewritten-branches-pre-rewrite-2026-12-07.bundle restore -b claude/sleepy-hamilton-8kxdx4
+cd restore && git push --force origin claude/sleepy-hamilton-8kxdx4 main      # rollback only
+```
 
-- `git bundle` of `main` + the default branch (pre-rewrite, all history incl. the 9 WAVs), encrypted with
-  BLENC2 (scrypt 2^17, AES-256-GCM, context = file name, key from the existing `ARTIFACT_PASSPHRASE`).
-- Verified 2026-12-07: decrypts byte-identical; `git clone` from it restores the branch head and all
-  9 WAVs. 6.2 MB.
-- Stored **only** as a private attachment in the owner's Claude conversation — never in the repository,
-  an Actions artifact or any other service. A fresh bundle is made immediately before the real rewrite.
-- `asset-vault` is not part of the bundle: it is not rewritten.
+## 3. Production assets and the vault
 
-## 5. Production assets
+- Pinned vault v5 `ea60a17` (`src/cloud/vault-pin.json`): last Vault check 47743423048 — decrypts, 328 files,
+  160 approved voice takes, logos, outro. It lives on `asset-vault`, which the rewrite **does not touch**.
+- No approved EP001–EP004 asset is in the removed paths; the episode data, timing locks, voice cache (vault)
+  and every tracked file stay byte-identical (dry run: 0 non-WAV differences in all 73 rewritten commits).
+- Delivered artifacts (finals, previews) are separate from git history and are not affected.
 
-Vault check run 47743423048 (2026-12-07): pinned vault v5 `ea60a17` decrypts, 328 files, 160 cached
-voice takes, 8 other assets (logos, outro) — the approved EP001–EP004 assets do not depend on the
-removed WAVs. `asset-vault` and `src/cloud/vault-pin.json` keep their SHAs.
-
-## 6. Dependencies on commit SHAs
-
-| Reference | Effect | Action |
-|---|---|---|
-| 66 commits from `d2c7689` onwards (default branch), 10 on `main` | new SHAs; content identical except the 9 WAVs; their SSH signatures are dropped (cannot be re-signed) | SHA map recorded |
-| 28 commits before `d2c7689` | **unchanged** (same SHAs, signatures kept) | — |
-| Docs mentioning `d2c7689`, `26bc3cc`, `d4b010f`, `41c955f` | old SHAs | replaced with new SHAs + "(old …)" |
-| Production manifests / REPORT artifacts / run pages (`source.commit`) | immutable, keep old SHAs | public SHA map `history-rewrite-sha-map.md` for delivered renders |
-| `vault-pin.json`, `asset-vault` | unchanged | — |
-| PR #1 | head follows the branch | — |
-| Every clone (Claude sessions, MacBook) | must re-clone or `git fetch && git reset --hard origin/<branch>` | instructions in the report |
-| Branch protection | not applied yet — applied **after** the rewrite (owner D3) | — |
-
-## 7. Procedure (after the owner's final confirmation)
-
-1. Fresh mirror clone; record every ref; make + encrypt + verify the bundle; deliver it in Claude.
-2. `git filter-repo --path-glob 'renders/phase-4-review/audio-audit/*.wav' --invert-paths
-   --refs ^<parent of d2c7689> refs/heads/main refs/heads/claude/sleepy-hamilton-8kxdx4`
-3. Verify locally: 0 WAV objects reachable; HEAD trees identical to before on both branches; commit
-   counts identical; pre-`d2c7689` SHAs unchanged; no file differs except the 9 WAVs.
-4. `git push --force-with-lease=<branch>:<old sha>` for both branches (fails safely if anything moved).
-5. Verify on GitHub: branch heads = new SHAs; raw URLs of the WAVs at the new commits 404; PR #1 head
-   updated; Actions: typecheck + tests, Vault check, one draft render (parallel default).
-6. Update docs SHAs + write the SHA map; re-clone this session.
-7. Apply branch protection (D3) and verify it (including that renders and the vault check still run).
-8. Owner files the GitHub Support request; residual exposure documented.
-
-## 8. Rollback
-
-If any step 4–7 fails: `git push --force-with-lease` the old heads back from the encrypted bundle
-(`git fetch billionslight-pre-rewrite.bundle 'refs/heads/*:refs/heads/*'`). Everything returns to the
-pre-rewrite state; nothing else (vault, artifacts, secrets, settings) is touched by the rewrite.
-
-## 9. Dry run (2026-12-07, isolated copy in the session scratchpad — nothing pushed)
+## 4. Fresh dry run (2026-12-07 04:12 UTC, isolated copy — nothing pushed)
 
 | Check | Result |
 |---|---|
-| Commits rewritten | 66 (only `d2c7689` onwards) |
-| Earlier commits | SHAs unchanged |
-| HEAD tree, default branch / `main` | identical to before |
-| Commit counts | 94 / 38 before and after |
-| Files changed in any commit, other than the 9 WAVs | 0 |
-| WAV objects reachable from the new branches | 0 |
-| First dry run (whole folder, all commits) | rejected: it also removed 3 tracked text files and re-wrote all 94 commits (signatures) |
+| Command | `git filter-repo --path-glob 'renders/phase-4-review/audio-audit/*.wav' --invert-paths --refs ^9f2782a refs/heads/main refs/heads/claude/sleepy-hamilton-8kxdx4` |
+| Commits rewritten | 73 (only `d2c7689` onwards: 10 on `main`, 73 on the default branch, shared ones counted once) |
+| Earlier commits | 28 / 28 keep their SHAs and signatures |
+| HEAD trees (default branch / `main`) | **identical** to before |
+| Commit counts | 101 / 38 before and after |
+| Files changed other than the 9 WAVs, any commit | **0** (validated: `d2c7689` vs its rewrite differs by exactly the 9 WAVs) |
+| WAV objects reachable from all branches afterwards | **0** |
+| `asset-vault` | unchanged (`ea60a17`) |
+| New heads (dry run) | default `b2eba5c`, `main` `cb02a33` — final SHAs will differ if new commits land first |
+
+Rewritten commits lose their SSH signatures (they cannot be re-signed); content is unchanged.
+
+## 5. References to commit SHAs
+
+| Reference | Action |
+|---|---|
+| Docs that name rewritten SHAs: `CLAUDE.md`, `docs/storage-and-security.md`, `docs/render-benchmarks.md`, `docs/deprecated/cloud-rendering-plan.md`, `docs/security/git-history-audio.md`, this plan | replace with new SHAs, keeping "(old `xxxxxxx`)" |
+| Production manifests / REPORT artifacts / run pages (`source.commit`) — e.g. EP004 final run 47600788444 | immutable: published old → new map in `docs/security/history-rewrite-sha-map.md` |
+| `src/cloud/vault-pin.json`, `asset-vault` | unchanged |
+| PR #1 | head follows the branch automatically |
+| Clones (Claude sessions; any local copy) | re-clone, or `git fetch && git reset --hard origin/<branch>` |
+| Branch protection | applied **after** the rewrite (D3) |
+
+## 6. Execution procedure (only after "confirm history rewrite")
+
+1. **Freeze:** no other work pushes during the rewrite; record every ref SHA.
+2. If a branch moved since this backup: new mirror, new bundle, encrypt, verify, deliver.
+3. Rewrite the mirror (command above) and repeat every dry-run check.
+4. **Controlled force-push**, both branches in one command, each guarded by its exact old SHA:
+   `git push --force-with-lease=main:<old> --force-with-lease=claude/sleepy-hamilton-8kxdx4:<old> origin <new>:main <new>:claude/sleepy-hamilton-8kxdx4`
+   (refuses if anything changed in between). `asset-vault` is not pushed.
+5. **Verify on GitHub:** branch heads = new SHAs; the WAV paths 404 at the new commits; a fresh clone holds
+   0 WAV objects; PR #1 head updated; trees identical.
+6. **Workflows:** CI (typecheck + 284 tests), Vault check (vault + both approval gates), one draft render on
+   the 4-machine default path, the workflow-security test.
+7. Update the SHA references and write the SHA map; reset this session's clone.
+8. **Branch protection (D3):** create the 3 rulesets from `branch-protection.md` via the API, read them
+   back, then test: force-push to the default branch is refused, branch deletion refused, normal pushes and
+   renders still work, `asset-vault` updates allowed for the owner account only.
+9. Owner submits the GitHub Support request (`github-support-request.md`); residual exposure documented.
+10. Dashboard + final report in Claude.
+
+## 7. Rollback
+
+Any failure in steps 4–8: force-push the old heads back from the encrypted bundle (section 2). The vault,
+artifacts, secrets, environments and settings are not touched by the rewrite. If rulesets were already
+created, they are deleted first (they block force-pushes) and recreated afterwards.
+
+## 8. Residual exposure (after execution)
+
+- Until GitHub Support purges them, old commits stay viewable by SHA, and PR #1's timeline keeps a
+  "force-pushed" entry linking to the old commits. Owners cannot remove `refs/pull/*` or cached views.
+- Workflow run pages keep old head SHAs (text only, no audio).
+- Clones made by others before the rewrite cannot be recalled (0 forks; repository public since creation).
+- WAV files are not indexed by GitHub code search; third-party archives are unknown.

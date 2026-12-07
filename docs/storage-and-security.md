@@ -75,11 +75,35 @@ encrypted file** on the orphan branch `asset-vault` (`vault/assets.blenc` + `vau
 ## Git history
 
 - Commit `d2c7689` contains 9 audio-audit WAVs; `B-dialogue-only-full.wav` includes ≈ 2.4 s of the
-  cloned narrator (line `narrator-01`). The owner left them (2026-11-28) and asked for an investigation
-  before any rewrite (2026-12-06): [security/git-history-audio.md](security/git-history-audio.md).
+  cloned narrator (line `narrator-01`). Investigation: [security/git-history-audio.md](security/git-history-audio.md).
+  Removal approved in principle (owner, 2026-12-07); plan, fresh encrypted backup and dry run:
+  [security/history-remediation-plan.md](security/history-remediation-plan.md); support request draft:
+  [security/github-support-request.md](security/github-support-request.md). **Not executed until the owner
+  replies "confirm history rewrite".**
 - `tests/workflow-security.test.ts` fails if any audio, video or encrypted media is tracked.
 - No API keys, OAuth tokens, refresh tokens, Drive IDs or the narrator's voice ID are in any commit.
 - The removed Google Drive code stays in history. It contains no credentials.
+
+## Network access for delivery in Claude (owner D4, 2026-12-07)
+
+Claude's cloud session runs with **limited** network access (environment "Billionslight", personal). To download
+rendered artifacts for delivery in the chat it may reach only:
+
+| Host(s) | Purpose |
+|---|---|
+| `api.github.com` (via the session's GitHub access) | run status, artifact lists, the signed download redirect |
+| `productionresultssa0.blob.core.windows.net` … `productionresultssa40.blob.core.windows.net` (41 exact hosts) | GitHub's own artifact storage: `GET /repos/…/artifacts/{id}/zip` answers with a short-lived signed URL on one of these shards |
+| `api.elevenlabs.io` | paid voices only, key injected by the proxy (never visible to Claude), owner approval per run |
+
+- No wildcard and no unrestricted access: `*.blob.core.windows.net` would admit every Azure customer's storage,
+  so each GitHub shard is listed by exact name. Downloaded media containing the narrator are encrypted (BLENC2)
+  and decrypted only inside the session; nothing is re-uploaded.
+- Why interruptions happened: GitHub spreads artifacts over numbered storage shards and the allowlist covered
+  sa0–sa20; a preview landed on sa30. Shards up to sa40 are now listed (seen so far: up to sa30). If a download
+  is refused, the proxy names the host; Claude proposes adding that one exact `productionresultssaNN` host
+  (the owner approves the change), so a new shard costs one approval, not a workaround.
+- Credentials: the GitHub token and the ElevenLabs key are held by the session proxy; Claude never prints them,
+  and the passphrase file stays local (`.secrets/`, git-ignored).
 
 ## Retention
 

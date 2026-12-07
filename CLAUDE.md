@@ -30,9 +30,9 @@ Thai `.srt` and the thumbnail as separate files. Owner thumbnails:
 storage; delivery = GitHub Actions artifacts** — see "Cloud production" below.
 **Phase 6 (renumbered by the owner 2026-12-06): rendering workflow audit + optimisation.** Stage A audit
 done; Stage B (security + reproducibility) and Stage C (benchmarks) approved 2026-12-06 with decisions D1–D6
-(see "Phase 6 hardening" below). **Owner approval 2026-12-07 (D1–D6):** 4-machine parallel rendering is the default for drafts/previews;
-parallel audio leg in development/benchmark; branch protection + git-history remediation approved with a
-final confirmation before any force-push.
+(see "Phase 6 hardening" below). **Owner approvals 2026-12-07:** 4-machine parallel rendering + parallel audio are the production default for
+drafts/previews (finals stay single-machine). Git-history remediation approved in principle — execute ONLY after
+the owner replies "confirm history rewrite"; branch protection follows the rewrite.
 The Studio UI comes later.
 **Energy-flow style V3 (travelling pulse, Variant B): APPROVED** by the owner
 (2026-11-27) as the permanent style, and its implementation previews
@@ -279,10 +279,11 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
   tests, custom resolutions and `end_before_scene` stay single-machine. Failed segments are re-rendered
   automatically (`segment-retry`, missing `SEG_` artifacts only); if parallel fails, the single-machine `render`
   job runs as the fallback. No paid runners, no external render services.
-- **Parallel audio (owner D2):** `render-job.ts --audio-leg` renders the soundtrack beside the segments from the
-  timing lock + cached approved voices (never ElevenLabs); `--assemble --audio-from` uses it only if the
-  timed-episode checksum, file checksum and duration match, else renders audio itself. Present benchmark + QC
-  to the owner before calling it the production default.
+- **Parallel audio (owner, 2026-12-07 — OFFICIAL DEFAULT):** every parallel draft/preview renders the soundtrack
+  on its own runner (`render-job.ts --audio-leg`) from the timing lock + cached approved voices (never ElevenLabs);
+  `--assemble --audio-from` uses it only if the timed-episode checksum, file checksum and duration match, else the
+  assembler renders the audio itself (automatic fallback). EP004 preview: 12 min 9 s vs 23 min 37 s, audio
+  bit-identical, 15/15 QC (`docs/render-benchmarks.md`). Record time + job-minutes for every render.
 - **CI:** `ci.yml` (job `test`: typecheck + tests) on PRs and pushes; required check for `main` once protected.
 - **Usage:** `node scripts/cloud/actions-usage.mjs --gh --days=7`.
 - **Git history:** `d2c7689` holds 9 WAVs incl. ≈ 2.4 s of the cloned narrator — see
@@ -292,8 +293,13 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
   Support purge (PR #1 refs / cached views).
 - **Branch protection (owner D3):** rulesets in `docs/security/branch-protection.md` — applied only AFTER the
   history rewrite; then read back and verify. Do not weaken protections without approval.
-- **Approval environments (D5):** `final-approval` and `voice-approval` configured by the owner; Vault check
-  reports both (✔ 2026-12-07, run 47743423048).
+- **Approval environments:** `final-approval` and `voice-approval` configured by the owner; Vault check reports
+  both. Live-tested 2026-12-07: a real final (run 47747636726) and `voice-generate.yml mode=gate-test` (run
+  47747639696, free: waits in the gate, generates nothing, no key) both paused until the owner approved.
+  Always give the owner the exact run URL to approve; never approve on the owner's behalf.
+- **Network (owner D4, 2026-12-07):** limited access only; artifact downloads use the exact hosts
+  `productionresultssa0…40.blob.core.windows.net` (GitHub artifact storage). Never a wildcard or unrestricted
+  access; if a new shard is refused, propose that one exact host. See `docs/storage-and-security.md`.
 
 ## Useful commands
 
@@ -468,7 +474,7 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   161.4 s incl. outro, artifact until 2027-01-05); social copy `docs/episodes/ep004-social.md`; owner thumbnails =
   approved covers. 16:9 version not started.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
-  the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa20
+  the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).
 - **EP002** `ep002-ongrid-basics`: built by `scripts/episodes/build-ep002.mjs`; timing lock
   in `src/episodes/timing/`. Final v01 (9:16) approved by the owner 2026-12-01 and delivered as is.
