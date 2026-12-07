@@ -478,7 +478,9 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   153.5 s (timing lock + vault v4). Scene `lighting.overrides` now apply (numbers replace, objects merge).
   EP004 9:16: draft approved 2026-12-06, preview v01 approved, FINAL v01 delivered 2026-12-06 (run 47600788444,
   161.4 s incl. outro, artifact until 2027-01-05); social copy `docs/episodes/ep004-social.md`; owner thumbnails =
-  approved covers. 16:9 version not started.
+  approved covers. EP004 16:9: preview v01 (run 47754476525) → 3 layout fixes (battery label, stacked load-groups
+  via generic `stacked` overlay option, runtime card) → FINAL v01 approved + delivered 2026-12-07 (run 47759978023,
+  1920×1080, 161.4 s, artifact until 2027-03-07; thumbnail = approved `SceneCover16x9`).
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).
