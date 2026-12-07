@@ -48,3 +48,18 @@ export const SAFE_AREA_9_16 = { top: 0.12, bottom: 0.2, left: 0.06, right: 0.12 
 export function layoutUnit(width: number, height: number): number {
   return height > width * 1.2 ? Math.min(height / 1920, width / 1080) : (height / 1080) * 0.9;
 }
+
+/**
+ * Output size of an episode render — the same rule as EpisodeComposition (preset scale, rounded to even
+ * numbers for H.264, or an explicit WxH). Used by the quality check when the assembling machine rendered
+ * no video itself (parallel renders).
+ */
+export function outputSize(aspect: AspectRatio, quality: QualityName, resolution?: string): { width: number; height: number } {
+  if (resolution && resolution !== "auto") {
+    const m = /^(\d+)x(\d+)$/.exec(resolution);
+    if (m) return { width: Number(m[1]), height: Number(m[2]) };
+  }
+  const fmt = FORMATS[aspect];
+  const even = (n: number) => Math.max(2, Math.round((n * QUALITY[quality].scale) / 2) * 2);
+  return { width: even(fmt.width), height: even(fmt.height) };
+}

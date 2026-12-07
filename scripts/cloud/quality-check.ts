@@ -12,6 +12,7 @@ import { Episode, sceneStartFrames } from "../../src/schemas/episode";
 import { NAME_PATTERN } from "../../src/cloud/naming";
 import { bestLag, expectedDialogueEnvelope, intendedDips, overlaps, parseDetect, rmsEnvelope, type Interval } from "../../src/cloud/quality";
 import { sceneFrameRange } from "../../src/cloud/plan";
+import { outputSize } from "../../src/config/formats";
 // @ts-expect-error — plain .mjs helper
 import { verifyVideo } from "../lib/verify.mjs";
 
@@ -43,7 +44,10 @@ const mainFrames = range ? range[1] - range[0] + 1 : sceneStartFrames(ep).at(-1)
 // with the branded outro appended, the file = main episode + outro (A/V sync is checked on the main part)
 const outroFrames: number = job.outro?.frames ?? 0;
 const expectedFrames = mainFrames + outroFrames;
-const [w, h] = String(metrics.resolution ?? "0x0").split("x").map(Number);
+// expected size: from this machine's video render, else (parallel assembly: no video rendered here) the
+// preset rule shared with EpisodeComposition — never from the file being checked
+const expectedSize = metrics.resolution ? String(metrics.resolution) : (({ width, height }) => `${width}x${height}`)(outputSize(job.aspect, job.quality, job.resolution));
+const [w, h] = expectedSize.split("x").map(Number);
 
 // 1-3. resolution, frame rate, duration, codecs
 const v = verifyVideo(video, { width: w, height: h, fps: ep.fps, frames: expectedFrames });
@@ -135,7 +139,7 @@ const report = {
   generatedAt: new Date().toISOString(),
   ok: failed.length === 0,
   episode: { id: job.episode, ...job.code },
-  render: { quality: job.quality, aspect: job.aspect, scope: job.scope, resolution: metrics.resolution, fps: ep.fps, frames: v.frames, durationSec: +(v.frames / ep.fps).toFixed(3), segments: job.segments, audioMode: job.audioMode },
+  render: { quality: job.quality, aspect: job.aspect, scope: job.scope, resolution: expectedSize, fps: ep.fps, frames: v.frames, durationSec: +(v.frames / ep.fps).toFixed(3), segments: job.segments, audioMode: job.audioMode },
   sensitivity: { containsPrivateVoice: job.privateVoiceLines.length > 0, privateVoiceLines: job.privateVoiceLines, placeholderLines: job.placeholderLines },
   timing: {
     jobWallSec: job.timing.jobWallSec,
