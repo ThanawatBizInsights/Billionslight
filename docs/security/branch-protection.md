@@ -1,57 +1,64 @@
-# Recommended branch protection (D6 — prepared 2026-12-06, NOT applied)
+# Branch protection (owner D3, approved 2026-12-07 — applied AFTER the history remediation)
 
-Approved in principle by the owner; these settings are applied only after the owner's go-ahead. They are
-built for a **solo owner + Claude** workflow: nothing here requires a second reviewer, so the owner can
-always merge his own changes, and Claude can keep pushing ordinary commits to its working branch.
+Built for a **solo owner + Claude** workflow: no ruleset needs a second reviewer, so the owner can always
+approve and merge his own pull requests, and Claude keeps committing to its working branch and opening
+pull requests. Claude pushes with the owner's GitHub account (repository admin) through the GitHub
+integration, so "Claude" and "owner" are the same identity for GitHub.
 
-Where: GitHub → the repository → **Settings → Rules → Rulesets → New ruleset → New branch ruleset**
-(direct link: `https://github.com/ThanawatBizInsights/Billionslight/settings/rules`).
+**Timing:** rulesets 1 and 2 block force-pushes. They are applied only after the approved history rewrite
+(`history-remediation-plan.md`) has been force-pushed and verified, so they do not block the cleanup.
+Claude applies them through the REST API (`POST /repos/{owner}/{repo}/rulesets`, admin token) and reads
+them back; the owner can see and edit them under **Settings → Rules → Rulesets**
+(`https://github.com/ThanawatBizInsights/Billionslight/settings/rules`).
 
-## Ruleset 1 — "Protect default + main"
-
-| Setting | Value | Why |
-|---|---|---|
-| Enforcement status | **Active** | |
-| Bypass list | *(empty)* | nobody needs to delete or force-push these branches |
-| Target branches | **Include default branch** + **Include by pattern** `main` | the default branch is currently `claude/sleepy-hamilton-8kxdx4` |
-| Restrict deletions | ✅ on | accidental deletion |
-| Block force pushes | ✅ on | history rewriting / unauthorised force-push |
-| Require a pull request before merging | ⬜ off *(for now)* | would block Claude's direct commits; see "Later" |
-| Require status checks to pass | ⬜ off | on rulesets this also blocks direct pushes; tests already run before every render (see below) |
-
-## Ruleset 2 — "Protect asset-vault"
+## Ruleset 1 — "Protect default branch" (`claude/sleepy-hamilton-8kxdx4`)
 
 | Setting | Value | Why |
 |---|---|---|
-| Enforcement status | **Active** | |
-| Target branches | **Include by pattern** `asset-vault` | |
-| Restrict deletions | ✅ on | |
-| Block force pushes | ✅ on | the vault history (v1–v5) is never rewritten |
-| Restrict updates | ✅ on | only actors on the bypass list may push a new vault |
-| Bypass list | **Repository admin** role (the owner) **+ the identity Claude pushes with** (Claude confirms which app or account that is before you save), mode *Always* | Claude publishes new vault commits after owner approval; everyone else is refused |
+| Enforcement | Active | |
+| Target | the default branch (`~DEFAULT_BRANCH`) | production renders run from it |
+| Restrict deletions | on | accidental deletion |
+| Block force pushes | on | unauthorised history rewriting |
+| Require pull request / status checks | off | either would block Claude's direct commits on its working branch; CI still runs on every push (`ci.yml`) |
+| Bypass list | empty | |
 
-"Unverified encrypted asset changes" are blocked by design even without this ruleset: renders restore
-only the commit pinned in `src/cloud/vault-pin.json` and check its SHA-256; a new vault reaches
-production only when the pin changes (a reviewed commit) after **Vault check** passed for that commit.
+## Ruleset 2 — "Protect main (merges)"
 
-## How the other D6 goals are covered
+| Setting | Value | Why |
+|---|---|---|
+| Target | `main` | release branch for merged work |
+| Restrict deletions, block force pushes | on | |
+| Require a pull request | on, **required approvals 0** | the owner merges his own PRs; no second reviewer needed |
+| Require status checks | **`test`** (workflow `CI`, `ci.yml`), branch up to date: off | automated checks enforced before every merge |
+| Bypass list | empty | |
 
-| Goal | Control |
+## Ruleset 3 — "Protect asset-vault"
+
+| Setting | Value | Why |
+|---|---|---|
+| Target | `asset-vault` | encrypted production assets |
+| Restrict deletions, block force pushes | on | vault history (v1–v5) is never rewritten |
+| Restrict updates | on | only the bypass list may add a vault commit |
+| Bypass list | **Repository admin** role, mode *Always* | the owner's account (which Claude uses) publishes a new vault commit after the owner approves it; nobody else can |
+
+New vault commits still reach production only when `src/cloud/vault-pin.json` changes after **Vault
+check** passed for that commit; renders restore only the pinned commit and verify its SHA-256.
+
+## Compatibility check (2026-12-07)
+
+| Requirement | Result |
 |---|---|
-| Untested production changes | every render job (and the parallel prototype's prepare job) runs `npm run typecheck && npm test` before rendering; `tests/workflow-security.test.ts` fails on unpinned actions, write permissions, paid-voice secrets in render workflows, an unpinned vault, or tracked media |
-| Unreviewed changes to sensitive workflows | finals verify the `final-approval` gate before starting and wait for the owner; paid voices wait in `voice-approval`; workflows have read-only permissions |
-| Owner can always merge | no required reviewers in any ruleset |
-
-## Later (optional, when the owner wants PR-based releases)
-
-Add to Ruleset 1: *Require a pull request before merging* with **Required approvals = 0**, and add the
-Claude GitHub App to the bypass list only if direct commits should continue. Pair it with a `CODEOWNERS`
-file listing `.github/workflows/` and `scripts/cloud/` so changes there are highlighted in every PR.
+| Owner can approve and merge his own changes | ✅ 0 required approvals; owner is admin |
+| Claude can create branches and pull requests | ✅ no ruleset targets other branches; PRs into main allowed |
+| Required automated checks enforced | ✅ `test` required on main; runs on every push and PR (`ci.yml`) |
+| Accidental deletion / force-push prevented | ✅ all three rulesets |
+| Production workflows protected | ✅ workflows change only by normal commits (no force-push), CI + security tests on every push; finals behind `final-approval`, paid voices behind `voice-approval` |
+| Encrypted assets protected | ✅ ruleset 3 + pinned vault + checksum |
+| Render and vault workflows keep working | ✅ they only read branches (contents: read); rulesets restrict pushes, not reads |
+| History remediation not blocked | ✅ applied after the force-push |
+| Token can apply rulesets | ✅ the integration token has admin permission (checked read-only) |
 
 ## Verify after enabling
 
-```bash
-git push --force origin HEAD:asset-vault   # must be refused
-```
-
-Claude will verify with a read-only API call (`GET /repos/…/rules/branches/<branch>`) and report.
+Claude reads back `GET /repos/…/rulesets` and `GET /repos/…/rules/branches/<branch>` for each branch and
+runs CI + Vault check + one draft render. A force-push test is not needed (it would be refused).
