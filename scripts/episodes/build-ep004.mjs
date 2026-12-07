@@ -74,6 +74,8 @@ const CUTAWAY = { id: "energy-cutaway-house", options: { system: "hybrid", batte
 const CUT_WIDE = { frame: 0, position: [21.44, 24.49, 45.29], target: [2.5, -2.2, 0.5], fov: 30 };
 const CUT_WIDE_SHOT = { preset: "interior-cutaway", subject: [2.5, -2.2, 0.5], params: { distance: 42.2, height: 26.7, azimuth: 0.4, fov: 30 } };
 const CUT_WIDE_16x9 = { frame: 0, position: [15.2, 16.8, 31.5], target: [2.2, 1.6, 0.2], fov: 30 };
+/** 16:9 cutaway: battery label moved up onto the visible cable, clear of the subtitles (preview v01 review). */
+const CUTAWAY_16x9 = { camera: { keyframes: [CUT_WIDE_16x9] }, labelAnchors: { battery: [7.0, 0.3, -1.0] } };
 const CUTAWAY_LABELS_9x16 = { labelAnchors: { "inverter-house": [6.4, 1.9, -2.8], "inverter-backup": [6.4, 1.9, -2.8], battery: [7.0, 0.3, -1.0], grid: [9.3, 0.4, 2.6] } };
 const FLOW = { labels: true, pathScale: 1.8 };
 /** Living room, wide (9:16): Ton on the sofa, ceiling pendant, floor lamp and standing fan in frame (planned numerically). */
@@ -160,7 +162,7 @@ const scenes = [
     environment: CUTAWAY,
     lighting: { preset: "midday-sun" },
     camera: { keyframes: [{ ...CUT_WIDE, position: [16.5, 19.5, 36.0] }, { ...CUT_WIDE, frame: 330, easing: "easeInOut" }] },
-    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
+    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": CUTAWAY_16x9 },
     electrical: [key(sys("connected", 3, 4, SOC.s02))],
     clock: [{ frame: 0, time: "12:55" }, { frame: 330, time: "13:00" }],
     energyFlow: FLOW,
@@ -183,7 +185,7 @@ const scenes = [
         { from: 0, onLine: "narr-02", offset: 30, preset: "follow-path", subject: "meter", params: { route: "grid-to-house", distance: 5.2, height: 1.8, azimuth: 0.55, fov: 40 }, labels: false },
       ],
     },
-    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
+    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": CUTAWAY_16x9 },
     electrical: [key(sys("connected", 3, 4, SOC.s03a)), key(sys("outage", 3, 4, SOC.s03a), { frame: 0, onLine: "narr-02", offset: 12, transferFrames: 20 })],
     clock: [{ frame: 0, time: "13:00" }, { frame: 0, onLine: "narr-02", offset: 12, time: "13:00" }, { frame: 0, afterLine: "narr-02", offset: 10, time: "13:01" }],
     energyFlow: FLOW,
@@ -248,7 +250,7 @@ const scenes = [
     environment: CUTAWAY,
     lighting: { preset: "midday-sun", transitions: [{ frame: 0, afterLine: "sunny-03", offset: 0, preset: "golden-hour", transitionFrames: 80 }] },
     camera: { keyframes: [{ ...CUT_WIDE }, { ...CUT_WIDE, frame: 480, position: [17.8, 20.6, 38.4], easing: "easeInOut" }] },
-    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
+    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": CUTAWAY_16x9 },
     // 15:00: solar falls from 3 kW to 2 kW available; the SOC simulation marks "full" at 16:16 (curtailment follows)
     electrical: [key(sys("outage", 3, 4, SOC.s04)), key(sys("outage", 2, 4, SOC.s04), { onLine: "sunny-03", offset: 0, transitionFrames: 20 })],
     clock: [{ frame: 0, time: "13:05" }, { frame: 0, onLine: "sunny-03", offset: 0, time: "15:00" }, { frame: 0, afterLine: "sunny-03", offset: 70, time: "16:30" }],
@@ -269,7 +271,7 @@ const scenes = [
         untilAfterLine: "sunny-03",
         untilOffset: 45,
         anchor: [0.5, 0.53],
-        layouts: { "16:9": { anchor: [0.83, 0.3] } },
+        layouts: { "16:9": { anchor: [0.88, 0.42], stacked: true } },
         groups: { essential: ["ตู้เย็น", "ไฟบางดวง", "พัดลม", "Wi-Fi"], other: ["แอร์", "ทีวี", "เครื่องทำน้ำอุ่น", "ไฟเพดาน"] },
       },
       { id: "curtail", kind: "energy-balance", rows: ["solarAvailable", "solarActual", "curtailed"], text: "แบตเตอรี่เต็ม · ใช้แสงอาทิตย์ได้ไม่หมด (ตัวอย่าง)", from: 0, afterLine: "sunny-03", offset: 50, durationInFrames: 2400, anchor: [0.5, 0.53], layouts: { "16:9": { anchor: [0.17, 0.2] } } },
@@ -372,7 +374,7 @@ const scenes = [
     environment: CUTAWAY,
     lighting: { preset: "evening", transitions: [{ frame: 0, onLine: "narr-04", offset: 0, preset: "night", transitionFrames: 90 }] },
     camera: { keyframes: [{ ...CUT_WIDE }, { ...CUT_WIDE, frame: 780, position: [18.6, 21.4, 39.6], easing: "easeInOut" }] },
-    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
+    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": CUTAWAY_16x9 },
     electrical: [key(sys("outage", 0, 2, SOC.s06))],
     // reserve (20 %) is reached at 01:36: timed to land while narr-06 is spoken
     clock: [
@@ -392,7 +394,7 @@ const scenes = [
     ],
     overlays: [
       gauge(),
-      { id: "runtime", kind: "runtime-card", text: "ไฟสำรองใช้ได้นานเท่าไร? (ตัวอย่าง · เริ่ม 18:00)", from: 0, onLine: "narr-05", offset: 0, durationInFrames: 2400, untilLine: "narr-06", anchor: [0.5, 0.12], layouts: { "16:9": { anchor: [0.5, 0.14] } } },
+      { id: "runtime", kind: "runtime-card", text: "ไฟสำรองใช้ได้นานเท่าไร? (ตัวอย่าง · เริ่ม 18:00)", from: 0, onLine: "narr-05", offset: 0, durationInFrames: 2400, untilLine: "narr-06", anchor: [0.5, 0.12], layouts: { "16:9": { anchor: [0.785, 0.26] } } },
       backupBadge({ from: 0, onLine: "narr-06", offset: 0, anchor: [0.5, 0.14] }),
     ],
     tailFrames: 80,
@@ -411,7 +413,7 @@ const scenes = [
         { from: 0, onLine: "sunny-08", ...CUT_WIDE_SHOT },
       ],
     },
-    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": { camera: { keyframes: [CUT_WIDE_16x9] } } },
+    formats: { "9:16": CUTAWAY_LABELS_9x16, "16:9": CUTAWAY_16x9 },
     electrical: [
       key(sys("outage", 0, 1.5, SOC.s07)),
       key(sys("restoring", 0, 1.5, SOC.s07, BACKUP_ESSENTIAL, { reconnectDelayMinutes: RECONNECT_MINUTES }), { onLine: "narr-07", offset: 8 }),

@@ -421,8 +421,10 @@ export const OverlayItem = z.object({
     .optional(),
   /** load-groups: appliances on the backup (essential) circuit vs the other circuits; status from the engine. */
   groups: z.object({ essential: z.array(z.string()), other: z.array(z.string()) }).optional(),
+  /** load-groups: stack the two groups vertically (narrow panel, e.g. beside a 16:9 cutaway). */
+  stacked: z.boolean().optional(),
   /** Per-aspect layout (e.g. a different anchor in 16:9); unlisted aspects use `anchor`. */
-  layouts: z.record(z.string(), z.object({ anchor: Anchor.optional(), hidden: z.boolean().optional() })).optional(),
+  layouts: z.record(z.string(), z.object({ anchor: Anchor.optional(), hidden: z.boolean().optional(), stacked: z.boolean().optional() })).optional(),
 });
 
 // -------------------------------------------------------------------- scenes

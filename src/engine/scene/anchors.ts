@@ -67,7 +67,11 @@ export function applyFormat(scene: Scene, aspect: string): Scene {
     energyFlow: f?.labelAnchors ? { ...scene.energyFlow, labelAnchors: { ...scene.energyFlow.labelAnchors, ...f.labelAnchors } } : scene.energyFlow,
     overlays: scene.overlays
       .filter((o) => !o.layouts?.[aspect]?.hidden)
-      .map((o) => (o.layouts?.[aspect]?.anchor ? { ...o, anchor: o.layouts[aspect]!.anchor! } : o)),
+      .map((o) => {
+        const l = o.layouts?.[aspect];
+        if (!l) return o;
+        return { ...o, ...(l.anchor ? { anchor: l.anchor } : {}), ...(l.stacked !== undefined ? { stacked: l.stacked } : {}) };
+      }),
   };
 }
 

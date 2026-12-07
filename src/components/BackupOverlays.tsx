@@ -212,7 +212,7 @@ export function LoadGroups({ o, scene, u }: { o: Overlay; scene: Scene; u: numbe
     </div>
   );
   return (
-    <div style={{ fontFamily: THAI_FONT_STACK, display: "flex", gap: 14 * u, width: 860 * u }}>
+    <div style={{ fontFamily: THAI_FONT_STACK, display: "flex", flexDirection: o.stacked ? "column" : "row", gap: 14 * u, width: (o.stacked ? 430 : 860) * u }}>
       {col("วงจรสำรอง (โหลดสำคัญ)", o.groups.essential, essentialOn, C.inverterAC)}
       {col("วงจรอื่น ๆ", o.groups.other, otherOn, C.utilityGridAC)}
     </div>
