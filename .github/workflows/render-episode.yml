@@ -129,14 +129,14 @@ jobs:
       started: ${{ needs.plan.outputs.started }}
 
   # One machine: finals (after approval), non-default requests, or the automatic fallback when the
-  # parallel run failed.
+  # parallel run did not deliver (a segment failure that segment-retry recovered does NOT trigger it).
   render:
     needs: [plan, approve-final, parallel]
     if: >-
       ${{ !cancelled() && needs.plan.result == 'success' && (
         (inputs.quality == 'final' && needs.approve-final.result == 'success') ||
         (inputs.quality != 'final' && needs.approve-final.result == 'skipped' &&
-          (needs.plan.outputs.parallel != 'true' || needs.parallel.result == 'failure'))) }}
+          (needs.plan.outputs.parallel != 'true' || needs.parallel.outputs.delivered != 'true'))) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
@@ -147,7 +147,7 @@ jobs:
       RESOLUTION: ${{ inputs.resolution }}
       SCOPE: ${{ inputs.scope }}
       SEGMENTS: "1"
-      FALLBACK: ${{ needs.parallel.result == 'failure' }}
+      FALLBACK: ${{ needs.plan.outputs.parallel == 'true' && needs.parallel.outputs.delivered != 'true' }}
       END_BEFORE: ${{ inputs.end_before_scene }}
       OUTRO: ${{ inputs.outro }}
       RENDER_CONCURRENCY: ${{ inputs.concurrency }}

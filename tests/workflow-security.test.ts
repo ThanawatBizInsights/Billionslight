@@ -81,5 +81,9 @@ describe("repository hygiene (public repo)", () => {
     }
     expect(p).toMatch(/needs: \[prepare, segment, segment-retry, audio\]/);
     expect(p).not.toMatch(/ELEVENLABS/);
+    // the fallback starts only when nothing was delivered — a recovered segment failure must not trigger it
+    expect(p).toMatch(/delivered:\n\s+value: \$\{\{ jobs\.assemble\.outputs\.delivered \}\}/);
+    expect(r).toMatch(/needs\.parallel\.outputs\.delivered != 'true'/);
+    expect(r).not.toMatch(/needs\.parallel\.result == 'failure'/);
   });
 });

@@ -18,6 +18,11 @@ name: Render episode (parallel)
 
 on:
   workflow_call:
+    outputs:
+      # "true" only when assemble passed QC and uploaded the deliverable (also after an automatic segment
+      # retry) — render-episode.yml starts the single-machine fallback only when this is not "true".
+      delivered:
+        value: ${{ jobs.assemble.outputs.delivered }}
     inputs:
       episode: { type: string, required: true }
       quality: { type: string, required: true }
@@ -309,6 +314,8 @@ jobs:
     if: ${{ !cancelled() && needs.prepare.result == 'success' && (needs.segment.result == 'success' || needs.segment-retry.result == 'success') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    outputs:
+      delivered: ${{ steps.done.outputs.delivered }}
     steps:
       - run: echo "T0=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -422,3 +429,9 @@ jobs:
         run: |
           echo "::error::quality checks failed"
           exit 1
+      - name: Delivered
+        id: done
+        if: ${{ success() && steps.upload.outcome == 'success' }}
+        run: |
+          echo "delivered=true" >> "$GITHUB_OUTPUT"
+          [ "${{ needs.segment.result }}" = success ] || echo "::notice::recovered: a segment failed and was re-rendered automatically; the episode was delivered"
