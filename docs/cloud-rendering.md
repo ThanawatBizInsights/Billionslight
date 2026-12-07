@@ -27,7 +27,7 @@ GitHub lists the Run button for workflows on the default branch.
 | `concurrency` | 2 (default), 1, 3, 4 | Chromium tabs; one automatic retry at 1, only after an out-of-memory failure |
 | `scope` | `full` or a scene ID | scene IDs are short test renders, kept 3 days |
 | `end_before_scene` | scene ID or empty | **draft only**: the main video ends on the frame before that scene (e.g. `closing`); tagged `_MAIN` |
-| `segments` | 1–9 | full episode in N video segments plus one audio track |
+| `engine` | `auto` (default) · `single` | `auto`: full-episode drafts/previews render on **4 machines in parallel** (owner D1, 2026-12-07); finals, scene tests, custom resolutions and `end_before_scene` always render on one machine. `single` forces one machine. If the parallel render fails, the single-machine `render` job starts automatically as the fallback |
 
 ## Presets
 
@@ -80,7 +80,7 @@ scale and sampling change (`src/config/formats.ts`).
 | Preview | `BL_EP002_OnGrid_Basics_TH_9x16_PREVIEW_v01` | 14 days |
 | Final | `BL_EP002_OnGrid_Basics_TH_9x16_FINAL_v01`, `…_16x9_FINAL_v01` | **90 days** (owner D4, 2026-12-06) |
 | Reports (any) | `…_v01_REPORT` | 90 days |
-| Parallel-prototype segments (encrypted) | `SEG_<run>_<i>` | 1 day |
+| Parallel segments / audio leg (encrypted) | `SEG_<run>_<i>`, `AUD_<run>` | 1 day |
 | Concurrency benchmark | `BENCH_<run>_<scene>` | 3 days |
 
 Artifacts are **temporary delivery, not storage**: GitHub deletes them on the expiry date. Public
@@ -124,11 +124,27 @@ the outro's own audio, and the episode's music bed continues under it (`scripts/
 one encode, one AAC track). Quality checks expect main + outro frames, check A/V sync on the main
 part and report the join (`outro` check). Works with the whole episode or a draft main export.
 
-## Stage C prototypes (not the default)
+## Parallel rendering (default for drafts and previews — owner D1, 2026-12-07)
 
-- `render-benchmark.yml` — renders chosen scenes at concurrency 1–4 **on the same runner per scene** and
-  checks the frames are identical at every level.
-- `render-parallel.yml` — drafts/previews only: `prepare` (tests once) → N `segment` runners (each renders
-  one contiguous frame range, encrypted 1-day artifact) → `assemble` (frame-count check per segment, join,
-  audio rendered once, outro, full QC, package, manifest + `ParallelSummary.json`). "Re-run failed jobs"
-  re-renders only failed segments. `render-episode.yml` remains the production workflow.
+`render-episode.yml` → `plan` decides the engine → `parallel` calls the reusable
+`render-parallel.yml` with 4 runners (standard free GitHub-hosted runners only — no paid runners or
+external render services):
+
+- `prepare` (tests once) → 4 `segment` runners (each one contiguous frame range, encrypted 1-day artifact)
+  **and** one `audio` leg at the same time (owner D2): it renders the whole timed soundtrack
+  (`render-job.ts --audio-leg`) from the **timing lock and the approved cached voices** — it never calls
+  ElevenLabs — and records its SHA-256, duration and a checksum of the timed episode.
+- `segment-retry` — automatic: if a segment failed, it checks which `SEG_` artifacts are missing and
+  re-renders **only those** segments once, without restarting the episode.
+- `assemble` — checks every segment exists and has the expected frame count, joins them, takes the audio
+  from the leg **only if** the timed-episode checksum, file checksum and duration (within half a frame)
+  match (otherwise it renders the audio itself — the old path is the fallback), appends the outro, runs the
+  full QC (duration, A/V sync, loudness, subtitles, outro join), packages the normal artifact, manifest and
+  `ParallelSummary.json`.
+- If the parallel render still fails, `render-episode.yml` runs the single-machine `render` job
+  automatically (fallback). "Re-run failed jobs" also works for a manual retry.
+- Usage: `node scripts/cloud/actions-usage.mjs --gh --days=7` (job-minutes per workflow, artifact storage,
+  next expiry). Measurements: [render-benchmarks.md](render-benchmarks.md).
+
+`render-benchmark.yml` renders chosen scenes at concurrency 1–4 **on the same runner per scene** and checks
+the frames are identical at every level.

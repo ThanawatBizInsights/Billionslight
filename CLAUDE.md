@@ -30,7 +30,9 @@ Thai `.srt` and the thumbnail as separate files. Owner thumbnails:
 storage; delivery = GitHub Actions artifacts** — see "Cloud production" below.
 **Phase 6 (renumbered by the owner 2026-12-06): rendering workflow audit + optimisation.** Stage A audit
 done; Stage B (security + reproducibility) and Stage C (benchmarks) approved 2026-12-06 with decisions D1–D6
-(see "Phase 6 hardening" below). Parallel rendering is NOT the default until the owner approves results.
+(see "Phase 6 hardening" below). **Owner approval 2026-12-07 (D1–D6):** 4-machine parallel rendering is the default for drafts/previews;
+parallel audio leg in development/benchmark; branch protection + git-history remediation approved with a
+final confirmation before any force-push.
 The Studio UI comes later.
 **Energy-flow style V3 (travelling pulse, Variant B): APPROVED** by the owner
 (2026-11-27) as the permanent style, and its implementation previews
@@ -272,13 +274,26 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
 - **Production manifest** (`scripts/cloud/production-manifest.mjs`) in every REPORT artifact: source SHA,
   vault commit, episode/timing-lock/audio checksums, versions, params, output SHA-256, QC, run/artifact IDs,
   approval, real expiry. Public-safe (refuses to write voice IDs / secrets).
-- **Stage C prototypes:** `render-benchmark.yml` (concurrency 1–4 per scene, same runner) and
-  `render-parallel.yml` (drafts/previews only; `render-job.ts --segment=i/N` / `--assemble=<dir>`;
-  `scripts/cloud/compare-videos.mjs` checks frames, boundaries, audio sync). `render-episode.yml` stays the
-  production workflow and fallback.
+- **Parallel rendering (owner D1, 2026-12-07):** `render-episode.yml` input `engine` (auto | single). auto =
+  full-episode drafts/previews on 4 free runners via `render-parallel.yml` (`plan` → `parallel`); finals, scene
+  tests, custom resolutions and `end_before_scene` stay single-machine. Failed segments are re-rendered
+  automatically (`segment-retry`, missing `SEG_` artifacts only); if parallel fails, the single-machine `render`
+  job runs as the fallback. No paid runners, no external render services.
+- **Parallel audio (owner D2):** `render-job.ts --audio-leg` renders the soundtrack beside the segments from the
+  timing lock + cached approved voices (never ElevenLabs); `--assemble --audio-from` uses it only if the
+  timed-episode checksum, file checksum and duration match, else renders audio itself. Present benchmark + QC
+  to the owner before calling it the production default.
+- **CI:** `ci.yml` (job `test`: typecheck + tests) on PRs and pushes; required check for `main` once protected.
+- **Usage:** `node scripts/cloud/actions-usage.mjs --gh --days=7`.
 - **Git history:** `d2c7689` holds 9 WAVs incl. ≈ 2.4 s of the cloned narrator — see
-  `docs/security/git-history-audio.md`. No rewrite without the owner's separate approval.
-- **Branch protection:** recommended settings in `docs/security/branch-protection.md` (not applied yet).
+  `docs/security/git-history-audio.md`. Remediation approved (owner D4, 2026-12-07); plan + dry run in
+  `docs/security/history-remediation-plan.md`. **Stop for the owner's final confirmation before any rewrite or
+  force-push.** After it: verify unreachability, update old SHAs in docs, ask the owner to request a GitHub
+  Support purge (PR #1 refs / cached views).
+- **Branch protection (owner D3):** rulesets in `docs/security/branch-protection.md` — applied only AFTER the
+  history rewrite; then read back and verify. Do not weaken protections without approval.
+- **Approval environments (D5):** `final-approval` and `voice-approval` configured by the owner; Vault check
+  reports both (✔ 2026-12-07, run 47743423048).
 
 ## Useful commands
 
