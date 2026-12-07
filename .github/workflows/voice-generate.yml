@@ -35,6 +35,9 @@ on:
       regenerate:
         description: "optional: comma-separated line IDs to regenerate (only on the owner's request)"
         default: ""
+      only:
+        description: "optional: comma-separated line IDs — voice SAMPLES: count / generate only these lines"
+        default: ""
 
 permissions:
   contents: read
@@ -47,6 +50,7 @@ concurrency:
 env:
   EPISODE: ${{ inputs.episode }}
   REGENERATE: ${{ inputs.regenerate }}
+  ONLY: ${{ inputs.only }}
   ELEVENLABS_MODEL_ID: eleven_v4
   ELEVENLABS_LANGUAGE_CODE: th
 
@@ -64,6 +68,7 @@ jobs:
         run: |
           [[ "$EPISODE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::episode id must be kebab-case"; exit 1; }
           [[ -z "$REGENERATE" || "$REGENERATE" =~ ^[a-z0-9-]+(,[a-z0-9-]+)*$ ]] || { echo "::error::regenerate must be line ids"; exit 1; }
+          [[ -z "$ONLY" || "$ONLY" =~ ^[a-z0-9-]+(,[a-z0-9-]+)*$ ]] || { echo "::error::only must be line ids"; exit 1; }
           [[ "$EXPECTED" =~ ^[0-9]+$ && "$MAX" =~ ^[0-9]+$ ]] || { echo "::error::character counts must be numbers"; exit 1; }
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
@@ -82,7 +87,7 @@ jobs:
           ELEVENLABS_VOICE_HOMEOWNER: ${{ secrets.ELEVENLABS_VOICE_HOMEOWNER }}
           ELEVENLABS_VOICE_NARRATOR: ${{ secrets.ELEVENLABS_VOICE_NARRATOR }}
         run: |
-          npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=elevenlabs --dry-run ${REGENERATE:+--regenerate=$REGENERATE} | tee out/dry-run.txt
+          npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=elevenlabs --dry-run ${REGENERATE:+--regenerate=$REGENERATE} ${ONLY:+--only=$ONLY} | tee out/dry-run.txt
           n=$(sed -n 's/^dry run: \([0-9]*\) characters would be billed.*/\1/p' out/dry-run.txt | tail -1)
           [[ "$n" =~ ^[0-9]+$ ]] || { echo "::error::could not read the dry-run character count"; exit 1; }
           echo "billable=$n" >> "$GITHUB_OUTPUT"
@@ -156,9 +161,10 @@ jobs:
           ELEVENLABS_VOICE_HOMEOWNER: ${{ secrets.ELEVENLABS_VOICE_HOMEOWNER }}
           ELEVENLABS_VOICE_NARRATOR: ${{ secrets.ELEVENLABS_VOICE_NARRATOR }}
           MAX: ${{ inputs.expected_characters }}
-        run: npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=elevenlabs --confirm-paid --max-characters="$MAX" ${REGENERATE:+--regenerate=$REGENERATE} --out=out/timed.json
+        run: npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=elevenlabs --confirm-paid --max-characters="$MAX" ${REGENERATE:+--regenerate=$REGENERATE} ${ONLY:+--only=$ONLY} --out=out/timed.json
       - name: Verify every line is cached + timing report
         run: |
+          if [ -n "$ONLY" ]; then echo "Voice samples ($ONLY): the full-episode cache check runs with the full narration." | tee out/timing.txt >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
           npx tsx scripts/audio/prepare-episode-audio.ts "src/episodes/$EPISODE.episode.json" --audio=cache --out=out/timed-cache.json | tee out/timing.txt
           node scripts/audio/timing-diff.mjs out/timed-cache.json "src/episodes/timing/$EPISODE.timing.json" >> "$GITHUB_STEP_SUMMARY" || true
       - name: New encrypted vault candidate (BLENC2) + encrypted listening copies

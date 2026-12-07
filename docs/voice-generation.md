@@ -17,6 +17,10 @@ Workflow: **Actions → Voice generation (paid, owner-approved)** (`.github/work
 | 7. Owner listens in Claude | Claude decrypts the takes in the session and attaches them (private audio is never put on an artifact page) | |
 | 8. Publish | after approval Claude verifies the candidate (decrypt + checksums), pushes it as a new `asset-vault` commit, runs **Vault check** on that commit, then updates `src/cloud/vault-pin.json` and the timing lock | |
 
+**Voice samples (input `only`, 2026-12-07):** a comma-separated list of line IDs limits the dry-run count and
+the paid generation to those lines (e.g. one line per voice before the full narration). Same gate, same exact-count
+budget; the samples are cached and packed into the vault candidate, so the full run later bills only the rest.
+
 The workflow has read-only repository permissions, so it can never change the vault or the code.
 
 **One-time setup by the owner:** Settings → Environments → **New environment** `voice-approval` →
