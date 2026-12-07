@@ -12,6 +12,7 @@ import type { Scene } from "../schemas/episode";
 import { THAI_FONT_STACK } from "../engine/subtitles/fonts";
 import { EnergyBalance } from "./EnergyBalance";
 import { BackupCapacity, BackupStatusBadge, GridStatus, LoadGroups, PowerCards, RuntimeCard } from "./BackupOverlays";
+import { BatteryScenarios, CalcSteps, EnergyBreakdown } from "./SizingOverlays";
 
 /** Overlay style keys → energy-flow categories (old short keys still accepted). */
 const OVERLAY_ENERGY_KEYS: Record<string, EnergyFlowCategory> = {
@@ -195,6 +196,9 @@ export function SceneOverlays({ scene }: { scene: Scene }) {
           else if (o.kind === "power-cards") el = <PowerCards o={o} scene={scene} u={u} />;
           else if (o.kind === "load-groups") el = <LoadGroups o={o} scene={scene} u={u} />;
           else if (o.kind === "runtime-card") el = <RuntimeCard o={o} scene={scene} u={u} />;
+          else if (o.kind === "battery-scenarios") el = <BatteryScenarios o={o} scene={scene} u={u} />;
+          else if (o.kind === "energy-breakdown") el = <EnergyBreakdown o={o} scene={scene} u={u} />;
+          else if (o.kind === "calc-steps") el = <CalcSteps o={o} u={u} />;
           else el = <Tag text={o.text ?? ""} u={u} />;
           return (
             <div key={o.id} style={{ opacity, transform: `translateY(${rise * u}px)` }}>

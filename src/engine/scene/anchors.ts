@@ -44,13 +44,25 @@ export function resolveLineAnchors(scene: Scene): Scene {
       }),
     };
   };
+  // calc-steps / energy-breakdown steps and the battery-scenarios countdown: line anchors → overlay-relative frames
+  const rel = (o: Scene["overlays"][number]): Scene["overlays"][number] => {
+    const relFrom = <T extends { from: number; onLine?: string; afterLine?: string; offset?: number }>(it: T): T => {
+      const f = lineAnchorFrame(scene.dialogue, it);
+      return f === undefined ? it : { ...it, from: Math.max(0, f - o.from) };
+    };
+    return {
+      ...o,
+      ...(o.steps ? { steps: o.steps.map(relFrom) } : {}),
+      ...(o.countdown ? { countdown: relFrom(o.countdown) } : {}),
+    };
+  };
   return {
     ...scene,
     electrical: scene.electrical.map((k) => at(k, "frame")).sort((a, b) => a.frame - b.frame),
     lighting: { ...scene.lighting, transitions: scene.lighting.transitions.map((t) => at(t, "frame")).sort((a, b) => a.frame - b.frame) },
     environment: { ...scene.environment, states: scene.environment.states.map((s) => at(s, "frame")).sort((a, b) => a.frame - b.frame) },
     overlays: scene.overlays.map((o) => {
-      const r = items(at(o, "from"));
+      const r = rel(items(at(o, "from")));
       const end = o.untilAfterLine ? lineAnchorFrame(scene.dialogue, { afterLine: o.untilAfterLine, offset: o.untilOffset }) : start(o.untilLine);
       return end !== undefined && end > r.from ? { ...r, durationInFrames: end - r.from } : r;
     }),

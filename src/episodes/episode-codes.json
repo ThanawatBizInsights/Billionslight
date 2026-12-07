@@ -37,6 +37,15 @@
       "language": "TH",
       "titleTh": "ไฟดับแล้ว ระบบ Hybrid ยังจ่ายไฟให้บ้านได้ไหม?",
       "titleEn": "Can a Hybrid Solar System Power My Home in a Blackout?"
+    },
+    "ep005-battery-sizing": {
+      "code": "EP005",
+      "tag": "Battery_Sizing",
+      "category": "Battery",
+      "topic": "Battery sizing: kWh vs kW, usable energy (reserve, efficiency), runtime from average load, capacity comparison, output limit",
+      "language": "TH",
+      "titleTh": "แบตเตอรี่ 10 kWh ใช้ไฟได้นานกี่ชั่วโมง?",
+      "titleEn": "How Long Can a 10 kWh Solar Battery Power Your Home?"
     }
   }
 }

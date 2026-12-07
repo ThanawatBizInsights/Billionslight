@@ -378,7 +378,7 @@ export const EnergyBalanceRow = z.enum(["solar", "solarAvailable", "solarActual"
 const Anchor = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 export const OverlayItem = z.object({
   id: z.string(),
-  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card"]),
+  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps"]),
   text: z.string().optional(),
   from: Frame,
   ...LineAnchor,
@@ -418,6 +418,65 @@ export const OverlayItem = z.object({
         offOffset: z.number().int().default(0),
       }),
     )
+    .optional(),
+  /** power-cards: show each appliance in watts ("W", e.g. small loads) or kW (default). The total stays in kW. */
+  unit: z.enum(["kW", "W"]).optional(),
+  /**
+   * calc-steps / energy-breakdown: steps revealed one after another. `from` is relative to the overlay start
+   * (or a line anchor resolved by resolveLineAnchors). calc-steps shows `label` + `text`; energy-breakdown
+   * uses the steps only as reveal times (capacity → reserve → losses → deliverable), its numbers are computed.
+   */
+  steps: z
+    .array(
+      z.object({
+        label: z.string().default(""),
+        text: z.string().default(""),
+        emphasis: z.boolean().optional(),
+        from: z.number().int().nonnegative().default(0),
+        onLine: z.string().optional(),
+        afterLine: z.string().optional(),
+        offset: z.number().int().default(0),
+      }),
+    )
+    .optional(),
+  /**
+   * battery-scenarios: independent batteries discharging at a constant load on one synchronized story clock
+   * (runtime countdown, reserve marker; "over limit" when the load exceeds the output). Missing battery values
+   * come from the scene's battery / backup settings at the overlay start. Numbers via estimateRuntime().
+   */
+  scenarios: z
+    .array(
+      z.object({
+        label: z.string(),
+        sublabel: z.string().optional(),
+        loadKw: z.number().nonnegative(),
+        capacityKwh: z.number().positive().optional(),
+        startSoc: z.number().min(0).max(1).optional(),
+        reserveSoc: z.number().min(0).max(1).optional(),
+        dischargeEfficiency: z.number().min(0).max(1).optional(),
+        maxOutputKw: z.number().positive().optional(),
+      }),
+    )
+    .optional(),
+  /** battery-scenarios: the shared story clock runs from 0 to `hours` over `frames`, starting at `from` (relative) or a line. */
+  countdown: z
+    .object({
+      hours: z.number().positive(),
+      frames: z.number().int().positive(),
+      from: z.number().int().nonnegative().default(0),
+      onLine: z.string().optional(),
+      afterLine: z.string().optional(),
+      offset: z.number().int().default(0),
+    })
+    .optional(),
+  /** energy-breakdown: battery values (defaults from the scene's battery / backup settings). */
+  battery: z
+    .object({
+      capacityKwh: z.number().positive().optional(),
+      startSoc: z.number().min(0).max(1).optional(),
+      reserveSoc: z.number().min(0).max(1).optional(),
+      dischargeEfficiency: z.number().min(0).max(1).optional(),
+    })
     .optional(),
   /** load-groups: appliances on the backup (essential) circuit vs the other circuits; status from the engine. */
   groups: z.object({ essential: z.array(z.string()), other: z.array(z.string()) }).optional(),

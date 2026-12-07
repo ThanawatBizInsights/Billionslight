@@ -24,6 +24,8 @@ import type { Scene } from "../schemas/episode";
 type Overlay = Scene["overlays"][number];
 const PANEL = "rgba(14,26,51,0.88)";
 const kw = (v: number) => `${(Math.round(v * 10) / 10).toFixed(1)} kW`;
+/** kW → watts text (small appliance loads, e.g. 0.2 → "200 W"). */
+export const watts = (v: number) => `${Math.round(v * 1000).toLocaleString("en-US")} W`;
 
 function activeKey(scene: Pick<Scene, "electrical">, frame: number) {
   let k = scene.electrical[0];
@@ -180,7 +182,7 @@ export function PowerCards({ o, scene, u }: { o: Overlay; scene: Scene; u: numbe
           <div key={i} style={{ opacity: t * (c.on ? 1 : 0.55), transform: `translateX(${(1 - t) * 30 * u}px)`, display: "flex", alignItems: "center", gap: 16 * u, background: PANEL, borderRadius: 16 * u, padding: `${12 * u}px ${22 * u}px` }}>
             <Dot color={c.on ? C.householdLoad : C.inactive} u={u} />
             <span style={{ color: "#F8FAFC", fontSize: 32 * u, fontWeight: 700, flex: 1, textDecoration: c.on ? "none" : "line-through" }}>{c.label}</span>
-            <span style={{ color: c.on ? "#F8FAFC" : "#94A3B8", fontSize: 34 * u, fontWeight: 800, fontVariantNumeric: "tabular-nums", textDecoration: c.on ? "none" : "line-through" }}>{kw(c.kw)}</span>
+            <span style={{ color: c.on ? "#F8FAFC" : "#94A3B8", fontSize: 34 * u, fontWeight: 800, fontVariantNumeric: "tabular-nums", textDecoration: c.on ? "none" : "line-through" }}>{o.unit === "W" ? watts(c.kw) : kw(c.kw)}</span>
           </div>
         );
       })}
