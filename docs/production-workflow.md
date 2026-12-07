@@ -20,24 +20,48 @@ other storage account is used (owner decision, 2026-11-30).
 | 7 | Revisions | Claude | repo |
 | 8 | **Preview** 720p when needed (kept 14 days) — same parallel default; EP004 preview 12 min instead of 24 | Claude starts it | GitHub Actions |
 | 9 | **Approve the final**: Claude starts it and gives you the exact approval link; you approve the waiting `final-approval` gate | You | GitHub app / browser |
-| 10 | **Final** 1080p (9:16, then 16:9) on one machine + Thai `.srt` + thumbnail (kept 90 days); Claude delivers it in the chat | GitHub Actions → Claude | chat |
+| 10 | **Final** 1080p (9:16, then 16:9) on one machine + Thai `.srt` + thumbnail (kept 90 days); Claude downloads, decrypts, validates and sends the normal MP4 / JPG / SRT / MD in the chat (= delivered) | GitHub Actions → Claude | chat |
 | 11 | Download and archive | You | Mac / iPad |
 
-## Downloading a video (Mac or iPad)
+## Delivery rule (owner, 2026-12-07 — permanent, all episodes)
 
-1. Open the run link Claude sends, or GitHub → repository → **Actions** → *Render episode* → the run.
-2. The **summary** at the top shows the artifact link, file size, duration and **expiry date**.
-3. Scroll to **Artifacts** and tap the name (e.g. `BL_EP002_OnGrid_Basics_TH_9x16_DRAFT_v01`). GitHub downloads a ZIP.
-   - **iPad:** Files app → Downloads → tap the ZIP to unzip → open the MP4.
-   - **Mac:** double-click the ZIP → open the MP4 in QuickTime.
-4. Archive it yourself before the expiry date. GitHub deletes artifacts automatically.
+An episode counts as **delivered only when the owner has usable, decrypted files in Claude**
+(playable MP4, JPG thumbnail/covers, Thai `.srt`, script `.md`). An encrypted `.blenc` package on
+GitHub is *stored*, not *delivered*.
 
-Files ending in `.blenc` contain your cloned narrator voice and are encrypted. Ask Claude to
-decrypt them, or run:
+1. **Encrypted at rest.** Media with the cloned narrator stays BLENC-encrypted in GitHub artifacts
+   (public infrastructure). Encryption is never disabled to make downloading easier.
+2. **Claude retrieves** the artifact ZIP through the GitHub API (exact blob hosts only).
+3. **Claude decrypts** in this private cloud session with the local passphrase file
+   (`.secrets/ARTIFACT_PASSPHRASE.txt`, git-ignored, never printed, never put in logs, code or artifacts).
+4. **Claude validates** before sending: authenticated decryption (AES-GCM tag), ffprobe resolution /
+   duration / fps / codecs, a full decode with no errors, the REPORT artifact's QC + output SHA-256
+   compared with the decrypted file.
+5. **Claude sends normal files** in the conversation (SendUserFile): MP4, JPG, SRT, MD. Narrator media
+   is never put on an artifact page — attachments only.
+6. **Claude deletes the decrypted temporary copies** from the session scratchpad once sent (encrypted
+   copies may be kept until the artifact expires).
+7. The dashboard shows **"delivered (usable files in Claude)"** only after step 5 succeeded;
+   otherwise "stored encrypted — awaiting decrypted delivery".
+
+### Fallback: local decryption on Mac or iPad
+
+`tools/decrypt/Billionslight-Decrypt.html` is a single offline page (no network access at all —
+its content-security policy blocks every connection). Claude also sends it as an attachment.
+
+1. Download the artifact ZIP from GitHub (do not unzip it, or unzip — both work).
+2. Open `Billionslight-Decrypt.html` in Safari (double-click on Mac; on iPad: Files → tap it).
+3. Choose the ZIP (or the `.blenc` files) and type the passphrase in the password field.
+4. Press **Decrypt**, check the green "verified" marks, then **Save** each file.
+
+The passphrase never leaves the page and the field is cleared after each run. A wrong passphrase or
+a damaged file is reported; nothing is written. Command-line alternative (Mac with Node 20+):
 
 ```bash
 ARTIFACT_PASSPHRASE=… node scripts/cloud/decrypt-output.mjs <file>.blenc
 ```
+
+Archive your files before the GitHub expiry date — artifacts are deleted automatically.
 
 ## Approving a final render (iPad)
 

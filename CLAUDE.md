@@ -70,6 +70,12 @@ palette is retired. Existing videos with energy flows were regenerated.
   draft 480p → revisions/preview 720p → final 1080p (`final-approval` environment).
 - **Cloud-only rendering** (GitHub Actions). No Google Drive or other external storage; the owner's
   MacBook never renders. Approved visual, audio and electrical standards always apply.
+- **Delivery rule (owner, 2026-12-07 — all episodes):** an episode is "delivered" ONLY when the owner has
+  usable decrypted files in Claude. Artifacts stay BLENC-encrypted on GitHub; Claude downloads them, decrypts in
+  this session with `.secrets/ARTIFACT_PASSPHRASE.txt` (never printed/logged/committed), validates (GCM auth,
+  ffprobe, full decode, REPORT QC + SHA-256), sends normal MP4/JPG/SRT/MD via SendUserFile, then deletes the
+  decrypted temp copies. Never disable encryption. Fallback: offline `tools/decrypt/Billionslight-Decrypt.html`
+  (Mac/iPad Safari: choose ZIP, enter passphrase). See `docs/production-workflow.md` "Delivery rule".
 - **Final delivery = one consolidated message:** final MP4(s) per aspect, covers (4:5 1080×1350,
   9:16 1080×1920, 16:9 1920×1080), Thai `.srt`, Thai captions, render quality summary, artifact
   expiry date, direct links.
