@@ -14,6 +14,7 @@ fps = frames ÷ frame-rendering seconds. "Render step" includes encode and outro
 | [47279920084](https://github.com/ThanawatBizInsights/Billionslight/actions/runs/47279920084) | EP003 16:9 | final | 3,772 | 1,991 s | 35 m 03 s | 1.99 | 8,720 MB | Xeon 6975P |
 | [46421798083](https://github.com/ThanawatBizInsights/Billionslight/actions/runs/46421798083) | EP002 9:16 | final | 3,318 | 2,200 s | 37 m 52 s | 1.58 | 6,943 MB | EPYC 9V74 |
 | [47467326457](https://github.com/ThanawatBizInsights/Billionslight/actions/runs/47467326457) | EP002 16:9 | final | 3,318 | 2,484 s | 42 m 51 s | 1.40 | 6,885 MB | EPYC 9V74 |
+| [47747636726](https://github.com/ThanawatBizInsights/Billionslight/actions/runs/47747636726) | EP001 16:9 | final + outro (gate test 2026-12-07; waited 2 m 25 s for the owner's approval) | 2,706 | 1,079 s | 20 m 54 s | 2.29 | 5,404 MB | Xeon 6975P |
 | [47467324389](https://github.com/ThanawatBizInsights/Billionslight/actions/runs/47467324389) | EP001 16:9 | final | 2,486 | 1,041 s | 19 m 02 s | 2.54 | 5,404 MB | Xeon 6975P |
 | [47598679573](https://github.com/ThanawatBizInsights/Billionslight/actions/runs/47598679573) | EP004 9:16 | preview 720p | 4,842 | 1,288 s | 23 m 12 s | 3.98 | 7,075 MB | Xeon 6975P |
 | [46811739466](https://github.com/ThanawatBizInsights/Billionslight/actions/runs/46811739466) | EP003 9:16 | preview | 3,772 | 1,005 s | 17 m 41 s | 3.97 | 7,951 MB | EPYC 9V45 |
