@@ -28,6 +28,13 @@ describe("workflow hardening (Phase 6 Stage B)", () => {
     expect(v).toMatch(/environment: voice-approval/);
     expect(v).toMatch(/--dry-run/);
     expect(v).toMatch(/check-approval-gate\.mjs --environment=voice-approval/);
+    // the non-billable gate test reads no secrets at all and generates nothing
+    const gateTest = v.split(/\n  (?=[a-z-]+:\n)/).find((j) => j.startsWith("gate-test:"));
+    expect(gateTest).toBeDefined();
+    expect(gateTest).toMatch(/environment: voice-approval/);
+    expect(gateTest).not.toMatch(/secrets\.|ELEVENLABS|prepare-episode-audio|checkout/);
+    // paid generation only runs in mode=generate
+    expect(v).toMatch(/generate:\n    needs: \[dry-run, check-gate\]\n    if: inputs\.mode == 'generate'\n/);
   });
 
   it("renders restore the PINNED vault, and only after npm ci and the tests", () => {
