@@ -17,11 +17,16 @@
  *
  * Parallel prototype (Phase 6 Stage C — NOT the production default):
  *   --segment=<i>/<N>       render ONLY frame range i of N (muted video) → <out>/seg-<ii>.mp4 + job.json
+ *   --audio-leg             render ONLY the episode audio track → <out>/audio.wav + job.json.audioLeg
+ *                           (duration, sha256, timed-episode sha256) — runs beside the video segments
+ *   --audio-from=<wav>      (with --assemble) use that audio-leg track when its timed-episode sha256 and
+ *                           duration match this machine's; otherwise render the audio here (fallback)
  *   --assemble=<dir> --segments=N   join seg-00…seg-<N-1>.mp4 from <dir> (each frame-count verified
  *                           against the same segmentRanges), render the audio once, then outro /
  *                           subtitles / thumbnail exactly as a single-machine render.
  */
 import { spawn, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -75,6 +80,10 @@ if (segmentArg) {
   if (scope !== "full") fail("--segment needs the whole episode (scope full)", 2);
 }
 if (assembleDir && (segments < 2 || scope !== "full")) fail("--assemble needs --segments=N (N ≥ 2) and scope full", 2);
+const audioLeg = args["audio-leg"] === "true";
+const audioFrom = args["audio-from"] && args["audio-from"] !== "true" ? path.resolve(root, args["audio-from"]) : "";
+if (audioLeg && (segmentArg || assembleDir || scope !== "full" || endBefore)) fail("--audio-leg renders the whole episode audio only (no --segment / --assemble / --scope / --end-before)", 2);
+if (audioFrom && !assembleDir) fail("--audio-from is used together with --assemble", 2);
 const outDir = path.resolve(root, args["out-dir"] ?? "out");
 const work = path.join(outDir, "work");
 fs.mkdirSync(work, { recursive: true });
@@ -179,6 +188,7 @@ let renderMetrics: Record<string, unknown>[] = [];
 let audioMode = "";
 let range: [number, number] | null = null;
 let outro: Record<string, unknown> | undefined;
+let audioSource: Record<string, unknown> | undefined;
 
 function writeJob(extra: Record<string, unknown> = {}) {
   const job = {
@@ -216,6 +226,7 @@ function writeJob(extra: Record<string, unknown> = {}) {
     },
     segment: segmentArg ? { index: segmentIndex, count: segmentCount, range } : undefined,
     assembledFrom: assembleDir ? path.relative(outDir, assembleDir) : undefined,
+    audioTrack: audioSource,
     github: process.env.GITHUB_RUN_ID ? { runId: process.env.GITHUB_RUN_ID, runAttempt: process.env.GITHUB_RUN_ATTEMPT, sha: process.env.GITHUB_SHA, ref: process.env.GITHUB_REF_NAME, runner: process.env.RUNNER_NAME } : undefined,
     ...extra,
   };
@@ -257,6 +268,25 @@ if (segmentIndex >= 0) {
   log(`\n✔ segment ${segmentIndex + 1}/${segmentCount}: frames ${r[0]}–${r[1]} (${n}) in ${j.timing.jobWallSec}s, avg CPU ${j.resources.avgCpuPercent}%\n`);
   process.exit(0);
 }
+const sha256File = (f: string) => createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+// The timed episode (dialogue start frames, scene lengths, audio files) decides every audio sample.
+// Both the audio leg and the assembler compute it from the same source commit + timing lock; equal
+// hashes prove the parallel audio is the track this machine would have rendered itself.
+const timedSha256 = createHash("sha256").update(JSON.stringify(timed)).digest("hex");
+const durationSec = (f: string) => Number(spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], { encoding: "utf8" }).stdout.trim() || -1);
+const expectedAudioSec = total / timed.fps;
+if (audioLeg) {
+  // audio leg of a parallel render: the whole-episode mix (voices, music, SFX, ducking) ONCE
+  const f = path.join(outDir, "audio.wav");
+  renderMetrics.push(await renderWithRetry("audio", ["--audio-only", `--out=${path.relative(root, f)}`]));
+  const d = durationSec(f);
+  if (Math.abs(d - expectedAudioSec) > 0.5 / timed.fps) fail(`audio leg is ${d.toFixed(3)} s, expected ${expectedAudioSec.toFixed(3)} s`);
+  files.push({ path: f, ext: ".wav", kind: "audio", mimeType: "audio/wav" });
+  clearInterval(sampler);
+  const j = writeJob({ audioLeg: { file: "audio.wav", durationSec: d, expectedSec: +expectedAudioSec.toFixed(4), sha256: sha256File(f), timedSha256, frames: total, fps: timed.fps } });
+  log(`\n✔ audio leg: ${d.toFixed(3)} s (expected ${expectedAudioSec.toFixed(3)} s) in ${j.timing.jobWallSec}s\n`);
+  process.exit(0);
+}
 if (segments > 1 && !range) {
   const parts = segmentRanges(total, segments);
   const segFiles: string[] = [];
@@ -275,8 +305,27 @@ if (segments > 1 && !range) {
     segFiles.push(f);
   }
   // one audio track for the whole episode (never cut → no sync drift at segment joins)
-  const audio = path.join(work, "audio.wav");
-  renderMetrics.push(await renderWithRetry("audio", ["--audio-only", `--out=${path.relative(root, audio)}`]));
+  let audio = path.join(work, "audio.wav");
+  let leg: { durationSec?: number; sha256?: string; timedSha256?: string } | null = null;
+  if (audioFrom) {
+    const meta = path.join(path.dirname(audioFrom), "audio-leg.json");
+    leg = fs.existsSync(audioFrom) && fs.existsSync(meta) ? JSON.parse(fs.readFileSync(meta, "utf8")) : null;
+    const why = !leg ? "audio leg missing"
+      : leg.timedSha256 !== timedSha256 ? "audio leg was timed from a different episode state"
+      : leg.sha256 !== sha256File(audioFrom) ? "audio leg checksum mismatch"
+      : Math.abs(durationSec(audioFrom) - expectedAudioSec) > 0.5 / timed.fps ? "audio leg duration mismatch"
+      : "";
+    if (why) {
+      warnings.push(`${why}; rendered the audio on the assembler instead (fallback)`);
+      log(`⚠ ${why} → rendering the audio here (fallback)\n`);
+      leg = null;
+    } else {
+      audio = audioFrom;
+      log(`▶ audio from the parallel audio leg (timed-episode + checksum + duration verified)\n`);
+    }
+  }
+  if (!leg) renderMetrics.push(await renderWithRetry("audio", ["--audio-only", `--out=${path.relative(root, audio)}`]));
+  audioSource = { source: leg ? "parallel-audio-leg" : "assembler", sha256: sha256File(audio), durationSec: durationSec(audio), expectedSec: +expectedAudioSec.toFixed(4), timedSha256 };
   const list = path.join(work, "segments.txt");
   fs.writeFileSync(list, segFiles.map((f) => `file '${f}'`).join("\n"));
   const joined = path.join(work, "video-only.mp4");

@@ -7,6 +7,9 @@
 # Phase 6 Stage B (2026-12-06): actions pinned to commit SHAs, the asset vault pinned to the commit in
 # src/cloud/vault-pin.json, finals refuse to start unless final-approval really pauses for the owner,
 # NO paid voice generation here (see voice-generate.yml), production manifest in every REPORT artifact.
+# Owner D1 2026-12-07: full-episode drafts and previews render on FOUR machines (render-parallel.yml,
+# called below); finals, scene tests, custom resolutions and main exports render on one machine. If the
+# parallel run fails, the single-machine render runs automatically as the fallback.
 name: Render episode
 
 on:
@@ -40,9 +43,11 @@ on:
       end_before_scene:
         description: "DRAFT only: export the main video ending just before this scene (e.g. closing); empty = whole episode"
         default: ""
-      segments:
-        description: "Render the full episode in N video segments + one audio track (1 = off)"
-        default: "1"
+      engine:
+        description: "auto = full-episode drafts/previews on 4 machines in parallel (default; falls back to one machine if the parallel run fails); single = one machine. Finals always use one machine."
+        type: choice
+        options: [auto, single]
+        default: auto
       outro:
         description: "brand = append the owner's branded outro (9:16 original / 16:9 recomposition); none = episode only"
         type: choice
@@ -86,9 +91,52 @@ jobs:
         env:
           EPISODE: ${{ inputs.episode }}
 
+  # Which engine renders this request (inputs go through env, never into shell code)
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      parallel: ${{ steps.p.outputs.parallel }}
+      started: ${{ steps.p.outputs.started }}
+    steps:
+      - id: p
+        env:
+          QUALITY: ${{ inputs.quality }}
+          ENGINE: ${{ inputs.engine }}
+          SCOPE: ${{ inputs.scope }}
+          RESOLUTION: ${{ inputs.resolution }}
+          END_BEFORE: ${{ inputs.end_before_scene }}
+        run: |
+          echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
+          if [ "$QUALITY" != final ] && [ "$ENGINE" = auto ] && [ "$SCOPE" = full ] && [ "$RESOLUTION" = auto ] && [ -z "$END_BEFORE" ]; then
+            echo "parallel=true" >> "$GITHUB_OUTPUT"; echo "Engine: **4 machines in parallel** (single-machine fallback if it fails)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "parallel=false" >> "$GITHUB_OUTPUT"; echo "Engine: **one machine**" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  parallel:
+    needs: plan
+    if: needs.plan.outputs.parallel == 'true'
+    uses: ./.github/workflows/render-parallel.yml
+    secrets: inherit
+    with:
+      episode: ${{ inputs.episode }}
+      quality: ${{ inputs.quality }}
+      aspect: ${{ inputs.aspect }}
+      runners: "4"
+      concurrency: ${{ inputs.concurrency }}
+      outro: ${{ inputs.outro }}
+      started: ${{ needs.plan.outputs.started }}
+
+  # One machine: finals (after approval), non-default requests, or the automatic fallback when the
+  # parallel run failed.
   render:
-    needs: approve-final
-    if: ${{ !cancelled() && (needs.approve-final.result == 'success' || (inputs.quality != 'final' && needs.approve-final.result == 'skipped')) }}
+    needs: [plan, approve-final, parallel]
+    if: >-
+      ${{ !cancelled() && needs.plan.result == 'success' && (
+        (inputs.quality == 'final' && needs.approve-final.result == 'success') ||
+        (inputs.quality != 'final' && needs.approve-final.result == 'skipped' &&
+          (needs.plan.outputs.parallel != 'true' || needs.parallel.result == 'failure'))) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
@@ -98,7 +146,8 @@ jobs:
       ASPECT: ${{ inputs.aspect }}
       RESOLUTION: ${{ inputs.resolution }}
       SCOPE: ${{ inputs.scope }}
-      SEGMENTS: ${{ inputs.segments }}
+      SEGMENTS: "1"
+      FALLBACK: ${{ needs.parallel.result == 'failure' }}
       END_BEFORE: ${{ inputs.end_before_scene }}
       OUTRO: ${{ inputs.outro }}
       RENDER_CONCURRENCY: ${{ inputs.concurrency }}
@@ -110,7 +159,7 @@ jobs:
           [[ "$EPISODE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::episode id must be kebab-case"; exit 1; }
           [[ "$SCOPE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::scope must be 'full' or a scene id"; exit 1; }
           [[ "$RESOLUTION" =~ ^(auto|[0-9]{3,4}x[0-9]{3,4})$ ]] || { echo "::error::resolution must be auto or WxH"; exit 1; }
-          [[ "$SEGMENTS" =~ ^[1-9]$ ]] || { echo "::error::segments must be 1-9"; exit 1; }
+          [ "$FALLBACK" = true ] && echo "::warning::the parallel render failed — rendering on one machine (fallback)" || true
           [[ -z "$END_BEFORE" || "$END_BEFORE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::end_before_scene must be a scene id"; exit 1; }
           [[ -z "$END_BEFORE" || "$QUALITY" == draft || "$OUTRO" == brand ]] || { echo "::error::end_before_scene on previews/finals needs outro=brand (main export + branded outro)"; exit 1; }
           echo "runner: $(nproc) CPUs, $(free -g | awk '/Mem/{print $2}') GB RAM, $(df -h . | awk 'NR==2{print $4}') free disk"

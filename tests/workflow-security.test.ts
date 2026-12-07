@@ -11,6 +11,9 @@ const workflows = fs.readdirSync(".github/workflows").filter((f) => f.endsWith("
 describe("workflow hardening (Phase 6 Stage B)", () => {
   it("every action is pinned to a full commit SHA with its version as a comment", () => {
     for (const f of workflows) for (const line of wf(f).split("\n").filter((l) => /^\s*-?\s*uses:/.test(l))) {
+      // third-party actions: full SHA + version comment; the only other form allowed is a reusable
+      // workflow from THIS repository at the same commit (./.github/workflows/<file>.yml)
+      if (/uses: \.\/\.github\/workflows\/[\w.-]+\.yml\s*$/.test(line)) continue;
       expect(line, `${f}: ${line.trim()}`).toMatch(/uses: [\w.-]+\/[\w.-]+@[0-9a-f]{40} # v\d+/);
     }
   });
@@ -62,5 +65,21 @@ describe("repository hygiene (public repo)", () => {
   it(".gitignore blocks audio/video formats everywhere", () => {
     const gi = fs.readFileSync(".gitignore", "utf8");
     for (const ext of ["*.wav", "*.mp3", "*.m4a", "*.aac", "*.flac", "*.ogg", "*.mp4", "*.mov", "*.blenc", ".secrets/", ".env"]) expect(gi).toContain(ext);
+  });
+
+  it("parallel rendering is drafts/previews only; finals stay on one machine behind the gate (owner D1 2026-12-07)", () => {
+    const p = wf("render-parallel.yml");
+    expect(p).toMatch(/\[\[ "\$QUALITY" == draft \|\| "\$QUALITY" == preview \]\]/);
+    const r = wf("render-episode.yml");
+    expect(r).toMatch(/uses: \.\/\.github\/workflows\/render-parallel\.yml/);
+    expect(r).toMatch(/if \[ "\$QUALITY" != final \] && \[ "\$ENGINE" = auto \]/);
+    // a final can only reach the render job through approve-final
+    expect(r).toMatch(/inputs\.quality == 'final' && needs\.approve-final\.result == 'success'/);
+    // every parallel job restores the pinned vault only after npm ci (tests run once in prepare)
+    for (const job of p.split(/\n  (?=[a-z-]+:\n)/).filter((j) => j.includes("vault-fetch.mjs"))) {
+      expect(job.indexOf("vault-fetch.mjs")).toBeGreaterThan(job.indexOf("npm ci"));
+    }
+    expect(p).toMatch(/needs: \[prepare, segment, segment-retry, audio\]/);
+    expect(p).not.toMatch(/ELEVENLABS/);
   });
 });

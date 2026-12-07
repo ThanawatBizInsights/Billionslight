@@ -32,7 +32,9 @@ jobs:
           [ -n "$ARTIFACT_PASSPHRASE" ] || { echo "::error::ARTIFACT_PASSPHRASE repository secret is not set (Settings → Secrets and variables → Actions)"; exit 1; }
           [[ "$COMMIT" == pinned || "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::commit must be 'pinned' or a full SHA"; exit 1; }
           node scripts/cloud/vault-fetch.mjs --commit="$COMMIT" --verify-only --out="$RUNNER_TEMP/v" | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Report the final-approval gate (does not block)
+      - name: Report the approval gates (final-approval, voice-approval; does not block)
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node scripts/cloud/check-approval-gate.mjs --environment=final-approval --report-only
+        run: |
+          node scripts/cloud/check-approval-gate.mjs --environment=final-approval --report-only
+          node scripts/cloud/check-approval-gate.mjs --environment=voice-approval --report-only
