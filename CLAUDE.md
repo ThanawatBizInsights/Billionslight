@@ -50,6 +50,24 @@ palette is retired. Existing videos with energy flows were regenerated.
 | 6 | Studio UI | |
 | 7 | Script→storyboard, templates, batch rendering | |
 
+## House-first visual storytelling (owner, 2026-12-08 — permanent, EP006 onward)
+
+- Spec: `docs/house-first-storytelling.md`. The house + rooftop solar are the primary subject; Sunny and Ton support.
+- **Mandatory opening:** 0–3 s whole house + panels (`house-aerial`, no logo intro, narration at once) · 3–6 s move to
+  the relevant part + Thai hook (`aerial-to-roof` / `roof-orbit`) · 6–10 s system reveal (`cutaway-reveal`, live V3
+  flows) · 10–15 s `house-to-characters`, then straight into the explanation. Narration/camera/lighting/states are data.
+- **Camera moves** (`moveShot` in `shots.ts`): `house-aerial`, `aerial-to-roof`, `roof-orbit`, `front-exterior`,
+  `cutaway-reveal`, `house-zoom-out`, `house-to-characters`; `params.start` / `end` / `lookLift`; chain shots by
+  starting each with the previous end framing.
+- **Information in the scene:** `world-tag` overlays pin Thai labels to anchors / points; `value` reads the simulation
+  (`pvKw`, `pvRatedKw`, `houseKw`, `inverterKw`, `gridKw`, `batteryKw`, `batterySoc`) — never typed numbers.
+- **Targets (flexible):** house exterior + cutaways ≈ 40 %, equipment + flows ≈ 25 %, characters ≈ 20 %, graphics ≈ 15 %;
+  return to the full house regularly; one visual change per concept; never lengthen the episode.
+- **Covers:** full house or cutaway, panels prominent, short Thai headline, official logo, characters never cover the
+  house; 9:16 / 4:5 / 16:9 composed separately inside safe areas (`SceneCover`).
+- **Performance tracking** (dashboard): only real YouTube Studio data from the owner; compare house-first vs
+  character-first; never invent metrics. EP001–EP005 are not re-rendered unless the owner asks.
+
 ## Claude-first production workflow (owner, 2026-12-01 — permanent)
 
 - **Claude is the owner's production workspace; GitHub is the backend** (source, version control,
@@ -269,7 +287,7 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
 - **Actions pinned to commit SHAs** (`# vN` comment); workflows read-only; `tests/workflow-security.test.ts`
   enforces pins, no write permission, no ElevenLabs key in render workflows, pinned vault, no tracked media.
 - **Pinned vault:** renders restore ONLY the commit in `src/cloud/vault-pin.json` via
-  `scripts/cloud/vault-fetch.mjs` (after `npm ci` + tests). Vault v9 `b42b19e` (2026-12-08) = v8 + EP006 narration, 17 takes (vault-check run 48008277185); v8 `b59a21f` = v7 + EP005 owner thumbnails (vault-check run 47995500957); v7 `365660b` = v6 `a2f536d` + the EP005
+  `scripts/cloud/vault-fetch.mjs` (after `npm ci` + tests). Vault v10 `07c046c` (2026-12-08) = v9 + EP006 house-first opening takes + EP006 thumbnails (vault-check run 48047902394); v9 `b42b19e` = v8 + EP006 narration, 17 takes (vault-check run 48008277185); v8 `b59a21f` = v7 + EP005 owner thumbnails (vault-check run 47995500957); v7 `365660b` = v6 `a2f536d` + the EP005
   full narration (vault-check run 47976029723); v6 = v5 + EP005 samples; v5 = BLENC2 re-wrap of v4. Change the pin only after `vault-check.yml` (input `commit`) passed. Never delete old
   vault commits; never rewrite `asset-vault`.
 - **Encryption BLENC2:** scrypt N=2^17, authenticated header + context label (vault `billionslight-vault`,
@@ -492,7 +510,10 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   Voices generated in session (16 lines, 1,535 characters, 140.5 s; vault v7). 9:16: draft v01 + preview v01 approved
   2026-12-08; FINAL v01 delivered 2026-12-08 (run 47980924595, 1080×1920, 148.5 s incl. outro, 15/15 QC, artifact
   until 2027-03-08). Covers approved 2026-12-08 (owner thumbnails in vault v8). 16:9: draft v01 (run 47996444794) approved; FINAL v01 delivered 2026-12-08 (run 47997425777, 1920×1080, 148.5 s, 15/15 QC, artifact until 2027-03-08). Next: social copy; claims stay needs-human-review.
-- **EP006** `ep006-power-vs-energy` (tag `Power_vs_Energy`) — Stage 1 plan presented 2026-12-08 (`docs/episodes/ep006-stage1-plan.md`, reference frames `scripts/episodes/build-ep006-reference.mjs`); Stage 1 APPROVED 2026-12-08 (D1–D11). Stage 2 built: `src/engine/energy-flow/energy.ts` (W↔kW, kWh = kW × h, Σ P × Δt, consumption, illustrative cost), overlays `power-meter` / `energy-counter` / `power-time-graph` / `equal-energy` / `bill-card` (`src/components/EnergyOverlays.tsx`), power-cards opt-in `totalUnit`, builder `scripts/episodes/build-ep006.mjs`, tests `tests/ep006.test.ts`, frames `renders/ep006-stage2/`. Voices generated in session 2026-12-08: samples 293 + remaining 14 lines 1,294 = 1,587 characters, 17 lines, 137.8 s (timing lock + vault v9). 9:16 draft v01 approved 2026-12-08 (run 48008449787); FINAL v01 delivered 2026-12-08 (run 48010010120, 1080×1920, 145.7 s incl. outro, 15/15 QC, artifact until 2027-03-08) — S03 graph covers Ton's close-up for ~4 s (fixed in data, commit 7220236; v02 on the owner's decision). Next: covers, social copy, 16:9.
+- **EP006** `ep006-power-vs-energy` (tag `Power_vs_Energy`) — Stage 1 plan presented 2026-12-08 (`docs/episodes/ep006-stage1-plan.md`, reference frames `scripts/episodes/build-ep006-reference.mjs`); Stage 1 APPROVED 2026-12-08 (D1–D11). Stage 2 built: `src/engine/energy-flow/energy.ts` (W↔kW, kWh = kW × h, Σ P × Δt, consumption, illustrative cost), overlays `power-meter` / `energy-counter` / `power-time-graph` / `equal-energy` / `bill-card` (`src/components/EnergyOverlays.tsx`), power-cards opt-in `totalUnit`, builder `scripts/episodes/build-ep006.mjs`, tests `tests/ep006.test.ts`, frames `renders/ep006-stage2/`. Voices generated in session 2026-12-08: samples 293 + remaining 14 lines 1,294 = 1,587 characters, 17 lines, 137.8 s (timing lock + vault v9). 9:16 draft v01 approved 2026-12-08 (run 48008449787); FINAL v01 delivered 2026-12-08 (run 48010010120, 1080×1920, 145.7 s incl. outro, 15/15 QC, artifact until 2027-03-08) — S03 graph covers Ton's close-up for ~4 s (fixed in data, commit 7220236; v02 on the owner's decision). Next: covers, social copy, 16:9. **House-first re-cut (owner-approved 2026-12-08: narrative, camera plan, cover 2 cutaway):** opening A–D
+  (`build-ep006-house-first.mjs`) replaces S01 (ton-01 / sunny-01 retired); S03 in the cutaway, S05 at the meter pillar;
+  4 new lines generated in session (233 characters = dry run), 19 lines, 141.7 s (timing lock); vault v10 `07c046c`
+  (v9 + 4 takes + EP006 thumbnails = cover 2). Next: 480p draft of the re-cut.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).

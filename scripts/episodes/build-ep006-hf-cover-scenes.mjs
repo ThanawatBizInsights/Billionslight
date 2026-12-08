@@ -31,6 +31,7 @@ const scenes = [
   still("aerial-16x9", { id: "modern-thai-house" }, { preset: "bright-morning" }, fixed("house-aerial", [-4.5, 3.2, 0.4], { distance: 26, height: 12, azimuth: 0.62, fov: 34 }), day(0.7, 1)),
   // 2 cutaway with flows
   still("cutaway-9x16", CUT, { preset: "bright-morning" }, fixed("cutaway-reveal", [3.8, 5.2, 0.2], { distance: 34, height: 14, azimuth: 0.39, fov: 34 }), day(0.75, 1.2)),
+  still("cutaway-4x5", CUT, { preset: "bright-morning" }, fixed("cutaway-reveal", [3.0, 7.6, 0.2], { distance: 36, height: 13, azimuth: 0.39, fov: 34 }), day(0.75, 1.2)),
   still("cutaway-16x9", CUT, { preset: "bright-morning" }, fixed("cutaway-reveal", [-1.6, 2.4, 0.2], { distance: 25, height: 11, azimuth: 0.39, fov: 34 }), day(0.75, 1.2)),
   // 3 golden-hour roof, low angle, array big
   still("roof-9x16", { id: "modern-thai-house" }, { preset: "golden-hour" }, fixed("roof-orbit", [1.0, 8.6, -0.5], { distance: 22, height: 2.5, azimuth: 0.5, fov: 40 }), day(0.45, 1)),
@@ -38,7 +39,7 @@ const scenes = [
 ];
 
 const ep = {
-  schemaVersion: 1, id: "ep006-hf-cover-scenes", title: "EP006 house-first cover scenes (internal)", aspectRatio: "9:16", formats: ["16:9"], fps: 30,
+  schemaVersion: 1, id: "ep006-hf-cover-scenes", title: "EP006 house-first cover scenes (internal)", aspectRatio: "9:16", formats: ["16:9", "4:5"], fps: 30,
   cast: [{ id: "sunny", characterId: "sunny" }, { id: "ton", characterId: "homeowner_male_01" }],
   branding: { showLogo: false },
   scenes,
@@ -47,7 +48,7 @@ const out = path.join(root, "src/episodes/review/ep006-hf-cover-scenes.json");
 fs.writeFileSync(out, JSON.stringify(ep, null, 2) + "\n");
 const plan = {
   outDir: "public/assets/thumbnails/src",
-  jobs: scenes.map((s, i) => ({ episode: "src/episodes/review/ep006-hf-cover-scenes.json", frame: i * 30 + 20, out: `ep006hf-${s.id}.png`, quality: "final", ...(s.id.endsWith("16x9") ? { aspect: "16:9" } : {}) })),
+  jobs: scenes.map((s, i) => ({ episode: "src/episodes/review/ep006-hf-cover-scenes.json", frame: i * 30 + 20, out: `ep006hf-${s.id}.png`, quality: "final", ...(s.id.endsWith("16x9") ? { aspect: "16:9" } : s.id.endsWith("4x5") ? { aspect: "4:5" } : {}) })),
 };
 fs.mkdirSync(path.join(root, "renders/ep006-house-first"), { recursive: true });
 fs.writeFileSync(path.join(root, "renders/ep006-house-first/cover-stills-plan.json"), JSON.stringify(plan, null, 2));

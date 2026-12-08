@@ -4,7 +4,8 @@
  *  - overlays take every number from the helpers: meter = active items, counter = graph area at the same
  *    simulated time, equal-energy rows finish together, bill = 1 kW × 8 h × 30 d × 4.50 = 1,080 baht.
  *  - consistency with the rules engine: S02 meter total = electrical household load; S07 graph = PV output.
- *  - the episode: identity, 17 lines in script order, illustrative system, claims cite references.
+ *  - the episode: identity, 19 lines in script order (house-first opening), illustrative system, claims cite references.
+ *  - house-first: opens on the whole house (no characters, no living room) and returns to the house regularly.
  */
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
@@ -172,13 +173,29 @@ describe("EP006 episode data", () => {
     const claims = new Set(raw.technicalClaims.map((c) => c.id));
     for (const s of raw.scenes) for (const id of s.claimIds ?? []) expect(claims.has(id)).toBe(true);
   });
-  it("17 lines of the approved narrative, in script order", () => {
+  it("19 lines: house-first opening (owner-approved 2026-12-08) + the approved narrative, in script order", () => {
     const lines = raw.scenes.flatMap((s) => s.dialogue);
-    expect(lines.map((l) => l.id)).toEqual(["ton-01", "sunny-01", "narr-01", "sunny-02", "narr-02", "sunny-03", "ton-02", "sunny-04", "ton-03", "sunny-05", "narr-03", "narr-04", "sunny-06", "narr-05", "sunny-07", "ton-04", "sunny-08"]);
+    expect(lines.map((l) => l.id)).toEqual(["narr-o1", "narr-o2", "narr-o3", "sunny-o1", "narr-01", "sunny-02", "narr-02", "sunny-03", "ton-02", "sunny-04", "ton-03", "sunny-05", "narr-03", "narr-04", "sunny-06", "narr-05", "sunny-07", "ton-04", "sunny-08"]);
     for (const s of raw.scenes) s.dialogue.forEach((d, i, a) => i > 0 && expect(d.from).toBeGreaterThan(a[i - 1]!.from));
     const chars = lines.reduce((n, l) => n + (l.speak ?? l.text).length, 0);
     expect(chars).toBeGreaterThan(1400);
     expect(chars).toBeLessThan(1800);
+  });
+  it("house-first: opens on the house exterior, cutaway by 10 s, characters only from beat D; regular house returns", () => {
+    const [a, c, d] = raw.scenes;
+    expect(a!.environment.id).toBe("modern-thai-house");
+    expect(a!.characters ?? []).toHaveLength(0);
+    expect(a!.camera.shots![0]!.preset).toBe("house-aerial");
+    expect(c!.environment.id).toBe("energy-cutaway-house");
+    expect(c!.camera.shots![0]!.preset).toBe("cutaway-reveal");
+    expect(d!.camera.shots![0]!.preset).toBe("house-to-characters");
+    const houseScenes = raw.scenes.filter((s) => ["modern-thai-house", "energy-cutaway-house"].includes(s.environment.id));
+    expect(houseScenes.length).toBeGreaterThanOrEqual(raw.scenes.length - 1);
+    expect(raw.scenes.filter((s) => s.environment.id === "living-room").map((s) => s.id)).toEqual(["s04-same-energy"]);
+    // world tags only read simulated values; rated / now on the roof come from the scenario
+    const tags = raw.scenes.flatMap((s) => s.overlays.filter((o) => o.kind === "world-tag"));
+    expect(tags.length).toBeGreaterThan(8);
+    for (const t of tags) expect(t.world).toBeDefined();
   });
   it("illustrative system everywhere: hybrid 5 kW, 5 kWp, 10 kWh battery, export disabled; grid normal", () => {
     for (const s of raw.scenes)

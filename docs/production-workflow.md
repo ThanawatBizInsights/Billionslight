@@ -23,6 +23,14 @@ other storage account is used (owner decision, 2026-11-30).
 | 10 | **Final** 1080p (9:16, then 16:9) on one machine + Thai `.srt` + thumbnail (kept 90 days); Claude downloads, decrypts, validates and sends the normal MP4 / JPG / SRT / MD in the chat (= delivered) | GitHub Actions → Claude | chat |
 | 11 | Download and archive | You | Mac / iPad |
 
+## House-first storytelling (owner, 2026-12-08 — permanent, EP006 onward)
+
+Every new episode opens on the whole house + rooftop panels (0–3 s, no logo intro), moves to the relevant part with a
+Thai hook (3–6 s), reveals the system in the cutaway (6–10 s) and only then brings in Sunny and Ton (10–15 s). Values
+live on the equipment (`world-tag`, read from the simulation), the camera returns to the full house regularly, and
+covers show the house or cutaway with the official logo. Plan with the screen-time targets and check frames every
+3 s before sending a draft. Full standard: `docs/house-first-storytelling.md`.
+
 ## Delivery rule (owner, 2026-12-07 — permanent, all episodes)
 
 An episode counts as **delivered only when the owner has usable, decrypted files in Claude**

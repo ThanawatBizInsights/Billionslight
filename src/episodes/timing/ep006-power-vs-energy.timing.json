@@ -1,16 +1,28 @@
 {
  "episode": "ep006-power-vs-energy",
  "lines": {
-  "ton-01": {
-   "durationMs": 6720,
-   "spokenSha": "498f7e1d1c2b288a",
-   "cacheKey": "el-ba1b5a735ce7a2853765eaf6",
-   "voiceKey": "homeowner"
+  "narr-o1": {
+   "durationMs": 3920,
+   "spokenSha": "cbe20eb367105561",
+   "cacheKey": "el-51d3f0ab49915752bb2211b4",
+   "voiceKey": "narrator"
   },
-  "sunny-01": {
-   "durationMs": 7280,
-   "spokenSha": "5877508204879493",
-   "cacheKey": "el-cc705b7409bd22dba0f2f2a2",
+  "narr-o2": {
+   "durationMs": 5360,
+   "spokenSha": "660cd8a837ca077b",
+   "cacheKey": "el-9956ba53443af3fd2570e42f",
+   "voiceKey": "narrator"
+  },
+  "narr-o3": {
+   "durationMs": 4240,
+   "spokenSha": "51780de3e22dcb02",
+   "cacheKey": "el-e44a104486e7f27c30e73379",
+   "voiceKey": "narrator"
+  },
+  "sunny-o1": {
+   "durationMs": 3520,
+   "spokenSha": "6406365a425f941d",
+   "cacheKey": "el-251cb667c49b89cc36db06f5",
    "voiceKey": "sunny"
   },
   "narr-01": {

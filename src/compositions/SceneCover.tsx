@@ -102,3 +102,12 @@ export const EP005_COVER: SceneCoverProps = {
   detailLabel: "ใช้ไฟมาก หมดเร็ว",
   callout: "500 W ≈ 15 ชม. · 2,000 W ไม่ถึง 4 ชม.",
 };
+
+// EP006 (kW vs kWh), house-first cover 2 chosen by the owner 2026-12-08: the cutaway house in morning light with
+// live V3 flows (panels → inverter → battery → home); no characters in front of the house; no inset.
+export const EP006_COVER: SceneCoverProps = {
+  scenes: { "9x16": "assets/thumbnails/src/ep006hf-cutaway-9x16.png", "4x5": "assets/thumbnails/src/ep006hf-cutaway-4x5.png", "16x9": "assets/thumbnails/src/ep006hf-cutaway-16x9.png" },
+  headline: ["kW กับ kWh", "*ต่างกัน", "*ยังไง?"],
+  episode: "EP006 · kW กับ kWh",
+  callout: "กำลังไฟฟ้า กับ พลังงานไฟฟ้า",
+};

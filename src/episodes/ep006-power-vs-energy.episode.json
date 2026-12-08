@@ -44,52 +44,372 @@
   },
   "scenes": [
     {
-      "id": "s01-hook",
-      "title": "S01 Hook — kW ≠ kWh",
-      "durationInFrames": 482,
+      "id": "oA-house",
+      "title": "A/B House + rooftop (aerial → roof)",
+      "durationInFrames": 294,
       "environment": {
-        "id": "living-room",
-        "states": [
-          {
-            "frame": 0,
-            "values": {
-              "tv": 0,
-              "power": 1,
-              "lights": 0
-            },
-            "transitionFrames": 0
-          }
-        ]
+        "id": "modern-thai-house"
       },
       "lighting": {
-        "preset": "midday-sun"
+        "preset": "bright-morning"
       },
       "camera": {
         "shots": [
           {
             "from": 0,
-            "preset": "medium-character",
-            "subject": {
-              "castId": "ton"
-            },
+            "preset": "house-aerial",
+            "subject": [
+              2,
+              3.4,
+              0.4
+            ],
             "params": {
-              "azimuth": -0.35,
-              "relative": true
+              "start": {
+                "distance": 40,
+                "height": 19,
+                "azimuth": 0.66
+              },
+              "end": {
+                "distance": 36,
+                "height": 17,
+                "azimuth": 0.58
+              }
             },
             "labels": false
           },
           {
             "from": 0,
-            "onLine": "sunny-01",
-            "preset": "two-character",
-            "subject": {
-              "castId": "ton"
-            },
-            "subject2": {
-              "castId": "sunny"
-            },
+            "onLine": "narr-o2",
+            "offset": -6,
+            "preset": "aerial-to-roof",
+            "subject": [
+              2,
+              3.4,
+              0.4
+            ],
+            "subject2": "arrayCenter",
             "params": {
-              "side": 1
+              "start": {
+                "distance": 36,
+                "height": 17,
+                "azimuth": 0.58
+              },
+              "end": {
+                "distance": 14,
+                "height": 8.5,
+                "azimuth": 0.32
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.56,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 0
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.68,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 80,
+          "onLine": "narr-o2"
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-o1",
+          "text": "บ้านหลังนี้ติดตั้งโซลาร์เซลล์ขนาด 5 kWp",
+          "speak": "บ้านหลังนี้ ติดตั้งโซลาร์เซลล์ขนาด ห้ากิโลวัตต์พีก",
+          "from": 4
+        },
+        {
+          "id": "narr-o2",
+          "text": "แต่ทำไมพลังงานที่ผลิตได้ในแต่ละวัน ถึงมีหน่วยเป็น kWh?",
+          "speak": "[curious] แต่ทำไม… พลังงานที่ผลิตได้ในแต่ละวัน ถึงมีหน่วยเป็นกิโลวัตต์ชั่วโมง?",
+          "from": 123
+        }
+      ],
+      "overlays": [
+        {
+          "id": "rated",
+          "kind": "world-tag",
+          "world": "arrayCenter",
+          "text": "โซลาร์ {v}",
+          "from": 10,
+          "durationInFrames": 3000,
+          "value": "pvRatedKw",
+          "style": "large",
+          "untilLine": "narr-o2"
+        },
+        {
+          "id": "now",
+          "kind": "world-tag",
+          "world": [
+            -0.9,
+            7.1,
+            -1
+          ],
+          "text": "ขณะนี้ผลิตได้ {v} (จำลอง)",
+          "from": 0,
+          "durationInFrames": 3000,
+          "value": "pvKw",
+          "style": "large",
+          "onLine": "narr-o2",
+          "offset": 6
+        },
+        {
+          "id": "rated2",
+          "kind": "world-tag",
+          "world": [
+            -0.9,
+            7.1,
+            -1
+          ],
+          "text": "กำลังพิกัด 5 kWp",
+          "from": 0,
+          "durationInFrames": 3000,
+          "onLine": "narr-o2",
+          "offset": 6,
+          "lift": 175,
+          "color": "solarDC"
+        },
+        {
+          "id": "q",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ผลิตได้วันละกี่ kWh?",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.06
+          ],
+          "onLine": "narr-o2",
+          "offset": 30
+        }
+      ],
+      "claimIds": [
+        "c-kwp",
+        "c-kwp-not-constant"
+      ]
+    },
+    {
+      "id": "oC-cutaway",
+      "title": "C Cutaway reveal: panels → inverter → battery → appliances",
+      "durationInFrames": 166,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 8
+      },
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "bright-morning"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": "inverter",
+            "subject2": [
+              2.6,
+              1.2,
+              0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 11,
+                "height": 6,
+                "azimuth": 0.39
+              },
+              "end": {
+                "distance": 30,
+                "height": 15,
+                "azimuth": 0.39,
+                "fov": 31
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.68,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.2,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-o3",
+          "text": "แล้ว kW กับ kWh แตกต่างกันอย่างไร?",
+          "speak": "แล้ว กิโลวัตต์ กับ กิโลวัตต์ชั่วโมง… แตกต่างกันอย่างไร?",
+          "from": 8
+        }
+      ],
+      "overlays": [
+        {
+          "id": "inv",
+          "kind": "world-tag",
+          "world": "inverter",
+          "text": "อินเวอร์เตอร์ {v}",
+          "from": 6,
+          "durationInFrames": 3000,
+          "value": "inverterKw"
+        },
+        {
+          "id": "bat",
+          "kind": "world-tag",
+          "world": "battery",
+          "text": "แบตเตอรี่ 10 kWh",
+          "from": 34,
+          "durationInFrames": 3000,
+          "color": "batteryDC"
+        },
+        {
+          "id": "house",
+          "kind": "world-tag",
+          "world": "livingRoom",
+          "text": "บ้านใช้ไฟ {v}",
+          "from": 48,
+          "durationInFrames": 3000,
+          "value": "houseKw"
+        },
+        {
+          "id": "q2",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "kW กับ kWh ต่างกันอย่างไร?",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.06
+          ],
+          "onLine": "narr-o3",
+          "offset": 10
+        }
+      ],
+      "claimIds": [
+        "c-units-differ"
+      ]
+    },
+    {
+      "id": "oD-characters",
+      "title": "D House front → Sunny + Ton",
+      "durationInFrames": 148,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 8
+      },
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "bright-morning"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-to-characters",
+            "subject": [
+              2,
+              3.4,
+              0.4
+            ],
+            "subject2": [
+              3.25,
+              1.1,
+              7.7
+            ],
+            "params": {
+              "end": {
+                "distance": 7,
+                "height": 0.9,
+                "azimuth": 0.08
+              }
             },
             "labels": false
           }
@@ -97,42 +417,70 @@
       },
       "characters": [
         {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": 0.25
+            }
+          ],
+          "clips": [
+            {
+              "clip": "wave",
+              "from": 0,
+              "onLine": "sunny-o1",
+              "durationInFrames": 50
+            },
+            {
+              "clip": "explain",
+              "from": 0,
+              "onLine": "sunny-o1",
+              "offset": 50,
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": [
+                3.25,
+                1.2,
+                14
+              ]
+            }
+          ]
+        },
+        {
           "castId": "ton",
           "keyframes": [
             {
               "frame": 0,
               "position": [
-                -1.1,
+                2.6,
                 0,
-                -1.35
+                7.6
               ],
-              "rotationY": 0.5
+              "rotationY": 0.45
             }
           ],
           "clips": [
             {
-              "clip": "sit",
+              "clip": "nod",
               "from": 0,
-              "durationInFrames": 3000,
-              "blendFrames": 1,
-              "params": {
-                "seatHeight": 0.56
-              }
-            },
-            {
-              "clip": "scratch-head",
-              "from": 0,
-              "onLine": "ton-01",
+              "onLine": "sunny-o1",
               "offset": 30,
-              "durationInFrames": 70
-            }
-          ],
-          "props": [
-            {
-              "prop": "tablet",
-              "joint": "wristL",
-              "from": 0,
-              "durationInFrames": 3000
+              "durationInFrames": 30
             }
           ],
           "expression": [
@@ -149,43 +497,6 @@
               }
             }
           ]
-        },
-        {
-          "castId": "sunny",
-          "keyframes": [
-            {
-              "frame": 0,
-              "position": [
-                0.65,
-                0,
-                -0.2
-              ],
-              "rotationY": -0.5
-            }
-          ],
-          "clips": [
-            {
-              "clip": "explain",
-              "from": 0,
-              "onLine": "sunny-01",
-              "offset": 6,
-              "durationInFrames": 110
-            }
-          ],
-          "expression": [
-            {
-              "frame": 0,
-              "expression": "happy"
-            }
-          ],
-          "lookAt": [
-            {
-              "frame": 0,
-              "target": {
-                "castId": "ton"
-              }
-            }
-          ]
         }
       ],
       "electrical": [
@@ -194,7 +505,7 @@
           "scenario": {
             "inverterType": "hybrid",
             "gridStatus": "connected",
-            "solarIrradiance": 0.9,
+            "solarIrradiance": 0.7,
             "pvRatedKw": 5,
             "inverterRatedKw": 5,
             "householdLoadKw": 1,
@@ -221,68 +532,15 @@
       },
       "dialogue": [
         {
-          "id": "ton-01",
-          "castId": "ton",
-          "text": "ซันนี่ ทำไมแผงโซลาร์เซลล์ใช้หน่วย kW แต่แบตเตอรี่กับค่าไฟกลับใช้หน่วย kWh ล่ะ?",
-          "speak": "[curious] ซันนี่… ทำไมแผงโซลาร์เซลล์ใช้หน่วยกิโลวัตต์ แต่แบตเตอรี่กับค่าไฟ กลับใช้กิโลวัตต์ชั่วโมงล่ะ?",
-          "from": 12
-        },
-        {
-          "id": "sunny-01",
+          "id": "sunny-o1",
           "castId": "sunny",
-          "text": "สองหน่วยนี้ดูคล้ายกัน แต่ความหมายต่างกันครับ! ถ้าเข้าใจผิด อาจเลือกขนาดระบบไม่เหมาะกับบ้านได้",
-          "speak": "[cheerful] สองหน่วยนี้ดูคล้ายกัน แต่ความหมายต่างกันครับ! ถ้าเข้าใจผิด… อาจเลือกขนาดระบบไม่เหมาะกับบ้านได้",
-          "from": 232
+          "text": "วันนี้ซันนี่จะพาทุกคนไปหาคำตอบกันครับ!",
+          "speak": "[cheerful] วันนี้ซันนี่จะพาทุกคน ไปหาคำตอบกันครับ!",
+          "from": 30
         }
       ],
-      "overlays": [
-        {
-          "id": "hook",
-          "kind": "label",
-          "style": "tag-large",
-          "text": "kW ≠ kWh",
-          "from": 0,
-          "durationInFrames": 3000,
-          "anchor": [
-            0.5,
-            0.05
-          ],
-          "onLine": "ton-01",
-          "offset": 40
-        },
-        {
-          "id": "units",
-          "kind": "summary-cards",
-          "from": 0,
-          "onLine": "ton-01",
-          "offset": 60,
-          "durationInFrames": 3000,
-          "anchor": [
-            0.5,
-            0.7
-          ],
-          "cards": [
-            {
-              "title": "แผงโซลาร์",
-              "text": "5 kWp",
-              "color": "solarDC"
-            },
-            {
-              "title": "แบตเตอรี่",
-              "text": "10 kWh",
-              "color": "batteryDC"
-            },
-            {
-              "title": "บิลค่าไฟ",
-              "text": "หน่วย = kWh",
-              "color": "householdLoad"
-            }
-          ]
-        }
-      ],
-      "claimIds": [
-        "c-units-differ"
-      ]
+      "overlays": [],
+      "claimIds": []
     },
     {
       "id": "s02-kw",
@@ -369,19 +627,53 @@
         "shots": [
           {
             "from": 0,
-            "preset": "interior-cutaway",
-            "subject": [
+            "preset": "cutaway-reveal",
+            "subject": "roofArray",
+            "subject2": [
               2.6,
-              -2.6,
-              0.5
+              1.2,
+              0.2
             ],
             "params": {
-              "distance": 37.49,
-              "height": 22.1,
-              "azimuth": 0.3892,
-              "fov": 31,
-              "push": 0
+              "start": {
+                "distance": 12,
+                "height": 5,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 30,
+                "height": 15,
+                "azimuth": 0.39,
+                "fov": 31
+              }
             },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              2.6,
+              1.2,
+              0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 30,
+                "height": 15,
+                "azimuth": 0.39,
+                "fov": 31
+              },
+              "end": {
+                "distance": 30,
+                "height": 15,
+                "azimuth": 0.39,
+                "fov": 31
+              }
+            },
+            "onLine": "narr-01",
+            "offset": 12,
             "labels": false
           }
         ]
@@ -660,15 +952,22 @@
         "durationInFrames": 10
       },
       "environment": {
-        "id": "living-room",
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "extraAppliances": [
+            "water-heater"
+          ]
+        },
         "states": [
           {
             "frame": 0,
             "values": {
-              "tv": 0,
-              "power": 1,
-              "lights": 0,
-              "ac": 0
+              "light-living": 0,
+              "fan": 0,
+              "ac-living": 0,
+              "water-heater": 0
             },
             "transitionFrames": 0
           },
@@ -677,7 +976,7 @@
             "onLine": "narr-02",
             "offset": 40,
             "values": {
-              "ac": 1
+              "ac-living": 1
             },
             "transitionFrames": 6
           }
@@ -690,76 +989,32 @@
         "shots": [
           {
             "from": 0,
-            "preset": "medium-character",
-            "subject": {
-              "castId": "ton"
-            },
-            "params": {
-              "azimuth": 0.45,
-              "relative": true
-            },
-            "labels": false
-          },
-          {
-            "from": 0,
-            "onLine": "sunny-03",
-            "preset": "orbit-around-equipment",
+            "preset": "cutaway-reveal",
             "subject": [
-              1.3,
-              1.15,
-              -1
+              2.6,
+              1.2,
+              0.2
             ],
+            "subject2": "livingRoom",
             "params": {
-              "distance": 6,
-              "height": 0.6,
-              "azimuth": -0.62,
-              "fov": 50,
-              "orbit": 0.05
+              "start": {
+                "distance": 30,
+                "height": 15,
+                "azimuth": 0.39,
+                "fov": 31
+              },
+              "end": {
+                "distance": 13,
+                "height": 5,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "lookLift": -0.6
             },
             "labels": false
           }
         ]
       },
-      "characters": [
-        {
-          "castId": "ton",
-          "keyframes": [
-            {
-              "frame": 0,
-              "position": [
-                2.15,
-                0,
-                -0.7
-              ],
-              "rotationY": -1.1
-            }
-          ],
-          "clips": [
-            {
-              "clip": "operate-switch",
-              "from": 0,
-              "onLine": "narr-02",
-              "offset": 20,
-              "durationInFrames": 50,
-              "params": {
-                "target": "airConditioner"
-              }
-            }
-          ],
-          "expression": [
-            {
-              "frame": 0,
-              "expression": "happy"
-            }
-          ],
-          "lookAt": [
-            {
-              "frame": 0,
-              "target": "airConditioner"
-            }
-          ]
-        }
-      ],
       "electrical": [
         {
           "frame": 0,
@@ -835,6 +1090,17 @@
         }
       ],
       "overlays": [
+        {
+          "id": "ac",
+          "kind": "world-tag",
+          "world": "ac-living",
+          "text": "แอร์ {v}",
+          "from": 0,
+          "durationInFrames": 3000,
+          "value": "houseKw",
+          "onLine": "narr-02",
+          "offset": 46
+        },
         {
           "id": "graph",
           "kind": "power-time-graph",
@@ -1129,18 +1395,7 @@
         "durationInFrames": 10
       },
       "environment": {
-        "id": "living-room",
-        "states": [
-          {
-            "frame": 0,
-            "values": {
-              "tv": 0,
-              "power": 1,
-              "lights": 1
-            },
-            "transitionFrames": 0
-          }
-        ]
+        "id": "modern-thai-house"
       },
       "lighting": {
         "preset": "evening"
@@ -1149,19 +1404,6 @@
         "shots": [
           {
             "from": 0,
-            "preset": "medium-character",
-            "subject": {
-              "castId": "ton"
-            },
-            "params": {
-              "azimuth": -0.35,
-              "relative": true
-            },
-            "labels": false
-          },
-          {
-            "from": 0,
-            "onLine": "sunny-05",
             "preset": "two-character",
             "subject": {
               "castId": "ton"
@@ -1171,6 +1413,55 @@
             },
             "params": {
               "side": 1
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-05",
+            "preset": "front-exterior",
+            "subject": "meterPillar",
+            "params": {
+              "start": {
+                "distance": 7,
+                "height": 0.6,
+                "azimuth": 0.5,
+                "fov": 40
+              },
+              "end": {
+                "distance": 6.2,
+                "height": 0.5,
+                "azimuth": 0.4,
+                "fov": 40
+              },
+              "lookLift": -0.6
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "narr-03",
+            "preset": "house-zoom-out",
+            "subject": "meterPillar",
+            "subject2": [
+              2,
+              3.4,
+              0.4
+            ],
+            "params": {
+              "start": {
+                "distance": 6.2,
+                "height": 2.1,
+                "azimuth": 0.4,
+                "fov": 40
+              },
+              "end": {
+                "distance": 34,
+                "height": 14,
+                "azimuth": 0.55,
+                "fov": 34
+              },
+              "lookLift": -1.6
             },
             "labels": false
           }
@@ -1183,23 +1474,14 @@
             {
               "frame": 0,
               "position": [
-                -1.1,
+                8.7,
                 0,
-                -1.35
+                7.6
               ],
-              "rotationY": 0.5
+              "rotationY": 0.9
             }
           ],
           "clips": [
-            {
-              "clip": "sit",
-              "from": 0,
-              "durationInFrames": 3000,
-              "blendFrames": 1,
-              "params": {
-                "seatHeight": 0.56
-              }
-            },
             {
               "clip": "scratch-head",
               "from": 0,
@@ -1242,11 +1524,11 @@
             {
               "frame": 0,
               "position": [
-                0.65,
+                10.4,
                 0,
-                -0.2
+                8
               ],
-              "rotationY": -0.5
+              "rotationY": -1
             }
           ],
           "clips": [
@@ -1257,10 +1539,14 @@
               "durationInFrames": 45
             },
             {
-              "clip": "explain",
+              "clip": "point",
               "from": 0,
-              "onLine": "narr-03",
-              "durationInFrames": 120
+              "onLine": "sunny-05",
+              "offset": 50,
+              "durationInFrames": 60,
+              "params": {
+                "target": "meterPillar"
+              }
             }
           ],
           "expression": [
@@ -1348,6 +1634,18 @@
           "offset": 10
         },
         {
+          "id": "meter",
+          "kind": "world-tag",
+          "world": "meterPillar",
+          "text": "มิเตอร์นับหน่วยไฟ (kWh)",
+          "from": 0,
+          "durationInFrames": 3000,
+          "color": "householdLoad",
+          "onLine": "sunny-05",
+          "offset": 20,
+          "untilLine": "narr-03"
+        },
+        {
           "id": "bill",
           "kind": "bill-card",
           "text": "ตัวอย่างสมมติ · ไม่ใช่บิลค่าไฟจริง",
@@ -1414,19 +1712,95 @@
         "shots": [
           {
             "from": 0,
-            "preset": "interior-cutaway",
-            "subject": [
+            "preset": "cutaway-reveal",
+            "subject": "roofArray",
+            "params": {
+              "start": {
+                "distance": 14,
+                "height": 6,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 11,
+                "height": 4.5,
+                "azimuth": 0.3,
+                "fov": 34
+              }
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "narr-04",
+            "offset": 100,
+            "preset": "cutaway-reveal",
+            "subject": "roofArray",
+            "subject2": "inverter",
+            "params": {
+              "start": {
+                "distance": 11,
+                "height": 4.5,
+                "azimuth": 0.3,
+                "fov": 34
+              },
+              "end": {
+                "distance": 8,
+                "height": 2,
+                "azimuth": 0.39,
+                "fov": 34
+              }
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "narr-04",
+            "offset": 170,
+            "preset": "cutaway-reveal",
+            "subject": "inverter",
+            "subject2": "battery",
+            "params": {
+              "start": {
+                "distance": 8,
+                "height": 2,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 7,
+                "height": 1.6,
+                "azimuth": 0.39,
+                "fov": 34
+              }
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-06",
+            "preset": "cutaway-reveal",
+            "subject": "battery",
+            "subject2": [
               2.6,
-              -2.6,
-              0.5
+              1.2,
+              0.2
             ],
             "params": {
-              "distance": 37.49,
-              "height": 22.1,
-              "azimuth": 0.3892,
-              "fov": 31,
-              "push": 0
-            }
+              "start": {
+                "distance": 7,
+                "height": 1.6,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 30,
+                "height": 15,
+                "azimuth": 0.39,
+                "fov": 31
+              }
+            },
+            "labels": false
           }
         ]
       },
@@ -1459,7 +1833,7 @@
         }
       ],
       "energyFlow": {
-        "labels": true,
+        "labels": false,
         "pathScale": 1.8,
         "labelAnchors": {
           "inverter-house": [
@@ -1506,39 +1880,40 @@
       ],
       "overlays": [
         {
-          "id": "units",
-          "kind": "calc-steps",
-          "text": "ระบบตัวอย่าง",
+          "id": "pv",
+          "kind": "world-tag",
+          "world": "roofArray",
+          "text": "แผงโซลาร์ 5 kWp · กำลังพิกัด",
           "from": 0,
-          "onLine": "narr-04",
           "durationInFrames": 3000,
-          "anchor": [
-            0.5,
-            0.76
-          ],
-          "steps": [
-            {
-              "label": "แผงโซลาร์ 5 kWp",
-              "text": "กำลังพิกัด (ที่สภาวะทดสอบมาตรฐาน)",
-              "from": 0,
-              "onLine": "narr-04",
-              "offset": 30
-            },
-            {
-              "label": "อินเวอร์เตอร์ 5 kW",
-              "text": "กำลังจ่ายไฟ AC สูงสุดตามพิกัด",
-              "from": 0,
-              "onLine": "narr-04",
-              "offset": 100
-            },
-            {
-              "label": "แบตเตอรี่ 10 kWh",
-              "text": "ความจุพลังงาน (ระบุ)",
-              "from": 0,
-              "onLine": "narr-04",
-              "offset": 170
-            }
-          ]
+          "color": "solarDC",
+          "style": "large",
+          "onLine": "narr-04",
+          "offset": 30
+        },
+        {
+          "id": "inv",
+          "kind": "world-tag",
+          "world": "inverter",
+          "text": "อินเวอร์เตอร์ 5 kW · กำลังจ่ายไฟ AC",
+          "from": 0,
+          "durationInFrames": 3000,
+          "color": "inverterAC",
+          "style": "large",
+          "onLine": "narr-04",
+          "offset": 100
+        },
+        {
+          "id": "bat",
+          "kind": "world-tag",
+          "world": "battery",
+          "text": "แบตเตอรี่ 10 kWh · ความจุพลังงาน",
+          "from": 0,
+          "durationInFrames": 3000,
+          "color": "batteryDC",
+          "style": "large",
+          "onLine": "narr-04",
+          "offset": 170
         },
         {
           "id": "note",
@@ -1596,12 +1971,23 @@
         "shots": [
           {
             "from": 0,
-            "preset": "establishing-wide",
-            "subject": [
-              0,
-              2.5,
-              0
-            ],
+            "preset": "roof-orbit",
+            "subject": "arrayCenter",
+            "params": {
+              "start": {
+                "distance": 16,
+                "height": 7.5,
+                "azimuth": 0.6,
+                "fov": 36
+              },
+              "end": {
+                "distance": 14,
+                "height": 6.5,
+                "azimuth": 0.1,
+                "fov": 36
+              },
+              "lookLift": -1.2
+            },
             "labels": false
           }
         ]
@@ -1806,7 +2192,7 @@
           "durationInFrames": 3000,
           "anchor": [
             0.5,
-            0.6
+            0.66
           ],
           "profiles": [
             {
@@ -1841,6 +2227,22 @@
             "from": 0,
             "onLine": "narr-05"
           }
+        },
+        {
+          "id": "pvnow",
+          "kind": "world-tag",
+          "world": [
+            -0.9,
+            7.1,
+            -1
+          ],
+          "text": "แผงผลิตขณะนี้ {v}",
+          "from": 0,
+          "durationInFrames": 3000,
+          "value": "pvKw",
+          "style": "large",
+          "onLine": "narr-05",
+          "offset": 10
         },
         {
           "id": "sim",
@@ -1888,6 +2290,37 @@
             },
             "params": {
               "side": -1
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-08",
+            "offset": 40,
+            "preset": "house-zoom-out",
+            "subject": [
+              3.25,
+              1.1,
+              7.7
+            ],
+            "subject2": [
+              2,
+              3.4,
+              0.4
+            ],
+            "params": {
+              "start": {
+                "distance": 5,
+                "height": 0.6,
+                "azimuth": 0.15,
+                "fov": 36
+              },
+              "end": {
+                "distance": 36,
+                "height": 15,
+                "azimuth": 0.55,
+                "fov": 34
+              }
             },
             "labels": false
           }
@@ -2332,6 +2765,12 @@
         "by": "claude",
         "at": "2026-12-08",
         "note": "Stage 2: built from the approved Stage 1 plan (D1–D11 as recommended). Claims await human verification."
+      },
+      {
+        "status": "draft",
+        "by": "owner",
+        "at": "2026-12-08",
+        "note": "House-first re-cut approved (opening A–D narration, whole-episode camera plan, cover 2 cutaway). Claims still await human verification."
       }
     ]
   }

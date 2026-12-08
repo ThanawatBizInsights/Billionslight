@@ -1,11 +1,11 @@
 {
   "comment": "Production renders restore THIS asset-vault commit (never the branch head). Change only after the new vault passed vault-check, and record why. Phase 6 Stage B, 2026-12-06.",
-  "version": 9,
-  "commit": "b42b19e63fc06a899e71d5bb9509d85febfe08fb",
+  "version": 10,
+  "commit": "07c046c47fea8501dac5d1b72a82fcf002e12211",
   "format": "BLENC2+BLVAULT1",
-  "sha256": "5a602db20223e13cf334da9b90f9f952af031ae351fd90f1eda6321a4aa056fd",
-  "archiveSha256": "f9f71e4e71e6893fd8b74e0aa443e9f3c7072f3d806b0b46f7bfa445e1264482",
-  "files": 396,
+  "sha256": "2dd37e04e331ed06529693faf0c68f7fcef88df1d7beabac26bc135a5a0bc365",
+  "archiveSha256": "be8f9f03ef9f33f9aa235d1b0fa362502cedcf39cc687f53034e2243d2a1dc7e",
+  "files": 406,
   "history": [
     {
       "version": 4,
@@ -48,6 +48,13 @@
       "format": "BLENC2+BLVAULT1",
       "sha256": "5a602db20223e13cf334da9b90f9f952af031ae351fd90f1eda6321a4aa056fd",
       "note": "v8 + EP006 narration (17 takes: 3 samples + 14 lines, owner-approved 2026-12-08); all v8 files byte-identical; vault-check run 48008277185"
+    },
+    {
+      "version": 10,
+      "commit": "07c046c",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "2dd37e04e331ed06529693faf0c68f7fcef88df1d7beabac26bc135a5a0bc365",
+      "note": "v9 + EP006 house-first opening takes (narr-o1..o3, sunny-o1; 233 characters, owner-approved 2026-12-08) + EP006 owner thumbnails (cover 2); all v9 files kept; vault-check run 48047902394. b0f2381 (blob mistakenly at the repo root) is superseded, never pinned"
     }
   ]
 }

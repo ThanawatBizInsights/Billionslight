@@ -52,3 +52,8 @@ secrets; generate in the session instead.
   to free mock voices and billed nothing; the commands above now include the flag.
 - 2026-12-08 — EP006 full narration: remaining 14 lines, 1,294 characters (= dry run), total 1,587 / 17 lines,
   137.8 s. Packed into vault v9 `b42b19e` (v8 + 34 files), vault-check run 48008277185, pinned.
+- 2026-12-08 — EP006 house-first re-cut: 4 opening lines (`narr-o1`–`narr-o3` narrator, `sunny-o1` Sunny) generated
+  in session after the owner approved the narrative (233 characters, equal to the dry run). Timing lock now 19 lines,
+  141.7 s. Vault **v10** `07c046c` = v9 + 4 takes + EP006 owner thumbnails (cover 2); 406 files; Vault check run
+  48047902394 passed (both approval gates active); pinned. Note: the first v10 push (`b0f2381`) put the blob at the
+  branch root by mistake; `07c046c` moved it under `vault/` (fast-forward, no rewrite). `b0f2381` was never pinned.

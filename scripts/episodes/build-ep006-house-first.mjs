@@ -14,7 +14,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
 const BATTERY = { present: true, capacityKwh: 10, maxPowerKw: 5, maxChargeKw: 5, maxDischargeKw: 5, minSoc: 0.2, maxSoc: 1, chargeEfficiency: 0.95, dischargeEfficiency: 0.95, mode: "self-use" };
@@ -113,6 +113,9 @@ const sD = {
   claimIds: [],
 };
 
+/** The approved opening scenes A–D, reused by build-ep006.mjs (owner approval 2026-12-08). */
+export const OPENING_SCENES = [sAB, sC, sD];
+
 const ep = {
   schemaVersion: 1,
   id: "ep006-hf-opening",
@@ -138,6 +141,8 @@ const ep = {
   approval: { status: "draft", history: [{ status: "draft", by: "claude", at: "2026-12-08", note: "House-first opening proposal (internal review, mock audio)." }] },
 };
 
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMain) {
 const out = path.join(root, "src/episodes/review/ep006-hf-opening.json");
 fs.writeFileSync(out, JSON.stringify(ep, null, 2) + "\n");
 const starts = [];
@@ -145,3 +150,4 @@ let t = 0;
 for (const s of ep.scenes) { starts.push(t); t += s.durationInFrames; }
 const chars = OPENING_LINES.reduce((n, l) => n + l[3].replace(/\[[^\]]+\]\s*/g, "").length, 0);
 console.log(`wrote ${path.relative(root, out)} — ${ep.scenes.length} scenes, ${t} frames (${(t / 30).toFixed(1)} s, mock spacing); scene starts ${starts.map((f) => (f / 30).toFixed(1) + " s").join(", ")}; ~${chars} spoken chars`);
+}

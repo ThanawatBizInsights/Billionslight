@@ -4,7 +4,8 @@
   "title": "EP006 house-first cover scenes (internal)",
   "aspectRatio": "9:16",
   "formats": [
-    "16:9"
+    "16:9",
+    "4:5"
   ],
   "fps": 30,
   "cast": [
@@ -198,6 +199,83 @@
               "end": {
                 "distance": 34,
                 "height": 14,
+                "azimuth": 0.39,
+                "fov": 34
+              }
+            }
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.75,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.2,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.6
+      }
+    },
+    {
+      "id": "cutaway-4x5",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "bright-morning"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "labels": false,
+            "preset": "cutaway-reveal",
+            "subject": [
+              3,
+              7.6,
+              0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 36,
+                "height": 13,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 36,
+                "height": 13,
                 "azimuth": 0.39,
                 "fov": 34
               }
