@@ -274,9 +274,11 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
 - **Approval gates fail closed:** `scripts/cloud/check-approval-gate.mjs` runs before finals
   (`final-approval`) and paid voices (`voice-approval`). Verify the gate (Vault check reports it) before
   any final. Never bypass.
-- **Paid voices only in `voice-generate.yml`** (dry run → owner approves the exact count → budget →
-  `voice-approval` → per-line cache → encrypted vault candidate artifact → owner listens → Claude publishes a
-  new vault commit + pin). Render workflows never spend credits. Guide: `docs/voice-generation.md`.
+- **Paid voices are generated IN THE CLAUDE SESSION (owner, 2026-12-08)** via the session's ElevenLabs connection
+  (connector check → dry run → owner approves the exact count → `--confirm-paid --max-characters` → owner listens →
+  approved takes packed into a NEW `asset-vault` commit → Vault check → pin). The four GitHub ElevenLabs secrets
+  stay UNSET; `voice-generate.yml` is for free dry-run/gate-test only. Render workflows never spend credits and
+  have no voice-approval gate. Guide: `docs/voice-generation.md`.
 - **Production manifest** (`scripts/cloud/production-manifest.mjs`) in every REPORT artifact: source SHA,
   vault commit, episode/timing-lock/audio checksums, versions, params, output SHA-256, QC, run/artifact IDs,
   approval, real expiry. Public-safe (refuses to write voice IDs / secrets).

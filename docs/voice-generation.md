@@ -1,34 +1,41 @@
-# Paid voice generation (separate workflow) — Phase 6 Stage B, 2026-12-06
+# Paid voice generation — in-session workflow (owner decision, 2026-12-08)
 
-Paid ElevenLabs generation no longer lives in the render workflow. `render-episode.yml`,
-`render-parallel.yml` and `render-benchmark.yml` never receive the ElevenLabs key and always reuse the
-approved voices from the pinned asset vault. `tests/workflow-security.test.ts` enforces this.
+Paid ElevenLabs voices are generated **in the Claude session**, through the session's ElevenLabs connection,
+and reach GitHub only inside the encrypted asset vault. GitHub never calls ElevenLabs.
 
-Workflow: **Actions → Voice generation (paid, owner-approved)** (`.github/workflows/voice-generate.yml`).
+- The four GitHub secrets `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_SUNNY`, `ELEVENLABS_VOICE_HOMEOWNER` and
+  `ELEVENLABS_VOICE_NARRATOR` are **intentionally left unset** (owner, 2026-12-08). Do not add them.
+- `render-episode.yml`, `render-parallel.yml` and `render-benchmark.yml` never receive an ElevenLabs key, have no
+  generation job and no `voice-approval` gate. They restore only the pinned vault (`src/cloud/vault-pin.json`)
+  and render with the cached approved voices. `tests/workflow-security.test.ts` enforces this.
+- The `final-approval` gate for finals is unchanged.
+
+## Steps
 
 | Step | What happens | Cost |
 |---|---|---|
-| 1. `mode=dry-run` | restores the pinned vault, counts billable characters for every uncached line (approved cast: `ELEVENLABS_VOICE_SUNNY / _HOMEOWNER / _NARRATOR`, model `eleven_v4`, language `th`) and writes them to the job summary | free (no key in this job) |
-| 2. Owner approval in Claude | Claude reports the count and lines; the owner approves a number | — |
-| 3. `mode=generate` | `expected_characters` must equal the fresh dry-run count, and `max_characters` is the hard budget. The job first checks that the **`voice-approval`** environment really pauses for the owner (refuses otherwise), then waits for the owner's click | paid, ≤ budget |
-| 4. Generation | uncached lines only (or `regenerate=<lineIds>` when the owner asks); every take cached per line (`public/assets/audio/cache/<key>.wav`) | |
-| 5. Checks | every line resolves from the cache (`--audio=cache`), timing vs the approved lock (`scripts/audio/timing-diff.mjs`) | |
-| 6. Vault candidate | a NEW encrypted vault (BLENC2) + encrypted listening copies of the new takes, uploaded as a 3-day artifact | |
-| 7. Owner listens in Claude | Claude decrypts the takes in the session and attaches them (private audio is never put on an artifact page) | |
-| 8. Publish | after approval Claude verifies the candidate (decrypt + checksums), pushes it as a new `asset-vault` commit, runs **Vault check** on that commit, then updates `src/cloud/vault-pin.json` and the timing lock | |
+| 1. Verify the connection | ElevenLabs connector lists the approved voices (Sunny = Pat `6x3qYeG3xkaxgXoc66dE`, Ton = Suwapoj `vSL3G4iIBh54RFkRCXHj`, narrator = the owner's re-cloned "Thanawat"); the private `.env` IDs match (compared, never printed); model `eleven_v4`, language `th`; account usage checked. Any missing voice / model / export → **stop and report, generate nothing** | free |
+| 2. Dry run | `npx tsx scripts/audio/prepare-episode-audio.ts <episode> --dry-run [--only=<lineIds>]` prints the billable characters for uncached lines. Claude reports the count and the lines | free |
+| 3. Owner approval in Claude | the owner approves the exact count (samples first, then the full narration) | — |
+| 4. Generation (in session) | `ELEVENLABS_API_KEY=proxy-injected ELEVENLABS_ALLOW_PAID_CALLS=true npx tsx scripts/audio/prepare-episode-audio.ts <episode> --confirm-paid --max-characters=<approved> [--only=<lineIds>]` — one take per line, cached as `public/assets/audio/cache/<key>.wav` (git-ignored), billing logged in `ledger.jsonl`. The session proxy injects the real key; it is never in a file Claude writes, a log or chat | paid, ≤ budget |
+| 5. Owner listens | Claude sends the takes via SendUserFile (never on an artifact page). Retakes, substitutions or extra audio tags change the bill → ask first | — |
+| 6. Vault update | after approval: restore the pinned vault, add ONLY the approved takes (+ their `.json` meta), pack a new BLENC2 vault (`scripts/cloud/vault.mjs pack`, passphrase from `.secrets/ARTIFACT_PASSPHRASE.txt`, never printed), push it as a **new** `asset-vault` commit (never rewrite the branch) | free |
+| 7. Verify on GitHub | **Vault check** (`vault-check.yml`, input `commit`) decrypts + checksums the new commit; then `src/cloud/vault-pin.json` is updated (new version + history entry); a draft scene test confirms the render reads the takes from the vault with no ElevenLabs call | free (Actions minutes) |
+| 8. Clean up | decrypted listening copies in the scratchpad are deleted | — |
 
-**Voice samples (input `only`, 2026-12-07):** a comma-separated list of line IDs limits the dry-run count and
-the paid generation to those lines (e.g. one line per voice before the full narration). Same gate, same exact-count
-budget; the samples are cached and packed into the vault candidate, so the full run later bills only the rest.
+Rules: never regenerate a cached line unless the owner asks (`--regenerate=<lineId>`); write `speak` with v4 audio
+tags for delivery (Sunny cheerful/expressive, Ton grounded/conversational) — tags count as billable characters, so
+changing them after a dry run needs a new count and approval.
 
-The workflow has read-only repository permissions, so it can never change the vault or the code.
+## `voice-generate.yml` (retired for paid generation)
 
-**One-time setup by the owner:** Settings → Environments → **New environment** `voice-approval` →
-Required reviewers → add yourself → leave "Prevent self-review" **off** → Save. Until then step 3 refuses
-to run (fail closed).
+The workflow stays for **free** checks only: `mode=dry-run` (character count from the pinned vault, no key) and
+`mode=gate-test` (proves `voice-approval` pauses). `mode=generate` cannot run because the secrets are unset — run
+47954475554 (2026-12-08) stopped at the generate step with an empty key, nothing billed. Do not "fix" that by adding
+secrets; generate in the session instead.
 
-**One-time setup — ElevenLabs secrets (found missing 2026-12-08, run 47954475554 refused before any call; nothing billed):**
-Settings → Environments → `voice-approval` → **Environment secrets** → add `ELEVENLABS_API_KEY`,
-`ELEVENLABS_VOICE_SUNNY`, `ELEVENLABS_VOICE_HOMEOWNER`, `ELEVENLABS_VOICE_NARRATOR` (the approved cast in CLAUDE.md;
-the narrator ID is the owner's re-cloned voice). As environment secrets they reach only the paid job, and only after
-the owner approves it. The dry run needs none of them. Never paste them into chat, code or logs.
+## Log
+
+- 2026-12-08 — EP005 voice samples generated in session: `ton-01` (Ton), `narr-02` (narrator), `sunny-03` (Sunny),
+  326 characters (equals dry-run runs 47821644061 and the in-session dry run), `eleven_v4`, 24 kHz mono WAV.
+  Awaiting the owner's listening approval before the vault update.
