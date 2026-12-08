@@ -39,3 +39,6 @@ secrets; generate in the session instead.
 - 2026-12-08 — EP005 voice samples generated in session: `ton-01` (Ton), `narr-02` (narrator), `sunny-03` (Sunny),
   326 characters (equals dry-run runs 47821644061 and the in-session dry run), `eleven_v4`, 24 kHz mono WAV.
   Awaiting the owner's listening approval before the vault update.
+- 2026-12-08 — owner approved the three samples. Vault **v6** `a2f536d` = v5 + those 3 takes (+meta, ledger lines);
+  all 328 v5 files byte-identical; 334 files. Vault check run 47958289247 passed (decrypt + checksums; both approval
+  gates still pause for the owner). Pin updated to v6.
