@@ -67,7 +67,10 @@ palette is retired. Existing videos with energy flows were regenerated.
   the Claude conversation. Private cloned-narrator audio is never put on an artifact page; it is
   delivered as a session attachment.
 - **Manual approval gates stay:** plan → (Stage 2: engine, data, voice dry run) → paid narration →
-  draft 480p → revisions/preview 720p → final 1080p (`final-approval` environment).
+  full draft 480p → owner approves the draft → full final 1080p (`final-approval` environment). **Default sequence
+  (owner, 2026-12-08): 480p draft → 1080p final; the 720p full preview is OPTIONAL** (only on explicit request, for
+  visual changes across several scenes). One- or two-scene questions use a short 1080p scene check
+  (`quality=preview scope=<scene>|<first>+<last> resolution=1080x1920`). A final never needs a preview job or artifact.
 - **Cloud-only rendering** (GitHub Actions). No Google Drive or other external storage; the owner's
   MacBook never renders. Approved visual, audio and electrical standards always apply.
 - **Delivery rule (owner, 2026-12-07 — all episodes):** an episode is "delivered" ONLY when the owner has
@@ -234,7 +237,7 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
   day. Artifacts are temporary; show the real expiry (production manifest) on the dashboard.
   After each run, report: run URL, artifact link, duration, size, render time, peak RAM, Actions
   minutes, expiry date and warnings.
-- Presets: draft 480×854, preview 720×1280, final 1080×1920 (16:9: 854×480 / 1280×720 /
+- Presets: draft 480×854, preview 720×1280 (optional), final 1080×1920 (16:9: 854×480 / 1280×720 /
   1920×1080). Identical frames and timing. 30 fps H.264/AAC. Finals deliver MP4 + `.th.srt` + thumbnail (no −14 LUFS copy).
 - **Final renders wait for the owner's approval** in the `final-approval` environment (owner adds
   himself as required reviewer, 2026-12-01). Never bypass it.
