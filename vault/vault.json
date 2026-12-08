@@ -6,14 +6,10 @@
     "r": 8,
     "p": 1
   },
-  "files": 328,
-  "contentBytes": 51854650,
-  "archiveSha256": "42361d311e00f8b0755ab3a278e9275de04f6ba5aaa0ee9e57badd0da47d169b",
-  "bytes": 51906933,
-  "sha256": "ddcc8d4228e0f95db98d0f59662b8f3c090a06512ca0945ddbba30a1e8826cf6",
-  "rewrappedFrom": {
-    "format": "BLENC1",
-    "sha256": "a61e6d126705154f96932ad0b1a47f18ae0b23d69d6b8f4536941b2b9d9004b3"
-  },
-  "packedAt": "2026-12-06T10:53:12.499Z"
+  "files": 334,
+  "archiveSha256": "3f37b05ed31fa3ffbf4d375264034aa3de2ff5008860b15e15499a531ca42268",
+  "contentBytes": 52997895,
+  "bytes": 53051129,
+  "sha256": "a75b7aca3586f3624bae252b8420c9171909e47e0b13095300f44bb1cfed6f80",
+  "packedAt": "2026-12-08T00:56:24.071Z"
 }
