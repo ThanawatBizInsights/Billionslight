@@ -843,8 +843,8 @@
           "maxKw": 1.5,
           "clockStart": "13:00",
           "from": 0,
-          "onLine": "narr-02",
-          "offset": 50,
+          "onLine": "sunny-03",
+          "offset": 0,
           "durationInFrames": 3000,
           "anchor": [
             0.5,

@@ -164,7 +164,7 @@ const s03 = {
   energyFlow: { labels: false },
   dialogue: d3,
   overlays: [
-    { id: "graph", kind: "power-time-graph", text: "พลังงาน = กำลังไฟ × เวลา · แอร์ 1 kW (ค่าตัวอย่าง)", color: "householdLoad", maxKw: 1.5, clockStart: "13:00", from: 0, onLine: "narr-02", offset: 50, durationInFrames: LONG, anchor: [0.5, 0.2], profiles: [{ label: "แอร์", segments: [{ kw: 1, hours: 3 }] }], countdown: { hours: 3, frames: S03_FRAMES, from: 0, onLine: "sunny-03" } },
+    { id: "graph", kind: "power-time-graph", text: "พลังงาน = กำลังไฟ × เวลา · แอร์ 1 kW (ค่าตัวอย่าง)", color: "householdLoad", maxKw: 1.5, clockStart: "13:00", from: 0, onLine: "sunny-03", offset: 0, durationInFrames: LONG, anchor: [0.5, 0.2], profiles: [{ label: "แอร์", segments: [{ kw: 1, hours: 3 }] }], countdown: { hours: 3, frames: S03_FRAMES, from: 0, onLine: "sunny-03" } },
   ],
   claimIds: ["c-kwh-definition", "c-constant-load"],
 };
