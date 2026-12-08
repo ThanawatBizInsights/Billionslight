@@ -15,9 +15,9 @@ and reach GitHub only inside the encrypted asset vault. GitHub never calls Eleve
 | Step | What happens | Cost |
 |---|---|---|
 | 1. Verify the connection | ElevenLabs connector lists the approved voices (Sunny = Pat `6x3qYeG3xkaxgXoc66dE`, Ton = Suwapoj `vSL3G4iIBh54RFkRCXHj`, narrator = the owner's re-cloned "Thanawat"); the private `.env` IDs match (compared, never printed); model `eleven_v4`, language `th`; account usage checked. Any missing voice / model / export → **stop and report, generate nothing** | free |
-| 2. Dry run | `npx tsx scripts/audio/prepare-episode-audio.ts <episode> --dry-run [--only=<lineIds>]` prints the billable characters for uncached lines. Claude reports the count and the lines | free |
+| 2. Dry run | `npx tsx scripts/audio/prepare-episode-audio.ts <episode> --audio=elevenlabs --dry-run [--only=<lineIds>]` prints the billable characters for uncached lines. Claude reports the count and the lines | free |
 | 3. Owner approval in Claude | the owner approves the exact count (samples first, then the full narration) | — |
-| 4. Generation (in session) | `ELEVENLABS_API_KEY=proxy-injected ELEVENLABS_ALLOW_PAID_CALLS=true npx tsx scripts/audio/prepare-episode-audio.ts <episode> --confirm-paid --max-characters=<approved> [--only=<lineIds>]` — one take per line, cached as `public/assets/audio/cache/<key>.wav` (git-ignored), billing logged in `ledger.jsonl`. The session proxy injects the real key; it is never in a file Claude writes, a log or chat | paid, ≤ budget |
+| 4. Generation (in session) | `ELEVENLABS_API_KEY=proxy-injected ELEVENLABS_ALLOW_PAID_CALLS=true npx tsx scripts/audio/prepare-episode-audio.ts <episode> --audio=elevenlabs --confirm-paid --max-characters=<approved> [--only=<lineIds>]` — one take per line, cached as `public/assets/audio/cache/<key>.wav` (git-ignored), billing logged in `ledger.jsonl`. The session proxy injects the real key; it is never in a file Claude writes, a log or chat | paid, ≤ budget |
 | 5. Owner listens | Claude sends the takes via SendUserFile (never on an artifact page). Retakes, substitutions or extra audio tags change the bill → ask first | — |
 | 6. Vault update | after approval: restore the pinned vault, add ONLY the approved takes (+ their `.json` meta), pack a new BLENC2 vault (`scripts/cloud/vault.mjs pack`, passphrase from `.secrets/ARTIFACT_PASSPHRASE.txt`, never printed), push it as a **new** `asset-vault` commit (never rewrite the branch) | free |
 | 7. Verify on GitHub | **Vault check** (`vault-check.yml`, input `commit`) decrypts + checksums the new commit; then `src/cloud/vault-pin.json` is updated (new version + history entry); a draft scene test confirms the render reads the takes from the vault with no ElevenLabs call | free (Actions minutes) |
@@ -47,3 +47,6 @@ secrets; generate in the session instead.
   byte-identical; 360 files. Vault check run 47976029723 passed. Pushing v7 also confirmed the asset-vault ruleset
   bypass for the repository-admin account. Timing lock `src/episodes/timing/ep005-battery-sizing.timing.json`
   (16 lines, 140.5 s).
+- 2026-12-08 — EP006 voice samples generated in session: `sunny-02`, `sunny-03` (Sunny), `narr-04` (narrator),
+  293 characters (equals the approved dry run), `eleven_v4`. A first attempt without `--audio=elevenlabs` fell back
+  to free mock voices and billed nothing; the commands above now include the flag.
