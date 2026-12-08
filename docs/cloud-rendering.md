@@ -21,11 +21,11 @@ GitHub lists the Run button for workflows on the default branch.
 | Input | Values | Notes |
 |---|---|---|
 | `episode` | internal ID, e.g. `phase5-blackout-sunny-day` | EP code and file tag come from `src/episodes/episode-codes.json` |
-| `quality` | `draft` · `preview` · `final` | `final` waits in the `final-approval` environment |
+| `quality` | `draft` (step 1) · `final` (step 2) · `preview` (optional) | default sequence: full 480p draft → full 1080p final (owner, 2026-12-08); `final` waits in the `final-approval` environment and never needs a preview; 720p `preview` only on request |
 | `aspect` | `9:16` · `16:9` | refused unless the episode has a layout for that aspect |
 | `resolution` | `auto` or `WxH` | same aspect ratio, even numbers |
 | `concurrency` | 2 (default), 1, 3, 4 | Chromium tabs; one automatic retry at 1, only after an out-of-memory failure |
-| `scope` | `full` or a scene ID | scene IDs are short test renders, kept 3 days |
+| `scope` | `full`, a scene ID, or `<first>+<last>` | short test renders (one scene, or the contiguous span of adjacent scenes), kept 3 days; with `resolution=1080x1920` (16:9 `1920x1080`) = a 1080p check of one or two scenes without a full preview |
 | `end_before_scene` | scene ID or empty | **draft only**: the main video ends on the frame before that scene (e.g. `closing`); tagged `_MAIN` |
 | `engine` | `auto` (default) · `single` | `auto`: full-episode drafts/previews render on **4 machines in parallel** (owner D1, 2026-12-07); finals, scene tests, custom resolutions and `end_before_scene` always render on one machine. `single` forces one machine. If the parallel render fails, the single-machine `render` job starts automatically as the fallback |
 
@@ -33,8 +33,8 @@ GitHub lists the Run button for workflows on the default branch.
 
 | Preset | 9:16 | 16:9 | Shadows / AA | CRF | Use |
 |---|---|---|---|---|---|
-| draft | 480×854 | 854×480 | 512 px, no AA | 28 | storyboard and animation review |
-| preview | 720×1280 | 1280×720 | 1024 px, AA | 23 | visual and audio review |
+| draft | 480×854 | 854×480 | 512 px, no AA | 28 | full-episode review: narration, pacing, scene order, clarity (step 1) |
+| preview | 720×1280 | 1280×720 | 1024 px, AA | 23 | optional, on request: visual changes across several scenes |
 | final | 1080×1920 | 1920×1080 | 2048 px, AA | 18 | publishing (adds `.th.srt`; thumbnail = owner artwork when supplied) |
 
 All presets render at 30 fps, H.264 yuv420p + AAC, with **identical frames and timing**. Only the

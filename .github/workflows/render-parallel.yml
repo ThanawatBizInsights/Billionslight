@@ -40,10 +40,10 @@ on:
         required: true
         default: ep004-hybrid-blackout
       quality:
-        description: "draft 480p · preview 720p (finals render on one machine in render-episode.yml)"
+        description: "draft 480p (default) · preview 720p (optional) — finals render on one machine in render-episode.yml"
         type: choice
-        options: [preview, draft]
-        default: preview
+        options: [draft, preview]
+        default: draft
       aspect:
         type: choice
         options: ["9:16", "16:9"]

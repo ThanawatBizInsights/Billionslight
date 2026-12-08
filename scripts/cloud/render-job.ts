@@ -2,7 +2,7 @@
  * Cloud render job (GitHub Actions or any Linux box). Wraps scripts/render.mjs.
  *
  *   npx tsx scripts/cloud/render-job.ts --episode=<id> --quality=draft|preview|final
- *     [--aspect=9:16] [--resolution=auto|WxH] [--scope=full|<sceneId>] [--segments=N]
+ *     [--aspect=9:16] [--resolution=auto|WxH] [--scope=full|<sceneId>|<first>+<last>] [--segments=N]
  *     [--end-before=<sceneId>]   DRAFT only: main video without that scene (e.g. the built-in closing)
  *     [--outro=none|brand]       append the owner's branded outro (src/config/brand-outro.ts) after the episode
  *     [--allow-placeholders] [--out-dir=out] [--frame-timeout-ms=120000]

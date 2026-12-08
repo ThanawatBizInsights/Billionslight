@@ -10,6 +10,11 @@
 # Owner D1 2026-12-07: full-episode drafts and previews render on FOUR machines (render-parallel.yml,
 # called below); finals, scene tests, custom resolutions and main exports render on one machine. If the
 # parallel run fails, the single-machine render runs automatically as the fallback.
+# Owner 2026-12-08: the DEFAULT sequence is a full 480p DRAFT, then (after the owner approves the draft in Claude)
+# the full 1080p FINAL through the final-approval gate. 720p PREVIEW is OPTIONAL (only on explicit request for
+# visual changes across many scenes). A final renders straight from the source at this commit + the pinned
+# encrypted vault (approved voices); it never needs, waits for or downloads a preview job or artifact. One- or
+# two-scene questions use a short scene test (scope=<scene> or <first>+<last>, e.g. at resolution 1080x1920).
 name: Render episode
 
 on:
@@ -20,9 +25,9 @@ on:
         required: true
         default: phase5-blackout-sunny-day
       quality:
-        description: "draft 480p · preview 720p · final 1080p (final waits for owner approval)"
+        description: "draft 480p (step 1) · final 1080p (step 2, after draft approval; waits for the final-approval gate) · preview 720p (optional, on request)"
         type: choice
-        options: [draft, preview, final]
+        options: [draft, final, preview]
         default: draft
       aspect:
         description: "Aspect ratio (refused unless the episode has a layout for it)"
@@ -38,7 +43,7 @@ on:
         options: ["2", "1", "3", "4"]
         default: "2"
       scope:
-        description: "full, or one scene id for a short test render (kept 3 days)"
+        description: "full, or a short test (kept 3 days): one scene id, or <first>+<last> for adjacent scenes. 1080p check without the gate: quality=preview + resolution=1080x1920 (16:9: 1920x1080)"
         default: full
       end_before_scene:
         description: "DRAFT only: export the main video ending just before this scene (e.g. closing); empty = whole episode"
@@ -108,6 +113,9 @@ jobs:
           END_BEFORE: ${{ inputs.end_before_scene }}
         run: |
           echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
+          if [ "$QUALITY" = final ]; then
+            echo "Final: renders from the source at this commit + the pinned encrypted vault (approved voices). No 720p preview job or artifact is needed." >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [ "$QUALITY" != final ] && [ "$ENGINE" = auto ] && [ "$SCOPE" = full ] && [ "$RESOLUTION" = auto ] && [ -z "$END_BEFORE" ]; then
             echo "parallel=true" >> "$GITHUB_OUTPUT"; echo "Engine: **4 machines in parallel** (single-machine fallback if it fails)" >> "$GITHUB_STEP_SUMMARY"
           else
@@ -157,7 +165,7 @@ jobs:
         run: |
           echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
           [[ "$EPISODE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::episode id must be kebab-case"; exit 1; }
-          [[ "$SCOPE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::scope must be 'full' or a scene id"; exit 1; }
+          [[ "$SCOPE" =~ ^[a-z0-9-]+(\+[a-z0-9-]+)?$ ]] || { echo "::error::scope must be 'full', a scene id or <first>+<last>"; exit 1; }
           [[ "$RESOLUTION" =~ ^(auto|[0-9]{3,4}x[0-9]{3,4})$ ]] || { echo "::error::resolution must be auto or WxH"; exit 1; }
           [ "$FALLBACK" = true ] && echo "::warning::the parallel render failed — rendering on one machine (fallback)" || true
           [[ -z "$END_BEFORE" || "$END_BEFORE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::end_before_scene must be a scene id"; exit 1; }
