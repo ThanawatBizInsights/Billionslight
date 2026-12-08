@@ -152,6 +152,11 @@ export const ShotParams = z
     /** follow-path: environment cable route id; reverse = travel it end → start. */
     route: z.string().optional(),
     reverse: z.boolean().optional(),
+    /** Camera moves (house-first presets): framing at the start / end of the shot (overrides the preset's). */
+    start: z.object({ distance: z.number().positive().optional(), height: z.number().optional(), azimuth: z.number().optional(), fov: z.number().min(2).max(90).optional() }).optional(),
+    end: z.object({ distance: z.number().positive().optional(), height: z.number().optional(), azimuth: z.number().optional(), fov: z.number().min(2).max(90).optional() }).optional(),
+    /** Raise (+) or lower (−) the look target (m), e.g. keep the house above characters in a front view. */
+    lookLift: z.number().optional(),
   })
   .default({});
 
@@ -378,8 +383,16 @@ export const EnergyBalanceRow = z.enum(["solar", "solarAvailable", "solarActual"
 const Anchor = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 export const OverlayItem = z.object({
   id: z.string(),
-  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps", "power-meter", "energy-counter", "power-time-graph", "equal-energy", "bill-card"]),
+  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps", "power-meter", "energy-counter", "power-time-graph", "equal-energy", "bill-card", "world-tag"]),
   text: z.string().optional(),
+  /**
+   * world-tag: label pinned to a 3D point of the scene (environment anchor name or [x, y, z]) and projected with
+   * the scene camera every frame. `value` appends a number DERIVED from the electrical simulation.
+   */
+  world: z.union([Vec3, z.string()]).optional(),
+  value: z.enum(["pvKw", "pvRatedKw", "houseKw", "inverterKw", "gridKw", "batteryKw", "batterySoc"]).optional(),
+  /** world-tag: screen offset of the label from its point (layout units, + = up). Default 70. */
+  lift: z.number().optional(),
   from: Frame,
   ...LineAnchor,
   durationInFrames: z.number().int().positive(),

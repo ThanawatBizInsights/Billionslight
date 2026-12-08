@@ -44,6 +44,18 @@ export interface ShotParams {
   route?: string;
   /** follow-path: travel the route end → start. */
   reverse?: boolean;
+  /** Camera moves: framing at the start / end of the shot (overrides the preset's). */
+  start?: Framing;
+  end?: Framing;
+  /** Raise (+) / lower (−) the look target (m). */
+  lookLift?: number;
+}
+
+export interface Framing {
+  distance?: number;
+  height?: number;
+  azimuth?: number;
+  fov?: number;
 }
 
 /** Point at arc-length fraction t (0–1) of a polyline. */
@@ -92,7 +104,51 @@ function orbitShot(c: ShotContext, d: { distance: number; height: number; azimut
   return { position, target: [focus[0], focus[1] - (d.lookDrop ?? 0), focus[2]], fov: p.fov ?? d.fov };
 }
 
+type FullFraming = Required<Framing>;
+/** Camera at a framing around a focus point (vertical frames back off, as orbitShot does). */
+function frameAt(c: ShotContext, focus: Vec3, f: FullFraming, lookLift: number): CameraShot {
+  const aspectBoost = c.aspect < 1 ? 1 + (1 - c.aspect) * 0.35 : 1;
+  return {
+    position: [focus[0] + Math.sin(f.azimuth) * f.distance * aspectBoost, focus[1] + f.height, focus[2] + Math.cos(f.azimuth) * f.distance * aspectBoost],
+    target: [focus[0], focus[1] + lookLift, focus[2]],
+    fov: f.fov,
+  };
+}
+/**
+ * Smooth camera move (house-first storytelling): from a start framing around `subject` to an end framing around
+ * `subject2` (or the same subject), eased in and out. Position, target and lens blend together, so the move reads
+ * as one continuous dolly/crane — no cuts, no fast rotation. params.start / params.end override the preset.
+ */
+function moveShot(c: ShotContext, a: FullFraming, b: FullFraming, lift: [number, number] = [0, 0]): CameraShot {
+  const p = c.params;
+  const A = { ...a, ...p.start } as FullFraming;
+  const B = { ...b, ...p.end } as FullFraming;
+  const t = t01(c);
+  const fa = c.subject(c.frame);
+  const fb = c.subject2 ? c.subject2(c.frame) : fa;
+  const ll = p.lookLift ?? 0;
+  const s = frameAt(c, fa, A, lift[0] + ll);
+  const e = frameAt(c, fb, B, lift[1] + ll);
+  return { position: lerp3(s.position, e.position, t), target: lerp3(s.target, e.target, t), fov: s.fov + (e.fov - s.fov) * t };
+}
+
 export const SHOTS: Record<string, Shot> = {
+  // ---------------------------------------------------------------- house-first presets (2026-12-08)
+  /** Full-house aerial establishing shot: elevated three-quarter view, house + rooftop array, slow push-in. */
+  "house-aerial": (c) => moveShot(c, { distance: 30, height: 15, azimuth: 0.62, fov: 32 }, { distance: 26, height: 13, azimuth: 0.5, fov: 32 }, [-1.2, -1.2]),
+  /** Aerial → rooftop: one continuous move from the whole house (subject) down to the solar array (subject2). */
+  "aerial-to-roof": (c) => moveShot(c, { distance: 28, height: 14, azimuth: 0.58, fov: 32 }, { distance: 9, height: 6, azimuth: 0.2, fov: 36 }, [-1.2, 0]),
+  /** Rooftop solar orbit: slow arc around the array, panels large in frame. */
+  "roof-orbit": (c) => moveShot(c, { distance: 9.5, height: 6.2, azimuth: 0.45, fov: 36 }, { distance: 8.5, height: 5.6, azimuth: -0.05, fov: 36 }),
+  /** Front exterior cinematic view: low, in front; characters can stand in the foreground with the house behind. */
+  "front-exterior": (c) => moveShot(c, { distance: 9, height: 1.2, azimuth: 0.22, fov: 40 }, { distance: 7.6, height: 1.0, azimuth: 0.12, fov: 40 }, [1.6, 1.4]),
+  /** Architectural cutaway reveal: starts close on the system (subject) and pulls back to the whole section. */
+  "cutaway-reveal": (c) => moveShot(c, { distance: 8, height: 3.5, azimuth: 0.25, fov: 32 }, { distance: 19, height: 7, azimuth: 0.38, fov: 32 }),
+  /** Room / equipment → full house zoom-out (subject = the room, subject2 = the house). */
+  "house-zoom-out": (c) => moveShot(c, { distance: 4, height: 1.2, azimuth: 0.3, fov: 36 }, { distance: 28, height: 13, azimuth: 0.5, fov: 32 }, [0, -1.2]),
+  /** Front exterior → characters: from the house front down to a two-shot of the characters (subject2). */
+  "house-to-characters": (c) => moveShot(c, { distance: 16, height: 5, azimuth: 0.3, fov: 36 }, { distance: 4.2, height: 0.25, azimuth: 0.18, fov: 34 }, [1.5, -0.15]),
+
   /** Wide establishing view of a location; gentle drift. */
   "establishing-wide": (c) => orbitShot(c, { distance: 22, height: 6, azimuth: 0.45, fov: 36, orbit: 0.08, lookDrop: 1.0 }),
   /** Medium shot of one character (waist up), slight push. */

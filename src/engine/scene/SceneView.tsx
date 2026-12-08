@@ -28,6 +28,7 @@ import { lineAnchorFrame } from "./anchors";
 import { mouthForCast } from "../audio/lipsync";
 import { EnergyFlowPath } from "../energy-flow/EnergyFlowPath";
 import { FlowLabels, FlowLegend, type FlowLabelItem } from "../energy-flow/FlowLabels";
+import { WorldTags } from "../energy-flow/WorldTags";
 import { ROUTE_TO_LINK, loadRouteKw, type LinkId } from "../energy-flow/links";
 import type { EnergyFlowCategory } from "../../config/energy-flow";
 import { Atmosphere } from "../core/Atmosphere";
@@ -404,6 +405,8 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
       legendCats.push("inactive", "fault");
     }
   }
+  const worldTags = scene.overlays.filter((o) => o.kind === "world-tag");
+  const activeScenario = [...scene.electrical].sort((a, b) => a.frame - b.frame).filter((k) => k.frame <= frame).pop()?.scenario ?? scene.electrical[0]?.scenario;
   const atmosphere = scene.environment.options.atmosphere;
   return (
     <>
@@ -432,6 +435,15 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
     </ThreeCanvas>
     {labelItems.length > 0 && activeShotSpec(scene, frame)?.labels !== false && <FlowLabels items={labelItems} shot={shot} />}
     {legendCats.length > 0 && <FlowLegend categories={legendCats} />}
+    {worldTags.length > 0 && (
+      <WorldTags
+        tags={worldTags}
+        frame={frame}
+        shot={shot}
+        resolve={(p) => (typeof p === "string" ? env.anchors[p] ?? null : p)}
+        inputs={{ pvGeneration: energy?.pvGeneration, pvRatedKw: activeScenario?.pvRatedKw, links: flowSample, batterySoc: batterySocAt(scene, frame) }}
+      />
+    )}
     </>
   );
 }

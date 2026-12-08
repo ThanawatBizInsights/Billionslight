@@ -174,7 +174,7 @@ export function SceneOverlays({ scene }: { scene: Scene }) {
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {scene.overlays
-        .filter((o) => frame >= o.from && frame <= o.from + o.durationInFrames)
+        .filter((o) => o.kind !== "world-tag" && frame >= o.from && frame <= o.from + o.durationInFrames)
         .map((o) => {
           const { opacity, rise } = fadeFor(frame, o);
           let el: React.ReactNode = null;
