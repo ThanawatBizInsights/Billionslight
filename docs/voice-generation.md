@@ -50,3 +50,5 @@ secrets; generate in the session instead.
 - 2026-12-08 — EP006 voice samples generated in session: `sunny-02`, `sunny-03` (Sunny), `narr-04` (narrator),
   293 characters (equals the approved dry run), `eleven_v4`. A first attempt without `--audio=elevenlabs` fell back
   to free mock voices and billed nothing; the commands above now include the flag.
+- 2026-12-08 — EP006 full narration: remaining 14 lines, 1,294 characters (= dry run), total 1,587 / 17 lines,
+  137.8 s. Packed into vault v9 `b42b19e` (v8 + 34 files), vault-check run 48008277185, pinned.
