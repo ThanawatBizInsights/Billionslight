@@ -188,7 +188,7 @@ export function PowerCards({ o, scene, u }: { o: Overlay; scene: Scene; u: numbe
       })}
       <div style={{ display: "flex", alignItems: "center", gap: 16 * u, background: "#F8FAFC", borderRadius: 16 * u, padding: `${12 * u}px ${22 * u}px` }}>
         <span style={{ color: "#0F2747", fontSize: 32 * u, fontWeight: 800, flex: 1 }}>รวมที่ต้องการ</span>
-        <span style={{ color: "#0F2747", fontSize: 40 * u, fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>{kw(total)}</span>
+        <span style={{ color: "#0F2747", fontSize: 40 * u, fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>{o.totalUnit === "W" ? watts(total) : kw(total)}</span>
       </div>
     </div>
   );

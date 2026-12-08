@@ -1,0 +1,2338 @@
+{
+  "schemaVersion": 1,
+  "id": "ep006-power-vs-energy",
+  "title": "kW กับ kWh ต่างกันอย่างไร?",
+  "topic": "Power vs energy: kW is power at an instant, kWh is energy over time (E = P × t; changing power: Σ P × Δt). W → kW conversions (10 / 50 / 1,000 / 3,500 W illustrative); 1 kW for 1 h = 1 kWh, 3 h = 3 kWh; equal energy from 1 kW × 1 h, 0.5 kW × 2 h, 0.1 kW × 10 h; the bill counts หน่วย = kWh (1 kW × 8 h × 30 d = 240 kWh; × an ASSUMED 4.50 baht = 1,080 baht energy-only, real bills are tiered and add Ft, service charge and VAT); kWp (rated at STC) vs inverter kW vs battery kWh; a simulated 5 kWp solar day of 20 kWh. Illustrative values only.",
+  "language": "th",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "subtitles": {
+    "enabled": true,
+    "maxCharsPerLine": 26,
+    "maxLines": 2,
+    "speakerNames": false
+  },
+  "audio": [
+    {
+      "id": "bed",
+      "kind": "music",
+      "asset": "music-bright-bed",
+      "from": 0,
+      "volume": 0.3,
+      "fadeInFrames": 20,
+      "fadeOutFrames": 45,
+      "duckUnderDialogue": true
+    }
+  ],
+  "audioMix": {
+    "dialogueVolume": 1,
+    "duckTo": 0.25,
+    "duckRampFrames": 8
+  },
+  "branding": {
+    "showLogo": true
+  },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "title": "S01 Hook — kW ≠ kWh",
+      "durationInFrames": 482,
+      "environment": {
+        "id": "living-room",
+        "states": [
+          {
+            "frame": 0,
+            "values": {
+              "tv": 0,
+              "power": 1,
+              "lights": 0
+            },
+            "transitionFrames": 0
+          }
+        ]
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "medium-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "params": {
+              "azimuth": -0.35,
+              "relative": true
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-01",
+            "preset": "two-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "subject2": {
+              "castId": "sunny"
+            },
+            "params": {
+              "side": 1
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                -1.1,
+                0,
+                -1.35
+              ],
+              "rotationY": 0.5
+            }
+          ],
+          "clips": [
+            {
+              "clip": "sit",
+              "from": 0,
+              "durationInFrames": 3000,
+              "blendFrames": 1,
+              "params": {
+                "seatHeight": 0.56
+              }
+            },
+            {
+              "clip": "scratch-head",
+              "from": 0,
+              "onLine": "ton-01",
+              "offset": 30,
+              "durationInFrames": 70
+            }
+          ],
+          "props": [
+            {
+              "prop": "tablet",
+              "joint": "wristL",
+              "from": 0,
+              "durationInFrames": 3000
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                0.65,
+                0,
+                -0.2
+              ],
+              "rotationY": -0.5
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "onLine": "sunny-01",
+              "offset": 6,
+              "durationInFrames": 110
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.9,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "ton-01",
+          "castId": "ton",
+          "text": "ซันนี่ ทำไมแผงโซลาร์เซลล์ใช้หน่วย kW แต่แบตเตอรี่กับค่าไฟกลับใช้หน่วย kWh ล่ะ?",
+          "speak": "[curious] ซันนี่… ทำไมแผงโซลาร์เซลล์ใช้หน่วยกิโลวัตต์ แต่แบตเตอรี่กับค่าไฟ กลับใช้กิโลวัตต์ชั่วโมงล่ะ?",
+          "from": 12
+        },
+        {
+          "id": "sunny-01",
+          "castId": "sunny",
+          "text": "สองหน่วยนี้ดูคล้ายกัน แต่ความหมายต่างกันครับ! ถ้าเข้าใจผิด อาจเลือกขนาดระบบไม่เหมาะกับบ้านได้",
+          "speak": "[cheerful] สองหน่วยนี้ดูคล้ายกัน แต่ความหมายต่างกันครับ! ถ้าเข้าใจผิด… อาจเลือกขนาดระบบไม่เหมาะกับบ้านได้",
+          "from": 232
+        }
+      ],
+      "overlays": [
+        {
+          "id": "hook",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "kW ≠ kWh",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.05
+          ],
+          "onLine": "ton-01",
+          "offset": 40
+        },
+        {
+          "id": "units",
+          "kind": "summary-cards",
+          "from": 0,
+          "onLine": "ton-01",
+          "offset": 60,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.7
+          ],
+          "cards": [
+            {
+              "title": "แผงโซลาร์",
+              "text": "5 kWp",
+              "color": "solarDC"
+            },
+            {
+              "title": "แบตเตอรี่",
+              "text": "10 kWh",
+              "color": "batteryDC"
+            },
+            {
+              "title": "บิลค่าไฟ",
+              "text": "หน่วย = kWh",
+              "color": "householdLoad"
+            }
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-units-differ"
+      ]
+    },
+    {
+      "id": "s02-kw",
+      "title": "S02 kW — power right now (W → kW)",
+      "durationInFrames": 336,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "extraAppliances": [
+            "water-heater"
+          ]
+        },
+        "states": [
+          {
+            "frame": 0,
+            "values": {
+              "light-living": 0,
+              "fan": 0,
+              "ac-living": 0,
+              "water-heater": 0
+            },
+            "transitionFrames": 0
+          },
+          {
+            "frame": 0,
+            "onLine": "narr-01",
+            "offset": 20,
+            "values": {
+              "light-living": 1,
+              "fan": 0,
+              "ac-living": 0,
+              "water-heater": 0
+            },
+            "transitionFrames": 4
+          },
+          {
+            "frame": 0,
+            "onLine": "narr-01",
+            "offset": 56,
+            "values": {
+              "light-living": 1,
+              "fan": 1,
+              "ac-living": 0,
+              "water-heater": 0
+            },
+            "transitionFrames": 4
+          },
+          {
+            "frame": 0,
+            "onLine": "narr-01",
+            "offset": 92,
+            "values": {
+              "light-living": 1,
+              "fan": 1,
+              "ac-living": 1,
+              "water-heater": 0
+            },
+            "transitionFrames": 4
+          },
+          {
+            "frame": 0,
+            "onLine": "narr-01",
+            "offset": 128,
+            "values": {
+              "light-living": 1,
+              "fan": 1,
+              "ac-living": 1,
+              "water-heater": 1
+            },
+            "transitionFrames": 4
+          }
+        ]
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "interior-cutaway",
+            "subject": [
+              2.6,
+              -2.6,
+              0.5
+            ],
+            "params": {
+              "distance": 37.49,
+              "height": 22.1,
+              "azimuth": 0.3892,
+              "fov": 31,
+              "push": 0
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 0
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0.01,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 4,
+          "onLine": "narr-01",
+          "offset": 20
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0.06,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 4,
+          "onLine": "narr-01",
+          "offset": 56
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.06,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 4,
+          "onLine": "narr-01",
+          "offset": 92
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.56,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 4,
+          "onLine": "narr-01",
+          "offset": 128
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-01",
+          "text": "กิโลวัตต์ (kW) คือหน่วยกำลังไฟฟ้า บอกอัตราการใช้หรือผลิตพลังงานไฟฟ้า ณ ขณะนั้น",
+          "speak": "[warmly] กิโลวัตต์ คือหน่วยกำลังไฟฟ้า… บอกอัตราการใช้ หรือผลิตพลังงานไฟฟ้า ณ ขณะนั้น",
+          "from": 12
+        },
+        {
+          "id": "sunny-02",
+          "castId": "sunny",
+          "text": "1 kW เท่ากับ 1,000 W ครับ",
+          "speak": "หนึ่งกิโลวัตต์ เท่ากับหนึ่งพันวัตต์ครับ",
+          "from": 188
+        }
+      ],
+      "overlays": [
+        {
+          "id": "meter",
+          "kind": "power-meter",
+          "text": "กำลังไฟฟ้าขณะนี้",
+          "unit": "W",
+          "color": "householdLoad",
+          "maxKw": 5,
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.05
+          ],
+          "items": [
+            {
+              "label": "หลอด LED",
+              "kw": 0.01,
+              "from": 0,
+              "onLine": "narr-01",
+              "offset": 20
+            },
+            {
+              "label": "พัดลม",
+              "kw": 0.05,
+              "from": 0,
+              "onLine": "narr-01",
+              "offset": 56
+            },
+            {
+              "label": "แอร์",
+              "kw": 1,
+              "from": 0,
+              "onLine": "narr-01",
+              "offset": 92
+            },
+            {
+              "label": "เครื่องทำน้ำอุ่น",
+              "kw": 3.5,
+              "from": 0,
+              "onLine": "narr-01",
+              "offset": 128
+            }
+          ]
+        },
+        {
+          "id": "cards",
+          "kind": "power-cards",
+          "unit": "W",
+          "totalUnit": "W",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.66
+          ],
+          "items": [
+            {
+              "label": "หลอด LED (ค่าตัวอย่าง)",
+              "kw": 0.01,
+              "from": 0,
+              "onLine": "narr-01",
+              "offset": 20
+            },
+            {
+              "label": "พัดลม (ค่าตัวอย่าง)",
+              "kw": 0.05,
+              "from": 0,
+              "onLine": "narr-01",
+              "offset": 56
+            },
+            {
+              "label": "แอร์ (ค่าตัวอย่าง)",
+              "kw": 1,
+              "from": 0,
+              "onLine": "narr-01",
+              "offset": 92
+            },
+            {
+              "label": "เครื่องทำน้ำอุ่น (ค่าตัวอย่าง)",
+              "kw": 3.5,
+              "from": 0,
+              "onLine": "narr-01",
+              "offset": 128
+            }
+          ]
+        },
+        {
+          "id": "kw",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "1 kW = 1,000 W",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.25
+          ],
+          "onLine": "sunny-02"
+        }
+      ],
+      "claimIds": [
+        "c-kw-definition",
+        "c-w-kw",
+        "c-appliance-examples"
+      ]
+    },
+    {
+      "id": "s03-kwh",
+      "title": "S03 kWh — power stays at 1 kW, energy grows with time",
+      "durationInFrames": 620,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "living-room",
+        "states": [
+          {
+            "frame": 0,
+            "values": {
+              "tv": 0,
+              "power": 1,
+              "lights": 0,
+              "ac": 0
+            },
+            "transitionFrames": 0
+          },
+          {
+            "frame": 0,
+            "onLine": "narr-02",
+            "offset": 40,
+            "values": {
+              "ac": 1
+            },
+            "transitionFrames": 6
+          }
+        ]
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "medium-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "params": {
+              "azimuth": 0.45,
+              "relative": true
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-03",
+            "preset": "orbit-around-equipment",
+            "subject": [
+              1.3,
+              1.15,
+              -1
+            ],
+            "params": {
+              "distance": 6,
+              "height": 0.6,
+              "azimuth": -0.62,
+              "fov": 50,
+              "orbit": 0.05
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.15,
+                0,
+                -0.7
+              ],
+              "rotationY": -1.1
+            }
+          ],
+          "clips": [
+            {
+              "clip": "operate-switch",
+              "from": 0,
+              "onLine": "narr-02",
+              "offset": 20,
+              "durationInFrames": 50,
+              "params": {
+                "target": "airConditioner"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": "airConditioner"
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.9,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 0
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.9,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 6,
+          "onLine": "narr-02",
+          "offset": 40
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-02",
+          "text": "ส่วนกิโลวัตต์ชั่วโมง (kWh) คือหน่วยพลังงานไฟฟ้า บอกว่าใช้หรือผลิตพลังงานไปเท่าไรในช่วงเวลาหนึ่ง",
+          "speak": "ส่วนกิโลวัตต์ชั่วโมง คือหน่วยพลังงานไฟฟ้า… บอกว่าใช้หรือผลิตพลังงานไปเท่าไร ในช่วงเวลาหนึ่ง",
+          "from": 12
+        },
+        {
+          "id": "sunny-03",
+          "castId": "sunny",
+          "text": "ใช้กำลังไฟคงที่ 1 kW นาน 1 ชั่วโมง ก็ใช้พลังงาน 1 kWh ครับ เปิด 3 ชั่วโมง ก็ 3 kWh",
+          "speak": "ใช้กำลังไฟคงที่หนึ่งกิโลวัตต์ นานหนึ่งชั่วโมง ก็ใช้พลังงานหนึ่งกิโลวัตต์ชั่วโมงครับ… เปิดสามชั่วโมง ก็สามกิโลวัตต์ชั่วโมง",
+          "from": 230
+        }
+      ],
+      "overlays": [
+        {
+          "id": "graph",
+          "kind": "power-time-graph",
+          "text": "พลังงาน = กำลังไฟ × เวลา · แอร์ 1 kW (ค่าตัวอย่าง)",
+          "color": "householdLoad",
+          "maxKw": 1.5,
+          "clockStart": "13:00",
+          "from": 0,
+          "onLine": "narr-02",
+          "offset": 50,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.2
+          ],
+          "profiles": [
+            {
+              "label": "แอร์",
+              "segments": [
+                {
+                  "kw": 1,
+                  "hours": 3
+                }
+              ]
+            }
+          ],
+          "countdown": {
+            "hours": 3,
+            "frames": 210,
+            "from": 0,
+            "onLine": "sunny-03"
+          }
+        }
+      ],
+      "claimIds": [
+        "c-kwh-definition",
+        "c-constant-load"
+      ]
+    },
+    {
+      "id": "s04-same-energy",
+      "title": "S04 Different power, same energy (equal areas)",
+      "durationInFrames": 465,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "living-room",
+        "states": [
+          {
+            "frame": 0,
+            "values": {
+              "tv": 0,
+              "power": 1,
+              "lights": 1,
+              "ac": 1
+            },
+            "transitionFrames": 0
+          }
+        ]
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "medium-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "params": {
+              "azimuth": -0.35,
+              "relative": true
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-04",
+            "preset": "two-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "subject2": {
+              "castId": "ton"
+            },
+            "params": {
+              "side": -1
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                -1.1,
+                0,
+                -1.35
+              ],
+              "rotationY": 0.5
+            }
+          ],
+          "clips": [
+            {
+              "clip": "sit",
+              "from": 0,
+              "durationInFrames": 3000,
+              "blendFrames": 1,
+              "params": {
+                "seatHeight": 0.56
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "surprised"
+            },
+            {
+              "frame": 0,
+              "onLine": "sunny-04",
+              "expression": "curious"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                0.65,
+                0,
+                -0.2
+              ],
+              "rotationY": -0.5
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "onLine": "sunny-04",
+              "offset": 4,
+              "durationInFrames": 110
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.9,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "ton-02",
+          "castId": "ton",
+          "text": "อ้าว! เครื่องใช้ไฟฟ้าที่กำลังไฟต่างกัน ก็ใช้พลังงานเท่ากันได้เหรอ?",
+          "speak": "[surprised] อ้าว! เครื่องใช้ไฟฟ้าที่กำลังไฟต่างกัน… ก็ใช้พลังงานเท่ากันได้เหรอ?",
+          "from": 12
+        },
+        {
+          "id": "sunny-04",
+          "castId": "sunny",
+          "text": "ได้ครับ เพราะพลังงานไม่ได้ขึ้นอยู่กับกำลังไฟอย่างเดียว แต่ขึ้นอยู่กับเวลาที่ใช้งานด้วย",
+          "speak": "ได้ครับ! เพราะพลังงานไม่ได้ขึ้นอยู่กับกำลังไฟอย่างเดียว… แต่ขึ้นอยู่กับเวลาที่ใช้งานด้วย",
+          "from": 176
+        }
+      ],
+      "overlays": [
+        {
+          "id": "equal",
+          "kind": "equal-energy",
+          "text": "กำลังไฟต่างกัน · พลังงานเท่ากัน (เวลาจำลอง)",
+          "color": "householdLoad",
+          "maxKw": 1,
+          "from": 0,
+          "onLine": "ton-02",
+          "offset": 10,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.2
+          ],
+          "profiles": [
+            {
+              "label": "A",
+              "sublabel": "1 kW × 1 ชม.",
+              "segments": [
+                {
+                  "kw": 1,
+                  "hours": 1
+                }
+              ]
+            },
+            {
+              "label": "B",
+              "sublabel": "0.5 kW × 2 ชม.",
+              "segments": [
+                {
+                  "kw": 0.5,
+                  "hours": 2
+                }
+              ]
+            },
+            {
+              "label": "C",
+              "sublabel": "0.1 kW × 10 ชม.",
+              "segments": [
+                {
+                  "kw": 0.1,
+                  "hours": 10
+                }
+              ]
+            }
+          ],
+          "countdown": {
+            "hours": 10,
+            "frames": 180,
+            "from": 0,
+            "onLine": "sunny-04"
+          }
+        }
+      ],
+      "claimIds": [
+        "c-equal-energy"
+      ]
+    },
+    {
+      "id": "s05-bill",
+      "title": "S05 The bill — 1 หน่วย = 1 kWh (illustrative)",
+      "durationInFrames": 675,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "living-room",
+        "states": [
+          {
+            "frame": 0,
+            "values": {
+              "tv": 0,
+              "power": 1,
+              "lights": 1
+            },
+            "transitionFrames": 0
+          }
+        ]
+      },
+      "lighting": {
+        "preset": "evening"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "medium-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "params": {
+              "azimuth": -0.35,
+              "relative": true
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-05",
+            "preset": "two-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "subject2": {
+              "castId": "sunny"
+            },
+            "params": {
+              "side": 1
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                -1.1,
+                0,
+                -1.35
+              ],
+              "rotationY": 0.5
+            }
+          ],
+          "clips": [
+            {
+              "clip": "sit",
+              "from": 0,
+              "durationInFrames": 3000,
+              "blendFrames": 1,
+              "params": {
+                "seatHeight": 0.56
+              }
+            },
+            {
+              "clip": "scratch-head",
+              "from": 0,
+              "onLine": "ton-03",
+              "offset": 20,
+              "durationInFrames": 60
+            }
+          ],
+          "props": [
+            {
+              "prop": "tablet",
+              "joint": "wristL",
+              "from": 0,
+              "durationInFrames": 3000
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            },
+            {
+              "frame": 0,
+              "onLine": "sunny-05",
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                0.65,
+                0,
+                -0.2
+              ],
+              "rotationY": -0.5
+            }
+          ],
+          "clips": [
+            {
+              "clip": "thumbs-up",
+              "from": 0,
+              "onLine": "sunny-05",
+              "durationInFrames": 45
+            },
+            {
+              "clip": "explain",
+              "from": 0,
+              "onLine": "narr-03",
+              "durationInFrames": 120
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "ton-03",
+          "castId": "ton",
+          "text": "ถ้าอย่างนั้น หน่วยไฟในบิลค่าไฟ ก็คือ kWh ใช่ไหม?",
+          "speak": "[curious] ถ้าอย่างนั้น… หน่วยไฟในบิลค่าไฟ ก็คือกิโลวัตต์ชั่วโมงใช่ไหม?",
+          "from": 12
+        },
+        {
+          "id": "sunny-05",
+          "castId": "sunny",
+          "text": "ถูกต้องครับ! ไฟฟ้า 1 หน่วย เท่ากับ 1 kWh",
+          "speak": "[cheerful] ถูกต้องครับ! ไฟฟ้าหนึ่งหน่วย เท่ากับหนึ่งกิโลวัตต์ชั่วโมง",
+          "from": 160
+        },
+        {
+          "id": "narr-03",
+          "text": "เช่น เครื่องใช้ไฟฟ้า 1 kW เปิดวันละ 8 ชั่วโมง 30 วัน ใช้ไฟ 240 หน่วย บิลจริงยังมีค่า Ft ค่าบริการ และภาษีมูลค่าเพิ่มด้วย",
+          "speak": "เช่น เครื่องใช้ไฟฟ้าหนึ่งกิโลวัตต์ เปิดวันละแปดชั่วโมง สามสิบวัน… ใช้ไฟสองร้อยสี่สิบหน่วย บิลจริงยังมีค่าเอฟที ค่าบริการ และภาษีมูลค่าเพิ่มด้วย",
+          "from": 301
+        }
+      ],
+      "overlays": [
+        {
+          "id": "unit",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ไฟฟ้า 1 หน่วย = 1 kWh",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "onLine": "sunny-05",
+          "offset": 10
+        },
+        {
+          "id": "bill",
+          "kind": "bill-card",
+          "text": "ตัวอย่างสมมติ · ไม่ใช่บิลค่าไฟจริง",
+          "bill": {
+            "kw": 1,
+            "hoursPerDay": 8,
+            "days": 30,
+            "rate": 4.5
+          },
+          "from": 0,
+          "onLine": "narr-03",
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.66
+          ],
+          "steps": [
+            {
+              "from": 0,
+              "onLine": "narr-03",
+              "offset": 0
+            },
+            {
+              "from": 0,
+              "onLine": "narr-03",
+              "offset": 70
+            },
+            {
+              "from": 0,
+              "onLine": "narr-03",
+              "offset": 130
+            }
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-unit-kwh",
+        "c-bill-example",
+        "c-bill-structure"
+      ]
+    },
+    {
+      "id": "s06-system-units",
+      "title": "S06 kWp (panels) · kW (inverter) · kWh (battery)",
+      "durationInFrames": 598,
+      "transitionIn": {
+        "type": "dip-to-navy",
+        "durationInFrames": 14
+      },
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "interior-cutaway",
+            "subject": [
+              2.6,
+              -2.6,
+              0.5
+            ],
+            "params": {
+              "distance": 37.49,
+              "height": 22.1,
+              "azimuth": 0.3892,
+              "fov": 31,
+              "push": 0
+            }
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.7,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.5,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.8,
+        "labelAnchors": {
+          "inverter-house": [
+            6.4,
+            1.9,
+            -2.8
+          ],
+          "battery": [
+            7,
+            0.3,
+            -1
+          ],
+          "grid": [
+            9.3,
+            0.4,
+            2.6
+          ],
+          "pv-inverter": [
+            3,
+            7.6,
+            1
+          ],
+          "household": [
+            0.6,
+            7.4,
+            1
+          ]
+        }
+      },
+      "dialogue": [
+        {
+          "id": "narr-04",
+          "text": "แผงโซลาร์บอกกำลังพิกัดเป็น kWp อินเวอร์เตอร์บอกกำลังจ่ายไฟเป็น kW แบตเตอรี่บอกความจุพลังงานเป็น kWh",
+          "speak": "ในระบบโซลาร์… แผงบอกกำลังพิกัดเป็นกิโลวัตต์พีค อินเวอร์เตอร์บอกกำลังจ่ายไฟเป็นกิโลวัตต์ แบตเตอรี่บอกความจุพลังงานเป็นกิโลวัตต์ชั่วโมง",
+          "from": 12
+        },
+        {
+          "id": "sunny-06",
+          "castId": "sunny",
+          "text": "แต่ละตัวเลขบอกคนละเรื่อง เทียบกันตรง ๆ ไม่ได้ครับ แผง 5 kWp ไม่ได้ผลิตไฟ 5 kW ตลอดวัน",
+          "speak": "แต่ละตัวเลขบอกคนละเรื่อง… เทียบกันตรง ๆ ไม่ได้ครับ แผงห้ากิโลวัตต์พีค ไม่ได้ผลิตไฟห้ากิโลวัตต์ตลอดวัน",
+          "from": 326
+        }
+      ],
+      "overlays": [
+        {
+          "id": "units",
+          "kind": "calc-steps",
+          "text": "ระบบตัวอย่าง",
+          "from": 0,
+          "onLine": "narr-04",
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.76
+          ],
+          "steps": [
+            {
+              "label": "แผงโซลาร์ 5 kWp",
+              "text": "กำลังพิกัด (ที่สภาวะทดสอบมาตรฐาน)",
+              "from": 0,
+              "onLine": "narr-04",
+              "offset": 30
+            },
+            {
+              "label": "อินเวอร์เตอร์ 5 kW",
+              "text": "กำลังจ่ายไฟ AC สูงสุดตามพิกัด",
+              "from": 0,
+              "onLine": "narr-04",
+              "offset": 100
+            },
+            {
+              "label": "แบตเตอรี่ 10 kWh",
+              "text": "ความจุพลังงาน (ระบุ)",
+              "from": 0,
+              "onLine": "narr-04",
+              "offset": 170
+            }
+          ]
+        },
+        {
+          "id": "note",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "5 kWp ≠ 5 kW ตลอดวัน",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.03
+          ],
+          "onLine": "sunny-06",
+          "offset": 70
+        }
+      ],
+      "claimIds": [
+        "c-kwp",
+        "c-inverter-kw",
+        "c-battery-kwh",
+        "c-kwp-not-constant"
+      ]
+    },
+    {
+      "id": "s07-solar-day",
+      "title": "S07 From solar power to daily energy (simulated day)",
+      "durationInFrames": 477,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "golden-hour",
+        "transitions": [
+          {
+            "frame": 0,
+            "onLine": "narr-05",
+            "offset": 60,
+            "preset": "midday-sun",
+            "transitionFrames": 90
+          },
+          {
+            "frame": 0,
+            "onLine": "narr-05",
+            "offset": 210,
+            "preset": "golden-hour",
+            "transitionFrames": 90
+          }
+        ]
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "establishing-wide",
+            "subject": [
+              0,
+              2.5,
+              0
+            ],
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.15,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.5
+            }
+          },
+          "transitionFrames": 0
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.15,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.5
+            }
+          },
+          "transitionFrames": 8,
+          "onLine": "narr-05",
+          "offset": 0
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.5
+            }
+          },
+          "transitionFrames": 8,
+          "onLine": "narr-05",
+          "offset": 60
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.7,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.5
+            }
+          },
+          "transitionFrames": 8,
+          "onLine": "narr-05",
+          "offset": 120
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.5
+            }
+          },
+          "transitionFrames": 8,
+          "onLine": "narr-05",
+          "offset": 180
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.15,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.5
+            }
+          },
+          "transitionFrames": 8,
+          "onLine": "narr-05",
+          "offset": 240
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-05",
+          "text": "กำลังไฟจากแผงโซลาร์เปลี่ยนไปตลอดวัน รวมพลังงานของแต่ละช่วงเวลา ก็ได้พลังงานทั้งวัน",
+          "speak": "กำลังไฟจากแผงโซลาร์ เปลี่ยนไปตลอดทั้งวัน… รวมพลังงานของแต่ละช่วงเวลา ก็ได้พลังงานทั้งวัน",
+          "from": 12
+        },
+        {
+          "id": "sunny-07",
+          "castId": "sunny",
+          "text": "ในตัวอย่างจำลองนี้ ระบบผลิตพลังงานได้รวมประมาณ 20 kWh ครับ",
+          "speak": "[cheerful] ในตัวอย่างจำลองนี้ ระบบผลิตพลังงานได้รวมประมาณยี่สิบกิโลวัตต์ชั่วโมงครับ",
+          "from": 223
+        }
+      ],
+      "overlays": [
+        {
+          "id": "solar",
+          "kind": "power-time-graph",
+          "style": "bars",
+          "text": "การผลิตไฟจากแผง 5 kWp (ตัวอย่างจำลอง)",
+          "color": "solarDC",
+          "maxKw": 5,
+          "clockStart": "07:00",
+          "from": 0,
+          "onLine": "narr-05",
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.6
+          ],
+          "profiles": [
+            {
+              "label": "PV",
+              "segments": [
+                {
+                  "kw": 0.75,
+                  "hours": 2
+                },
+                {
+                  "kw": 2.5,
+                  "hours": 2
+                },
+                {
+                  "kw": 3.5,
+                  "hours": 2
+                },
+                {
+                  "kw": 2.5,
+                  "hours": 2
+                },
+                {
+                  "kw": 0.75,
+                  "hours": 2
+                }
+              ]
+            }
+          ],
+          "countdown": {
+            "hours": 10,
+            "frames": 300,
+            "from": 0,
+            "onLine": "narr-05"
+          }
+        },
+        {
+          "id": "sim",
+          "kind": "label",
+          "style": "tag",
+          "text": "ผลจำลอง · ไม่ใช่ค่ารับประกันการผลิตไฟ",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "onLine": "sunny-07"
+        }
+      ],
+      "claimIds": [
+        "c-solar-varies",
+        "c-solar-day"
+      ]
+    },
+    {
+      "id": "s08-summary",
+      "title": "S08 Summary and EP007 teaser",
+      "durationInFrames": 497,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "golden-hour"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "subject2": {
+              "castId": "ton"
+            },
+            "params": {
+              "side": -1
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "thumbs-up",
+              "from": 0,
+              "onLine": "sunny-08",
+              "durationInFrames": 50
+            },
+            {
+              "clip": "explain",
+              "from": 0,
+              "onLine": "sunny-08",
+              "offset": 60,
+              "durationInFrames": 70
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.4
+            }
+          ],
+          "clips": [
+            {
+              "clip": "nod",
+              "from": 0,
+              "onLine": "ton-04",
+              "offset": 20,
+              "durationInFrames": 30
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.3,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.9
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "hidden": [
+          "pv-inverter",
+          "inverter-house",
+          "grid",
+          "battery"
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "ton-04",
+          "castId": "ton",
+          "text": "เข้าใจแล้ว! kW บอกกำลังไฟ ส่วน kWh บอกพลังงานที่ใช้หรือผลิตได้",
+          "speak": "[excited] เข้าใจแล้ว! กิโลวัตต์บอกกำลังไฟ… ส่วนกิโลวัตต์ชั่วโมง บอกพลังงานที่ใช้หรือผลิตได้",
+          "from": 12
+        },
+        {
+          "id": "sunny-08",
+          "castId": "sunny",
+          "text": "ถูกต้องครับ! แล้วถ้าโซลาร์ผลิตไฟได้มากกว่าที่บ้านใช้ ไฟส่วนเกินจะไปไหน? ติดตามตอนหน้าครับ",
+          "speak": "[cheerful] ถูกต้องครับ! แล้วถ้าโซลาร์ผลิตไฟได้มากกว่าที่บ้านใช้… ไฟส่วนเกินจะไปไหน? ติดตามตอนหน้าครับ",
+          "from": 206
+        }
+      ],
+      "overlays": [
+        {
+          "id": "summary",
+          "kind": "summary-cards",
+          "from": 0,
+          "onLine": "ton-04",
+          "durationInFrames": 3000,
+          "untilLine": "sunny-08",
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "cards": [
+            {
+              "title": "kW",
+              "text": "กำลังไฟฟ้า (ขณะนั้น)",
+              "color": "inverterAC"
+            },
+            {
+              "title": "kWh",
+              "text": "พลังงานไฟฟ้า (กำลังไฟ × เวลา)",
+              "color": "batteryDC"
+            },
+            {
+              "title": "kWp",
+              "text": "กำลังพิกัดของแผงโซลาร์",
+              "color": "solarDC"
+            },
+            {
+              "title": "1 หน่วยไฟ",
+              "text": "= 1 kWh",
+              "color": "householdLoad"
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ตอนหน้า: ไฟส่วนเกินจะไปไหน?",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.1
+          ],
+          "onLine": "sunny-08",
+          "offset": 40
+        }
+      ],
+      "claimIds": [
+        "c-summary"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "r-bipm-si",
+      "title": "SI Brochure: watt = joule per second; kWh = 3.6 MJ",
+      "source": "BIPM (international standard)",
+      "url": "https://www.bipm.org/en/si-brochure-9"
+    },
+    {
+      "id": "r-se-th-energy",
+      "title": "Units (kWh) = W × hours ÷ 1,000 — Thai explainer",
+      "source": "Schneider Electric Thailand FAQ",
+      "url": "https://www.se.com/th/en/faqs/FA381531"
+    },
+    {
+      "id": "r-pea-tariff",
+      "title": "Electricity tariffs: residential energy billed per kWh (unit), tiered",
+      "source": "PEA tariff document (utility)",
+      "url": "https://www.pea.co.th/sites/default/files/documents/tariff/EN_Electricity_Tariffs_May_2023.pdf"
+    },
+    {
+      "id": "r-mea-2026",
+      "title": "MEA residential tariff revision 2026: tiered energy charge before Ft, service charge and VAT",
+      "source": "Nation Thailand (news)",
+      "url": "https://www.nationthailand.com/news/policy/40071023"
+    },
+    {
+      "id": "r-ft",
+      "title": "Ft set by the ERC (กกพ.) every 4 months; bill = energy + Ft + service charge + 7 % VAT",
+      "source": "Midea Thailand explainer",
+      "url": "https://www.midea.com/th/news/what-is-ft-in-electric-bill"
+    },
+    {
+      "id": "r-kwp-stc",
+      "title": "kWp = rated power at STC (1,000 W/m², 25 °C, AM1.5)",
+      "source": "pv.de FAQ",
+      "url": "https://content.pv.de/en/photovoltaics/faq/definitions/what-does-the-unit-kilowatt-peak-kwp-mean/"
+    },
+    {
+      "id": "r-enel-rated",
+      "title": "Rated vs actual photovoltaic power",
+      "source": "Enel (utility)",
+      "url": "https://www.enel.it/en-us/blog/guide/potenza-nominale-effettiva-fotovoltaico"
+    },
+    {
+      "id": "r-sunsynk-kwp",
+      "title": "Why panels don't reach kWp (temperature, shading, orientation)",
+      "source": "Sunsynk support (inverter manufacturer)",
+      "url": "https://sunsynk.freshdesk.com/support/solutions/articles/103000360602-why-solar-panels-aren-t-reaching-kilowatt-peak-kwp-"
+    },
+    {
+      "id": "r-th-yield",
+      "title": "Thai rooftop PV yield ≈ 1,314–1,534 kWh/kWp/yr; measured 3.81 kWh/kWp/day",
+      "source": "Thai peer-reviewed journal (ThaiJo)",
+      "url": "https://ph01.tci-thaijo.org/index.php/IJSIT/article/download/268562/176134/1077861"
+    },
+    {
+      "id": "r-iea-pvps-th",
+      "title": "PV power applications in Thailand",
+      "source": "IEA-PVPS national survey",
+      "url": "https://iea-pvps.org/wp-content/uploads/2020/01/National_Survey_Report_of_PV_Power_Applications_in_Thailand_-_2015.pdf"
+    },
+    {
+      "id": "r-huawei-s0",
+      "title": "Battery datasheet: capacity (kWh) and maximum output (kW) are separate ratings",
+      "source": "Huawei datasheet (manufacturer, search level)",
+      "url": "https://solar.huawei.com/en/products/LUNA2000-5-10-15-S0/specs/"
+    },
+    {
+      "id": "r-bl-policy",
+      "title": "Billionslight electrical-accuracy and safety policy",
+      "source": "docs/electrical-accuracy.md (internal)"
+    }
+  ],
+  "technicalClaims": [
+    {
+      "id": "c-units-differ",
+      "text": "kW ≠ kWh · แผง 5 kWp · แบตเตอรี่ 10 kWh · บิลค่าไฟ หน่วย = kWh",
+      "meaning": "Power and energy are different quantities; illustrative system values.",
+      "referenceIds": [
+        "r-bipm-si",
+        "r-se-th-energy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-kw-definition",
+      "text": "กิโลวัตต์ (kW) คือหน่วยกำลังไฟฟ้า บอกอัตราการใช้หรือผลิตพลังงาน ณ ขณะนั้น",
+      "meaning": "Power is the rate of energy transfer (W = J/s).",
+      "referenceIds": [
+        "r-bipm-si"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-w-kw",
+      "text": "1 kW = 1,000 W",
+      "meaning": "SI prefix kilo = 1,000.",
+      "referenceIds": [
+        "r-bipm-si"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-appliance-examples",
+      "text": "หลอด LED 10 W · พัดลม 50 W · แอร์ 1,000 W · เครื่องทำน้ำอุ่น 3,500 W (ค่าตัวอย่าง)",
+      "meaning": "Illustrative operating power values (owner D5), not appliance specifications; real models vary.",
+      "referenceIds": [
+        "r-se-th-energy",
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-kwh-definition",
+      "text": "กิโลวัตต์ชั่วโมง (kWh) คือหน่วยพลังงานไฟฟ้าที่ใช้หรือผลิตในช่วงเวลาหนึ่ง",
+      "meaning": "Energy = power × time; 1 kWh = 3.6 MJ.",
+      "referenceIds": [
+        "r-bipm-si",
+        "r-se-th-energy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-constant-load",
+      "text": "1 kW × 1 ชม. = 1 kWh · 1 kW × 3 ชม. = 3 kWh",
+      "meaning": "Constant load; the 1 kW AC is a simplification (inverter ACs vary their power).",
+      "referenceIds": [
+        "r-se-th-energy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-equal-energy",
+      "text": "1 kW × 1 ชม. = 0.5 kW × 2 ชม. = 0.1 kW × 10 ชม. = 1 kWh",
+      "meaning": "Different power and duration can give the same energy (equal areas under P(t)).",
+      "referenceIds": [
+        "r-bipm-si"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-unit-kwh",
+      "text": "ไฟฟ้า 1 หน่วย = 1 kWh",
+      "meaning": "Thai electricity bills count energy in units of kWh.",
+      "referenceIds": [
+        "r-pea-tariff",
+        "r-se-th-energy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-bill-example",
+      "text": "1 kW × 8 ชม./วัน × 30 วัน = 240 kWh · × 4.50 บาท/หน่วย (สมมติ) = 1,080 บาท",
+      "meaning": "Energy-only example at an ASSUMED flat rate; not an official tariff (owner D4).",
+      "referenceIds": [
+        "r-se-th-energy",
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-bill-structure",
+      "text": "บิลจริงคิดอัตราขั้นบันได และมีค่า Ft ค่าบริการรายเดือน และภาษีมูลค่าเพิ่ม",
+      "meaning": "Residential bills: tiered energy charge + Ft + monthly service charge + 7 % VAT.",
+      "referenceIds": [
+        "r-pea-tariff",
+        "r-mea-2026",
+        "r-ft"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-kwp",
+      "text": "แผงโซลาร์ระบุกำลังพิกัดเป็น kWp (ที่สภาวะทดสอบมาตรฐาน)",
+      "meaning": "kWp = rated DC power at STC (owner D3: 'กำลังพิกัด', not 'สูงสุด').",
+      "referenceIds": [
+        "r-kwp-stc",
+        "r-enel-rated"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-inverter-kw",
+      "text": "อินเวอร์เตอร์ระบุกำลังจ่ายไฟ AC เป็น kW",
+      "meaning": "Inverter rating = maximum continuous AC output power.",
+      "referenceIds": [
+        "r-huawei-s0",
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-battery-kwh",
+      "text": "แบตเตอรี่ระบุความจุพลังงานเป็น kWh",
+      "meaning": "Battery capacity is energy (nominal/usable per datasheet); output power is a separate kW rating.",
+      "referenceIds": [
+        "r-huawei-s0"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-kwp-not-constant",
+      "text": "แผง 5 kWp ไม่ได้ผลิตไฟ 5 kW ตลอดวัน",
+      "meaning": "Actual output varies with sunlight, temperature, shading, orientation, equipment and losses.",
+      "referenceIds": [
+        "r-enel-rated",
+        "r-sunsynk-kwp"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-solar-varies",
+      "text": "กำลังไฟจากแผงโซลาร์เปลี่ยนไปตลอดวัน · พลังงานทั้งวัน = ผลรวมของแต่ละช่วง",
+      "meaning": "Daily energy = Σ interval-average power × interval duration.",
+      "referenceIds": [
+        "r-enel-rated",
+        "r-bipm-si"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-solar-day",
+      "text": "ตัวอย่างจำลอง 5 kWp: 0.75 / 2.5 / 3.5 / 2.5 / 0.75 kW × 2 ชม. = 20 kWh",
+      "meaning": "Simulated day = 4.0 kWh/kWp, within typical Thai yields (≈ 3.6–4.4 kWh/kWp/day); not guaranteed production (owner D2).",
+      "referenceIds": [
+        "r-th-yield",
+        "r-iea-pvps-th"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-summary",
+      "text": "kW = กำลังไฟฟ้า · kWh = พลังงานไฟฟ้า · kWp = กำลังพิกัดของแผง · 1 หน่วย = 1 kWh",
+      "meaning": "Summary of the units.",
+      "referenceIds": [
+        "r-bipm-si",
+        "r-kwp-stc",
+        "r-pea-tariff"
+      ],
+      "status": "needs-human-review"
+    }
+  ],
+  "approval": {
+    "status": "draft",
+    "history": [
+      {
+        "status": "draft",
+        "by": "claude",
+        "at": "2026-12-08",
+        "note": "Stage 2: built from the approved Stage 1 plan (D1–D11 as recommended). Claims await human verification."
+      }
+    ]
+  }
+}

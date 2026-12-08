@@ -46,6 +46,15 @@
       "language": "TH",
       "titleTh": "แบตเตอรี่ 10 kWh ใช้ไฟได้นานกี่ชั่วโมง?",
       "titleEn": "How Long Can a 10 kWh Solar Battery Power Your Home?"
+    },
+    "ep006-power-vs-energy": {
+      "code": "EP006",
+      "tag": "Power_vs_Energy",
+      "category": "Basics",
+      "topic": "Power (kW) vs energy (kWh): W→kW, energy over time, equal energy, the bill unit, kWp vs kW vs kWh, a simulated solar day",
+      "language": "TH",
+      "titleTh": "kW กับ kWh ต่างกันอย่างไร?",
+      "titleEn": "Understanding Electrical Power and Energy"
     }
   }
 }

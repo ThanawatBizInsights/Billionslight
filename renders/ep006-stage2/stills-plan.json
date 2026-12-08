@@ -1,0 +1,95 @@
+{
+  "outDir": "renders/ep006-stage2/stills",
+  "jobs": [
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 112,
+      "out": "a1-s01-hook.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 272,
+      "out": "a2-s01-hook.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 634,
+      "out": "b1-s02-kw.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 685,
+      "out": "b2-s02-kw.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 1133,
+      "out": "c1-s03-kwh.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 1248,
+      "out": "c2-s03-kwh.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 1674,
+      "out": "d1-s04-same-energy.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 1784,
+      "out": "d2-s04-same-energy.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 2324,
+      "out": "e1-s05-bill.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 2750,
+      "out": "f1-s06-system-units.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 2954,
+      "out": "f2-s06-system-units.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 3286,
+      "out": "g1-s07-solar-day.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 3451,
+      "out": "g2-s07-solar-day.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 3661,
+      "out": "h1-s08-summary.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/ep006-power-vs-energy.episode.json",
+      "frame": 3865,
+      "out": "h2-s08-summary.png",
+      "quality": "preview"
+    }
+  ]
+}

@@ -378,7 +378,7 @@ export const EnergyBalanceRow = z.enum(["solar", "solarAvailable", "solarActual"
 const Anchor = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 export const OverlayItem = z.object({
   id: z.string(),
-  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps"]),
+  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps", "power-meter", "energy-counter", "power-time-graph", "equal-energy", "bill-card"]),
   text: z.string().optional(),
   from: Frame,
   ...LineAnchor,
@@ -421,6 +421,8 @@ export const OverlayItem = z.object({
     .optional(),
   /** power-cards: show each appliance in watts ("W", e.g. small loads) or kW (default). The total stays in kW. */
   unit: z.enum(["kW", "W"]).optional(),
+  /** power-cards: unit of the total row (default kW, one decimal). "W" shows the exact watt sum. */
+  totalUnit: z.enum(["kW", "W"]).optional(),
   /**
    * calc-steps / energy-breakdown: steps revealed one after another. `from` is relative to the overlay start
    * (or a line anchor resolved by resolveLineAnchors). calc-steps shows `label` + `text`; energy-breakdown
@@ -469,6 +471,29 @@ export const OverlayItem = z.object({
       offset: z.number().int().default(0),
     })
     .optional(),
+  /**
+   * power-meter / energy-counter / power-time-graph / equal-energy: power profiles over SIMULATED hours (segments of
+   * constant or interval-average kW). Energy is computed (Σ P × Δt) on the overlay `countdown` clock, never typed.
+   */
+  profiles: z
+    .array(
+      z.object({
+        label: z.string().default(""),
+        sublabel: z.string().optional(),
+        segments: z.array(z.object({ kw: z.number().nonnegative(), hours: z.number().positive() })).min(1),
+      }),
+    )
+    .optional(),
+  /** Simulated clock start ("HH:MM") shown with the elapsed simulated time. */
+  clockStart: z.string().regex(/^\d{1,2}:\d{2}$/).optional(),
+  /** power-meter / graphs: top of the kW scale (default from the data). */
+  maxKw: z.number().positive().optional(),
+  /** Energy-flow category colour for the overlay's marks (tokens only). */
+  color: z.enum(["solarDC", "utilityGridAC", "batteryDC", "inverterAC", "householdLoad", "inactive", "fault"]).optional(),
+  /** bill-card: illustrative bill (ASSUMED rate, never an official tariff); numbers computed. */
+  bill: z.object({ kw: z.number().nonnegative(), hoursPerDay: z.number().min(0).max(24), days: z.number().int().positive(), rate: z.number().nonnegative() }).optional(),
+  /** bill-card: footnote text (defaults to the tiered-rate / Ft / service / VAT disclaimer). */
+  footnote: z.string().optional(),
   /** energy-breakdown: battery values (defaults from the scene's battery / backup settings). */
   battery: z
     .object({
