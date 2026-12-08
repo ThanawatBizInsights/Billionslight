@@ -491,7 +491,8 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   `battery-scenarios` / `energy-breakdown` / `calc-steps` (`src/components/SizingOverlays.tsx`), power cards in W.
   Voices generated in session (16 lines, 1,535 characters, 140.5 s; vault v7). 9:16: draft v01 + preview v01 approved
   2026-12-08; FINAL v01 delivered 2026-12-08 (run 47980924595, 1080×1920, 148.5 s incl. outro, 15/15 QC, artifact
-  until 2027-03-08). Covers approved 2026-12-08 (owner thumbnails in vault v8). Next: 16:9 (480p draft → 1080p final); social copy; claims stay needs-human-review.
+  until 2027-03-08). Covers approved 2026-12-08 (owner thumbnails in vault v8). 16:9: draft v01 (run 47996444794) approved; FINAL v01 delivered 2026-12-08 (run 47997425777, 1920×1080, 148.5 s, 15/15 QC, artifact until 2027-03-08). Next: social copy; claims stay needs-human-review.
+- **EP006** `ep006-power-vs-energy` (tag `Power_vs_Energy`) — Stage 1 plan presented 2026-12-08 (`docs/episodes/ep006-stage1-plan.md`, reference frames `scripts/episodes/build-ep006-reference.mjs`); awaiting owner approval of decisions D1–D11.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).
