@@ -123,3 +123,5 @@ created, they are deleted first (they block force-pushes) and recreated afterwar
 | Session clone | reset to the new head; stale scratch worktrees removed; reflog expired + gc → 0 WAV objects locally |
 | SHA references | `history-rewrite-sha-map.md` (84 old → new); docs updated with "(old …)" |
 | Residual | old commits may stay viewable by SHA and in PR #1's timeline until GitHub Support purges them → owner submits `github-support-request.md` (filled in) |
+| Workflows on the new history | CI passed (typecheck + 300 tests); Vault check 47961901592 passed (v6, both gates pause); 4-machine EP001 draft 47961904936 passed (4 segments + audio leg + assemble, 4 min 44 s) |
+| Branch protection (step 8) | **blocked:** the Claude session's GitHub proxy refuses ruleset writes (HTTP 403). The owner creates the 3 rulesets in Settings → Rules → Rulesets (`branch-protection.md`); Claude then reads them back and verifies |
