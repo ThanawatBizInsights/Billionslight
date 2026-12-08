@@ -266,8 +266,8 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
 - **Actions pinned to commit SHAs** (`# vN` comment); workflows read-only; `tests/workflow-security.test.ts`
   enforces pins, no write permission, no ElevenLabs key in render workflows, pinned vault, no tracked media.
 - **Pinned vault:** renders restore ONLY the commit in `src/cloud/vault-pin.json` via
-  `scripts/cloud/vault-fetch.mjs` (after `npm ci` + tests). Vault v6 `a2f536d` (2026-12-08) = v5 `ea60a17`
-  + the EP005 voice samples (vault-check run 47958289247); v5 = BLENC2 re-wrap of v4. Change the pin only after `vault-check.yml` (input `commit`) passed. Never delete old
+  `scripts/cloud/vault-fetch.mjs` (after `npm ci` + tests). Vault v7 `365660b` (2026-12-08) = v6 `a2f536d` + the EP005
+  full narration (vault-check run 47976029723); v6 = v5 + EP005 samples; v5 = BLENC2 re-wrap of v4. Change the pin only after `vault-check.yml` (input `commit`) passed. Never delete old
   vault commits; never rewrite `asset-vault`.
 - **Encryption BLENC2:** scrypt N=2^17, authenticated header + context label (vault `billionslight-vault`,
   artifacts = file name). BLENC1 still decrypts. Passphrase unchanged; never rotate without approval.

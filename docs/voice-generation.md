@@ -42,3 +42,8 @@ secrets; generate in the session instead.
 - 2026-12-08 — owner approved the three samples. Vault **v6** `a2f536d` = v5 + those 3 takes (+meta, ledger lines);
   all 328 v5 files byte-identical; 334 files. Vault check run 47958289247 passed (decrypt + checksums; both approval
   gates still pause for the owner). Pin updated to v6.
+- 2026-12-08 — EP005 full narration: 13 more lines generated in session (1,209 characters, equal to the dry run),
+  owner approved all 16 lines ("approve narration"). Vault **v7** `365660b` = v6 + 13 takes; all v6 files
+  byte-identical; 360 files. Vault check run 47976029723 passed. Pushing v7 also confirmed the asset-vault ruleset
+  bypass for the repository-admin account. Timing lock `src/episodes/timing/ep005-battery-sizing.timing.json`
+  (16 lines, 140.5 s).

@@ -1,11 +1,11 @@
 {
   "comment": "Production renders restore THIS asset-vault commit (never the branch head). Change only after the new vault passed vault-check, and record why. Phase 6 Stage B, 2026-12-06.",
-  "version": 6,
-  "commit": "a2f536d8aed7a9aee98833e4a9d6a4c1355b89c8",
+  "version": 7,
+  "commit": "365660b15b0569283962bd97aa90d6022278965d",
   "format": "BLENC2+BLVAULT1",
-  "sha256": "a75b7aca3586f3624bae252b8420c9171909e47e0b13095300f44bb1cfed6f80",
-  "archiveSha256": "3f37b05ed31fa3ffbf4d375264034aa3de2ff5008860b15e15499a531ca42268",
-  "files": 334,
+  "sha256": "5d42d78c3a151dc62fc0cad4a60d6cff78aae1e37f60d1322da7096e68470836",
+  "archiveSha256": "3957f14c9557ab13d9209fb520e03da7fb91b2e9cc7448cb58824abc25ed313a",
+  "files": 360,
   "history": [
     {
       "version": 4,
@@ -27,6 +27,13 @@
       "format": "BLENC2+BLVAULT1",
       "sha256": "a75b7aca3586f3624bae252b8420c9171909e47e0b13095300f44bb1cfed6f80",
       "note": "v5 + EP005 voice samples (ton-01, narr-02, sunny-03), generated in session 2026-12-08, owner-approved; all v5 files byte-identical"
+    },
+    {
+      "version": 7,
+      "commit": "365660b",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "5d42d78c3a151dc62fc0cad4a60d6cff78aae1e37f60d1322da7096e68470836",
+      "note": "v6 + EP005 full narration (13 owner-approved takes, 2026-12-08); all v6 files byte-identical; vault-check run 47976029723"
     }
   ]
 }
