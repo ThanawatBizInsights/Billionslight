@@ -91,3 +91,14 @@ export const EP004_COVER: SceneCoverProps = {
   detailLabel: "แบตเตอรี่ · ไฟสำรอง",
   callout: "ไฟสำรองเฉพาะวงจรที่จำเป็น",
 };
+
+// EP005 (battery sizing): Sunny and Ton beside the 10 kWh battery in the garage at night (grid outage, battery
+// supplying the backup circuit), inset = night cutaway house on battery. Figures are the episode's own example.
+export const EP005_COVER: SceneCoverProps = {
+  scenes: { "9x16": "assets/thumbnails/src/ep005-garage-9x16.png", "4x5": "assets/thumbnails/src/ep005-garage-4x5.png", "16x9": "assets/thumbnails/src/ep005-garage-16x9.png" },
+  headline: ["แบตเตอรี่ 10 kWh", "*ใช้ไฟได้นาน", "*กี่ชั่วโมง?"],
+  episode: "EP005 · ขนาดแบตเตอรี่",
+  detail: "assets/thumbnails/src/ep005-cutaway.png",
+  detailLabel: "ใช้ไฟมาก หมดเร็ว",
+  callout: "500 W ≈ 15 ชม. · 2,000 W ไม่ถึง 4 ชม.",
+};
