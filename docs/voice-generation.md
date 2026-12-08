@@ -26,3 +26,9 @@ The workflow has read-only repository permissions, so it can never change the va
 **One-time setup by the owner:** Settings → Environments → **New environment** `voice-approval` →
 Required reviewers → add yourself → leave "Prevent self-review" **off** → Save. Until then step 3 refuses
 to run (fail closed).
+
+**One-time setup — ElevenLabs secrets (found missing 2026-12-08, run 47954475554 refused before any call; nothing billed):**
+Settings → Environments → `voice-approval` → **Environment secrets** → add `ELEVENLABS_API_KEY`,
+`ELEVENLABS_VOICE_SUNNY`, `ELEVENLABS_VOICE_HOMEOWNER`, `ELEVENLABS_VOICE_NARRATOR` (the approved cast in CLAUDE.md;
+the narrator ID is the owner's re-cloned voice). As environment secrets they reach only the paid job, and only after
+the owner approves it. The dry run needs none of them. Never paste them into chat, code or logs.
