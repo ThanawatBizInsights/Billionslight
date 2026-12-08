@@ -1,0 +1,604 @@
+{
+  "schemaVersion": 1,
+  "id": "ep006-hf-opening",
+  "title": "EP006 house-first opening proposal (internal)",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "subtitles": {
+    "enabled": true,
+    "maxCharsPerLine": 26,
+    "maxLines": 2,
+    "speakerNames": false
+  },
+  "audio": [
+    {
+      "id": "bed",
+      "kind": "music",
+      "asset": "music-bright-bed",
+      "from": 0,
+      "volume": 0.3,
+      "fadeInFrames": 10,
+      "fadeOutFrames": 30,
+      "duckUnderDialogue": true
+    }
+  ],
+  "audioMix": {
+    "dialogueVolume": 1,
+    "duckTo": 0.25,
+    "duckRampFrames": 8
+  },
+  "branding": {
+    "showLogo": true
+  },
+  "scenes": [
+    {
+      "id": "oA-house",
+      "title": "A/B House + rooftop (aerial → roof)",
+      "durationInFrames": 294,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "bright-morning"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-aerial",
+            "subject": [
+              2,
+              3.4,
+              0.4
+            ],
+            "params": {
+              "start": {
+                "distance": 40,
+                "height": 19,
+                "azimuth": 0.66
+              },
+              "end": {
+                "distance": 36,
+                "height": 17,
+                "azimuth": 0.58
+              }
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "narr-o2",
+            "offset": -6,
+            "preset": "aerial-to-roof",
+            "subject": [
+              2,
+              3.4,
+              0.4
+            ],
+            "subject2": "arrayCenter",
+            "params": {
+              "start": {
+                "distance": 36,
+                "height": 17,
+                "azimuth": 0.58
+              },
+              "end": {
+                "distance": 14,
+                "height": 8.5,
+                "azimuth": 0.32
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.56,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 0
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.68,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 80,
+          "onLine": "narr-o2"
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-o1",
+          "text": "บ้านหลังนี้ติดตั้งโซลาร์เซลล์ขนาด 5 kWp",
+          "speak": "บ้านหลังนี้ ติดตั้งโซลาร์เซลล์ขนาด ห้ากิโลวัตต์พีก",
+          "from": 4
+        },
+        {
+          "id": "narr-o2",
+          "text": "แต่ทำไมพลังงานที่ผลิตได้ในแต่ละวัน ถึงมีหน่วยเป็น kWh?",
+          "speak": "[curious] แต่ทำไม… พลังงานที่ผลิตได้ในแต่ละวัน ถึงมีหน่วยเป็นกิโลวัตต์ชั่วโมง?",
+          "from": 123
+        }
+      ],
+      "overlays": [
+        {
+          "id": "rated",
+          "kind": "world-tag",
+          "world": "arrayCenter",
+          "text": "โซลาร์ {v}",
+          "from": 10,
+          "durationInFrames": 3000,
+          "value": "pvRatedKw",
+          "style": "large",
+          "untilLine": "narr-o2"
+        },
+        {
+          "id": "now",
+          "kind": "world-tag",
+          "world": [
+            -0.9,
+            7.1,
+            -1
+          ],
+          "text": "ขณะนี้ผลิตได้ {v} (จำลอง)",
+          "from": 0,
+          "durationInFrames": 3000,
+          "value": "pvKw",
+          "style": "large",
+          "onLine": "narr-o2",
+          "offset": 6
+        },
+        {
+          "id": "rated2",
+          "kind": "world-tag",
+          "world": [
+            -0.9,
+            7.1,
+            -1
+          ],
+          "text": "กำลังพิกัด 5 kWp",
+          "from": 0,
+          "durationInFrames": 3000,
+          "onLine": "narr-o2",
+          "offset": 6,
+          "lift": 175,
+          "color": "solarDC"
+        },
+        {
+          "id": "q",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ผลิตได้วันละกี่ kWh?",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.06
+          ],
+          "onLine": "narr-o2",
+          "offset": 30
+        }
+      ],
+      "claimIds": [
+        "c-kwp",
+        "c-kwp-not-constant"
+      ]
+    },
+    {
+      "id": "oC-cutaway",
+      "title": "C Cutaway reveal: panels → inverter → battery → appliances",
+      "durationInFrames": 166,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 8
+      },
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "bright-morning"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": "inverter",
+            "subject2": [
+              2.6,
+              1.2,
+              0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 11,
+                "height": 6,
+                "azimuth": 0.39
+              },
+              "end": {
+                "distance": 30,
+                "height": 15,
+                "azimuth": 0.39,
+                "fov": 31
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.68,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.2,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-o3",
+          "text": "แล้ว kW กับ kWh แตกต่างกันอย่างไร?",
+          "speak": "แล้ว กิโลวัตต์ กับ กิโลวัตต์ชั่วโมง… แตกต่างกันอย่างไร?",
+          "from": 8
+        }
+      ],
+      "overlays": [
+        {
+          "id": "inv",
+          "kind": "world-tag",
+          "world": "inverter",
+          "text": "อินเวอร์เตอร์ {v}",
+          "from": 6,
+          "durationInFrames": 3000,
+          "value": "inverterKw"
+        },
+        {
+          "id": "bat",
+          "kind": "world-tag",
+          "world": "battery",
+          "text": "แบตเตอรี่ 10 kWh",
+          "from": 34,
+          "durationInFrames": 3000,
+          "color": "batteryDC"
+        },
+        {
+          "id": "house",
+          "kind": "world-tag",
+          "world": "livingRoom",
+          "text": "บ้านใช้ไฟ {v}",
+          "from": 48,
+          "durationInFrames": 3000,
+          "value": "houseKw"
+        },
+        {
+          "id": "q2",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "kW กับ kWh ต่างกันอย่างไร?",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.06
+          ],
+          "onLine": "narr-o3",
+          "offset": 10
+        }
+      ],
+      "claimIds": [
+        "c-units-differ"
+      ]
+    },
+    {
+      "id": "oD-characters",
+      "title": "D House front → Sunny + Ton",
+      "durationInFrames": 148,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 8
+      },
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "bright-morning"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-to-characters",
+            "subject": [
+              2,
+              3.4,
+              0.4
+            ],
+            "subject2": [
+              3.25,
+              1.1,
+              7.7
+            ],
+            "params": {
+              "end": {
+                "distance": 7,
+                "height": 0.9,
+                "azimuth": 0.08
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": 0.25
+            }
+          ],
+          "clips": [
+            {
+              "clip": "wave",
+              "from": 0,
+              "onLine": "sunny-o1",
+              "durationInFrames": 50
+            },
+            {
+              "clip": "explain",
+              "from": 0,
+              "onLine": "sunny-o1",
+              "offset": 50,
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": [
+                3.25,
+                1.2,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "nod",
+              "from": 0,
+              "onLine": "sunny-o1",
+              "offset": 30,
+              "durationInFrames": 30
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.7,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "sunny-o1",
+          "castId": "sunny",
+          "text": "วันนี้ซันนี่จะพาทุกคนไปหาคำตอบกันครับ!",
+          "speak": "[cheerful] วันนี้ซันนี่จะพาทุกคน ไปหาคำตอบกันครับ!",
+          "from": 30
+        }
+      ],
+      "overlays": [],
+      "claimIds": []
+    }
+  ],
+  "references": [
+    {
+      "id": "r-kwp-stc",
+      "title": "kWp = rated power at STC",
+      "source": "pv.de FAQ",
+      "url": "https://content.pv.de/en/photovoltaics/faq/definitions/what-does-the-unit-kilowatt-peak-kwp-mean/"
+    },
+    {
+      "id": "r-enel-rated",
+      "title": "Rated vs actual photovoltaic power",
+      "source": "Enel (utility)",
+      "url": "https://www.enel.it/en-us/blog/guide/potenza-nominale-effettiva-fotovoltaico"
+    },
+    {
+      "id": "r-bipm-si",
+      "title": "SI Brochure: watt = joule per second; kWh = 3.6 MJ",
+      "source": "BIPM",
+      "url": "https://www.bipm.org/en/si-brochure-9"
+    }
+  ],
+  "technicalClaims": [
+    {
+      "id": "c-kwp",
+      "text": "แผงโซลาร์ระบุกำลังพิกัดเป็น kWp",
+      "meaning": "Rated DC power at STC.",
+      "referenceIds": [
+        "r-kwp-stc"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-kwp-not-constant",
+      "text": "5 kWp ไม่ได้ผลิต 5 kW ตลอดเวลา (ค่าตัวอย่างจำลอง)",
+      "meaning": "Actual output varies.",
+      "referenceIds": [
+        "r-enel-rated"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-units-differ",
+      "text": "kW ≠ kWh",
+      "meaning": "Power vs energy.",
+      "referenceIds": [
+        "r-bipm-si"
+      ],
+      "status": "needs-human-review"
+    }
+  ],
+  "approval": {
+    "status": "draft",
+    "history": [
+      {
+        "status": "draft",
+        "by": "claude",
+        "at": "2026-12-08",
+        "note": "House-first opening proposal (internal review, mock audio)."
+      }
+    ]
+  }
+}
