@@ -6,10 +6,10 @@
     "r": 8,
     "p": 1
   },
-  "files": 334,
-  "archiveSha256": "3f37b05ed31fa3ffbf4d375264034aa3de2ff5008860b15e15499a531ca42268",
-  "contentBytes": 52997895,
-  "bytes": 53051129,
-  "sha256": "a75b7aca3586f3624bae252b8420c9171909e47e0b13095300f44bb1cfed6f80",
-  "packedAt": "2026-12-08T00:56:24.071Z"
+  "files": 360,
+  "archiveSha256": "3957f14c9557ab13d9209fb520e03da7fb91b2e9cc7448cb58824abc25ed313a",
+  "contentBytes": 57139559,
+  "bytes": 57196914,
+  "sha256": "5d42d78c3a151dc62fc0cad4a60d6cff78aae1e37f60d1322da7096e68470836",
+  "packedAt": "2026-12-08T03:05:08.021Z"
 }
