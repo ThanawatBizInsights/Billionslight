@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-08T06:38:38.743Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/ep006-stage2/stills/b1-s02-kw.png",
+      "frame": 634,
+      "size": "720x1280",
+      "sec": 2.2,
+      "ok": true
+    },
+    {
+      "out": "renders/ep006-stage2/stills/b2-s02-kw.png",
+      "frame": 685,
+      "size": "720x1280",
+      "sec": 2.1,
+      "ok": true
+    }
+  ]
+}

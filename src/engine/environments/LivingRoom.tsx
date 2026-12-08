@@ -17,6 +17,8 @@ import { RoundedBox } from "@react-three/drei";
 import { rand } from "../animation/core";
 import { LightSwitch, WallSocket } from "../equipment/Electrical";
 import { PottedPlant, Palm, Shrub } from "./nature";
+import { SolarArray } from "../equipment/Solar";
+import { StandFan, WifiRouter } from "../equipment/BackupProps";
 import type { Vec3 } from "../../schemas/episode";
 
 const ROOM = { x0: -3.2, x1: 3.2, z0: -2.6, z1: 2.4, h: 2.8 };
@@ -189,8 +191,32 @@ function CeilingLight({ position, on }: { position: Vec3; on: number }) {
   );
 }
 
+/**
+ * Optional view variant (scene option `windowView: "solar-roof"`): the home's own single-storey wing
+ * beyond the window with a sunlit rooftop PV array. Off by default (the approved room is unchanged).
+ */
+function SolarRoofWing({ daylight }: { daylight: number }) {
+  const pitch = 0.42;
+  return (
+    <group position={[0.6, 0, -3.4]}>
+      <mesh position={[0, 0.8, 0]} castShadow receiveShadow>
+        <boxGeometry args={[7.5, 1.6, 3.0]} />
+        <M color="#EFE6D8" />
+      </mesh>
+      {/* pitched roof facing the window, low enough to be seen through it */}
+      <group position={[0, 2.05, 0.4]} rotation={[pitch, 0, 0]}>
+        <mesh castShadow receiveShadow>
+          <boxGeometry args={[7.9, 0.14, 3.8]} />
+          <M color="#8A5A3C" />
+        </mesh>
+        <SolarArray rows={2} cols={6} position={[0, 0.13, 0.05]} generation={daylight} />
+      </group>
+    </group>
+  );
+}
+
 /** Garden view beyond the window (tinted by daylight). */
-function GardenView({ daylight }: { daylight: number }) {
+function GardenView({ daylight, solarRoof = false }: { daylight: number; solarRoof?: boolean }) {
   const sky = daylight > 0.5 ? "#BFE0F5" : daylight > 0.15 ? "#3A5486" : "#121C36";
   return (
     <group position={[-1.6, 0, ROOM.z0 - 2.2]}>
@@ -206,6 +232,7 @@ function GardenView({ daylight }: { daylight: number }) {
       <Palm position={[1.9, 0, -2.0]} seed={42} height={4.2} />
       <Shrub position={[0.2, 0, -0.6]} seed={43} scale={1.4} />
       <Shrub position={[-2.8, 0, -0.4]} seed={44} scale={1.1} />
+      {solarRoof && <SolarRoofWing daylight={daylight} />}
     </group>
   );
 }
@@ -216,11 +243,26 @@ export interface LivingRoomState {
   tv: number;
   ac: number;
   daylight: number;
+  /** Backup-circuit supply 0–1 (option `circuits: "essential"`). */
+  backupPower?: number;
+  /** Floor-lamp, fan and router switches (option `circuits: "essential"`); default 1. */
+  lamp?: number;
+  fan?: number;
+  router?: number;
 }
 
-export function LivingRoom({ state, frame }: { state: LivingRoomState; frame: number }) {
+/**
+ * Option `circuits: "essential"` (EP004, additive): adds a standing fan and a Wi-Fi router, and splits the room
+ * into two circuits — the floor lamp, fan and router run from the backup (essential-load) circuit
+ * (state.backupPower, derived from the electrical engine), the ceiling lights, TV and AC from the normal house
+ * circuits (state.power). Without the option the approved room is unchanged.
+ */
+export function LivingRoom({ state, frame, windowView, circuits }: { state: LivingRoomState; frame: number; windowView?: string; circuits?: string }) {
   const on = (v: number) => v * state.power;
+  const essential = circuits === "essential";
+  const backup = (v: number) => v * Math.max(state.backupPower ?? 0, state.power);
   const lights = on(state.lights);
+  const lampOn = essential ? backup(state.lamp ?? 1) : lights;
   const planks = 14;
   return (
     <group>
@@ -263,7 +305,7 @@ export function LivingRoom({ state, frame }: { state: LivingRoomState; frame: nu
           </mesh>
         ))}
       </group>
-      <GardenView daylight={state.daylight} />
+      <GardenView daylight={state.daylight} solarRoof={windowView === "solar-roof"} />
 
       {/* TV wall (right): console, TV, AC */}
       <Box size={[0.42, 0.45, 2.2]} position={[ROOM.x1 - 0.3, 0.225, -0.3]} color={C.woodLight} />
@@ -296,7 +338,13 @@ export function LivingRoom({ state, frame }: { state: LivingRoomState; frame: nu
         <planeGeometry args={[3.2, 2.4]} />
         <M color={C.rug} roughness={1} />
       </mesh>
-      <FloorLamp position={[1.1, 0, -2.15]} on={lights} />
+      <FloorLamp position={[1.1, 0, -2.15]} on={lampOn} />
+      {essential && (
+        <>
+          <StandFan position={[2.15, 0, -1.55]} rotation={[0, -0.75, 0]} on={backup(state.fan ?? 1)} frame={frame} />
+          <WifiRouter position={[ROOM.x1 - 0.3, 0.49, -1.2]} rotation={[0, -Math.PI / 2, 0]} on={backup(state.router ?? 1)} frame={frame} />
+        </>
+      )}
       <Box size={[0.42, 0.5, 0.42]} position={[1.1, 0.25, -1.55]} color={C.woodLight} />
       <PottedPlant position={[-2.6, 0, -2.1]} seed={13} height={1.1} />
       <PottedPlant position={[2.4, 0, -2.1]} seed={12} height={1.4} />

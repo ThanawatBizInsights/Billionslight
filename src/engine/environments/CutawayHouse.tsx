@@ -14,6 +14,7 @@
  *   clouds: boolean                drifting clouds (visual only)
  * Simplified educational model — not a wiring or installation diagram.
  */
+import { EssentialLoadBoard, WaterHeater, WifiRouter } from "../equipment/BackupProps";
 import { RoundedBox } from "@react-three/drei";
 import { EQUIPMENT_INDICATOR_COLORS } from "../../config/energy-flow";
 import { rand } from "../animation/core";
@@ -39,7 +40,7 @@ const C = {
   sofa: "#D9CFC4",
 };
 
-export type ApplianceKind = "light" | "ac" | "tv" | "fridge" | "fan" | "rice-cooker" | "washer" | "laptop";
+export type ApplianceKind = "light" | "ac" | "tv" | "fridge" | "fan" | "rice-cooker" | "washer" | "laptop" | "router" | "water-heater";
 
 interface Appliance {
   id: string;
@@ -64,6 +65,21 @@ export const CUTAWAY_APPLIANCES: Appliance[] = [
   { id: "laptop", kind: "laptop", label: "Laptop", position: [3.2, UP + 0.78, -2.5] },
   { id: "light-study", kind: "light", label: "Study light", position: [2.4, UP + H.floor - 0.05, -0.6] },
 ];
+
+/**
+ * Optional appliances (EP004, additive): enabled per scene with options.extraAppliances (ids). They are not part
+ * of the approved default cutaway, so earlier episodes are unchanged.
+ */
+export const CUTAWAY_EXTRA_APPLIANCES: Appliance[] = [
+  { id: "router", kind: "router", label: "Wi-Fi router", position: [-4.15, H.slab + 0.5, 0.05], rotationY: Math.PI / 2 },
+  { id: "water-heater", kind: "water-heater", label: "Water heater", position: [-0.35, UP + 1.45, H.z0 + 0.14] },
+];
+
+/** Appliances present in a scene (defaults + enabled extras). */
+export function cutawayAppliances(options: Record<string, unknown>): Appliance[] {
+  const extra = new Set((options.extraAppliances as string[] | undefined) ?? []);
+  return [...CUTAWAY_APPLIANCES, ...CUTAWAY_EXTRA_APPLIANCES.filter((a) => extra.has(a.id))];
+}
 
 const DEFAULT_BACKUP = ["fridge", "light-living", "fan"];
 
@@ -90,7 +106,7 @@ export const CUTAWAY_ANCHORS: Record<string, Vec3> = {
   utilityPole: [EQUIP.pole[0], 6.5, EQUIP.pole[2]],
   presenterSpot: [6.0, 0, -0.6],
   frontYard: [2.0, 0, 4.6],
-  ...Object.fromEntries(CUTAWAY_APPLIANCES.map((a) => [a.id, a.position])),
+  ...Object.fromEntries([...CUTAWAY_APPLIANCES, ...CUTAWAY_EXTRA_APPLIANCES].map((a) => [a.id, a.position])),
 };
 
 // ---------------------------------------------------------------- cable routes
@@ -161,7 +177,7 @@ export function cutawayCables(options: Record<string, unknown>): Record<string, 
     }
   }
   // household consumption (white): normal circuits from the DB; backup loads from the backup board during outages
-  for (const a of CUTAWAY_APPLIANCES) {
+  for (const a of cutawayAppliances(options)) {
     routes[`load:house:${a.id}`] = loadRoute(db, a);
     if (hybrid && backupSet.has(a.id)) routes[`load:backup:${a.id}`] = loadRoute(EQUIP.backup, a);
   }
@@ -311,6 +327,12 @@ function ApplianceModel({ a, on, frame, backup, night = 0 }: { a: Appliance; on:
         </group>
       );
       break;
+    case "router":
+      body = <WifiRouter on={glow} frame={frame} />;
+      break;
+    case "water-heater":
+      body = <WaterHeater on={glow} />;
+      break;
     case "laptop":
       body = (
         <group>
@@ -371,6 +393,8 @@ function Clouds({ frame, cover }: { frame: number; cover: number }) {
 }
 
 export interface CutawayProps {
+  /** Simulated SOC (clocked scenes); undefined keeps the default 70 % look of earlier episodes. */
+  batterySoc?: number;
   frame: number;
   energy: EnergyState;
   housePower: number;
@@ -383,7 +407,7 @@ export interface CutawayProps {
   night?: number;
 }
 
-export function CutawayHouse({ frame, energy, housePower, backupPower, pvGeneration, options, state, night = 0 }: CutawayProps) {
+export function CutawayHouse({ frame, energy, housePower, backupPower, pvGeneration, options, state, night = 0, batterySoc }: CutawayProps) {
   const hybrid = options.system === "hybrid";
   const battery = hybrid && options.battery === true;
   const backupSet = new Set((options.backupLoads as string[] | undefined) ?? DEFAULT_BACKUP);
@@ -453,15 +477,16 @@ export function CutawayHouse({ frame, energy, housePower, backupPower, pvGenerat
       <Box size={[1.4, 0.75, 0.6]} position={[3.2, UP + 0.38, -2.55]} color={C.wood} />
 
       {/* appliances, powered from the electrical scenario */}
-      {CUTAWAY_APPLIANCES.map((a) => (
+      {cutawayAppliances(options).map((a) => (
         <ApplianceModel key={a.id} a={a} frame={frame} on={appliancePowered(a, { housePower, backupPower }, options) * (state[a.id] ?? 1)} backup={hybrid && backupSet.has(a.id)} night={night} />
       ))}
 
       {/* garage service area */}
       <WallInverter position={EQUIP.inverter} variant={hybrid ? "hybrid" : "on-grid"} mode={energy.inverterMode} output={invOut} frame={frame} />
-      {battery && <BatteryStack position={EQUIP.battery} modules={3} stateOfCharge={0.7} charging={f["inverter-to-battery"].active} discharging={f["battery-to-inverter"].active} />}
+      {battery && <BatteryStack position={EQUIP.battery} modules={3} stateOfCharge={batterySoc ?? 0.7} charging={f["inverter-to-battery"].active} discharging={f["battery-to-inverter"].active} />}
       <DistributionBoard position={EQUIP.db} doorOpen={state.dbDoor ?? 0.9} powered={housePower > 0.5 || backupPower > 0.5} />
-      {hybrid && (
+      {hybrid && options.essentialBoard === true && <EssentialLoadBoard position={[EQUIP.backup[0], EQUIP.backup[1] - 0.05, EQUIP.backup[2] + 0.02]} scale={0.85} powered={backupPower > 0.5} doorOpen={state.dbDoor ?? 0.9} />}
+      {hybrid && options.essentialBoard !== true && (
         <group position={EQUIP.backup}>
           <RoundedBox args={[0.3, 0.24, 0.1]} radius={0.012} smoothness={1} castShadow>
             <M color="#E9EBEE" />
@@ -475,7 +500,7 @@ export function CutawayHouse({ frame, energy, housePower, backupPower, pvGenerat
 
       {/* meter pillar, pole, outage marker */}
       <Box size={[0.45, 1.6, 0.45]} position={[EQUIP.meter[0], 0.8, EQUIP.meter[2] - 0.25]} color="#D9D5CC" />
-      <UtilityMeter position={EQUIP.meter} importing={f["grid-to-house"].active} exporting={f["inverter-to-grid"].active} powered={energy.gridConnected} />
+      <UtilityMeter position={EQUIP.meter} importing={f["grid-to-house"].active} exporting={f["inverter-to-grid"].active} powered={energy.gridAvailable} />
       <group position={EQUIP.pole}>
         <mesh position={[0, 3.6, 0]} castShadow>
           <cylinderGeometry args={[0.12, 0.16, 7.2, 6]} />
@@ -483,7 +508,7 @@ export function CutawayHouse({ frame, energy, housePower, backupPower, pvGenerat
         </mesh>
         <Box size={[1.6, 0.12, 0.12]} position={[0, 6.9, 0]} color="#6F737A" />
       </group>
-      {!energy.gridConnected && <OutageMarker position={[EQUIP.pole[0], 7.9, EQUIP.pole[2]]} frame={frame} />}
+      {!energy.gridAvailable && <OutageMarker position={[EQUIP.pole[0], 7.9, EQUIP.pole[2]]} frame={frame} />}
 
       {/* landscaping */}
       <Palm position={[-6.4, 0, 1.8]} seed={5} height={5} />

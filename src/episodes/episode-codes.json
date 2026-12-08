@@ -1,0 +1,60 @@
+{
+  "$comment": "Public episode identities for file naming and Drive folders. Internal ids (file names in src/episodes) never change. No Drive IDs here: the repository is public.",
+  "series": "BILLIONSLIGHT Solar Education",
+  "episodes": {
+    "phase5-blackout-sunny-day": {
+      "code": "EP001",
+      "tag": "OnGrid_Blackout",
+      "category": "OnGrid",
+      "topic": "Grid outage during daytime",
+      "language": "TH",
+      "titleTh": "ทำไมไฟดับตอนกลางวัน ทั้งที่บ้านติดโซลาร์เซลล์?",
+      "titleEn": "Why Does My On-Grid Solar System Stop During a Blackout?"
+    },
+    "ep002-ongrid-basics": {
+      "code": "EP002",
+      "tag": "OnGrid_Basics",
+      "category": "OnGrid",
+      "topic": "How an on-grid solar system works in normal conditions",
+      "language": "TH",
+      "titleTh": "โซลาร์เซลล์ On-Grid ทำงานอย่างไร?",
+      "titleEn": "How Does an On-Grid Solar System Work?"
+    },
+    "ep003-hybrid-basics": {
+      "code": "EP003",
+      "tag": "Hybrid_Basics",
+      "category": "Hybrid",
+      "topic": "How a hybrid solar system with a battery works (self-use, SOC, minimum reserve)",
+      "language": "TH",
+      "titleTh": "ระบบโซลาร์เซลล์ Hybrid ทำงานอย่างไร?",
+      "titleEn": "How Does a Hybrid Solar System Work?"
+    },
+    "ep004-hybrid-blackout": {
+      "code": "EP004",
+      "tag": "Hybrid_Blackout",
+      "category": "Hybrid",
+      "topic": "Hybrid system with a battery during a grid outage (isolation, essential-load backup, limit, runtime, reconnection)",
+      "language": "TH",
+      "titleTh": "ไฟดับแล้ว ระบบ Hybrid ยังจ่ายไฟให้บ้านได้ไหม?",
+      "titleEn": "Can a Hybrid Solar System Power My Home in a Blackout?"
+    },
+    "ep005-battery-sizing": {
+      "code": "EP005",
+      "tag": "Battery_Sizing",
+      "category": "Battery",
+      "topic": "Battery sizing: kWh vs kW, usable energy (reserve, efficiency), runtime from average load, capacity comparison, output limit",
+      "language": "TH",
+      "titleTh": "แบตเตอรี่ 10 kWh ใช้ไฟได้นานกี่ชั่วโมง?",
+      "titleEn": "How Long Can a 10 kWh Solar Battery Power Your Home?"
+    },
+    "ep006-power-vs-energy": {
+      "code": "EP006",
+      "tag": "Power_vs_Energy",
+      "category": "Basics",
+      "topic": "Power (kW) vs energy (kWh): W→kW, energy over time, equal energy, the bill unit, kWp vs kW vs kWh, a simulated solar day",
+      "language": "TH",
+      "titleTh": "kW กับ kWh ต่างกันอย่างไร?",
+      "titleEn": "Understanding Electrical Power and Energy"
+    }
+  }
+}

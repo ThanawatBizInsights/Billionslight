@@ -1,0 +1,300 @@
+# Billionslight cloud render — MANUAL trigger only (never on push / pull request).
+# Run from the GitHub app or github.com: Actions → Render episode → Run workflow.
+# Delivery = GitHub Actions artifacts (temporary). No external storage account is used.
+# The repository is PUBLIC: logs, summaries and artifacts are readable by anyone signed in to
+# GitHub, so this workflow never prints secrets and never attaches media containing the private
+# (cloned) narrator voice unencrypted.
+# Phase 6 Stage B (2026-12-06): actions pinned to commit SHAs, the asset vault pinned to the commit in
+# src/cloud/vault-pin.json, finals refuse to start unless final-approval really pauses for the owner,
+# NO paid voice generation here (see voice-generate.yml), production manifest in every REPORT artifact.
+# Owner D1 2026-12-07: full-episode drafts and previews render on FOUR machines (render-parallel.yml,
+# called below); finals, scene tests, custom resolutions and main exports render on one machine. If the
+# parallel run fails, the single-machine render runs automatically as the fallback.
+# Owner 2026-12-08: the DEFAULT sequence is a full 480p DRAFT, then (after the owner approves the draft in Claude)
+# the full 1080p FINAL through the final-approval gate. 720p PREVIEW is OPTIONAL (only on explicit request for
+# visual changes across many scenes). A final renders straight from the source at this commit + the pinned
+# encrypted vault (approved voices); it never needs, waits for or downloads a preview job or artifact. One- or
+# two-scene questions use a short scene test (scope=<scene> or <first>+<last>, e.g. at resolution 1080x1920).
+name: Render episode
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode internal ID (src/episodes/<id>.episode.json)"
+        required: true
+        default: phase5-blackout-sunny-day
+      quality:
+        description: "draft 480p (step 1) · final 1080p (step 2, after draft approval; waits for the final-approval gate) · preview 720p (optional, on request)"
+        type: choice
+        options: [draft, final, preview]
+        default: draft
+      aspect:
+        description: "Aspect ratio (refused unless the episode has a layout for it)"
+        type: choice
+        options: ["9:16", "16:9"]
+        default: "9:16"
+      resolution:
+        description: "auto = preset size, or WxH with the same aspect ratio (e.g. 720x1280)"
+        default: auto
+      concurrency:
+        description: "Chromium render tabs (2 recommended; one automatic retry at 1 after out-of-memory only)"
+        type: choice
+        options: ["2", "1", "3", "4"]
+        default: "2"
+      scope:
+        description: "full, or a short test (kept 3 days): one scene id, or <first>+<last> for adjacent scenes. 1080p check without the gate: quality=preview + resolution=1080x1920 (16:9: 1920x1080)"
+        default: full
+      end_before_scene:
+        description: "DRAFT only: export the main video ending just before this scene (e.g. closing); empty = whole episode"
+        default: ""
+      engine:
+        description: "auto = full-episode drafts/previews on 4 machines in parallel (default; falls back to one machine if the parallel run fails); single = one machine. Finals always use one machine."
+        type: choice
+        options: [auto, single]
+        default: auto
+      outro:
+        description: "brand = append the owner's branded outro (9:16 original / 16:9 recomposition); none = episode only"
+        type: choice
+        options: [none, brand]
+        default: none
+
+permissions:
+  contents: read
+  actions: read # list earlier artifacts to number versions (_v01, _v02 …)
+
+concurrency:
+  group: render-${{ inputs.episode }}-${{ inputs.quality }}-${{ inputs.aspect }}
+  cancel-in-progress: false
+
+jobs:
+  # Fail closed: a final may only start when final-approval really has a required reviewer
+  # (owner D1, 2026-12-06 — the audit found the gate passing without one).
+  check-gate:
+    if: inputs.quality == 'final'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          sparse-checkout: scripts/cloud
+      - name: Verify the final-approval gate pauses for the owner
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/cloud/check-approval-gate.mjs --environment=final-approval
+
+  # Final renders pause here until the owner approves (Settings → Environments →
+  # final-approval → Required reviewers). Draft/preview skip this job.
+  approve-final:
+    needs: check-gate
+    if: inputs.quality == 'final'
+    runs-on: ubuntu-24.04
+    environment: final-approval
+    timeout-minutes: 5
+    steps:
+      - run: echo "Final render of ${EPISODE} approved." >> "$GITHUB_STEP_SUMMARY"
+        env:
+          EPISODE: ${{ inputs.episode }}
+
+  # Which engine renders this request (inputs go through env, never into shell code)
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      parallel: ${{ steps.p.outputs.parallel }}
+      started: ${{ steps.p.outputs.started }}
+    steps:
+      - id: p
+        env:
+          QUALITY: ${{ inputs.quality }}
+          ENGINE: ${{ inputs.engine }}
+          SCOPE: ${{ inputs.scope }}
+          RESOLUTION: ${{ inputs.resolution }}
+          END_BEFORE: ${{ inputs.end_before_scene }}
+        run: |
+          echo "started=$(date +%s)" >> "$GITHUB_OUTPUT"
+          if [ "$QUALITY" = final ]; then
+            echo "Final: renders from the source at this commit + the pinned encrypted vault (approved voices). No 720p preview job or artifact is needed." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$QUALITY" != final ] && [ "$ENGINE" = auto ] && [ "$SCOPE" = full ] && [ "$RESOLUTION" = auto ] && [ -z "$END_BEFORE" ]; then
+            echo "parallel=true" >> "$GITHUB_OUTPUT"; echo "Engine: **4 machines in parallel** (single-machine fallback if it fails)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "parallel=false" >> "$GITHUB_OUTPUT"; echo "Engine: **one machine**" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  parallel:
+    needs: plan
+    if: needs.plan.outputs.parallel == 'true'
+    uses: ./.github/workflows/render-parallel.yml
+    secrets: inherit
+    with:
+      episode: ${{ inputs.episode }}
+      quality: ${{ inputs.quality }}
+      aspect: ${{ inputs.aspect }}
+      runners: "4"
+      concurrency: ${{ inputs.concurrency }}
+      outro: ${{ inputs.outro }}
+      started: ${{ needs.plan.outputs.started }}
+
+  # One machine: finals (after approval), non-default requests, or the automatic fallback when the
+  # parallel run did not deliver (a segment failure that segment-retry recovered does NOT trigger it).
+  render:
+    needs: [plan, approve-final, parallel]
+    if: >-
+      ${{ !cancelled() && needs.plan.result == 'success' && (
+        (inputs.quality == 'final' && needs.approve-final.result == 'success') ||
+        (inputs.quality != 'final' && needs.approve-final.result == 'skipped' &&
+          (needs.plan.outputs.parallel != 'true' || needs.parallel.outputs.delivered != 'true'))) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      # inputs go through env (never interpolated into shell code)
+      EPISODE: ${{ inputs.episode }}
+      QUALITY: ${{ inputs.quality }}
+      ASPECT: ${{ inputs.aspect }}
+      RESOLUTION: ${{ inputs.resolution }}
+      SCOPE: ${{ inputs.scope }}
+      SEGMENTS: "1"
+      FALLBACK: ${{ needs.plan.outputs.parallel == 'true' && needs.parallel.outputs.delivered != 'true' }}
+      END_BEFORE: ${{ inputs.end_before_scene }}
+      OUTRO: ${{ inputs.outro }}
+      RENDER_CONCURRENCY: ${{ inputs.concurrency }}
+      RENDER_GL: swangle
+    steps:
+      - name: Validate inputs
+        run: |
+          echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
+          [[ "$EPISODE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::episode id must be kebab-case"; exit 1; }
+          [[ "$SCOPE" =~ ^[a-z0-9-]+(\+[a-z0-9-]+)?$ ]] || { echo "::error::scope must be 'full', a scene id or <first>+<last>"; exit 1; }
+          [[ "$RESOLUTION" =~ ^(auto|[0-9]{3,4}x[0-9]{3,4})$ ]] || { echo "::error::resolution must be auto or WxH"; exit 1; }
+          [ "$FALLBACK" = true ] && echo "::warning::the parallel render failed — rendering on one machine (fallback)" || true
+          [[ -z "$END_BEFORE" || "$END_BEFORE" =~ ^[a-z0-9-]+$ ]] || { echo "::error::end_before_scene must be a scene id"; exit 1; }
+          [[ -z "$END_BEFORE" || "$QUALITY" == draft || "$OUTRO" == brand ]] || { echo "::error::end_before_scene on previews/finals needs outro=brand (main export + branded outro)"; exit 1; }
+          echo "runner: $(nproc) CPUs, $(free -g | awk '/Mem/{print $2}') GB RAM, $(df -h . | awk 'NR==2{print $4}') free disk"
+
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: System packages (ffmpeg + Chromium libraries)
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev \
+            libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 \
+            libpango-1.0-0 libcairo2 libcups2
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Cache Remotion's Chrome Headless Shell
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Chrome Headless Shell
+        run: npx remotion browser ensure
+
+      - name: Typecheck + tests
+        run: npm run typecheck && npm test
+
+      # Approved voices, the owner's outro and the logo files are private (git-ignored). They come
+      # from ONE encrypted file at the asset-vault commit PINNED in src/cloud/vault-pin.json, decrypted
+      # and checksum-verified here — AFTER npm ci and the tests, so no dependency install script ever
+      # runs while private assets are on disk. Paid voice generation is NOT in this workflow.
+      - name: Restore private assets (pinned encrypted vault)
+        env:
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: |
+          if [ -z "$ARTIFACT_PASSPHRASE" ]; then
+            if [ "$QUALITY" = final ] || [ "$OUTRO" = brand ]; then
+              echo "::error::ARTIFACT_PASSPHRASE secret is not set — finals and the branded outro need the encrypted asset vault"; exit 1
+            fi
+            echo "::warning::ARTIFACT_PASSPHRASE secret is not set — rendering with placeholder voices and without the logo/outro files"
+            exit 0
+          fi
+          node scripts/cloud/vault-fetch.mjs --out=out
+
+      - name: Record the approval gate (finals)
+        if: inputs.quality == 'final'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/cloud/check-approval-gate.mjs --environment=final-approval --report-only --out=out/approval-gate.json
+
+      - name: Render
+        timeout-minutes: 120
+        run: >
+          npx tsx scripts/cloud/render-job.ts --episode="$EPISODE" --quality="$QUALITY" --aspect="$ASPECT"
+          --resolution="$RESOLUTION" --scope="$SCOPE" --segments="$SEGMENTS" --end-before="$END_BEFORE" --outro="$OUTRO" --out-dir=out
+
+      - name: Quality checks
+        id: qc
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: npx tsx scripts/cloud/quality-check.ts out
+
+      - name: Package deliverables (versioned; private-voice media encrypted)
+        id: pkg
+        if: ${{ !cancelled() && hashFiles('out/job.json') != '' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ARTIFACT_PASSPHRASE: ${{ secrets.ARTIFACT_PASSPHRASE }}
+        run: |
+          base=$(node -e 'const j=require("./out/job.json"); process.stdout.write(j.base || ("BL_" + j.episode))')
+          version=$(node scripts/cloud/next-version.mjs "$base")
+          node scripts/cloud/package-artifact.mjs out --version="$version" --github-output="$GITHUB_OUTPUT"
+
+      - name: Upload video artifact
+        id: upload
+        if: ${{ !cancelled() && steps.pkg.outcome == 'success' && steps.qc.outcome == 'success' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ${{ steps.pkg.outputs.name }}
+          path: out/deliver/${{ steps.pkg.outputs.name }}
+          retention-days: ${{ steps.pkg.outputs.retention }}
+          compression-level: 0 # MP4 is already compressed
+          if-no-files-found: warn
+
+      - name: Production manifest (checksums, versions, vault commit, real expiry)
+        if: ${{ !cancelled() && steps.pkg.outcome == 'success' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: node scripts/cloud/production-manifest.mjs out --artifact-id="$ARTIFACT_ID" --artifact-url="$ARTIFACT_URL" --started="$STARTED" --reports-dir="out/reports/${{ steps.pkg.outputs.reports_name }}"
+
+      - name: Delivery summary (written into the reports artifact)
+        if: ${{ !cancelled() && steps.pkg.outcome == 'success' }}
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          node scripts/cloud/delivery-summary.mjs out --artifact-url="$ARTIFACT_URL" --started="$STARTED" > out/delivery.md
+          cp out/delivery.json out/delivery.md "out/reports/${{ steps.pkg.outputs.reports_name }}/"
+
+      - name: Upload reports artifact
+        id: upload_reports
+        if: ${{ !cancelled() && steps.pkg.outcome == 'success' }}
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: ${{ steps.pkg.outputs.reports_name }}
+          path: out/reports/${{ steps.pkg.outputs.reports_name }}
+          retention-days: ${{ steps.pkg.outputs.reports_retention }}
+
+      - name: Job summary (download links + expiry)
+        if: always()
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          REPORTS_URL: ${{ steps.upload_reports.outputs.artifact-url }}
+        run: |
+          if [ -f out/artifact.json ]; then
+            node scripts/cloud/delivery-summary.mjs out --artifact-url="$ARTIFACT_URL" --reports-url="$REPORTS_URL" --started="$STARTED" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          [ -f out/summary.md ] && node scripts/cloud/sanitize.mjs out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Fail on failed quality checks
+        if: steps.qc.outcome == 'failure'
+        run: |
+          echo "::error::quality checks failed — the video was not delivered (reports artifact kept)"
+          exit 1

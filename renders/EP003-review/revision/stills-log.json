@@ -1,0 +1,83 @@
+{
+  "at": "2026-12-02T04:41:15.263Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/EP003-review/revision/r1a.png",
+      "frame": 20,
+      "size": "720x1280",
+      "sec": 3.1,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/revision/r1b.png",
+      "frame": 55,
+      "size": "720x1280",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/revision/r1c.png",
+      "frame": 80,
+      "size": "720x1280",
+      "sec": 2.2,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/revision/r2a.png",
+      "frame": 591,
+      "size": "720x1280",
+      "sec": 2.9,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/revision/r2b.png",
+      "frame": 656,
+      "size": "720x1280",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/revision/r2c.png",
+      "frame": 726,
+      "size": "720x1280",
+      "sec": 2.4,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/revision/r2d.png",
+      "frame": 791,
+      "size": "720x1280",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/revision/r2e.png",
+      "frame": 920,
+      "size": "720x1280",
+      "sec": 2.8,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/revision/r3a.png",
+      "frame": 1318,
+      "size": "720x1280",
+      "sec": 2.2,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/revision/r3b.png",
+      "frame": 1383,
+      "size": "720x1280",
+      "sec": 2.1,
+      "ok": true
+    },
+    {
+      "out": "renders/EP003-review/revision/r3c.png",
+      "frame": 1488,
+      "size": "720x1280",
+      "sec": 1.9,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Billionslight — automated checks (owner D3, 2026-12-07). Typecheck + the full test suite, which
+# includes tests/workflow-security.test.ts (pinned actions, read-only workflows, no paid-voice key in
+# render workflows, pinned vault, no tracked audio/video). No secrets, no vault, no rendering.
+# The job "test" is the required status check for merges into main (branch protection ruleset).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, "claude/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Typecheck + tests
+        run: npm run typecheck && npm test

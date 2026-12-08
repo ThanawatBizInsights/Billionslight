@@ -105,6 +105,24 @@ export const LIGHTING_PRESETS: Record<string, LightingPreset> = {
     typicalIrradiance: 1,
     exposure: 1,
   },
+  // EP002 (2026-11-30, owner-requested variant — awaiting visual approval): clouds over the
+  // sun in daytime. Weaker, slightly cooler sun; stronger sky/ambient fill → soft, low-contrast
+  // shadows. Sky stays blue-grey and daylight stays high so the scene still reads as day and
+  // the house and panels stay easy to see.
+  "cloud-cover": {
+    id: "cloud-cover",
+    label: "Daytime cloud cover",
+    sky: { top: "#6F8FB5", horizon: "#D3DEE8", bottom: "#E6EBEF" },
+    fog: { color: "#CBD6E1", near: 34, far: 100 },
+    ambient: { color: "#F4F7FB", intensity: 0.62 },
+    hemisphere: { sky: "#D9E4F0", ground: "#6E8A5E", intensity: 1.0 },
+    sun: { color: "#EEF2F7", intensity: 1.15, position: [-6, 24, 8], visibleDisc: false },
+    fill: { color: "#B7C9DE", intensity: 0.45, position: [10, 8, -10] },
+    interiorGlow: 0,
+    typicalIrradiance: 0.3,
+    exposure: 1.02,
+    daylight: 0.85,
+  },
   "golden-hour": {
     id: "golden-hour",
     label: "Golden hour",

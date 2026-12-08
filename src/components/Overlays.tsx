@@ -2,13 +2,18 @@
  * 2D overlay layer: titles, labels, legend, subtitles. Positioned inside the
  * social-media safe area; sizes scale with the render resolution.
  */
+import { BillCard, EnergyCounter, EqualEnergy, PowerMeter, PowerTimeGraph } from "./EnergyOverlays";
+import { BatteryGauge, ClockBadge, SummaryCards } from "./BatteryOverlays";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { SCENE_COLORS } from "../config/palette";
 import { ENERGY_FLOW_COLORS, ENERGY_FLOW_LEGEND_TH, type EnergyFlowCategory } from "../config/energy-flow";
 import { PulseSwatch } from "../engine/energy-flow/FlowLabels";
-import { SAFE_AREA_9_16 } from "../config/formats";
+import { SAFE_AREA_9_16, layoutUnit } from "../config/formats";
 import type { Scene } from "../schemas/episode";
 import { THAI_FONT_STACK } from "../engine/subtitles/fonts";
+import { EnergyBalance } from "./EnergyBalance";
+import { BackupCapacity, BackupStatusBadge, GridStatus, LoadGroups, PowerCards, RuntimeCard } from "./BackupOverlays";
+import { BatteryScenarios, CalcSteps, EnergyBreakdown } from "./SizingOverlays";
 
 /** Overlay style keys → energy-flow categories (old short keys still accepted). */
 const OVERLAY_ENERGY_KEYS: Record<string, EnergyFlowCategory> = {
@@ -31,7 +36,7 @@ type Overlay = Scene["overlays"][number];
 
 function useUnit() {
   const { height, width } = useVideoConfig();
-  return Math.min(height / 1920, width / 1080);
+  return layoutUnit(width, height);
 }
 
 function fadeFor(frame: number, o: Overlay) {
@@ -141,6 +146,20 @@ function Logo({ variant, caption, u }: { variant: string; caption?: string; u: n
   );
 }
 
+/**
+ * Large, phone-readable tag (style "tag-large"): bold Thai label on a navy panel, key numbers with
+ * units (kW, kWh, %) highlighted in solar yellow; "\n" starts a new line. Reusable; the small "tag"
+ * style is unchanged.
+ */
+function TagLarge({ text, u }: { text: string; u: number }) {
+  const parts = text.split(/(\d+(?:[.,]\d+)?\s?(?:kWh|kW|%))/g);
+  return (
+    <div style={{ fontFamily: THAI_FONT_STACK, fontWeight: 800, fontSize: 46 * u, lineHeight: 1.25, color: "#F8FAFC", background: "rgba(15,39,71,0.92)", padding: `${14 * u}px ${30 * u}px`, borderRadius: 18 * u, borderBottom: `${5 * u}px solid ${SCENE_COLORS.sunGold}`, textAlign: "center", whiteSpace: "pre-line", boxShadow: `0 ${6 * u}px ${18 * u}px rgba(0,0,0,0.3)` }}>
+      {parts.map((p, i) => (i % 2 ? <span key={i} style={{ color: SCENE_COLORS.sunGold }}>{p}</span> : <span key={i}>{p}</span>))}
+    </div>
+  );
+}
+
 function Tag({ text, u }: { text: string; u: number }) {
   return (
     <div style={{ fontFamily: THAI_FONT_STACK, fontWeight: 700, fontSize: 26 * u, letterSpacing: 2 * u, color: SCENE_COLORS.sunGold, background: "rgba(14,26,51,0.6)", padding: `${8 * u}px ${18 * u}px`, borderRadius: 10 * u, whiteSpace: "nowrap" }}>
@@ -155,18 +174,37 @@ export function SceneOverlays({ scene }: { scene: Scene }) {
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
       {scene.overlays
-        .filter((o) => frame >= o.from && frame <= o.from + o.durationInFrames)
+        .filter((o) => o.kind !== "world-tag" && frame >= o.from && frame <= o.from + o.durationInFrames)
         .map((o) => {
           const { opacity, rise } = fadeFor(frame, o);
           let el: React.ReactNode = null;
           if (o.kind === "title") el = <Title text={o.text ?? ""} u={u} compact={o.style === "compact"} />;
           else if (o.kind === "label" && o.style === "tag") el = <Tag text={o.text ?? ""} u={u} />;
+          else if (o.kind === "label" && o.style === "tag-large") el = <TagLarge text={o.text ?? ""} u={u} />;
           else if (o.kind === "label") {
             el = <Label text={o.text ?? ""} u={u} color={ENERGY_FLOW_COLORS[energyKey(o.style ?? "solar") ?? "solarDC"]} />;
           } else if (o.kind === "legend") {
             const keys = (o.text ?? "solar,grid,battery,inverter,load").split(",").map((k) => energyKey(k.trim()));
             el = <Legend keys={keys.filter((k): k is EnergyFlowCategory => k !== undefined)} u={u} />;
           } else if (o.kind === "logo") el = <Logo variant={o.style ?? "stacked"} caption={o.text} u={u} />;
+          else if (o.kind === "energy-balance") el = <EnergyBalance scene={scene} rows={o.rows} title={o.text} u={u} />;
+          else if (o.kind === "battery-gauge") el = <BatteryGauge scene={scene} title={o.text} u={u} compact={o.style === "compact"} />;
+          else if (o.kind === "clock-badge") el = <ClockBadge scene={scene} text={o.text} u={u} />;
+          else if (o.kind === "summary-cards") el = <SummaryCards cards={o.cards ?? []} from={o.from} u={u} />;
+          else if (o.kind === "grid-status") el = <GridStatus scene={scene} u={u} text={o.text} />;
+          else if (o.kind === "backup-status") el = <BackupStatusBadge scene={scene} u={u} text={o.text} />;
+          else if (o.kind === "backup-capacity") el = <BackupCapacity scene={scene} u={u} text={o.text} />;
+          else if (o.kind === "power-cards") el = <PowerCards o={o} scene={scene} u={u} />;
+          else if (o.kind === "load-groups") el = <LoadGroups o={o} scene={scene} u={u} />;
+          else if (o.kind === "runtime-card") el = <RuntimeCard o={o} scene={scene} u={u} />;
+          else if (o.kind === "battery-scenarios") el = <BatteryScenarios o={o} scene={scene} u={u} />;
+          else if (o.kind === "energy-breakdown") el = <EnergyBreakdown o={o} scene={scene} u={u} />;
+          else if (o.kind === "calc-steps") el = <CalcSteps o={o} u={u} />;
+          else if (o.kind === "power-meter") el = <PowerMeter o={o} u={u} />;
+          else if (o.kind === "energy-counter") el = <EnergyCounter o={o} u={u} />;
+          else if (o.kind === "power-time-graph") el = <PowerTimeGraph o={o} u={u} />;
+          else if (o.kind === "equal-energy") el = <EqualEnergy o={o} u={u} />;
+          else if (o.kind === "bill-card") el = <BillCard o={o} u={u} />;
           else el = <Tag text={o.text ?? ""} u={u} />;
           return (
             <div key={o.id} style={{ opacity, transform: `translateY(${rise * u}px)` }}>

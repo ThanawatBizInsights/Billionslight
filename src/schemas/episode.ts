@@ -22,6 +22,11 @@ export type EasingName = z.infer<typeof EasingName>;
 
 /** Frames are always relative to the start of the scene that owns the track. */
 const Frame = z.number().int().nonnegative();
+/**
+ * Start at a dialogue line (follows real audio timing) instead of a fixed frame:
+ * frame = line.from + offset. Resolved by resolveLineAnchors() before rendering.
+ */
+const LineAnchor = { onLine: z.string().optional(), offset: z.number().int().default(0), afterLine: z.string().optional() };
 
 // ------------------------------------------------------------------- formats
 export const AspectRatio = z.enum(["9:16", "16:9", "4:5", "1:1"]);
@@ -43,6 +48,8 @@ export const TechnicalReference = z.object({
   title: z.string().min(1),
   /** URL, standard number, manufacturer document, or internal engineering note. */
   source: z.string().min(1),
+  /** Direct link to the source, when public. */
+  url: z.string().url().optional(),
   notes: z.string().optional(),
 });
 
@@ -82,6 +89,8 @@ export const AnimationClipRef = z.object({
   /** Start when this dialogue line starts (+ `offset` frames); follows real audio timing. */
   onLine: z.string().optional(),
   offset: z.number().int().default(0),
+  /** Start after this dialogue line ENDS (+ offset). */
+  afterLine: z.string().optional(),
   durationInFrames: z.number().int().positive(),
   /** Blend-in / blend-out length in frames. */
   blendFrames: z.number().int().nonnegative().default(8),
@@ -94,7 +103,7 @@ export const CharacterTrack = z.object({
   keyframes: z.array(CharacterKeyframe).min(1),
   clips: z.array(AnimationClipRef).default([]),
   expression: z
-    .array(z.object({ frame: Frame, onLine: z.string().optional(), offset: z.number().int().default(0), expression: AssetId, easing: EasingName.default("easeInOut") }))
+    .array(z.object({ frame: Frame, onLine: z.string().optional(), afterLine: z.string().optional(), offset: z.number().int().default(0), expression: AssetId, easing: EasingName.default("easeInOut") }))
     .default([]),
   /** Blend a walk cycle automatically whenever the character moves (gait synced to distance). */
   autoWalk: z.boolean().default(true),
@@ -140,6 +149,14 @@ export const ShotParams = z
     push: z.number().min(-1).max(0.9).optional(),
     orbit: z.number().optional(),
     side: z.number().optional(),
+    /** follow-path: environment cable route id; reverse = travel it end → start. */
+    route: z.string().optional(),
+    reverse: z.boolean().optional(),
+    /** Camera moves (house-first presets): framing at the start / end of the shot (overrides the preset's). */
+    start: z.object({ distance: z.number().positive().optional(), height: z.number().optional(), azimuth: z.number().optional(), fov: z.number().min(2).max(90).optional() }).optional(),
+    end: z.object({ distance: z.number().positive().optional(), height: z.number().optional(), azimuth: z.number().optional(), fov: z.number().min(2).max(90).optional() }).optional(),
+    /** Raise (+) or lower (−) the look target (m), e.g. keep the house above characters in a front view. */
+    lookLift: z.number().optional(),
   })
   .default({});
 
@@ -148,10 +165,16 @@ export const CameraShotSpec = z.object({
   from: Frame,
   /** Start this shot when a dialogue line starts (follows real audio timing); overrides `from`. */
   onLine: z.string().optional(),
+  /** Frames after the line starts (with onLine). */
+  offset: z.number().int().default(0),
+  /** Start after this dialogue line ENDS (+ offset) instead of at its start. */
+  afterLine: z.string().optional(),
   preset: AssetId,
   subject: CameraSubject.optional(),
   subject2: CameraSubject.optional(),
   params: ShotParams,
+  /** false = no energy-flow labels during this shot (e.g. a character close-up). Default: shown. */
+  labels: z.boolean().optional(),
 });
 
 export const CameraTrack = z.object({
@@ -167,7 +190,11 @@ export const CameraTrack = z.object({
 });
 
 // --------------------------------------------------------- electrical states
-export const GridStatus = z.enum(["connected", "outage"]);
+/**
+ * "restoring": utility power is back but the inverter has not reconnected yet (it checks the grid for a
+ * configured delay); the system behaves as in an outage until it reconnects.
+ */
+export const GridStatus = z.enum(["connected", "outage", "restoring"]);
 export const InverterType = z.enum(["none", "grid-tied", "hybrid"]);
 
 /** Input description of the electrical system. Flows are DERIVED from this. */
@@ -187,14 +214,29 @@ export const ElectricalScenario = z.object({
   battery: z
     .object({
       present: z.boolean().default(false),
-      /** Usable capacity in kWh (energy, not power). */
+      /** Nominal capacity in kWh (energy, not power). SOC is a fraction of this. */
       capacityKwh: z.number().nonnegative().default(10),
-      /** State of charge 0–1. */
+      /** State of charge 0–1 (in clocked scenes: the scene's starting SOC; later SOC is simulated). */
       stateOfCharge: z.number().min(0).max(1).default(0.8),
-      /** Max charge/discharge power in kW. */
+      /** Max charge/discharge power in kW (fallback for the two limits below). */
       maxPowerKw: z.number().nonnegative().default(5),
+      /** Separate power limits in kW (default: maxPowerKw). */
+      maxChargeKw: z.number().nonnegative().optional(),
+      maxDischargeKw: z.number().nonnegative().optional(),
+      /** Configured minimum reserve (0–1): no discharge at or below it while the grid is available. */
+      minSoc: z.number().min(0).max(1).default(0.2),
+      /** Configured maximum SOC (0–1): no charging at or above it. */
+      maxSoc: z.number().min(0).max(1).default(1),
+      /** One-way efficiencies used for stored energy (kWh); kW figures are AC-equivalent. */
+      chargeEfficiency: z.number().gt(0).max(1).default(0.95),
+      dischargeEfficiency: z.number().gt(0).max(1).default(0.95),
+      /**
+       * Operating mode (simplified, brand-neutral). "self-use": PV → loads → battery → grid; the battery
+       * covers shortfalls down to minSoc. "charge-only": the battery stores surplus but does not discharge.
+       */
+      mode: z.enum(["self-use", "charge-only"]).default("self-use"),
     })
-    .default({ present: false, capacityKwh: 10, stateOfCharge: 0.8, maxPowerKw: 5 }),
+    .default({ present: false, capacityKwh: 10, stateOfCharge: 0.8, maxPowerKw: 5, minSoc: 0.2, maxSoc: 1, chargeEfficiency: 0.95, dischargeEfficiency: 0.95, mode: "self-use" }),
   /**
    * Backup operation requires compatible equipment, a configured backup
    * (EPS) output, automatic isolation from the grid and supported loads.
@@ -205,19 +247,48 @@ export const ElectricalScenario = z.object({
       backupOutputConfigured: z.boolean().default(false),
       gridIsolationDevice: z.boolean().default(false),
       loadsOnBackupCircuit: z.boolean().default(false),
+      /** Configured backup (EPS) output limit in kW; default = inverterRatedKw. Separate from the battery's power limit. */
+      maxOutputKw: z.number().nonnegative().optional(),
+      /** Battery SOC (0–1) at which backup discharge stops; default = the legacy 5 % "depleted" threshold. */
+      reserveSoc: z.number().min(0).max(1).optional(),
+      /** "essential": only the backup circuit (backupLoadKw) is supplied. "whole-house": every household circuit (householdLoadKw). */
+      wiring: z.enum(["essential", "whole-house"]).optional(),
+      /** Whether PV alone may supply the backup output without battery support (model-specific). Default true (legacy). */
+      pvWithoutBattery: z.boolean().optional(),
+      /**
+       * Overload protection: the backup output stops when demand exceeds the limit. After demand falls back within the
+       * limit it restores after this many FRAMES (illustrative presentation delay; real recovery depends on the model).
+       * 0 / unset = restores at once (legacy). Resolved per scene by resolveOverloadRecovery().
+       */
+      overloadRecoveryFrames: z.number().int().nonnegative().optional(),
+      /** Latched overload state (written by resolveOverloadRecovery; may also be authored). */
+      tripped: z.boolean().optional(),
     })
     .default({ backupOutputConfigured: false, gridIsolationDevice: false, loadsOnBackupCircuit: false }),
   /** Whether export is permitted/configured for this example. */
   exportPermitted: z.boolean().default(false),
   inverterFault: z.boolean().default(false),
+  /**
+   * With gridStatus "restoring" in a clocked scene: story minutes the inverter checks the grid before it reconnects
+   * (illustrative example; real delays depend on equipment settings and utility requirements). Resolved by
+   * resolveGridReconnect(), which inserts the reconnection keyframe.
+   */
+  reconnectDelayMinutes: z.number().nonnegative().optional(),
 });
 export type ElectricalScenario = z.infer<typeof ElectricalScenario>;
 
 export const ElectricalStateKeyframe = z.object({
   frame: Frame,
+  ...LineAnchor,
   scenario: ElectricalScenario,
   /** Frames over which visual intensity cross-fades to the new state. */
   transitionFrames: z.number().int().nonnegative().default(10),
+  /**
+   * Transfer to backup (grid-connected → isolated backup): frames during which the backup output is NOT yet
+   * energised after the grid connection opened, shown as a short dark gap with a brief flicker. No switch-over
+   * time is implied (it varies by equipment). 0 / unset = no gap (legacy).
+   */
+  transferFrames: z.number().int().nonnegative().optional(),
 });
 
 // ----------------------------------------------------------------- dialogue
@@ -283,6 +354,7 @@ export const AudioCue = z
     fadeOutFrames: z.number().int().nonnegative().default(0),
     loop: z.boolean().optional(),
     duckUnderDialogue: z.boolean().default(true),
+    ...LineAnchor,
   })
   .refine((c) => (c.asset ? 1 : 0) + (c.file ? 1 : 0) === 1, { message: "audio cue needs exactly one of `asset` or `file`" });
 
@@ -307,15 +379,149 @@ export const SubtitleSettings = z
   })
   .default({ enabled: true, maxCharsPerLine: 26, maxLines: 2, speakerNames: false });
 
+export const EnergyBalanceRow = z.enum(["solar", "solarAvailable", "solarActual", "house", "grid", "gridImport", "gridExport", "curtailed", "battery", "batteryCharge", "batteryDischarge", "requested", "served", "unserved"]);
+const Anchor = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 export const OverlayItem = z.object({
   id: z.string(),
-  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow"]),
+  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps", "power-meter", "energy-counter", "power-time-graph", "equal-energy", "bill-card", "world-tag"]),
   text: z.string().optional(),
+  /**
+   * world-tag: label pinned to a 3D point of the scene (environment anchor name or [x, y, z]) and projected with
+   * the scene camera every frame. `value` appends a number DERIVED from the electrical simulation.
+   */
+  world: z.union([Vec3, z.string()]).optional(),
+  value: z.enum(["pvKw", "pvRatedKw", "houseKw", "inverterKw", "gridKw", "batteryKw", "batterySoc"]).optional(),
+  /** world-tag: screen offset of the label from its point (layout units, + = up). Default 70. */
+  lift: z.number().optional(),
   from: Frame,
+  ...LineAnchor,
   durationInFrames: z.number().int().positive(),
+  /** End when this dialogue line starts (overrides durationInFrames once timing is known). */
+  untilLine: z.string().optional(),
+  /** End when this dialogue line ENDS (+ untilOffset). */
+  untilAfterLine: z.string().optional(),
+  untilOffset: z.number().int().default(0),
   /** Normalised safe-area position 0–1. */
-  anchor: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).default([0.5, 0.15]),
+  anchor: Anchor.default([0.5, 0.15]),
   style: AssetId.optional(),
+  /** energy-balance: rows to show (values are DERIVED from the scene's electrical state). */
+  rows: z.array(EnergyBalanceRow).optional(),
+  /** summary-cards: short cards shown one after another (color = an energy-flow category key). */
+  cards: z
+    .array(z.object({ title: z.string(), text: z.string().default(""), color: z.enum(["solarDC", "utilityGridAC", "batteryDC", "inverterAC", "householdLoad", "inactive", "fault"]).optional() }))
+    .optional(),
+  /**
+   * power-cards: appliance power cards that stack into a total (kW illustrative). `from` / `off` are frames
+   * relative to the overlay start (or onLine anchors resolved by the builder). The TOTAL shown is the engine's
+   * requested demand at that frame; tests check that the active cards add up to it.
+   */
+  items: z
+    .array(
+      z.object({
+        label: z.string(),
+        kw: z.number().nonnegative(),
+        from: z.number().int().nonnegative().default(0),
+        off: z.number().int().nonnegative().optional(),
+        /** Line anchors for `from` / `off` (resolved to overlay-relative frames by resolveLineAnchors). */
+        onLine: z.string().optional(),
+        afterLine: z.string().optional(),
+        offset: z.number().int().default(0),
+        offOnLine: z.string().optional(),
+        offAfterLine: z.string().optional(),
+        offOffset: z.number().int().default(0),
+      }),
+    )
+    .optional(),
+  /** power-cards: show each appliance in watts ("W", e.g. small loads) or kW (default). The total stays in kW. */
+  unit: z.enum(["kW", "W"]).optional(),
+  /** power-cards: unit of the total row (default kW, one decimal). "W" shows the exact watt sum. */
+  totalUnit: z.enum(["kW", "W"]).optional(),
+  /**
+   * calc-steps / energy-breakdown: steps revealed one after another. `from` is relative to the overlay start
+   * (or a line anchor resolved by resolveLineAnchors). calc-steps shows `label` + `text`; energy-breakdown
+   * uses the steps only as reveal times (capacity → reserve → losses → deliverable), its numbers are computed.
+   */
+  steps: z
+    .array(
+      z.object({
+        label: z.string().default(""),
+        text: z.string().default(""),
+        emphasis: z.boolean().optional(),
+        from: z.number().int().nonnegative().default(0),
+        onLine: z.string().optional(),
+        afterLine: z.string().optional(),
+        offset: z.number().int().default(0),
+      }),
+    )
+    .optional(),
+  /**
+   * battery-scenarios: independent batteries discharging at a constant load on one synchronized story clock
+   * (runtime countdown, reserve marker; "over limit" when the load exceeds the output). Missing battery values
+   * come from the scene's battery / backup settings at the overlay start. Numbers via estimateRuntime().
+   */
+  scenarios: z
+    .array(
+      z.object({
+        label: z.string(),
+        sublabel: z.string().optional(),
+        loadKw: z.number().nonnegative(),
+        capacityKwh: z.number().positive().optional(),
+        startSoc: z.number().min(0).max(1).optional(),
+        reserveSoc: z.number().min(0).max(1).optional(),
+        dischargeEfficiency: z.number().min(0).max(1).optional(),
+        maxOutputKw: z.number().positive().optional(),
+      }),
+    )
+    .optional(),
+  /** battery-scenarios: the shared story clock runs from 0 to `hours` over `frames`, starting at `from` (relative) or a line. */
+  countdown: z
+    .object({
+      hours: z.number().positive(),
+      frames: z.number().int().positive(),
+      from: z.number().int().nonnegative().default(0),
+      onLine: z.string().optional(),
+      afterLine: z.string().optional(),
+      offset: z.number().int().default(0),
+    })
+    .optional(),
+  /**
+   * power-meter / energy-counter / power-time-graph / equal-energy: power profiles over SIMULATED hours (segments of
+   * constant or interval-average kW). Energy is computed (Σ P × Δt) on the overlay `countdown` clock, never typed.
+   */
+  profiles: z
+    .array(
+      z.object({
+        label: z.string().default(""),
+        sublabel: z.string().optional(),
+        segments: z.array(z.object({ kw: z.number().nonnegative(), hours: z.number().positive() })).min(1),
+      }),
+    )
+    .optional(),
+  /** Simulated clock start ("HH:MM") shown with the elapsed simulated time. */
+  clockStart: z.string().regex(/^\d{1,2}:\d{2}$/).optional(),
+  /** power-meter / graphs: top of the kW scale (default from the data). */
+  maxKw: z.number().positive().optional(),
+  /** Energy-flow category colour for the overlay's marks (tokens only). */
+  color: z.enum(["solarDC", "utilityGridAC", "batteryDC", "inverterAC", "householdLoad", "inactive", "fault"]).optional(),
+  /** bill-card: illustrative bill (ASSUMED rate, never an official tariff); numbers computed. */
+  bill: z.object({ kw: z.number().nonnegative(), hoursPerDay: z.number().min(0).max(24), days: z.number().int().positive(), rate: z.number().nonnegative() }).optional(),
+  /** bill-card: footnote text (defaults to the tiered-rate / Ft / service / VAT disclaimer). */
+  footnote: z.string().optional(),
+  /** energy-breakdown: battery values (defaults from the scene's battery / backup settings). */
+  battery: z
+    .object({
+      capacityKwh: z.number().positive().optional(),
+      startSoc: z.number().min(0).max(1).optional(),
+      reserveSoc: z.number().min(0).max(1).optional(),
+      dischargeEfficiency: z.number().min(0).max(1).optional(),
+    })
+    .optional(),
+  /** load-groups: appliances on the backup (essential) circuit vs the other circuits; status from the engine. */
+  groups: z.object({ essential: z.array(z.string()), other: z.array(z.string()) }).optional(),
+  /** load-groups: stack the two groups vertically (narrow panel, e.g. beside a 16:9 cutaway). */
+  stacked: z.boolean().optional(),
+  /** Per-aspect layout (e.g. a different anchor in 16:9); unlisted aspects use `anchor`. */
+  layouts: z.record(z.string(), z.object({ anchor: Anchor.optional(), hidden: z.boolean().optional(), stacked: z.boolean().optional() })).optional(),
 });
 
 // -------------------------------------------------------------------- scenes
@@ -325,6 +531,8 @@ export const Scene = z.object({
   description: z.string().optional(),
   durationInFrames: z.number().int().positive(),
   /** Minimum duration; real speech timing may extend a scene, never shrink speech. */
+  /** Frames kept after the last line ends when speech extends the scene (default DIALOGUE_TAIL_FRAMES). */
+  tailFrames: z.number().int().nonnegative().optional(),
   environment: z.object({
     id: AssetId,
     variant: z.string().optional(),
@@ -334,14 +542,14 @@ export const Scene = z.object({
      * cross-fade over transitionFrames. Unlisted keys keep their defaults.
      */
     states: z
-      .array(z.object({ frame: Frame, values: z.record(z.string(), z.number()), transitionFrames: z.number().int().nonnegative().default(6) }))
+      .array(z.object({ frame: Frame, ...LineAnchor, values: z.record(z.string(), z.number()), transitionFrames: z.number().int().nonnegative().default(6) }))
       .default([]),
   }),
   lighting: z.object({
     preset: AssetId,
     overrides: z.record(z.string(), z.unknown()).default({}),
     /** Blend to other lighting presets over time (e.g. evening → power-outage). */
-    transitions: z.array(z.object({ frame: Frame, preset: AssetId, transitionFrames: z.number().int().nonnegative().default(15) })).default([]),
+    transitions: z.array(z.object({ frame: Frame, ...LineAnchor, preset: AssetId, transitionFrames: z.number().int().nonnegative().default(15) })).default([]),
   }),
   camera: CameraTrack,
   characters: z.array(CharacterTrack).default([]),
@@ -353,6 +561,27 @@ export const Scene = z.object({
     .object({ type: z.enum(["cut", "fade", "dip-to-navy"]), durationInFrames: z.number().int().nonnegative() })
     .default({ type: "cut", durationInFrames: 0 }),
   claimIds: z.array(z.string()).default([]),
+  /**
+   * Simulated story clock ("HH:MM" at frames, linear in between, held outside). Scenes compress hours
+   * into seconds; with a clock and a battery, SOC is simulated from power × elapsed story time ×
+   * efficiency (src/engine/energy-flow/soc.ts). Also drives the clock-badge overlay.
+   */
+  clock: z
+    .array(z.object({ frame: Frame.default(0), ...LineAnchor, time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/) }))
+    .default([]),
+  /** DERIVED at render time from `clock` + battery (never authored): SOC 0–1 per frame. */
+  socTrack: z.array(z.number()).optional(),
+  /** Per-aspect overrides (e.g. a landscape camera for "16:9"); the scene is otherwise shared. */
+  formats: z
+    .record(
+      z.string(),
+      z.object({
+        camera: CameraTrack.optional(),
+        /** Per-aspect energy-flow label positions (world points, by link id); merged over energyFlow.labelAnchors. */
+        labelAnchors: z.record(z.string(), Vec3).optional(),
+      }),
+    )
+    .optional(),
   /**
    * Energy-flow presentation. The approved travelling-pulse style
    * (docs/energy-flow-standard.md) applies to every scene with electrical data.
@@ -373,6 +602,17 @@ export const Scene = z.object({
       pathScale: z.number().min(0.5).max(4).default(1),
       /** Pulse travel time source → destination, seconds (approved range 0.8–1.5; default 1.2). */
       pulseSeconds: z.number().min(0.8).max(1.5).optional(),
+      /**
+       * Per-link label wording for this scene (e.g. "pv-inverter": "ไฟฟ้ากระแสตรง DC").
+       * Additive: the approved standard labels are used for every link not listed; kW is still appended.
+       */
+      labelText: z.record(z.string(), z.string()).optional(),
+      /**
+       * Per-link label positions for this scene (world points), over the environment's
+       * flowLabelAnchors — e.g. to keep a label on the visible part of its cable. The label
+       * then sits on the cable (no leader line).
+       */
+      labelAnchors: z.record(z.string(), Vec3).optional(),
     })
     .default({ style: "standard", labels: false, legend: false, hidden: [], pathScale: 1 }),
 });
@@ -387,6 +627,8 @@ export const Episode = z
     topic: z.string().optional(),
     language: z.string().default("th"),
     aspectRatio: AspectRatio.default("9:16"),
+    /** Further aspect ratios this episode is laid out for (rendered with scene `formats` overrides). */
+    formats: z.array(AspectRatio).default([]),
     fps: z.number().int().min(24).max(60).default(30),
     cast: z.array(CharacterCast).default([]),
     scenes: z.array(Scene).min(1),

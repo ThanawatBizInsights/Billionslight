@@ -1,0 +1,60 @@
+{
+  "comment": "Production renders restore THIS asset-vault commit (never the branch head). Change only after the new vault passed vault-check, and record why. Phase 6 Stage B, 2026-12-06.",
+  "version": 10,
+  "commit": "07c046c47fea8501dac5d1b72a82fcf002e12211",
+  "format": "BLENC2+BLVAULT1",
+  "sha256": "2dd37e04e331ed06529693faf0c68f7fcef88df1d7beabac26bc135a5a0bc365",
+  "archiveSha256": "be8f9f03ef9f33f9aa235d1b0fa362502cedcf39cc687f53034e2243d2a1dc7e",
+  "files": 406,
+  "history": [
+    {
+      "version": 4,
+      "commit": "7843b52",
+      "format": "BLENC1+BLVAULT1",
+      "sha256": "a61e6d126705154f96932ad0b1a47f18ae0b23d69d6b8f4536941b2b9d9004b3",
+      "note": "EP004 final delivered with it (run 47600788444)"
+    },
+    {
+      "version": 5,
+      "commit": "ea60a17",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "ddcc8d4228e0f95db98d0f59662b8f3c090a06512ca0945ddbba30a1e8826cf6",
+      "note": "re-wrap of v4, identical archive 42361d31…; verified locally 2026-12-06"
+    },
+    {
+      "version": 6,
+      "commit": "a2f536d",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "a75b7aca3586f3624bae252b8420c9171909e47e0b13095300f44bb1cfed6f80",
+      "note": "v5 + EP005 voice samples (ton-01, narr-02, sunny-03), generated in session 2026-12-08, owner-approved; all v5 files byte-identical"
+    },
+    {
+      "version": 7,
+      "commit": "365660b",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "5d42d78c3a151dc62fc0cad4a60d6cff78aae1e37f60d1322da7096e68470836",
+      "note": "v6 + EP005 full narration (13 owner-approved takes, 2026-12-08); all v6 files byte-identical; vault-check run 47976029723"
+    },
+    {
+      "version": 8,
+      "commit": "b59a21f",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "686dedfd5a84e9fef374a9c8236a32924304dc302e3e9724b765da565ad68fd2",
+      "note": "v7 + EP005 owner thumbnails (approved covers 9:16 / 16:9, owner 2026-12-08); vault-check run 47995500957"
+    },
+    {
+      "version": 9,
+      "commit": "b42b19e",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "5a602db20223e13cf334da9b90f9f952af031ae351fd90f1eda6321a4aa056fd",
+      "note": "v8 + EP006 narration (17 takes: 3 samples + 14 lines, owner-approved 2026-12-08); all v8 files byte-identical; vault-check run 48008277185"
+    },
+    {
+      "version": 10,
+      "commit": "07c046c",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "2dd37e04e331ed06529693faf0c68f7fcef88df1d7beabac26bc135a5a0bc365",
+      "note": "v9 + EP006 house-first opening takes (narr-o1..o3, sunny-o1; 233 characters, owner-approved 2026-12-08) + EP006 owner thumbnails (cover 2); all v9 files kept; vault-check run 48047902394. b0f2381 (blob mistakenly at the repo root) is superseded, never pinned"
+    }
+  ]
+}

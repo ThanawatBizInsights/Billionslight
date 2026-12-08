@@ -22,9 +22,18 @@ their claims (references kept general by the owner's decision). The schema now
 refuses `approved`/`published` episodes with unverified claims, claims without a
 named reviewer, or no approval history entry.
 **Format priority (owner, 2026-11-28):** 9:16 vertical for Reels and YouTube
-Shorts first; 16:9 comes later as separate work. Deliver uploads with a
-−14 LUFS gain-only copy next to the mix.
-**Next: Phase 6 — Studio UI** (not started).
+Shorts first; 16:9 comes later as separate work. **Deliverables (owner, 2026-12-01):** ONE
+full-resolution final MP4 per approved aspect ratio (standard mix — no −14 LUFS copy), plus the
+Thai `.srt` and the thumbnail as separate files. Owner thumbnails:
+`public/assets/thumbnails/<episodeId>_<9x16|16x9>.jpg` (private, in the asset vault).
+**Cloud rendering: APPROVED (2026-11-29); simplified 2026-11-30 — NO Google Drive / external
+storage; delivery = GitHub Actions artifacts** — see "Cloud production" below.
+**Phase 6 (renumbered by the owner 2026-12-06): rendering workflow audit + optimisation.** Stage A audit
+done; Stage B (security + reproducibility) and Stage C (benchmarks) approved 2026-12-06 with decisions D1–D6
+(see "Phase 6 hardening" below). **Owner approvals 2026-12-07:** 4-machine parallel rendering + parallel audio are the production default for
+drafts/previews (finals stay single-machine). Git history REWRITTEN 2026-12-08 after the owner's "confirm history rewrite";
+branch protection follows (D3).
+The Studio UI comes later.
 **Energy-flow style V3 (travelling pulse, Variant B): APPROVED** by the owner
 (2026-11-27) as the permanent style, and its implementation previews
 (`renders/energy-flow-review/v3/`) are APPROVED. Equipment indicator LEDs were
@@ -41,6 +50,57 @@ palette is retired. Existing videos with energy flows were regenerated.
 | 6 | Studio UI | |
 | 7 | Script→storyboard, templates, batch rendering | |
 
+## House-first visual storytelling (owner, 2026-12-08 — permanent, EP006 onward)
+
+- Spec: `docs/house-first-storytelling.md`. The house + rooftop solar are the primary subject; Sunny and Ton support.
+- **Mandatory opening:** 0–3 s whole house + panels (`house-aerial`, no logo intro, narration at once) · 3–6 s move to
+  the relevant part + Thai hook (`aerial-to-roof` / `roof-orbit`) · 6–10 s system reveal (`cutaway-reveal`, live V3
+  flows) · 10–15 s `house-to-characters`, then straight into the explanation. Narration/camera/lighting/states are data.
+- **Camera moves** (`moveShot` in `shots.ts`): `house-aerial`, `aerial-to-roof`, `roof-orbit`, `front-exterior`,
+  `cutaway-reveal`, `house-zoom-out`, `house-to-characters`; `params.start` / `end` / `lookLift`; chain shots by
+  starting each with the previous end framing.
+- **Information in the scene:** `world-tag` overlays pin Thai labels to anchors / points; `value` reads the simulation
+  (`pvKw`, `pvRatedKw`, `houseKw`, `inverterKw`, `gridKw`, `batteryKw`, `batterySoc`) — never typed numbers.
+- **Targets (flexible):** house exterior + cutaways ≈ 40 %, equipment + flows ≈ 25 %, characters ≈ 20 %, graphics ≈ 15 %;
+  return to the full house regularly; one visual change per concept; never lengthen the episode.
+- **Covers:** full house or cutaway, panels prominent, short Thai headline, official logo, characters never cover the
+  house; 9:16 / 4:5 / 16:9 composed separately inside safe areas (`SceneCover`).
+- **Performance tracking** (dashboard): only real YouTube Studio data from the owner; compare house-first vs
+  character-first; never invent metrics. EP001–EP005 are not re-rendered unless the owner asks.
+
+## Claude-first production workflow (owner, 2026-12-01 — permanent)
+
+- **Claude is the owner's production workspace; GitHub is the backend** (source, version control,
+  tests, cloud rendering, temporary artifacts). The owner works from MacBook or iPad and must never
+  have to search GitHub branches, commits, folders or workflow runs for plans or deliverables.
+- **Present everything in Claude:** plans, storyboards (real rendered frames), voice dry runs, audio
+  samples, draft/preview/final videos — as playable previews or file attachments (SendUserFile), plus
+  the private **Episode Production Dashboard** artifact (navy / yellow / white). A repo path or branch
+  name alone is never enough.
+- **Verified links only:** never claim a file is available unless it exists and was checked. Artifact
+  links must be real (GitHub artifact URL), or the exact run URL as a labelled fallback.
+- **Dashboard:** "BILLIONSLIGHT Animation Studio — Episode Production Dashboard". Shows status
+  (completed / in progress / awaiting approval / failed) from verified results only. No fake progress,
+  no fake download links, no approval buttons that cannot reach the workflow — approvals happen in
+  the Claude conversation. Private cloned-narrator audio is never put on an artifact page; it is
+  delivered as a session attachment.
+- **Manual approval gates stay:** plan → (Stage 2: engine, data, voice dry run) → paid narration →
+  full draft 480p → owner approves the draft → full final 1080p (`final-approval` environment). **Default sequence
+  (owner, 2026-12-08): 480p draft → 1080p final; the 720p full preview is OPTIONAL** (only on explicit request, for
+  visual changes across several scenes). One- or two-scene questions use a short 1080p scene check
+  (`quality=preview scope=<scene>|<first>+<last> resolution=1080x1920`). A final never needs a preview job or artifact.
+- **Cloud-only rendering** (GitHub Actions). No Google Drive or other external storage; the owner's
+  MacBook never renders. Approved visual, audio and electrical standards always apply.
+- **Delivery rule (owner, 2026-12-07 — all episodes):** an episode is "delivered" ONLY when the owner has
+  usable decrypted files in Claude. Artifacts stay BLENC-encrypted on GitHub; Claude downloads them, decrypts in
+  this session with `.secrets/ARTIFACT_PASSPHRASE.txt` (never printed/logged/committed), validates (GCM auth,
+  ffprobe, full decode, REPORT QC + SHA-256), sends normal MP4/JPG/SRT/MD via SendUserFile, then deletes the
+  decrypted temp copies. Never disable encryption. Fallback: offline `tools/decrypt/Billionslight-Decrypt.html`
+  (Mac/iPad Safari: choose ZIP, enter passphrase). See `docs/production-workflow.md` "Delivery rule".
+- **Final delivery = one consolidated message:** final MP4(s) per aspect, covers (4:5 1080×1350,
+  9:16 1080×1920, 16:9 1920×1080), Thai `.srt`, Thai captions, render quality summary, artifact
+  expiry date, direct links.
+
 ## Identity & branding
 
 - **Preserve approved character identities.** Sunny's official character sheet
@@ -56,8 +116,16 @@ palette is retired. Existing videos with energy flows were regenerated.
   stylized adult proportions, cream short-sleeved shirt, navy trousers, white
   casual shoes, dark-brown geometric hair, warm skin tone. Curious, friendly,
   occasionally humorous; represents the audience.
-- **May (เมย์)** `homeowner_female_01` is RESERVED (not built). Additional
-  squirrel teammates are NOT approved — do not develop or introduce them.
+- **May (เมย์)** `homeowner_female_01` is RESERVED (not built).
+- **Planned characters (owner, 2026-11-29) — NOT production-ready, no approved
+  models:** **Lumi** (Lighting Guide) and **Nutty** (Tools, Electrical Equipment
+  and Energy Storage Guide). No assets or models exist yet; they will be
+  introduced after separate character development and visual approval. Do not
+  build, render or introduce them in episodes before that. Sunny (Solar Energy
+  Guide) remains the primary approved mascot. No other squirrel teammates.
+  **Exception (owner, 2026-11-30): Lumi and Nutty are approved in the owner's branded
+  outro / end card only** (9:16 original + the 16:9 recomposition). Sunny and Ton carry
+  the episode stories.
 - Art direction: board 01 — deep navy `#0F2747`, solar yellow `#FBBF24`, warm
   amber light, muted blue shadows, wood, cream interiors, subtle greenery;
   natural architectural colours in daytime (not everything navy).
@@ -94,8 +162,8 @@ palette is retired. Existing videos with energy flows were regenerated.
 - **The GitHub repo is PUBLIC.** Reference copies live in
   `public/assets/references/drive/` (git-ignored). Never commit reference
   images, logo files, vendor material, quotations or Google Drive IDs/links.
-- The Drive folder is the source of truth for references; fetch them through
-  the Google Drive connector (direct downloads are blocked in cloud sessions).
+- The owner's reference Drive folder is the source of truth for REFERENCE images (read-only, via
+  the Google Drive connector). It is not production storage.
 
 ## Engineering rules
 
@@ -172,6 +240,96 @@ palette is retired. Existing videos with energy flows were regenerated.
 - Background music stays below dialogue (ducking). Only original or properly
   licensed audio.
 
+## Cloud production (approved 2026-11-29, simplified 2026-11-30)
+
+Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/production-workflow.md`,
+`docs/render-benchmarks.md`. (`docs/deprecated/google-drive-integration.md` is history only.)
+
+- **No Google Drive and no other external storage** (owner, 2026-11-30). Do not add a storage
+  service without the owner's decision. Never delete the owner's Drive files or change their sharing.
+- Renders run in **GitHub Actions** (`.github/workflows/render-episode.yml`), **manual trigger only**.
+  The Intel MacBook is not needed. Finals wait for the owner in the `final-approval` environment.
+- **Delivery = GitHub Actions artifacts** (`actions/upload-artifact@v6`), named
+  `BL_EP002_OnGrid_Basics_TH_9x16_DRAFT_v01` (versions never reused), plus a `…_REPORT` artifact.
+  Retention (owner D4, 2026-12-06): test 3 · draft 7 · preview 14 · final 90 · reports 90 · parallel segments 1
+  day. Artifacts are temporary; show the real expiry (production manifest) on the dashboard.
+  After each run, report: run URL, artifact link, duration, size, render time, peak RAM, Actions
+  minutes, expiry date and warnings.
+- Presets: draft 480×854, preview 720×1280 (optional), final 1080×1920 (16:9: 854×480 / 1280×720 /
+  1920×1080). Identical frames and timing. 30 fps H.264/AAC. Finals deliver MP4 + `.th.srt` + thumbnail (no −14 LUFS copy).
+- **Final renders wait for the owner's approval** in the `final-approval` environment (owner adds
+  himself as required reviewer, 2026-12-01). Never bypass it.
+- `RENDER_CONCURRENCY=2` by default; ONE retry at 1, only after an out-of-memory failure.
+- Drafts and previews without the voice cache use placeholder voices at the approved length (timing lock
+  `src/episodes/timing/<id>.timing.json`). Finals use approved voices only.
+- **Public repository:** artifacts are downloadable by anyone signed in to GitHub. Media containing
+  the cloned narrator is encrypted with `ARTIFACT_PASSPHRASE`, or withheld. Never put the voice
+  cache in `actions/cache`. Never commit MP4/WAV/cloned-voice audio.
+- Names: `src/cloud/naming.ts`. Episode identities: `src/episodes/episode-codes.json`. Internal IDs are never renamed.
+- **EP001** = `phase5-blackout-sunny-day` (tag `OnGrid_Blackout`). **EP002** = `ep002-ongrid-basics`
+  (tag `OnGrid_Basics`, planned).
+- Custom outro: local export path `scripts/edit/append-outro.mjs` (see `docs/production-workflow.md`).
+- **Encrypted asset vault (owner, 2026-11-30):** approved voices, logo PNGs and the owner's outro
+  reach runners as ONE encrypted file on the orphan branch `asset-vault` (`scripts/cloud/vault.mjs`,
+  key from `ARTIFACT_PASSPHRASE`); the render workflow decrypts + checksum-verifies it before
+  rendering; `vault-check.yml` verifies only. Re-pack after new approved voices (new commit, never
+  rewrite the branch). Never pack the uncensored building photo.
+- **Branded outro:** render input `outro=brand` (`src/config/brand-outro.ts`). 9:16 = the owner's
+  ORIGINAL outro, unchanged (owner, 2026-11-30: a replacement comes later; it shows an incorrect
+  phone number on the AI sign — do not edit it); 16:9 = `BrandOutroLandscape` (correct phone
+  062-156-6632). EP001 stays as delivered.
+- Stop for the owner only for: account authorization, expanded permissions, paid services,
+  pull-request merging, final-render approval, storage decisions, git-history rewrites, secret rotation,
+  repository visibility, branch-protection changes, production-default changes.
+
+## Phase 6 hardening (owner D1–D6, 2026-12-06)
+
+- **Actions pinned to commit SHAs** (`# vN` comment); workflows read-only; `tests/workflow-security.test.ts`
+  enforces pins, no write permission, no ElevenLabs key in render workflows, pinned vault, no tracked media.
+- **Pinned vault:** renders restore ONLY the commit in `src/cloud/vault-pin.json` via
+  `scripts/cloud/vault-fetch.mjs` (after `npm ci` + tests). Vault v10 `07c046c` (2026-12-08) = v9 + EP006 house-first opening takes + EP006 thumbnails (vault-check run 48047902394); v9 `b42b19e` = v8 + EP006 narration, 17 takes (vault-check run 48008277185); v8 `b59a21f` = v7 + EP005 owner thumbnails (vault-check run 47995500957); v7 `365660b` = v6 `a2f536d` + the EP005
+  full narration (vault-check run 47976029723); v6 = v5 + EP005 samples; v5 = BLENC2 re-wrap of v4. Change the pin only after `vault-check.yml` (input `commit`) passed. Never delete old
+  vault commits; never rewrite `asset-vault`.
+- **Encryption BLENC2:** scrypt N=2^17, authenticated header + context label (vault `billionslight-vault`,
+  artifacts = file name). BLENC1 still decrypts. Passphrase unchanged; never rotate without approval.
+- **Approval gates fail closed:** `scripts/cloud/check-approval-gate.mjs` runs before finals
+  (`final-approval`) and paid voices (`voice-approval`). Verify the gate (Vault check reports it) before
+  any final. Never bypass.
+- **Paid voices are generated IN THE CLAUDE SESSION (owner, 2026-12-08)** via the session's ElevenLabs connection
+  (connector check → dry run → owner approves the exact count → `--confirm-paid --max-characters` → owner listens →
+  approved takes packed into a NEW `asset-vault` commit → Vault check → pin). The four GitHub ElevenLabs secrets
+  stay UNSET; `voice-generate.yml` is for free dry-run/gate-test only. Render workflows never spend credits and
+  have no voice-approval gate. Guide: `docs/voice-generation.md`.
+- **Production manifest** (`scripts/cloud/production-manifest.mjs`) in every REPORT artifact: source SHA,
+  vault commit, episode/timing-lock/audio checksums, versions, params, output SHA-256, QC, run/artifact IDs,
+  approval, real expiry. Public-safe (refuses to write voice IDs / secrets).
+- **Parallel rendering (owner D1, 2026-12-07):** `render-episode.yml` input `engine` (auto | single). auto =
+  full-episode drafts/previews on 4 free runners via `render-parallel.yml` (`plan` → `parallel`); finals, scene
+  tests, custom resolutions and `end_before_scene` stay single-machine. Failed segments are re-rendered
+  automatically (`segment-retry`, missing `SEG_` artifacts only); if parallel fails, the single-machine `render`
+  job runs as the fallback. No paid runners, no external render services.
+- **Parallel audio (owner, 2026-12-07 — OFFICIAL DEFAULT):** every parallel draft/preview renders the soundtrack
+  on its own runner (`render-job.ts --audio-leg`) from the timing lock + cached approved voices (never ElevenLabs);
+  `--assemble --audio-from` uses it only if the timed-episode checksum, file checksum and duration match, else the
+  assembler renders the audio itself (automatic fallback). EP004 preview: 12 min 9 s vs 23 min 37 s, audio
+  bit-identical, 15/15 QC (`docs/render-benchmarks.md`). Record time + job-minutes for every render.
+- **CI:** `ci.yml` (job `test`: typecheck + tests) on PRs and pushes; required check for `main` once protected.
+- **Usage:** `node scripts/cloud/actions-usage.mjs --gh --days=7`.
+- **Git history: REWRITTEN 2026-12-08** (owner confirmed). Old `d2c7689` (now `f1867b7`) held 9 WAVs incl.
+  ≈ 2.4 s of the cloned narrator; they are gone from every branch and PR ref (old → new map:
+  `docs/security/history-rewrite-sha-map.md`). Pending: owner's GitHub Support purge request. Background:
+  `docs/security/git-history-audio.md`, `docs/security/history-remediation-plan.md` (execution log). Any FURTHER
+  rewrite or force-push needs a new explicit owner confirmation.
+- **Branch protection (owner D3):** rulesets in `docs/security/branch-protection.md` — applied only AFTER the
+  history rewrite; then read back and verify. Do not weaken protections without approval.
+- **Approval environments:** `final-approval` and `voice-approval` configured by the owner; Vault check reports
+  both. Live-tested 2026-12-07: a real final (run 47747636726) and `voice-generate.yml mode=gate-test` (run
+  47747639696, free: waits in the gate, generates nothing, no key) both paused until the owner approved.
+  Always give the owner the exact run URL to approve; never approve on the owner's behalf.
+- **Network (owner D4, 2026-12-07):** limited access only; artifact downloads use the exact hosts
+  `productionresultssa0…40.blob.core.windows.net` (GitHub artifact storage). Never a wildcard or unrestricted
+  access; if a new shard is refused, propose that one exact host. See `docs/storage-and-security.md`.
+
 ## Useful commands
 
 ```
@@ -185,6 +343,9 @@ npx tsx scripts/audio/prepare-episode-audio.ts <episode> --audio=mock   # voices
 npx tsx scripts/audio/synth-library.ts                                  # original music + SFX
 npm run manifest               # regenerate docs/asset-manifest.md
 npm test && npm run typecheck
+npx tsx scripts/cloud/render-job.ts --episode=<id> --quality=draft --scope=<scene>   # cloud job, locally
+npx tsx scripts/cloud/quality-check.ts out
+node scripts/cloud/package-artifact.mjs out --version=1                             # artifact layout locally
 ```
 
 On Linux/CI without a GPU set `RENDER_GL=swangle`; if Remotion cannot download
@@ -279,7 +440,8 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   `language_code: "th"`. Sunny = "Pat – Warm Thai Storyteller"
   (6x3qYeG3xkaxgXoc66dE, cheerful/expressive, ผม/ครับ); Ton (`homeowner`) =
   "Suwapoj – ไทย Podcast" (vSL3G4iIBh54RFkRCXHj, warm/grounded); narrator =
-  owner's cloned voice "Thanawat" (ID only in `.env`). Songkran/Kirin and
+  owner's cloned voice "Thanawat" (ID only in `.env`; re-cloned by the owner 2026-12-02 — new voice ID,
+  approved for EP003 onward; EP001/EP002 keep their cached takes of the earlier clone). Songkran/Kirin and
   `eleven_multilingual_v2` (no Thai support) are retired.
 - Direction: write `speak` as people talk, with v4 audio tags (`[curious]`,
   `[excited]`, `[warmly]`, `[cheerful]`) and pauses (…); captions (`text`) keep
@@ -294,6 +456,71 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   credential for api.elevenlabs.io; run with `ELEVENLABS_API_KEY=proxy-injected`.
 - First paid run (2026-11-28, approved): phase4-dialogue-test, 7 lines,
   292 characters.
+
+## Engine capabilities (EP002, 2026-11-30 — generic, reusable)
+
+- **Line anchors:** `onLine` + `offset` on electrical keyframes, lighting transitions,
+  environment states, overlays and scene sound cues (resolved by
+  `src/engine/scene/anchors.ts` before rendering, so state changes follow the real audio).
+  Overlays also take `untilLine`. Dialogue `from` values must increase in script order
+  (the timing layout sorts lines by `from`).
+- **`energy-balance` overlay:** rows `solar`, `solarAvailable`, `solarActual`, `house`,
+  `grid`, `gridImport`, `gridExport`, `curtailed`. Values are DERIVED per frame from the
+  rules engine and blend between states (`src/components/EnergyBalance.tsx`).
+- **`energyFlow.labelText`:** per-scene wording for a link (e.g. DC / AC), added on top of the
+  approved labels; kW is still appended.
+- **Formats:** an episode lists extra aspects in `formats` (e.g. `["16:9"]`). Scenes override
+  the camera per aspect (`formats["16:9"].camera`); overlays override anchors
+  (`layouts["16:9"]`). Render with `--aspect=16:9`. Landscape is recomposed, never cropped.
+- **Flow-label placement:** `energyFlow.labelAnchors` (scene) and `formats[aspect].labelAnchors`
+  (per aspect) move a link's label to a world point on the visible part of its cable (no leader
+  line); `camera.shots[].labels: false` hides flow labels during a shot (character close-ups).
+  Environment defaults (`flowLabelAnchors`) stay untouched for approved episodes.
+- **`cloud-cover` lighting:** soft daytime cloud look — APPROVED as a reusable preset (owner, 2026-12-01).
+- **`BrandOutroLandscape`** composition: native 16:9 recomposition of the owner's outro
+  (official logo PNG, Thai CTA, contact). Audio is added by `scripts/edit/append-outro.mjs`,
+  which also has an outro-only mode.
+- **EP003** `ep003-hybrid-basics` (tag `Hybrid_Basics`) — plan approved 2026-12-01 with decisions:
+  D1 one Sunny line on kW (power) vs kWh (energy); D2 illustrative battery 10 kWh nominal, SOC 20–100 %,
+  charge/discharge 5 kW, 95 % / 95 % efficiency, self-use, export disabled (labelled as an example,
+  not a product); D3 simulated clock + SOC computed from story time, power and efficiency; D4
+  `cloud-cover` APPROVED as a reusable preset; D5 paid voices ≈ 1,390 characters only after the owner
+  approves the dry run and samples; D6 research access (ERC/MEA/PEA/manufacturers); D7 reusable
+  battery gauge, clock badge, summary cards, cable-following camera, SOC over time, day-to-night
+  transitions; D8 covers from real EP003 3D renders after the visuals are approved.
+- **EP004** `ep004-hybrid-blackout` (tag `Hybrid_Blackout`) — Stage 2 decisions D1–D10 approved 2026-12-04;
+  built by `scripts/episodes/build-ep004.mjs`, validated by `tests/ep004.test.ts` (SOC timeline 12:55 50 % →
+  16:16 100 % → reserve 20 % at 01:36; grid check 03:00 → reconnect 03:05). Generic engine additions
+  (backward compatible, EP001–EP003 states and frames verified identical): backup output limit, reserve SOC,
+  overload + recovery (`overloadRecoveryFrames`), essential/whole-house wiring, grid restoring +
+  `reconnectDelayMinutes`, transfer gap (`transferFrames`), `afterLine` anchors, scene `tailFrames`,
+  overlays `grid-status`/`backup-badge`/`backup-capacity`/`power-cards`/`load-groups`/`runtime-card`
+  (`src/components/BackupOverlays.tsx`), props router / water heater / fan / essential-load board
+  (`BackupProps.tsx`), `neighbours` + `backupRooms` street option, `SceneCover` compositions. All
+  approved by the owner 2026-12-05 (voices, visuals, covers v2). Real voices: 18 lines, 1,723 characters,
+  153.5 s (timing lock + vault v4). Scene `lighting.overrides` now apply (numbers replace, objects merge).
+  EP004 9:16: draft approved 2026-12-06, preview v01 approved, FINAL v01 delivered 2026-12-06 (run 47600788444,
+  161.4 s incl. outro, artifact until 2027-01-05); social copy `docs/episodes/ep004-social.md`; owner thumbnails =
+  approved covers. EP004 16:9: preview v01 (run 47754476525) → 3 layout fixes (battery label, stacked load-groups
+  via generic `stacked` overlay option, runtime card) → FINAL v01 approved + delivered 2026-12-07 (run 47759978023,
+  1920×1080, 161.4 s, artifact until 2027-03-07; thumbnail = approved `SceneCover16x9`).
+- **EP005** `ep005-battery-sizing` (tag `Battery_Sizing`) — built by `scripts/episodes/build-ep005.mjs`, tests
+  `tests/ep005.test.ts`; generic additions: `estimateRuntime` (`src/engine/energy-flow/runtime.ts`), overlays
+  `battery-scenarios` / `energy-breakdown` / `calc-steps` (`src/components/SizingOverlays.tsx`), power cards in W.
+  Voices generated in session (16 lines, 1,535 characters, 140.5 s; vault v7). 9:16: draft v01 + preview v01 approved
+  2026-12-08; FINAL v01 delivered 2026-12-08 (run 47980924595, 1080×1920, 148.5 s incl. outro, 15/15 QC, artifact
+  until 2027-03-08). Covers approved 2026-12-08 (owner thumbnails in vault v8). 16:9: draft v01 (run 47996444794) approved; FINAL v01 delivered 2026-12-08 (run 47997425777, 1920×1080, 148.5 s, 15/15 QC, artifact until 2027-03-08). Next: social copy; claims stay needs-human-review.
+- **EP006** `ep006-power-vs-energy` (tag `Power_vs_Energy`) — Stage 1 plan presented 2026-12-08 (`docs/episodes/ep006-stage1-plan.md`, reference frames `scripts/episodes/build-ep006-reference.mjs`); Stage 1 APPROVED 2026-12-08 (D1–D11). Stage 2 built: `src/engine/energy-flow/energy.ts` (W↔kW, kWh = kW × h, Σ P × Δt, consumption, illustrative cost), overlays `power-meter` / `energy-counter` / `power-time-graph` / `equal-energy` / `bill-card` (`src/components/EnergyOverlays.tsx`), power-cards opt-in `totalUnit`, builder `scripts/episodes/build-ep006.mjs`, tests `tests/ep006.test.ts`, frames `renders/ep006-stage2/`. Voices generated in session 2026-12-08: samples 293 + remaining 14 lines 1,294 = 1,587 characters, 17 lines, 137.8 s (timing lock + vault v9). 9:16 draft v01 approved 2026-12-08 (run 48008449787); FINAL v01 delivered 2026-12-08 (run 48010010120, 1080×1920, 145.7 s incl. outro, 15/15 QC, artifact until 2027-03-08) — S03 graph covers Ton's close-up for ~4 s (fixed in data, commit 7220236; v02 on the owner's decision). Next: covers, social copy, 16:9. **House-first re-cut (owner-approved 2026-12-08: narrative, camera plan, cover 2 cutaway):** opening A–D
+  (`build-ep006-house-first.mjs`) replaces S01 (ton-01 / sunny-01 retired); S03 in the cutaway, S05 at the meter pillar;
+  4 new lines generated in session (233 characters = dry run), 19 lines, 141.7 s (timing lock); vault v10 `07c046c`
+  (v9 + 4 takes + EP006 thumbnails = cover 2). 9:16 DRAFT v02 delivered 2026-12-08 (run 48049736202, 480×854, 149.6 s incl. outro, 15/15 QC, 4-machine parallel 8 min 40 s, artifact until 2026-12-15) — APPROVED by the owner 2026-12-08; FINAL v02 delivered 2026-12-08 (run 48079318845, approved by the owner in final-approval, 1080×1920, 149.6 s incl. outro, 15/15 QC, single machine 41 min 47 s, artifact until 2027-03-08). Next: social copy, 16:9.
+- **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
+  the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
+  (download + decrypt for delivery in Claude).
+- **EP002** `ep002-ongrid-basics`: built by `scripts/episodes/build-ep002.mjs`; timing lock
+  in `src/episodes/timing/`. Final v01 (9:16) approved by the owner 2026-12-01 and delivered as is.
+  Claims stay `needs-human-review` until the owner reviews `docs/episodes/ep002-claims-review.md`.
+  The next 9:16 revision includes the S03 / cutaway label fixes (already in the episode data).
 
 ## Approved reusable assets & capabilities
 

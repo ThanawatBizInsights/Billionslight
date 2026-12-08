@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "id": "ep004-cover-scenes",
+  "title": "EP004 cover scenes (internal)",
+  "aspectRatio": "9:16",
+  "formats": [
+    "16:9",
+    "4:5"
+  ],
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "street-9x16",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "modern-thai-house",
+        "options": {
+          "neighbours": true,
+          "backupRooms": [
+            "living",
+            "upper"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "night",
+        "overrides": {
+          "exposure": 1.45,
+          "interiorGlow": 1.9,
+          "ambient": {
+            "intensity": 0.32
+          },
+          "hemisphere": {
+            "intensity": 0.62
+          },
+          "fill": {
+            "intensity": 0.55
+          }
+        }
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              12.5,
+              1.4,
+              12.5
+            ],
+            "target": [
+              -5,
+              4.2,
+              0
+            ],
+            "fov": 62
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                7.8,
+                0,
+                10.2
+              ],
+              "rotationY": 0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "durationInFrames": 60,
+              "params": {
+                "target": [
+                  -2,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": [
+                12.5,
+                1.4,
+                12.5
+              ]
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.8
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true,
+              "maxOutputKw": 5,
+              "reserveSoc": 0.2,
+              "wiring": "essential"
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "hidden": [
+          "pv-inverter",
+          "inverter-house",
+          "inverter-backup",
+          "grid",
+          "battery"
+        ]
+      }
+    },
+    {
+      "id": "street-4x5",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "modern-thai-house",
+        "options": {
+          "neighbours": true,
+          "backupRooms": [
+            "living",
+            "upper"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "night",
+        "overrides": {
+          "exposure": 1.45,
+          "interiorGlow": 1.9,
+          "ambient": {
+            "intensity": 0.32
+          },
+          "hemisphere": {
+            "intensity": 0.62
+          },
+          "fill": {
+            "intensity": 0.55
+          }
+        }
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              12.5,
+              1.4,
+              12.5
+            ],
+            "target": [
+              -5,
+              4,
+              0
+            ],
+            "fov": 58
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                7.8,
+                0,
+                10.2
+              ],
+              "rotationY": 0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "durationInFrames": 60,
+              "params": {
+                "target": [
+                  -2,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": [
+                12.5,
+                1.4,
+                12.5
+              ]
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.8
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true,
+              "maxOutputKw": 5,
+              "reserveSoc": 0.2,
+              "wiring": "essential"
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "hidden": [
+          "pv-inverter",
+          "inverter-house",
+          "inverter-backup",
+          "grid",
+          "battery"
+        ]
+      }
+    },
+    {
+      "id": "street-16x9",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "modern-thai-house",
+        "options": {
+          "neighbours": true,
+          "backupRooms": [
+            "living",
+            "upper"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "night",
+        "overrides": {
+          "exposure": 1.45,
+          "interiorGlow": 1.9,
+          "ambient": {
+            "intensity": 0.32
+          },
+          "hemisphere": {
+            "intensity": 0.62
+          },
+          "fill": {
+            "intensity": 0.55
+          }
+        }
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              13,
+              1.5,
+              13.5
+            ],
+            "target": [
+              -6,
+              3.8,
+              0
+            ],
+            "fov": 50
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                9.2,
+                0,
+                10
+              ],
+              "rotationY": 0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "durationInFrames": 60,
+              "params": {
+                "target": [
+                  -2,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": [
+                12.5,
+                1.4,
+                12.5
+              ]
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.8
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true,
+              "maxOutputKw": 5,
+              "reserveSoc": 0.2,
+              "wiring": "essential"
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "hidden": [
+          "pv-inverter",
+          "inverter-house",
+          "inverter-backup",
+          "grid",
+          "battery"
+        ]
+      }
+    },
+    {
+      "id": "battery-backup",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "garage-service-area",
+        "options": {
+          "system": "hybrid",
+          "battery": true
+        }
+      },
+      "lighting": {
+        "preset": "night",
+        "overrides": {
+          "exposure": 1.4,
+          "ambient": {
+            "intensity": 0.34
+          }
+        }
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              0.6,
+              1.25,
+              0.2
+            ],
+            "target": [
+              -0.75,
+              0.85,
+              -2.9
+            ],
+            "fov": 40
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.8
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true,
+              "maxOutputKw": 5,
+              "reserveSoc": 0.2,
+              "wiring": "essential"
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.6
+      }
+    }
+  ]
+}

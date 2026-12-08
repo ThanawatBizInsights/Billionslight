@@ -12,6 +12,30 @@ export interface ElectricalKey {
   frame: number;
   scenario: ElectricalScenario;
   transitionFrames: number;
+  transferFrames?: number;
+}
+
+/**
+ * Transfer gap (grid → backup): 0–1 multiplier on the backup supply during `transferFrames` after a keyframe that
+ * isolates the system from the grid. The grid connection has already opened (the key's state is isolated), the
+ * backup output energises only after the gap: dark, one brief flicker, then up. Deterministic; 1 = no gap.
+ */
+export function transferGain(keys: ElectricalKey[], frame: number): number {
+  const sorted = [...keys].sort((a, b) => a.frame - b.frame);
+  let idx = -1;
+  for (let i = 0; i < sorted.length; i++) if (sorted[i]!.frame <= frame) idx = i;
+  if (idx <= 0) return 1;
+  const cur = sorted[idx]!;
+  const n = cur.transferFrames ?? 0;
+  if (n <= 0 || frame >= cur.frame + n) return 1;
+  const prev = deriveEnergyState(sorted[idx - 1]!.scenario);
+  const now = deriveEnergyState(cur.scenario);
+  if (!prev.gridConnected || now.gridConnected || !now.backupLoadsPowered) return 1;
+  const t = (frame - cur.frame) / n;
+  if (t < 0.45) return 0;
+  if (t < 0.55) return 0.7; // brief flicker
+  if (t < 0.7) return 0.05;
+  return Math.min(1, (t - 0.7) / 0.3);
 }
 
 export interface EnergyVisual {
@@ -41,6 +65,15 @@ function visualOf(state: EnergyState, s: ElectricalScenario): Omit<EnergyVisual,
 }
 
 export function sampleElectrical(keys: ElectricalKey[], frame: number): EnergyVisual | null {
+  const v = sampleElectricalRaw(keys, frame);
+  if (!v) return v;
+  const g = transferGain(keys, frame);
+  if (g >= 1) return v;
+  const intensity = { ...v.intensity, "inverter-to-backup": v.intensity["inverter-to-backup"] * g, "inverter-to-house": v.intensity["inverter-to-house"] * g };
+  return { ...v, intensity, backupPower: v.backupPower * g, housePower: v.state.houseLoadsPowered ? v.housePower * g : 0 };
+}
+
+function sampleElectricalRaw(keys: ElectricalKey[], frame: number): EnergyVisual | null {
   if (keys.length === 0) return null;
   const sorted = [...keys].sort((a, b) => a.frame - b.frame);
   let idx = 0;
@@ -79,6 +112,16 @@ export interface FlowLinkSample {
  * out before the new one fades in, so particles never slide "through zero".
  */
 export function sampleFlowLinks(keys: ElectricalKey[], frame: number): FlowLinkSample | null {
+  const v = sampleFlowLinksRaw(keys, frame);
+  if (!v) return v;
+  const g = transferGain(keys, frame);
+  if (g >= 1) return v;
+  // during the transfer gap the backup output carries nothing yet (the grid link is already isolated)
+  const scale = (l: FlowLink): FlowLink => (g < 0.5 ? { ...l, kw: 0, active: false, category: "inactive" } : l);
+  return { ...v, links: { ...v.links, "inverter-backup": scale(v.links["inverter-backup"]), "inverter-house": v.state.houseLoadsPowered ? scale(v.links["inverter-house"]) : v.links["inverter-house"] }, household: g < 0.5 ? { ...v.household, kw: 0 } : v.household };
+}
+
+function sampleFlowLinksRaw(keys: ElectricalKey[], frame: number): FlowLinkSample | null {
   if (keys.length === 0) return null;
   const sorted = [...keys].sort((a, b) => a.frame - b.frame);
   let idx = 0;

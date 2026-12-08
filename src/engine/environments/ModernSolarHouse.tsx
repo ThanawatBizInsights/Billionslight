@@ -15,6 +15,7 @@ import { UtilityMeter } from "../equipment/Electrical";
 import type { EnergyState } from "../energy-flow/scenario";
 import type { Vec3 } from "../../schemas/episode";
 import { Bollard, CanopyTree, GrassTuft, Palm, Planter, PottedPlant, Shrub } from "./nature";
+import { Street } from "./Neighbours";
 
 const C = {
   concrete: "#D9D5CC",
@@ -76,7 +77,9 @@ export const SOLAR_HOUSE_CABLES: Record<string, Vec3[]> = {
 /** Depth of the visible room behind each glazed façade. */
 const RECESS = 1.7;
 
-function Glazing({ x0, x1, y0, h, z, glow, mullion = 1.2, door }: { x0: number; x1: number; y0: number; h: number; z: number; glow: number; mullion?: number; door?: [number, number] }) {
+function Glazing({ x0, x1, y0, h, z, glow, mullion = 1.2, door, spill = 8, dimWhenOff = false }: { x0: number; x1: number; y0: number; h: number; z: number; glow: number; mullion?: number; door?: [number, number]; spill?: number; dimWhenOff?: boolean }) {
+  // selective-light mode: an unpowered room reads as dark (no warm base glow) next to the backup-lit room
+  const dark = dimWhenOff && glow < 0.05;
   const w = x1 - x0;
   const n = Math.max(1, Math.round(w / mullion));
   const cx = (x0 + x1) / 2;
@@ -99,7 +102,7 @@ function Glazing({ x0, x1, y0, h, z, glow, mullion = 1.2, door }: { x0: number; 
       ))}
       <mesh position={[cx, y0 + h / 2, z - RECESS + 0.01]}>
         <planeGeometry args={[w, h]} />
-        <meshStandardMaterial color={C.interior} emissive={C.interior} emissiveIntensity={0.08 + glow * 0.9} roughness={0.9} />
+        <meshStandardMaterial color={dark ? "#3B3A44" : C.interior} emissive={C.interior} emissiveIntensity={dark ? 0 : 0.08 + glow * 0.9} roughness={0.9} />
       </mesh>
       {[0.25, 0.6].map((f, i) => (
         <mesh key={i} position={[x0 + w * f, y0 + 0.35, z - 1.1]}>
@@ -107,7 +110,7 @@ function Glazing({ x0, x1, y0, h, z, glow, mullion = 1.2, door }: { x0: number; 
           <meshStandardMaterial color={i ? "#8A6A4E" : "#CFC3B6"} roughness={0.9} flatShading />
         </mesh>
       ))}
-      {glow > 0.05 && <pointLight position={[cx, y0 + h - 0.4, z - 0.6]} color="#FFB867" intensity={glow * 7} distance={8} decay={1.6} />}
+      {glow > 0.05 && <pointLight position={[cx, spill < 8 ? y0 + 1.3 : y0 + h - 0.4, z - (spill < 8 ? 0.9 : 0.6)]} color="#FFB867" intensity={glow * 7} distance={spill} decay={1.6} />}
       <mesh position={[(x0 + x1) / 2, y0 + h / 2, z]}>
         <planeGeometry args={[w, h]} />
         <meshStandardMaterial color={C.glassDay} transparent opacity={0.35 - glow * 0.15} roughness={0.08} metalness={0.4} emissive="#FFB867" emissiveIntensity={glow * 0.12} />
@@ -163,10 +166,21 @@ export interface SolarHouseProps {
   /** 0–1 garden light glow (evening/night). */
   gardenLights: number;
   frame: number;
+  /**
+   * Selective window light (EP004, optional): rooms on the backup circuit glow with `backupGlow` while the other
+   * rooms follow `interiorGlow`. "living" = the ground-floor living area (left of the door); the rest of the
+   * ground floor and the upper floor stay on normal circuits. Unset = the approved single-glow look.
+   */
+  backupRooms?: string[];
+  backupGlow?: number;
+  /** Neighbouring houses along the street (option `neighbours: true`); their windows follow utility power. */
+  neighbourLight?: number;
 }
 
-export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLights }: SolarHouseProps) {
+export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLights, backupRooms, backupGlow = 0, neighbourLight }: SolarHouseProps) {
   const glow = interiorGlow;
+  const living = backupRooms?.includes("living") ?? false;
+  const upperBackup = backupRooms?.includes("upper") ?? false;
   const pvRowsZ = [PV.cz - 1.0, PV.cz + 0.75];
   return (
     <group>
@@ -196,7 +210,14 @@ export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLig
       <Box size={[7.1, 0.25, RECESS]} position={[-0.25, GF.y0 + GF.h - 0.125, GF.z1 - RECESS / 2]} color={C.concrete} />
       <Reveals x0={GF.x0} x1={-3.9} y0={GF.y0} h={GF.h} z={GF.z1 + 0.006} />
       <Reveals x0={3.4} x1={GF.x1} y0={GF.y0} h={GF.h} z={GF.z1 + 0.006} />
-      <Glazing x0={-3.8} x1={3.3} y0={GF.y0} h={GF.h - 0.25} z={GF.z1 + 0.01} glow={glow} door={[0.2, 1.2]} />
+      {living ? (
+        <>
+          <Glazing x0={-3.8} x1={0.2} y0={GF.y0} h={GF.h - 0.25} z={GF.z1 + 0.01} glow={Math.max(glow, backupGlow)} spill={3.4} />
+          <Glazing x0={0.2} x1={3.3} y0={GF.y0} h={GF.h - 0.25} z={GF.z1 + 0.01} glow={glow} door={[0.2, 1.2]} dimWhenOff />
+        </>
+      ) : (
+        <Glazing x0={-3.8} x1={3.3} y0={GF.y0} h={GF.h - 0.25} z={GF.z1 + 0.01} glow={glow} door={[0.2, 1.2]} />
+      )}
       {/* white cantilevered terrace slab with planters */}
       <Box size={[GF.x1 - GF.x0 + 0.4, 0.32, GF.z1 - UF.z1 + 0.6]} position={[(GF.x0 + GF.x1) / 2, GF.y0 + GF.h + 0.16, (UF.z1 + GF.z1) / 2 + 0.3]} color={C.render} />
       <Planter position={[-2.6, GF.y0 + GF.h + 0.32, GF.z1 + 0.25]} length={4.2} seed={3} />
@@ -208,7 +229,7 @@ export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLig
       <Box size={[UF.x1 - 1.9, UF.h, RECESS]} position={[(UF.x1 + 1.9) / 2, UF.y0 + UF.h / 2, UF.z1 - RECESS / 2]} color={C.stone} />
       <Box size={[5.5, 0.3, RECESS]} position={[-0.85, UF.y0 + UF.h - 0.15, UF.z1 - RECESS / 2]} color={C.stone} />
       <Reveals x0={UF.x0} x1={UF.x1} y0={UF.y0} h={UF.h} z={UF.z1 + 0.006} spacing={0.35} />
-      <Glazing x0={-3.6} x1={1.9} y0={UF.y0} h={UF.h - 0.3} z={UF.z1 + 0.01} glow={glow * 0.85} mullion={1.4} />
+      <Glazing x0={-3.6} x1={1.9} y0={UF.y0} h={UF.h - 0.3} z={UF.z1 + 0.01} glow={(upperBackup ? Math.max(glow, backupGlow) : glow) * 0.85} mullion={1.4} dimWhenOff={backupRooms !== undefined} />
       <Box size={[0.9, 2.2, 0.06]} position={[UF.x1 + 0.03, UF.y0 + 1.3, -1.5]} color={C.frame} />
       {/* roof slab + parapet */}
       <Box size={[UF.x1 - UF.x0 + 0.5, 0.22, UF.z1 - UF.z0 + 0.5]} position={[(UF.x0 + UF.x1) / 2, ROOF_Y + 0.11, (UF.z0 + UF.z1) / 2]} color={C.render} />
@@ -243,7 +264,7 @@ export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLig
 
       {/* boundary wall with the utility meter pillar (separate, accessible) */}
       <Box size={[0.45, 1.6, 0.45]} position={[9.7, 0.8, 6.2]} color={C.concrete} />
-      <UtilityMeter position={[9.7, 1.25, 6.45]} importing={energy.flows["grid-to-house"].active} exporting={energy.flows["inverter-to-grid"].active} powered={energy.gridConnected} />
+      <UtilityMeter position={[9.7, 1.25, 6.45]} importing={energy.flows["grid-to-house"].active} exporting={energy.flows["inverter-to-grid"].active} powered={energy.gridAvailable ?? energy.gridConnected} />
       <Box size={[6.2, 0.9, 0.22]} position={[-3.2, 0.45, 8.0]} color={C.render} />
       <Box size={[0.22, 0.9, 1.8]} position={[9.7, 0.45, 7.3]} color={C.render} />
 
@@ -280,6 +301,7 @@ export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLig
       ))}
       <Bollard position={[5.2, 0, 4.4]} glow={gardenLights} />
       <Bollard position={[5.2, 0, 7.6]} glow={gardenLights} />
+      {neighbourLight !== undefined && <Street windowLight={neighbourLight} />}
       {/* background neighbours (silhouettes) */}
       {[
         [-16, -10, 7, 6],
