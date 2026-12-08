@@ -483,6 +483,12 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   approved covers. EP004 16:9: preview v01 (run 47754476525) → 3 layout fixes (battery label, stacked load-groups
   via generic `stacked` overlay option, runtime card) → FINAL v01 approved + delivered 2026-12-07 (run 47759978023,
   1920×1080, 161.4 s, artifact until 2027-03-07; thumbnail = approved `SceneCover16x9`).
+- **EP005** `ep005-battery-sizing` (tag `Battery_Sizing`) — built by `scripts/episodes/build-ep005.mjs`, tests
+  `tests/ep005.test.ts`; generic additions: `estimateRuntime` (`src/engine/energy-flow/runtime.ts`), overlays
+  `battery-scenarios` / `energy-breakdown` / `calc-steps` (`src/components/SizingOverlays.tsx`), power cards in W.
+  Voices generated in session (16 lines, 1,535 characters, 140.5 s; vault v7). 9:16: draft v01 + preview v01 approved
+  2026-12-08; FINAL v01 delivered 2026-12-08 (run 47980924595, 1080×1920, 148.5 s incl. outro, 15/15 QC, artifact
+  until 2027-03-08). Pending: covers + owner thumbnail, social copy, 16:9 layouts; claims stay needs-human-review.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).
