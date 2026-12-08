@@ -62,3 +62,20 @@ check** passed for that commit; renders restore only the pinned commit and verif
 
 Claude reads back `GET /repos/…/rulesets` and `GET /repos/…/rules/branches/<branch>` for each branch and
 runs CI + Vault check + one draft render. A force-push test is not needed (it would be refused).
+
+## Applied and verified (2026-12-08)
+
+Saved by the owner in Settings (the session proxy refuses ruleset writes). Read back via `GET /rulesets/{id}`:
+
+| Ruleset (id) | Enforcement | Rules read back | Bypass |
+|---|---|---|---|
+| Protect default branch (28987470) | active | `~DEFAULT_BRANCH` (= `claude/sleepy-hamilton-8kxdx4`): deletion, non_fast_forward | none |
+| Protect main (merges) (28987935) | active | `refs/heads/main`: deletion, non_fast_forward, pull_request (0 approvals), required_status_checks `test` (GitHub Actions app 15368, not strict) | none |
+| Protect asset-vault (28987968) | active | `refs/heads/asset-vault`: deletion, non_fast_forward, update | Repository admin (role 5), always |
+
+- `test` reports on PR #1 (→ `main`): check-runs on head `4055db6` are `test` / success / app 15368 (CI runs 47962656704,
+  47962648345); PR mergeable_state `clean`.
+- `asset-vault` updates: the account Claude uses to push vault commits is repository admin
+  (`permissions.admin: true`) and the ruleset reports `current_user_can_bypass: always` for it; the last vault
+  commit (v6 `a2f536d`) was pushed by that account. Not live-tested by a push (read-only check); the next vault
+  publish (v7) is the live test.
