@@ -196,7 +196,7 @@ const s04 = {
   dialogue: d4,
   overlays: [
     {
-      id: "equal", kind: "equal-energy", text: "กำลังไฟต่างกัน · พลังงานเท่ากัน (เวลาจำลอง)", color: "householdLoad", maxKw: 1, from: 0, onLine: "ton-02", offset: 10, durationInFrames: LONG, anchor: [0.5, 0.2],
+      id: "equal", kind: "equal-energy", text: "กำลังไฟต่างกัน · พลังงานเท่ากัน (เวลาจำลอง)", color: "householdLoad", maxKw: 1, from: 0, onLine: "sunny-04", offset: 0, durationInFrames: LONG, anchor: [0.5, 0.2],
       profiles: EQUAL.map((e) => ({ label: e.label, sublabel: `${e.kw} kW × ${e.hours} ชม.`, segments: [{ kw: e.kw, hours: e.hours }] })),
       countdown: { hours: 10, frames: 180, from: 0, onLine: "sunny-04" },
     },

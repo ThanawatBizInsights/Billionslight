@@ -1069,8 +1069,8 @@
           "color": "householdLoad",
           "maxKw": 1,
           "from": 0,
-          "onLine": "ton-02",
-          "offset": 10,
+          "onLine": "sunny-04",
+          "offset": 0,
           "durationInFrames": 3000,
           "anchor": [
             0.5,
