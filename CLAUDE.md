@@ -31,8 +31,8 @@ storage; delivery = GitHub Actions artifacts** — see "Cloud production" below.
 **Phase 6 (renumbered by the owner 2026-12-06): rendering workflow audit + optimisation.** Stage A audit
 done; Stage B (security + reproducibility) and Stage C (benchmarks) approved 2026-12-06 with decisions D1–D6
 (see "Phase 6 hardening" below). **Owner approvals 2026-12-07:** 4-machine parallel rendering + parallel audio are the production default for
-drafts/previews (finals stay single-machine). Git-history remediation approved in principle — execute ONLY after
-the owner replies "confirm history rewrite"; branch protection follows the rewrite.
+drafts/previews (finals stay single-machine). Git history REWRITTEN 2026-12-08 after the owner's "confirm history rewrite";
+branch protection follows (D3).
 The Studio UI comes later.
 **Energy-flow style V3 (travelling pulse, Variant B): APPROVED** by the owner
 (2026-11-27) as the permanent style, and its implementation previews
@@ -294,11 +294,11 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
   bit-identical, 15/15 QC (`docs/render-benchmarks.md`). Record time + job-minutes for every render.
 - **CI:** `ci.yml` (job `test`: typecheck + tests) on PRs and pushes; required check for `main` once protected.
 - **Usage:** `node scripts/cloud/actions-usage.mjs --gh --days=7`.
-- **Git history:** `d2c7689` holds 9 WAVs incl. ≈ 2.4 s of the cloned narrator — see
-  `docs/security/git-history-audio.md`. Remediation approved (owner D4, 2026-12-07); plan + dry run in
-  `docs/security/history-remediation-plan.md`. **Stop for the owner's final confirmation before any rewrite or
-  force-push.** After it: verify unreachability, update old SHAs in docs, ask the owner to request a GitHub
-  Support purge (PR #1 refs / cached views).
+- **Git history: REWRITTEN 2026-12-08** (owner confirmed). Old `d2c7689` (now `f1867b7`) held 9 WAVs incl.
+  ≈ 2.4 s of the cloned narrator; they are gone from every branch and PR ref (old → new map:
+  `docs/security/history-rewrite-sha-map.md`). Pending: owner's GitHub Support purge request. Background:
+  `docs/security/git-history-audio.md`, `docs/security/history-remediation-plan.md` (execution log). Any FURTHER
+  rewrite or force-push needs a new explicit owner confirmation.
 - **Branch protection (owner D3):** rulesets in `docs/security/branch-protection.md` — applied only AFTER the
   history rewrite; then read back and verify. Do not weaken protections without approval.
 - **Approval environments:** `final-approval` and `voice-approval` configured by the owner; Vault check reports

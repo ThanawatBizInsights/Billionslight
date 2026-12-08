@@ -37,7 +37,7 @@ Drive IDs or links.
    audio must not be stored there until this is set to "Restricted". The owner
    should change it in Drive (Share → General access → Restricted). I will not
    change permissions.
-2. **Git history:** commit `d2c7689` contains 9 audio-audit WAVs (incl.
+2. **Git history:** commit `d2c7689` contained (removed by the 2026-12-08 history rewrite) 9 audio-audit WAVs (incl.
    `B-dialogue-only-full.wav` with the cloned narrator). The owner already
    decided to leave them. No API keys, OAuth tokens, Drive IDs or the
    narrator's voice ID appear anywhere in the history (scanned).

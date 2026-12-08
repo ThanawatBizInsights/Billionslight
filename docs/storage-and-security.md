@@ -74,7 +74,7 @@ encrypted file** on the orphan branch `asset-vault` (`vault/assets.blenc` + `vau
 
 ## Git history
 
-- Commit `d2c7689` contains 9 audio-audit WAVs; `B-dialogue-only-full.wav` includes ≈ 2.4 s of the
+- (Removed by the history rewrite of 2026-12-08 — see `security/history-rewrite-sha-map.md`.) Commit `d2c7689` contained 9 audio-audit WAVs; `B-dialogue-only-full.wav` includes ≈ 2.4 s of the
   cloned narrator (line `narrator-01`). Investigation: [security/git-history-audio.md](security/git-history-audio.md).
   Removal approved in principle (owner, 2026-12-07); plan, fresh encrypted backup and dry run:
   [security/history-remediation-plan.md](security/history-remediation-plan.md); support request draft:

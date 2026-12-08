@@ -1,6 +1,6 @@
 # Private narrator voice in git history — remediation plan (owner D4 2026-12-07; revision 2)
 
-Status: **approved in principle; fresh backup + fresh dry run done 2026-12-07 04:15 UTC. Nothing has been
+Status: **EXECUTED 2026-12-08** after the owner's "confirm history rewrite" — see section 9. (Earlier: approved in principle; fresh backup + fresh dry run done 2026-12-07 04:15 UTC. Nothing had been
 rewritten or force-pushed.** Execution starts only after the owner replies **"confirm history rewrite"**.
 Read with `git-history-audio.md` (the investigation).
 
@@ -109,3 +109,17 @@ created, they are deleted first (they block force-pushes) and recreated afterwar
 - Workflow run pages keep old head SHAs (text only, no audio).
 - Clones made by others before the rewrite cannot be recalled (0 forks; repository public since creation).
 - WAV files are not indexed by GitHub code search; third-party archives are unknown.
+
+## 9. Execution log (2026-12-08)
+
+| Step | Result |
+|---|---|
+| Freeze / refs before | `main` `c103f96`, default `ae4647f` (moved since the 12-07 backup), `asset-vault` `a2f536d`, PR #1 head `ae4647f`; no runs in progress |
+| Fresh backup | `billionslight-rewritten-branches-pre-rewrite-2026-12-08.bundle.blenc` (6.0 MB, both branches) delivered to the owner in Claude; full-refs bundle (250.9 MB, incl. `asset-vault` + PR refs) kept in the session scratchpad. Both: `git clone` from the bundle restores the refs and the 9 WAVs; BLENC2 round trip byte-identical; plaintext deleted |
+| Rewrite | same `git filter-repo` command; 84 commits rewritten (more than the dry run's 73 because 11 commits landed since) |
+| Checks | 28 earlier commits keep their SHAs; commit counts 112 / 38 unchanged; both head trees identical; old `d2c7689` vs new `f1867b7` differ by exactly the 9 WAVs; the other 83 rewritten commits have identical trees; 0 WAV objects reachable |
+| Push | one `--force-with-lease` push guarded by both old SHAs: `main` → `cb02a33`, default → `a948e6b`; `asset-vault` not pushed |
+| GitHub | heads + `refs/pull/1/head` = new SHAs; `refs/pull/1/merge` regenerated (`82448fd`); WAV paths 404 at the new `f1867b7`; a fresh mirror clone (all refs incl. PR refs) holds 0 WAV objects and not blob `67634a30` |
+| Session clone | reset to the new head; stale scratch worktrees removed; reflog expired + gc → 0 WAV objects locally |
+| SHA references | `history-rewrite-sha-map.md` (84 old → new); docs updated with "(old …)" |
+| Residual | old commits may stay viewable by SHA and in PR #1's timeline until GitHub Support purges them → owner submits `github-support-request.md` (filled in) |

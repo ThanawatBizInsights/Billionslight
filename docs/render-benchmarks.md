@@ -36,7 +36,7 @@ fps = frames ÷ frame-rendering seconds. "Render step" includes encode and outro
 - CPU model varies between runs; EPYC 9V74 runners were the slowest (1.40–1.58 fps at 1080p).
 - Total Actions time for the 21 render runs (2026-11-29 → 2026-12-06): 370 job-minutes, $0.
 
-## Stage C benchmarks (measured 2026-12-06, commit 41c955f)
+## Stage C benchmarks (measured 2026-12-06, commit 490c958, old 41c955f)
 
 No paid credits, no finals, no paid runners; EP004 approved voices + timing lock (vault v5, pinned).
 
@@ -107,7 +107,7 @@ for drafts and previews and is not the default until the owner approves.
 ## Default path + parallel audio (owner D1/D2, measured 2026-12-07)
 
 EP004 9:16 preview through `render-episode.yml` with `engine=auto` (the new default): `plan` → `parallel`
-(4 segment runners + 1 audio leg) → `assemble`. Run 47745104672, commit 1dcc532, artifact
+(4 segment runners + 1 audio leg) → `assemble`. Run 47745104672, commit 330d103 (old 1dcc532), artifact
 `BL_EP004_Hybrid_Blackout_TH_9x16_PREVIEW_v03` (kept until 2026-12-21).
 
 | | Single (render-episode, before) | Parallel ×4, audio in assembly (Stage C) | **Parallel ×4 + audio leg (default now)** |
@@ -143,7 +143,7 @@ Segment 1 failed at 03:49; the other segments and the audio leg finished; `segme
 `SEG_…_1` missing and re-rendered it (4 min 50 s; the other three retry legs exited in seconds); assemble
 passed QC and delivered `…_DRAFT_RECOV4_v01`. No manual re-run. Total 11 min 22 s.
 
-Fix found by this test (commit d6d0d6d): a recovered segment failure still marked the `parallel` call as failed,
+Fix found by this test (commit a23c52b, old d6d0d6d): a recovered segment failure still marked the `parallel` call as failed,
 which would have started the single-machine fallback needlessly. The fallback now starts only when
 `render-parallel.yml` did not report `delivered=true`. The automatic fallback itself was observed starting in
 run 47743425589 (parallel QC failed → `render` started at 03:48:32; cancelled after the check).
