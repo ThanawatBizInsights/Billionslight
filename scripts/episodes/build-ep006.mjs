@@ -79,8 +79,10 @@ const HOUSE = [2, 3.4, 0.4];
 const ARRAY_TOP = [-0.9, 7.1, -1.0];
 const wtag = (id, world, text, extra = {}) => ({ id, kind: "world-tag", world, text, from: 0, durationInFrames: LONG, ...extra });
 /** Wide cutaway framing as a move (same look as CUT_WIDE) so moves can end on it without a jump. */
-const W = [2.6, 1.2, 0.2];
-const WF = { distance: 30, height: 15, azimuth: 0.39, fov: 31 };
+const W = [2.6, -2.6, 0.5]; // same framing as the approved CUT_WIDE
+const WF = { distance: 37.49, height: 22.1, azimuth: 0.3892, fov: 31 };
+/** In front of the meter pillar, between the two characters (S05). */
+const METER_SPOT = [9.7, 1.2, 7.4];
 const fixedWide = (from, extra = {}) => ({ from, preset: "cutaway-reveal", subject: W, params: { start: WF, end: WF }, ...extra });
 
 // S02 --------------------------------------------------------------------------------------------- kW
@@ -202,17 +204,16 @@ const s05 = {
   transitionIn: { type: "fade", durationInFrames: 10 },
   // house-first: in front of the house at the meter pillar; the bill example pulls back to the whole house
   environment: { id: "modern-thai-house" },
-  lighting: { preset: "evening" },
+  lighting: { preset: "golden-hour" },
   camera: {
     shots: [
-      { from: 0, preset: "two-character", subject: { castId: "ton" }, subject2: { castId: "sunny" }, params: { side: 1 }, labels: false },
-      { from: 0, onLine: "sunny-05", preset: "front-exterior", subject: "meterPillar", params: { start: { distance: 7, height: 0.6, azimuth: 0.5, fov: 40 }, end: { distance: 6.2, height: 0.5, azimuth: 0.4, fov: 40 }, lookLift: -0.6 }, labels: false },
-      { from: 0, onLine: "narr-03", preset: "house-zoom-out", subject: "meterPillar", subject2: HOUSE, params: { start: { distance: 6.2, height: 2.1, azimuth: 0.4, fov: 40 }, end: { distance: 34, height: 14, azimuth: 0.55, fov: 34 }, lookLift: -1.6 }, labels: false },
+      { from: 0, preset: "front-exterior", subject: METER_SPOT, params: { start: { distance: 6.2, height: 0.5, azimuth: 0.05, fov: 40 }, end: { distance: 5.6, height: 0.4, azimuth: 0.0, fov: 40 }, lookLift: -0.9 }, labels: false },
+      { from: 0, onLine: "narr-03", preset: "house-zoom-out", subject: METER_SPOT, subject2: HOUSE, params: { start: { distance: 5.6, height: 1.3, azimuth: 0.0, fov: 40 }, end: { distance: 36, height: 15, azimuth: 0.5, fov: 34 }, lookLift: -2.2 }, labels: false },
     ],
   },
   characters: [
-    { castId: "ton", keyframes: [{ frame: 0, position: [8.7, 0, 7.6], rotationY: 0.9 }], clips: [{ clip: "scratch-head", from: 0, onLine: "ton-03", offset: 20, durationInFrames: 60 }], props: [{ prop: "tablet", joint: "wristL", from: 0, durationInFrames: LONG }], expression: [{ frame: 0, expression: "curious" }, { frame: 0, onLine: "sunny-05", expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
-    { castId: "sunny", keyframes: [{ frame: 0, position: [10.4, 0, 8.0], rotationY: -1.0 }], clips: [{ clip: "thumbs-up", from: 0, onLine: "sunny-05", durationInFrames: 45 }, { clip: "point", from: 0, onLine: "sunny-05", offset: 50, durationInFrames: 60, params: { target: "meterPillar" } }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }] },
+    { castId: "ton", keyframes: [{ frame: 0, position: [8.85, 0, 7.7], rotationY: 0.45 }], clips: [{ clip: "scratch-head", from: 0, onLine: "ton-03", offset: 20, durationInFrames: 60 }], props: [{ prop: "tablet", joint: "wristL", from: 0, durationInFrames: LONG }], expression: [{ frame: 0, expression: "curious" }, { frame: 0, onLine: "sunny-05", expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
+    { castId: "sunny", keyframes: [{ frame: 0, position: [10.55, 0, 7.9], rotationY: -0.45 }], clips: [{ clip: "thumbs-up", from: 0, onLine: "sunny-05", durationInFrames: 45 }, { clip: "point", from: 0, onLine: "sunny-05", offset: 50, durationInFrames: 60, params: { target: "meterPillar" } }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }] },
   ],
   electrical: [key({ ...day(0, 1) })],
   energyFlow: { labels: false },
@@ -254,9 +255,9 @@ const s06 = {
   energyFlow: { ...CUT_FLOW, labels: false },
   dialogue: d6,
   overlays: [
-    wtag("pv", "roofArray", "แผงโซลาร์ 5 kWp · กำลังพิกัด", { color: "solarDC", style: "large", onLine: "narr-04", offset: 30 }),
-    wtag("inv", "inverter", "อินเวอร์เตอร์ 5 kW · กำลังจ่ายไฟ AC", { color: "inverterAC", style: "large", onLine: "narr-04", offset: 100 }),
-    wtag("bat", "battery", "แบตเตอรี่ 10 kWh · ความจุพลังงาน", { color: "batteryDC", style: "large", onLine: "narr-04", offset: 170 }),
+    wtag("pv", "roofArray", "แผงโซลาร์ 5 kWp · กำลังพิกัด", { color: "solarDC", onLine: "narr-04", offset: 30, untilLine: "sunny-06" }),
+    wtag("inv", "inverter", "อินเวอร์เตอร์ 5 kW · กำลังจ่ายไฟ AC", { color: "inverterAC", onLine: "narr-04", offset: 100, untilLine: "sunny-06" }),
+    wtag("bat", "battery", "แบตเตอรี่ 10 kWh · ความจุพลังงาน", { color: "batteryDC", onLine: "narr-04", offset: 170, untilLine: "sunny-06" }),
     tag("note", "5 kWp ≠ 5 kW ตลอดวัน", [0.5, 0.03], { onLine: "sunny-06", offset: 70 }),
   ],
   claimIds: ["c-kwp", "c-inverter-kw", "c-battery-kwh", "c-kwp-not-constant"],
