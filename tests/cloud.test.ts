@@ -67,6 +67,15 @@ describe("render planning", () => {
     expect(() => sceneFrameRange(ep, "nope")).toThrow(/not found/);
     expect(sceneFrameRange(ep, "closing")[1]).toBe(episodeDurationInFrames(ep) - 1);
   });
+  it("a '<first>+<last>' scope spans adjacent scenes (short multi-scene checks)", () => {
+    const ep = ep5();
+    const [s0, s1] = [ep.scenes[0]!.id, ep.scenes[1]!.id];
+    expect(sceneFrameRange(ep, `${s0}+${s1}`)).toEqual([sceneFrameRange(ep, s0)[0], sceneFrameRange(ep, s1)[1]]);
+    expect(sceneFrameRange(ep, `${s1}+${s1}`)).toEqual(sceneFrameRange(ep, s1));
+    expect(() => sceneFrameRange(ep, `${s1}+${s0}`)).toThrow(/comes before/);
+    expect(() => sceneFrameRange(ep, `${s0}+${s1}+closing`)).toThrow(/one scene id/);
+    expect(videoBase(episodeCode("phase5-blackout-sunny-day"), "9:16", "final", `${s0}+${s1}`)).toMatch(/_FINAL_SCN-[A-Za-z0-9-]+$/);
+  });
   it("retries only out-of-memory failures", () => {
     expect(classifyFailure(null, "SIGKILL", "")).toBe("oom");
     expect(classifyFailure(137, null, "")).toBe("oom");

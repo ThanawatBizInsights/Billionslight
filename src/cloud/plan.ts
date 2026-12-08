@@ -7,11 +7,21 @@ import { episodeDurationInFrames, sceneStartFrames, type Episode } from "../sche
 export const PRIVATE_VOICE_KEYS = ["narrator"];
 
 /** Inclusive frame range of one scene in the (timed) episode. */
-export function sceneFrameRange(ep: Episode, sceneId: string): [number, number] {
-  const i = ep.scenes.findIndex((s) => s.id === sceneId);
-  if (i < 0) throw new Error(`scene "${sceneId}" not found (scenes: ${ep.scenes.map((s) => s.id).join(", ")})`);
-  const start = sceneStartFrames(ep)[i]!;
-  return [start, start + ep.scenes[i]!.durationInFrames - 1];
+export function sceneFrameRange(ep: Episode, scope: string): [number, number] {
+  // "<first>+<last>" = the contiguous span from the start of <first> to the end of <last> (short multi-scene
+  // checks, e.g. two adjacent scenes at 1080p); a single id = that scene alone.
+  const ids = scope.split("+");
+  if (ids.length > 2) throw new Error(`scope "${scope}": use one scene id or "<first>+<last>"`);
+  const index = (id: string) => {
+    const i = ep.scenes.findIndex((s) => s.id === id);
+    if (i < 0) throw new Error(`scene "${id}" not found (scenes: ${ep.scenes.map((s) => s.id).join(", ")})`);
+    return i;
+  };
+  const a = index(ids[0]!);
+  const b = index(ids.at(-1)!);
+  if (b < a) throw new Error(`scope "${scope}": "${ids[1]}" comes before "${ids[0]}" in the episode`);
+  const starts = sceneStartFrames(ep);
+  return [starts[a]!, starts[b]! + ep.scenes[b]!.durationInFrames - 1];
 }
 
 /**
