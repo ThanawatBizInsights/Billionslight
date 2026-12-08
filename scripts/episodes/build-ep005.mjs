@@ -9,7 +9,7 @@
  * Every runtime, kWh and kW figure on screen is COMPUTED (estimateRuntime / the rules engine) from the illustrative
  * battery below — the builder only sets conditions (loads, wiring, capacities) and anchors reveals to dialogue.
  * Same illustrative battery as EP003/EP004 (10 kWh nominal, reserve 20 %, 95 % / 95 %, 5 kW). Not a product,
- * not installation guidance. 9:16 first (owner priority); 16:9 layouts are added after the 9:16 visuals are approved.
+ * not installation guidance. 9:16 first (owner priority); 16:9 recomposed after the 9:16 final (owner, 2026-12-08).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -57,6 +57,16 @@ const BATTERY_ORBIT = (azimuth, distance = 5.0, height = 0.4) => ({ preset: "orb
 const LONG = 2400;
 const tag = (id, text, anchor, extra = {}, style = "tag-large") => ({ id, kind: "label", style, text, from: 0, durationInFrames: LONG, anchor, ...extra });
 
+// ---------------------------------------------------------------- 16:9 recomposition (after the 9:16 approval)
+// Landscape is recomposed, never cropped: panels move to a side column (anchor = panel centre), clear of the
+// subtitles (bottom centre); cameras put the action on the other side. Cutaway + living-room framings reuse the
+// approved EP004 16:9 cameras (same sets).
+const L169 = (anchor, extra = {}) => ({ layouts: { "16:9": { anchor, ...extra } } });
+const wide = (shots) => ({ "16:9": { camera: { shots } } });
+const GARAGE_RIGHT = (azimuth = 0.15, distance = 5.0, height = -0.2, fov = 54) => ({ preset: "orbit-around-equipment", subject: [-1.1, 1.0, -2.0], params: { distance, height, azimuth, fov, orbit: 0 }, labels: false });
+const CUT_16x9 = { camera: { keyframes: [{ frame: 0, position: [18.6, 19.0, 31.5], target: [5.6, 3.6, 0.2], fov: 27 }] }, labelAnchors: { battery: [7.0, 0.3, -1.0] } };
+const LIVING_WIDE_16x9 = { preset: "orbit-around-equipment", subject: [1.3, 1.15, -1.0], params: { distance: 6.0, height: 0.6, azimuth: -0.62, fov: 50, orbit: 0 }, labels: false };
+
 // S01 --------------------------------------------------------------------------------------------- hook
 const d1 = lines(
   ["ton-01", "ton", "ซันนี่ ถ้าบ้านเรามีแบตเตอรี่ขนาด 10 kWh จะใช้ไฟได้นานแค่ไหนเหรอ?", "[curious] ซันนี่… ถ้าบ้านเรามีแบตเตอรี่ขนาดสิบกิโลวัตต์ชั่วโมง จะใช้ไฟได้นานแค่ไหนเหรอ?"],
@@ -90,12 +100,13 @@ const s01 = {
       lookAt: [{ frame: 0, onLine: "sunny-01", target: { castId: "ton" } }],
     },
   ],
+  formats: wide([{ from: 0, ...GARAGE_RIGHT() }, { from: 0, onLine: "sunny-01", preset: "medium-character", subject: { castId: "sunny" }, params: { azimuth: 0.3, relative: true }, labels: false }]),
   electrical: [key(night(1, 1))],
   energyFlow: { labels: false },
   dialogue: d1,
   overlays: [
-    tag("hook", "แบตเตอรี่ 10 kWh\nใช้ไฟได้กี่ชั่วโมง?", [0.5, 0.08], { untilLine: "sunny-01" }),
-    { id: "gauge", kind: "battery-gauge", style: "compact", text: "ระดับพลังงานแบตเตอรี่", from: 0, durationInFrames: LONG, untilLine: "sunny-01", anchor: [0.5, 0.78] },
+    tag("hook", "แบตเตอรี่ 10 kWh\nใช้ไฟได้กี่ชั่วโมง?", [0.5, 0.08], { untilLine: "sunny-01", ...L169([0.22, 0.22]) }),
+    { id: "gauge", kind: "battery-gauge", style: "compact", text: "ระดับพลังงานแบตเตอรี่", from: 0, durationInFrames: LONG, untilLine: "sunny-01", anchor: [0.5, 0.78], ...L169([0.17, 0.58]) },
   ],
   claimIds: ["c-depends-on-load"],
 };
@@ -121,6 +132,7 @@ const s02 = {
       expression: [{ frame: 0, expression: "happy" }],
     },
   ],
+  formats: wide([{ from: 0, ...GARAGE_RIGHT(0.05, 3.9, 0.1, 48), params: { ...GARAGE_RIGHT(0.05, 3.9, 0.1, 48).params, orbit: 0.08 } }]),
   electrical: [key(night(1, 1))],
   energyFlow: { labels: false },
   dialogue: d2,
@@ -132,6 +144,7 @@ const s02 = {
       onLine: "narr-01",
       durationInFrames: LONG,
       anchor: [0.5, 0.07],
+      ...L169([0.25, 0.32]),
       steps: [
         { label: "kWh · กิโลวัตต์ชั่วโมง", text: "พลังงานที่แบตเตอรี่เก็บไว้ได้", from: 0 },
         { label: "kW · กิโลวัตต์", text: "กำลังไฟฟ้าที่ใช้อยู่ ณ ขณะนั้น", onLine: "sunny-02", offset: 6 },
@@ -161,6 +174,7 @@ const s03 = {
       expression: [{ frame: 0, expression: "happy" }],
     },
   ],
+  formats: wide([{ from: 0, ...GARAGE_RIGHT(-0.2, 4.1, 0.2, 50) }]),
   electrical: [key(night(1, 1))],
   energyFlow: { labels: false },
   dialogue: d3,
@@ -172,9 +186,10 @@ const s03 = {
       onLine: "narr-02",
       durationInFrames: LONG,
       anchor: [0.5, 0.1],
+      ...L169([0.25, 0.36]),
       steps: [{ from: 0 }, { onLine: "narr-02", offset: 75 }, { onLine: "sunny-03", offset: 0 }, { onLine: "sunny-03", offset: 90 }],
     },
-    { id: "gauge", kind: "battery-gauge", style: "compact", text: "ตั้งค่าสำรองขั้นต่ำ 20%", from: 0, onLine: "narr-02", offset: 60, durationInFrames: LONG, anchor: [0.5, 0.8] },
+    { id: "gauge", kind: "battery-gauge", style: "compact", text: "ตั้งค่าสำรองขั้นต่ำ 20%", from: 0, onLine: "narr-02", offset: 60, durationInFrames: LONG, anchor: [0.5, 0.8], ...L169([0.86, 0.14]) },
   ],
   claimIds: ["c-nominal-usable", "c-reserve", "c-efficiency"],
 };
@@ -195,6 +210,7 @@ const s04 = {
   lighting: { preset: "night" },
   // flow labels hide while the scenario panel is on screen (it covers the upper floor labels)
   camera: { shots: [{ from: 0, ...CUT_LOW_SHOT }, { from: 0, onLine: "sunny-04", ...CUT_LOW_SHOT, labels: false }] },
+  formats: { "16:9": { ...CUT_16x9, camera: { keyframes: CUT_16x9.camera.keyframes } } },
   electrical: [
     key(night(0.5, 0.5)),
     key(night(2, 2, 1, WHOLE), { ...C_AT, transitionFrames: 8 }),
@@ -202,7 +218,7 @@ const s04 = {
   energyFlow: CUT_FLOW,
   dialogue: d4,
   overlays: [
-    tag("scnA", "สถานการณ์ A · ใช้ไฟเฉลี่ย 500 W", [0.5, 0.0], { onLine: "narr-03", untilLine: "sunny-04" }, "tag"),
+    tag("scnA", "สถานการณ์ A · ใช้ไฟเฉลี่ย 500 W", [0.5, 0.0], { onLine: "narr-03", untilLine: "sunny-04", ...L169([0.8, 0.05]) }, "tag"),
     {
       id: "cards",
       kind: "power-cards",
@@ -212,6 +228,7 @@ const s04 = {
       durationInFrames: LONG,
       untilLine: "sunny-04",
       anchor: [0.5, 0.66],
+      ...L169([0.82, 0.42]),
       items: [
         { label: "ตู้เย็น (เฉลี่ย)", kw: 0.2, from: 0 },
         { label: "ไฟบางดวง", kw: 0.2, from: 6 },
@@ -227,6 +244,7 @@ const s04 = {
       onLine: "sunny-04",
       durationInFrames: LONG,
       anchor: [0.5, 0.62],
+      ...L169([0.76, 0.44]),
       scenarios: [
         { label: "A · 0.5 kW", sublabel: "ตู้เย็น ไฟ พัดลม Wi-Fi", loadKw: 0.5 },
         { label: "B · 1 kW", sublabel: "เพิ่มทีวี หม้อหุงข้าว ฯลฯ", loadKw: 1 },
@@ -251,6 +269,7 @@ const s05 = {
   environment: { id: "living-room", states: [{ frame: 0, values: { tv: 0, power: 1, lights: 1 }, transitionFrames: 0 }] },
   lighting: { preset: "evening" },
   camera: { shots: [{ from: 0, preset: "two-character", subject: { castId: "ton" }, subject2: { castId: "sunny" }, params: { side: 1 }, labels: false }] },
+  formats: wide([{ from: 0, ...LIVING_WIDE_16x9 }]),
   characters: [
     {
       castId: "ton",
@@ -278,6 +297,7 @@ const s05 = {
       onLine: "sunny-05",
       durationInFrames: LONG,
       anchor: [0.5, 0.08],
+      ...L169([0.5, 0.12]),
       steps: [
         { label: "ชั่วโมงโดยประมาณ =", text: "พลังงานที่จ่ายได้ (kWh) ÷ กำลังไฟเฉลี่ย (kW)", from: 0 },
         // owner D3: the worked example is visual only (not spoken)
@@ -331,6 +351,9 @@ const s06 = {
       lookAt: [{ frame: 0, target: { castId: "ton" } }],
     },
   ],
+  formats: wide([
+    { from: 0, ...LIVING_WIDE_16x9 },
+  ]),
   // whole-house EXAMPLE (as EP004 S05): 1 kW → + AC 1.5 = 2.5 kW → + water heater 3.5 = 6 kW > 5 kW → output stops
   electrical: [
     key(night(1, 1, 0.9, WHOLE)),
@@ -340,7 +363,7 @@ const s06 = {
   energyFlow: { hidden: ["pv-inverter", "inverter-house", "inverter-backup", "grid", "battery"] },
   dialogue: d6,
   overlays: [
-    tag("example", "ตัวอย่าง · จ่ายไฟได้สูงสุด 5 kW", [0.5, 0.0], {}, "tag"),
+    tag("example", "ตัวอย่าง · จ่ายไฟได้สูงสุด 5 kW", [0.5, 0.0], L169([0.5, 0.03]), "tag"),
     {
       id: "cards",
       kind: "power-cards",
@@ -349,15 +372,16 @@ const s06 = {
       onLine: "ton-03",
       durationInFrames: LONG,
       anchor: [0.5, 0.11],
+      ...L169([0.18, 0.3]),
       items: [
         { label: "เครื่องใช้ไฟฟ้าจำเป็น", kw: 1, from: 0 },
         { label: "แอร์", kw: 1.5, onLine: "ton-03", offset: 50 },
         { label: "เครื่องทำน้ำอุ่น", kw: 3.5, ...TRIP },
       ],
     },
-    { id: "cap", kind: "backup-capacity", from: 0, onLine: "ton-03", durationInFrames: LONG, anchor: [0.5, 0.39] },
+    { id: "cap", kind: "backup-capacity", from: 0, onLine: "ton-03", durationInFrames: LONG, anchor: [0.5, 0.39], ...L169([0.82, 0.3]) },
     // owner D2: start-up power as an on-screen note (qualitative, no figures)
-    { id: "startup", kind: "calc-steps", from: 0, afterLine: "sunny-06", offset: 0, durationInFrames: LONG, anchor: [0.5, 0.56], steps: [{ label: "หมายเหตุ", text: "เครื่องใช้ไฟฟ้าที่มีมอเตอร์ อาจต้องการกำลังไฟช่วงเริ่มทำงานสูงกว่าปกติ", from: 0 }] },
+    { id: "startup", kind: "calc-steps", from: 0, afterLine: "sunny-06", offset: 0, durationInFrames: LONG, anchor: [0.5, 0.56], ...L169([0.82, 0.62]), steps: [{ label: "หมายเหตุ", text: "เครื่องใช้ไฟฟ้าที่มีมอเตอร์ อาจต้องการกำลังไฟช่วงเริ่มทำงานสูงกว่าปกติ", from: 0 }] },
   ],
   audio: [
     { id: "click1", kind: "sfx", asset: "sfx-switch-click", from: 0, onLine: "ton-03", offset: 50, volume: 0.4, duckUnderDialogue: false },
@@ -379,6 +403,7 @@ const s07 = {
   environment: GARAGE,
   lighting: { preset: "midday-sun" },
   camera: { shots: [{ from: 0, preset: "orbit-around-equipment", subject: [-0.6, 0.9, -2.6], params: { distance: 4.9, height: 0.6, azimuth: 0.35, fov: 52, orbit: 0.1 }, labels: false }] },
+  formats: wide([{ from: 0, ...GARAGE_RIGHT(0.2, 5.2, 0.3, 52), params: { ...GARAGE_RIGHT(0.2, 5.2, 0.3, 52).params, orbit: 0.06 } }]),
   characters: [
     {
       castId: "sunny",
@@ -400,6 +425,7 @@ const s07 = {
       durationInFrames: LONG,
       untilLine: "sunny-07",
       anchor: [0.5, 0.06],
+      ...L169([0.24, 0.34]),
       steps: [
         { label: "1", text: "เครื่องใช้ไฟฟ้าที่จำเป็น", onLine: "narr-04", offset: 40 },
         { label: "2", text: "ใช้ไฟเฉลี่ยเท่าไร (kW)", onLine: "narr-04", offset: 110 },
@@ -414,6 +440,7 @@ const s07 = {
       onLine: "sunny-07",
       durationInFrames: LONG,
       anchor: [0.5, 0.06],
+      ...L169([0.26, 0.36]),
       scenarios: [
         { label: "5 kWh", capacityKwh: 5, loadKw: 1 },
         { label: "10 kWh", capacityKwh: 10, loadKw: 1 },
@@ -422,7 +449,7 @@ const s07 = {
       countdown: { hours: 11.4, frames: 120, from: 10 },
     },
     // owner D5: power depends on the model
-    { id: "kwnote", kind: "calc-steps", from: 0, onLine: "sunny-07", offset: 60, durationInFrames: LONG, anchor: [0.5, 0.42], steps: [{ label: "หมายเหตุ", text: "ความจุมากขึ้น ไม่ได้แปลว่าจ่ายกำลังไฟ (kW) ได้มากขึ้นเสมอ · ขึ้นอยู่กับรุ่น", from: 0 }] },
+    { id: "kwnote", kind: "calc-steps", from: 0, onLine: "sunny-07", offset: 60, durationInFrames: LONG, anchor: [0.5, 0.42], ...L169([0.26, 0.72]), steps: [{ label: "หมายเหตุ", text: "ความจุมากขึ้น ไม่ได้แปลว่าจ่ายกำลังไฟ (kW) ได้มากขึ้นเสมอ · ขึ้นอยู่กับรุ่น", from: 0 }] },
   ],
   claimIds: ["c-sizing-steps", "c-capacity-compare", "c-capacity-not-power"],
 };
@@ -440,6 +467,7 @@ const s08 = {
   environment: { id: "modern-thai-house" },
   lighting: { preset: "golden-hour" },
   camera: { shots: [{ from: 0, preset: "two-character", subject: { castId: "sunny" }, subject2: { castId: "ton" }, params: { side: -1 }, labels: false }] },
+  formats: wide([{ from: 0, preset: "orbit-around-equipment", subject: [2.4, 1.2, 7.7], params: { distance: 4.3, height: 0.15, azimuth: 0.35, fov: 48, orbit: 0 }, labels: false }]),
   characters: [
     {
       castId: "sunny",
@@ -468,6 +496,7 @@ const s08 = {
       durationInFrames: LONG,
       untilLine: "sunny-08",
       anchor: [0.5, 0.04],
+      ...L169([0.24, 0.4]),
       cards: [
         { title: "ความจุแบตเตอรี่", text: "kWh · พลังงานที่เก็บได้", color: "batteryDC" },
         { title: "พลังงานที่ใช้ได้จริง", text: "หักระดับสำรองและการสูญเสีย", color: "solarDC" },
@@ -475,7 +504,7 @@ const s08 = {
         { title: "กำลังจ่ายสูงสุด", text: "kW · ต้องไม่เกินขีดจำกัดของระบบ", color: "inverterAC" },
       ],
     },
-    tag("next", "ตอนหน้า: kW กับ kWh ต่างกันอย่างไร?", [0.5, 0.1], { onLine: "sunny-08", offset: 30 }),
+    tag("next", "ตอนหน้า: kW กับ kWh ต่างกันอย่างไร?", [0.5, 0.1], { onLine: "sunny-08", offset: 30, ...L169([0.5, 0.08]) }),
   ],
   claimIds: ["c-summary"],
 };
@@ -490,6 +519,7 @@ const episode = {
     "Battery sizing basics: kWh (energy) vs kW (power); nominal vs usable energy; a configured reserve SOC stays in the battery; discharge losses; runtime ≈ deliverable kWh ÷ average kW for a constant load; independent scenarios 0.5 / 1 / 2 kW (15 h 12 min / 7 h 36 min / 3 h 48 min); capacity comparison 5 / 10 / 15 kWh at 1 kW; capacity does not set the maximum output (6 kW requested > 5 kW → overload, as EP004). Illustrative values only; not a product, not installation guidance.",
   language: "th",
   aspectRatio: "9:16",
+  formats: ["16:9"],
   fps: 30,
   cast: [{ id: "sunny", characterId: "sunny" }, { id: "ton", characterId: "homeowner_male_01" }],
   subtitles: { enabled: true, maxCharsPerLine: 26, maxLines: 2, speakerNames: false },
