@@ -102,6 +102,8 @@ import { deriveFlowLinks, householdSupply, type FlowLink, type LinkId } from "./
 export interface FlowLinkSample {
   links: Record<LinkId, FlowLink>;
   household: { kw: number; circuit: "house" | "backup" | "none" };
+  /** PV available (sunlight × rating, inverter-capped by the rules engine) and available-but-unused, kW — cross-faded. */
+  pv: { availableKw: number; curtailedKw: number };
   state: EnergyState;
   scenario: ElectricalScenario;
 }
@@ -130,7 +132,7 @@ function sampleFlowLinksRaw(keys: ElectricalKey[], frame: number): FlowLinkSampl
   const curState = deriveEnergyState(cur.scenario);
   const curLinks = deriveFlowLinks(curState, cur.scenario);
   const curHouse = householdSupply(curState, cur.scenario);
-  const out: FlowLinkSample = { links: curLinks, household: curHouse, state: curState, scenario: cur.scenario };
+  const out: FlowLinkSample = { links: curLinks, household: curHouse, pv: { availableKw: curState.pvAvailableKw, curtailedKw: curState.pvCurtailedKw }, state: curState, scenario: cur.scenario };
   if (idx === 0 || cur.transitionFrames === 0) return out;
   const t = progress(frame, cur.frame, cur.frame + cur.transitionFrames, "easeInOut");
   if (t >= 1) return out;
@@ -151,5 +153,6 @@ function sampleFlowLinksRaw(keys: ElectricalKey[], frame: number): FlowLinkSampl
   }
   const prevHouse = householdSupply(prevState, prev.scenario);
   const household = curHouse.circuit === prevHouse.circuit ? { ...curHouse, kw: lerp(prevHouse.kw, curHouse.kw, t) } : t < 0.5 ? { ...prevHouse, kw: prevHouse.kw * (1 - 2 * t) } : { ...curHouse, kw: curHouse.kw * (2 * t - 1) };
-  return { ...out, links, household };
+  const pv = { availableKw: lerp(prevState.pvAvailableKw, curState.pvAvailableKw, t), curtailedKw: lerp(prevState.pvCurtailedKw, curState.pvCurtailedKw, t) };
+  return { ...out, links, household, pv };
 }

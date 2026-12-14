@@ -30,13 +30,15 @@ export const EP007_LINES = [
   ["sunny-08", "sunny", "S08", "ถูกต้องครับ! ตอนหน้า String Inverter กับ Microinverter ต่างกันอย่างไร ติดตามนะครับ", "[cheerful] ถูกต้องครับ! ตอนหน้า… สตริงอินเวอร์เตอร์ กับไมโครอินเวอร์เตอร์ ต่างกันอย่างไร… ติดตามนะครับ"],
 ];
 
-/** Billable characters = spoken text without the v4 audio tags (same rule as EP006). */
-export const billable = (speak) => speak.replace(/\[[^\]]+\]\s*/g, "").length;
+/** Billable characters = the FULL spoken text incl. v4 audio tags (what prepare-episode-audio --dry-run bills). */
+export const billable = (speak) => speak.length;
+/** Spoken characters without tags (duration estimate only). */
+export const spoken = (speak) => speak.replace(/\[[^\]]+\]\s*/g, "").length;
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
-  let total = 0;
-  for (const l of EP007_LINES) { const c = billable(l[4]); total += c; console.log(`${l[2].padEnd(4)} ${l[0].padEnd(9)} ${String(c).padStart(4)}  ${l[3]}`); }
+  let total = 0, said = 0;
+  for (const l of EP007_LINES) { const c = billable(l[4]); total += c; said += spoken(l[4]); console.log(`${l[2].padEnd(4)} ${l[0].padEnd(9)} ${String(c).padStart(4)}  ${l[3]}`); }
   // EP006 measured: 1,820 billable characters → 141.7 s of dialogue incl. gaps ≈ 12.84 chars/s
-  console.log(`\n${EP007_LINES.length} lines · ${total} billable characters · ≈ ${(total / 12.84).toFixed(0)} s (EP006 pace) + 8 s outro`);
+  console.log(`\n${EP007_LINES.length} lines · ${total} billable characters (incl. audio tags) · ≈ ${(said / 12.84).toFixed(0)} s (EP006 pace) + 8 s outro`);
 }

@@ -30,9 +30,13 @@ export interface WorldValueInputs {
 const VALUE_COLOR: Record<WorldValue, EnergyFlowCategory> = {
   pvKw: "solarDC",
   pvRatedKw: "solarDC",
+  pvAvailableKw: "solarDC",
+  pvActualKw: "solarDC",
+  pvCurtailedKw: "inactive",
   houseKw: "householdLoad",
   inverterKw: "inverterAC",
   gridKw: "utilityGridAC",
+  gridPointKw: "utilityGridAC",
   batteryKw: "batteryDC",
   batterySoc: "batteryDC",
 };
@@ -43,8 +47,16 @@ export function worldValue(v: WorldValue, i: WorldValueInputs): number | null {
   switch (v) {
     case "pvKw":
       return i.pvGeneration !== undefined && i.pvRatedKw !== undefined ? i.pvGeneration * i.pvRatedKw : null;
+    case "pvActualKw":
+      return i.pvGeneration !== undefined && i.pvRatedKw !== undefined ? i.pvGeneration * i.pvRatedKw : null;
     case "pvRatedKw":
       return i.pvRatedKw ?? null;
+    case "pvAvailableKw":
+      return i.links ? i.links.pv.availableKw : null;
+    case "pvCurtailedKw":
+      return i.links ? i.links.pv.curtailedKw : null;
+    case "gridPointKw":
+      return l ? (l.grid.active ? l.grid.kw * l.grid.direction : 0) : null;
     case "houseKw":
       return i.links ? i.links.household.kw : null;
     case "inverterKw":
@@ -61,6 +73,11 @@ export function worldValue(v: WorldValue, i: WorldValueInputs): number | null {
 export function formatWorldValue(v: WorldValue, n: number): string {
   if (v === "batterySoc") return `${Math.round(n * 100)}%`;
   if (v === "pvRatedKw") return `${Number.isInteger(n) ? n : n.toFixed(1)} kWp`;
+  if (v === "gridPointKw") {
+    // + import / − export / 0 balanced (the CT reading at the grid connection point); never "-0.0"
+    const r = Math.round(n * 10) / 10;
+    return r === 0 ? "0.0 kW" : `${r > 0 ? "+" : "−"}${Math.abs(r).toFixed(1)} kW`;
+  }
   return `${n.toFixed(1)} kW`;
 }
 

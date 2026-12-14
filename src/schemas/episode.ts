@@ -207,6 +207,11 @@ export const ElectricalScenario = z.object({
   pvRatedKw: z.number().nonnegative().default(5),
   /** Inverter continuous AC output limit in kW (power, not energy). */
   inverterRatedKw: z.number().nonnegative().default(5),
+  /**
+   * Export limit at the grid connection point in kW (only when exportPermitted). Undefined = no limit beyond the
+   * inverter; 0 behaves like zero export. Configured by the installer per the utility's conditions — never assumed.
+   */
+  exportLimitKw: z.number().nonnegative().optional(),
   /** Household demand right now, in kW. */
   householdLoadKw: z.number().nonnegative().default(2),
   /** Demand of loads wired to the backup (essential-load) circuit, in kW. */
@@ -383,14 +388,14 @@ export const EnergyBalanceRow = z.enum(["solar", "solarAvailable", "solarActual"
 const Anchor = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 export const OverlayItem = z.object({
   id: z.string(),
-  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps", "power-meter", "energy-counter", "power-time-graph", "equal-energy", "bill-card", "world-tag"]),
+  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps", "power-meter", "energy-counter", "power-time-graph", "equal-energy", "bill-card", "pv-capacity", "grid-point", "priority-card", "compare-cards", "world-tag"]),
   text: z.string().optional(),
   /**
    * world-tag: label pinned to a 3D point of the scene (environment anchor name or [x, y, z]) and projected with
    * the scene camera every frame. `value` appends a number DERIVED from the electrical simulation.
    */
   world: z.union([Vec3, z.string()]).optional(),
-  value: z.enum(["pvKw", "pvRatedKw", "houseKw", "inverterKw", "gridKw", "batteryKw", "batterySoc"]).optional(),
+  value: z.enum(["pvKw", "pvRatedKw", "pvAvailableKw", "pvActualKw", "pvCurtailedKw", "houseKw", "inverterKw", "gridKw", "gridPointKw", "batteryKw", "batterySoc"]).optional(),
   /** world-tag: screen offset of the label from its point (layout units, + = up). Default 70. */
   lift: z.number().optional(),
   from: Frame,
@@ -504,6 +509,11 @@ export const OverlayItem = z.object({
   /** Energy-flow category colour for the overlay's marks (tokens only). */
   color: z.enum(["solarDC", "utilityGridAC", "batteryDC", "inverterAC", "householdLoad", "inactive", "fault"]).optional(),
   /** bill-card: illustrative bill (ASSUMED rate, never an official tariff); numbers computed. */
+  /**
+   * compare-cards: 2–3 side-by-side configurations; every number on a card is DERIVED from its scenario by the rules
+   * engine (never typed). `note` is a short Thai caption under the card's title.
+   */
+  cases: z.array(z.object({ label: z.string(), note: z.string().optional(), scenario: ElectricalScenario })).min(1).max(3).optional(),
   bill: z.object({ kw: z.number().nonnegative(), hoursPerDay: z.number().min(0).max(24), days: z.number().int().positive(), rate: z.number().nonnegative() }).optional(),
   /** bill-card: footnote text (defaults to the tiered-rate / Ft / service / VAT disclaimer). */
   footnote: z.string().optional(),

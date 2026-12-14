@@ -1,4 +1,4 @@
-# EP007 — Stage 1 production plan (awaiting owner approval)
+# EP007 — Stage 1 production plan (APPROVED 2026-12-14, D1–D10)
 
 **Episode:** EP007 · `Zero_Export` · id `ep007-zero-export`
 **Thai title:** ไฟโซลาร์ส่วนเกินไปไหน? · subtitle: รู้จักระบบ Zero Export และการป้องกันไฟไหลย้อน
@@ -81,3 +81,12 @@ Voice: samples 330 characters (4 lines) + 1,283 remaining = 1,613. Render (EP006
 D1 narrative + length · D2 permission line (no thresholds on screen) · D3 no buyback rate · D4 S05-B shows 1 kW unused ·
 D5 opening shows solar → house only, "ผลิตได้ถึง 5 kW" · D6 battery example · D7 midday light throughout ·
 D8 cover concept (1 / 2 / 3) · D9 paid voice samples 330 characters · D10 EP008 teaser (String vs Microinverter).
+
+## Stage 2 log (2026-12-14)
+
+- Owner approved Stage 1 ("approve Stage 1"); cover concept (D8) still to choose.
+- Built: engine export limit + grid-point power, world values, 4 overlays, CT clamp prop, episode builder, 14 tests
+  (power-balance table, grid-point sign, export limit, zero export ≠ anti-islanding, S04 switch, S07 battery fills).
+- Voice dry run (free): the 4 sample lines bill **361** characters and the full narration **1,715** — the Stage 1
+  figures (330 / 1,613) left out the v4 audio tags, which ElevenLabs bills. Samples NOT generated: they exceed the
+  approved 330; waiting for the owner.

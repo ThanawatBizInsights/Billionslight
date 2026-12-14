@@ -514,10 +514,14 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   (`build-ep006-house-first.mjs`) replaces S01 (ton-01 / sunny-01 retired); S03 in the cutaway, S05 at the meter pillar;
   4 new lines generated in session (233 characters = dry run), 19 lines, 141.7 s (timing lock); vault v10 `07c046c`
   (v9 + 4 takes + EP006 thumbnails = cover 2). 9:16 DRAFT v02 delivered 2026-12-08 (run 48049736202, 480×854, 149.6 s incl. outro, 15/15 QC, 4-machine parallel 8 min 40 s, artifact until 2026-12-15) — APPROVED by the owner 2026-12-08; FINAL v02 delivered 2026-12-08 (run 48079318845, approved by the owner in final-approval, 1080×1920, 149.6 s incl. outro, 15/15 QC, single machine 41 min 47 s, artifact until 2027-03-08). 16:9 recomposed (commit 8eab0b2: landscape cameras D/S02/S03/S05/S07/S08, panels in a left column, same timing lock); 16:9 DRAFT v01 delivered 2026-12-14 (run 49206739771, 854×480, 149.6 s incl. 16:9 outro, 15/15 QC, 4-machine parallel 9 min 22 s, artifact until 2026-12-21) — APPROVED by the owner 2026-12-14; 16:9 FINAL v01 delivered 2026-12-14 (run 49208564628, approved by the owner in final-approval, 1920×1080, 149.6 s incl. outro, 15/15 QC, single machine 71 min, artifact until 2027-03-14). Next: social copy.
-- **EP007** `ep007-zero-export` (tag `Zero_Export`) — Stage 1 presented 2026-12-14 (`docs/episodes/ep007-stage1-plan.md`,
-  lines `scripts/episodes/ep007-lines.mjs` = 21 lines / 1,613 characters ≈ 126 s, reference + cover frames
-  `scripts/episodes/build-ep007-reference.mjs`, dashboard simulator). Awaiting owner decisions D1–D10; no paid voice, no render.
-  Engine note: world value `pvKw` = ACTUAL output (pvGeneration × rated) — Stage 2 adds `pvAvailableKw` etc.
+- **EP007** `ep007-zero-export` (tag `Zero_Export`) — Stage 1 APPROVED by the owner 2026-12-14 (D1–D10; cover concept
+  not yet chosen). Stage 2 built: engine `exportLimitKw` (export cap at the grid connection point, warning
+  `export-limited`) + `EnergyState.gridPointKw` (+ import / − export); world values `pvAvailableKw`, `pvActualKw`,
+  `pvCurtailedKw`, `gridPointKw`; overlays `pv-capacity` / `grid-point` / `priority-card` / `compare-cards` (`cases`
+  derived per scenario) in `src/components/ExportOverlays.tsx`; cutaway option `ctSensor` (CT clamp prop
+  `src/engine/equipment/ExportProps.tsx`, anchor `ctSensor`); builder `scripts/episodes/build-ep007.mjs` (lines
+  `ep007-lines.mjs`), tests `tests/ep007.test.ts`, stills `renders/ep007-stage2/`. Billable characters INCLUDE the v4
+  audio tags: samples 361 (not 330), full narration 1,715 — paid samples wait for the owner's approval of 361.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).

@@ -15,6 +15,7 @@
  * Simplified educational model — not a wiring or installation diagram.
  */
 import { EssentialLoadBoard, WaterHeater, WifiRouter } from "../equipment/BackupProps";
+import { CtClamp } from "../equipment/ExportProps";
 import { RoundedBox } from "@react-three/drei";
 import { EQUIPMENT_INDICATOR_COLORS } from "../../config/energy-flow";
 import { rand } from "../animation/core";
@@ -103,6 +104,8 @@ export const CUTAWAY_ANCHORS: Record<string, Vec3> = {
   battery: [EQUIP.battery[0], 0.6, EQUIP.battery[2]],
   distributionBoard: EQUIP.db,
   meter: EQUIP.meter,
+  /** CT clamp on the incoming cable below the meter (options.ctSensor, EP007). */
+  ctSensor: [EQUIP.meter[0], 0.75, EQUIP.meter[2] - 0.05],
   utilityPole: [EQUIP.pole[0], 6.5, EQUIP.pole[2]],
   presenterSpot: [6.0, 0, -0.6],
   frontYard: [2.0, 0, 4.6],
@@ -501,6 +504,7 @@ export function CutawayHouse({ frame, energy, housePower, backupPower, pvGenerat
       {/* meter pillar, pole, outage marker */}
       <Box size={[0.45, 1.6, 0.45]} position={[EQUIP.meter[0], 0.8, EQUIP.meter[2] - 0.25]} color="#D9D5CC" />
       <UtilityMeter position={EQUIP.meter} importing={f["grid-to-house"].active} exporting={f["inverter-to-grid"].active} powered={energy.gridAvailable} />
+      {options.ctSensor === true && <CtClamp position={[EQUIP.meter[0], 0.75, EQUIP.meter[2] - 0.05]} flowing={f["grid-to-house"].active || f["inverter-to-grid"].active} scale={1.6} />}
       <group position={EQUIP.pole}>
         <mesh position={[0, 3.6, 0]} castShadow>
           <cylinderGeometry args={[0.12, 0.16, 7.2, 6]} />

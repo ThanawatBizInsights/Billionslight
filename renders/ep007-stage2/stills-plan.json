@@ -1,0 +1,101 @@
+{
+ "outDir": "renders/ep007-stage2",
+ "jobs": [
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 36,
+   "out": "oA-house-15.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 205,
+   "out": "oA-house-85.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 363,
+   "out": "oC-cutaway-90.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 559,
+   "out": "oD-characters-80.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 772,
+   "out": "s02-balanced-85.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 1052,
+   "out": "s03-export-45.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 1225,
+   "out": "s03-export-75.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 1809,
+   "out": "s04-zero-export-55.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 2096,
+   "out": "s04-zero-export-90.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 2443,
+   "out": "s05-more-load-50.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 2673,
+   "out": "s05-more-load-92.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 3080,
+   "out": "s06-battery-charge-90.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 3180,
+   "out": "s07-battery-full-15.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 3546,
+   "out": "s07-battery-full-95.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 3889,
+   "out": "s08-summary-50.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep007-zero-export.episode.json",
+   "frame": 4021,
+   "out": "s08-summary-70.png",
+   "quality": "preview"
+  }
+ ]
+}

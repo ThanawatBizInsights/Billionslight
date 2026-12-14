@@ -108,6 +108,11 @@ export interface EnergyState {
   unservedNonEssentialKw: number;
   /** PV that was available but not used (no load, battery full, export not permitted). */
   pvCurtailedKw: number;
+  /**
+   * Net power at the grid connection point (where a CT / smart meter measures), kW: + = import from the utility,
+   * − = export to the utility, 0 = balanced (zero export holds this at or above 0).
+   */
+  gridPointKw: number;
   /** Effective backup output limit (kW). */
   backupLimitKw: number;
   backupStatus: BackupStatus;
@@ -192,6 +197,7 @@ export function deriveEnergyState(s: ElectricalScenario): EnergyState {
     unservedEssentialKw: round(essentialKw),
     unservedNonEssentialKw: round(s.householdLoadKw - essentialKw),
     pvCurtailedKw: 0,
+    gridPointKw: 0,
     backupLimitKw: round(bk.maxOutputKw),
     backupStatus: "off",
   };
@@ -200,6 +206,7 @@ export function deriveEnergyState(s: ElectricalScenario): EnergyState {
   /** Fills the extended outputs from the legacy result (single place, so every branch stays consistent). */
   const finish = (r: EnergyState): EnergyState => {
     const pvCurtailedKw = round(Math.max(0, pvAvailableKw - r.pvUsedKw));
+    r = { ...r, gridPointKw: round(r.flows["grid-to-house"].kw - r.flows["inverter-to-grid"].kw) };
     if (r.houseLoadsPowered) return { ...r, servedDemandKw: round(s.householdLoadKw), unservedEssentialKw: 0, unservedNonEssentialKw: 0, pvCurtailedKw };
     if (r.backupLoadsPowered) return { ...r, servedDemandKw: round(essentialKw), unservedEssentialKw: 0, unservedNonEssentialKw: round(s.householdLoadKw - essentialKw), pvCurtailedKw };
     return { ...r, pvCurtailedKw };
@@ -233,8 +240,10 @@ export function deriveEnergyState(s: ElectricalScenario): EnergyState {
       else batteryDischarge = Math.min(remaining, battery.maxDischargeKw, inv - solarToHouse);
     }
     const gridImport = s.householdLoadKw - solarToHouse - batteryDischarge;
-    const exportKw = s.exportPermitted ? surplus : 0;
+    // export only when permitted, and never above a configured export limit at the grid connection point
+    const exportKw = s.exportPermitted ? Math.min(surplus, s.exportLimitKw ?? Infinity) : 0;
     if (!s.exportPermitted && surplus > 0.05) warnings.push("pv-curtailed-no-export");
+    if (s.exportPermitted && surplus - exportKw > 0.05) warnings.push("export-limited");
 
     const pvUsed = solarToHouse + batteryCharge + exportKw;
     set("pv-to-inverter", pvUsed);
