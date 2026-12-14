@@ -5,6 +5,9 @@
   "topic": "Power vs energy: kW is power at an instant, kWh is energy over time (E = P × t; changing power: Σ P × Δt). W → kW conversions (10 / 50 / 1,000 / 3,500 W illustrative); 1 kW for 1 h = 1 kWh, 3 h = 3 kWh; equal energy from 1 kW × 1 h, 0.5 kW × 2 h, 0.1 kW × 10 h; the bill counts หน่วย = kWh (1 kW × 8 h × 30 d = 240 kWh; × an ASSUMED 4.50 baht = 1,080 baht energy-only, real bills are tiered and add Ft, service charge and VAT); kWp (rated at STC) vs inverter kW vs battery kWh; a simulated 5 kWp solar day of 20 kWh. Illustrative values only.",
   "language": "th",
   "aspectRatio": "9:16",
+  "formats": [
+    "16:9"
+  ],
   "fps": 30,
   "cast": [
     {
@@ -232,7 +235,15 @@
             0.06
           ],
           "onLine": "narr-o2",
-          "offset": 30
+          "offset": 30,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.8,
+                0.1
+              ]
+            }
+          }
         }
       ],
       "claimIds": [
@@ -414,6 +425,37 @@
             "labels": false
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "house-to-characters",
+                "subject": [
+                  2,
+                  3.4,
+                  0.4
+                ],
+                "subject2": [
+                  3.25,
+                  1.4,
+                  7.7
+                ],
+                "params": {
+                  "end": {
+                    "distance": 9.5,
+                    "height": 1.6,
+                    "azimuth": 0.08,
+                    "fov": 34
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
       },
       "characters": [
         {
@@ -678,6 +720,65 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": "roofArray",
+                "subject2": [
+                  -2,
+                  -2.6,
+                  2.4
+                ],
+                "params": {
+                  "start": {
+                    "distance": 12,
+                    "height": 5,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  },
+                  "end": {
+                    "distance": 37.49,
+                    "height": 22.1,
+                    "azimuth": 0.3892,
+                    "fov": 31
+                  }
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  -2,
+                  -2.6,
+                  2.4
+                ],
+                "params": {
+                  "start": {
+                    "distance": 37.49,
+                    "height": 22.1,
+                    "azimuth": 0.3892,
+                    "fov": 31
+                  },
+                  "end": {
+                    "distance": 37.49,
+                    "height": 22.1,
+                    "azimuth": 0.3892,
+                    "fov": 31
+                  }
+                },
+                "onLine": "narr-01",
+                "offset": 12,
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -850,6 +951,14 @@
             0.5,
             0.05
           ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.22,
+                0.04
+              ]
+            }
+          },
           "items": [
             {
               "label": "หลอด LED",
@@ -892,6 +1001,14 @@
             0.5,
             0.66
           ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.22,
+                0.6
+              ]
+            }
+          },
           "items": [
             {
               "label": "หลอด LED (ค่าตัวอย่าง)",
@@ -934,7 +1051,15 @@
             0.5,
             0.25
           ],
-          "onLine": "sunny-02"
+          "onLine": "sunny-02",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.22,
+                0.3
+              ]
+            }
+          }
         }
       ],
       "claimIds": [
@@ -1014,6 +1139,44 @@
             "labels": false
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  -2,
+                  -2.6,
+                  2.4
+                ],
+                "subject2": [
+                  -6,
+                  1,
+                  0.95
+                ],
+                "params": {
+                  "start": {
+                    "distance": 37.49,
+                    "height": 22.1,
+                    "azimuth": 0.3892,
+                    "fov": 31
+                  },
+                  "end": {
+                    "distance": 13,
+                    "height": 5,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  },
+                  "lookLift": -0.6
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
       },
       "electrical": [
         {
@@ -1116,6 +1279,14 @@
             0.5,
             0.2
           ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.28,
+                0.2
+              ]
+            }
+          },
           "profiles": [
             {
               "label": "แอร์",
@@ -1558,6 +1729,70 @@
           ]
         }
       ],
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "front-exterior",
+                "subject": [
+                  9.7,
+                  1.2,
+                  7.4
+                ],
+                "params": {
+                  "start": {
+                    "distance": 8.6,
+                    "height": 0.7,
+                    "azimuth": 0.05,
+                    "fov": 40
+                  },
+                  "end": {
+                    "distance": 8,
+                    "height": 0.6,
+                    "azimuth": 0,
+                    "fov": 40
+                  },
+                  "lookLift": -0.9
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "onLine": "narr-03",
+                "preset": "house-zoom-out",
+                "subject": [
+                  9.7,
+                  1.2,
+                  7.4
+                ],
+                "subject2": [
+                  2,
+                  3.4,
+                  0.4
+                ],
+                "params": {
+                  "start": {
+                    "distance": 8,
+                    "height": 1.5,
+                    "azimuth": 0,
+                    "fov": 40
+                  },
+                  "end": {
+                    "distance": 36,
+                    "height": 15,
+                    "azimuth": 0.5,
+                    "fov": 34
+                  },
+                  "lookLift": -2.2
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -1655,6 +1890,14 @@
             0.5,
             0.66
           ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.24,
+                0.6
+              ]
+            }
+          },
           "steps": [
             {
               "from": 0,
@@ -1920,7 +2163,15 @@
             0.03
           ],
           "onLine": "sunny-06",
-          "offset": 70
+          "offset": 70,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.8,
+                0.06
+              ]
+            }
+          }
         }
       ],
       "claimIds": [
@@ -1984,6 +2235,39 @@
             "labels": false
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "roof-orbit",
+                "subject": [
+                  -3.1,
+                  6.6,
+                  -0.2
+                ],
+                "params": {
+                  "start": {
+                    "distance": 16,
+                    "height": 7.5,
+                    "azimuth": 0.6,
+                    "fov": 36
+                  },
+                  "end": {
+                    "distance": 14,
+                    "height": 6.5,
+                    "azimuth": 0.1,
+                    "fov": 36
+                  },
+                  "lookLift": -1.2
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
       },
       "electrical": [
         {
@@ -2187,6 +2471,14 @@
             0.5,
             0.66
           ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.25,
+                0.5
+              ]
+            }
+          },
           "profiles": [
             {
               "label": "PV",
@@ -2429,6 +2721,62 @@
           "transitionFrames": 0
         }
       ],
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "orbit-around-equipment",
+                "subject": [
+                  2.4,
+                  1.2,
+                  7.7
+                ],
+                "params": {
+                  "distance": 4.3,
+                  "height": 0.15,
+                  "azimuth": 0.35,
+                  "fov": 48,
+                  "orbit": 0
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "onLine": "sunny-08",
+                "offset": 40,
+                "preset": "house-zoom-out",
+                "subject": [
+                  2.4,
+                  1.2,
+                  7.7
+                ],
+                "subject2": [
+                  2,
+                  3.4,
+                  0.4
+                ],
+                "params": {
+                  "start": {
+                    "distance": 4.6,
+                    "height": 0.3,
+                    "azimuth": 0.35,
+                    "fov": 44
+                  },
+                  "end": {
+                    "distance": 36,
+                    "height": 15,
+                    "azimuth": 0.55,
+                    "fov": 34
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
       "energyFlow": {
         "hidden": [
           "pv-inverter",
@@ -2465,6 +2813,14 @@
             0.5,
             0.04
           ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.23,
+                0.2
+              ]
+            }
+          },
           "cards": [
             {
               "title": "kW",

@@ -197,6 +197,16 @@ describe("EP006 episode data", () => {
     expect(tags.length).toBeGreaterThan(8);
     for (const t of tags) expect(t.world).toBeDefined();
   });
+  it("16:9 is recomposed, not cropped: wider character framings, panels in a side column", () => {
+    expect(raw.formats).toContain("16:9");
+    const byId = Object.fromEntries(raw.scenes.map((s) => [s.id, s]));
+    for (const id of ["oD-characters", "s02-kw", "s03-kwh", "s05-bill", "s07-solar-day", "s08-summary"])
+      expect(byId[id]!.formats?.["16:9"]?.camera?.shots?.length, id).toBeGreaterThan(0);
+    for (const [id, ov] of [["s02-kw", "cards"], ["s03-kwh", "graph"], ["s05-bill", "bill"], ["s07-solar-day", "solar"], ["s08-summary", "summary"]] as const) {
+      const anchor = byId[id]!.overlays.find((o) => o.id === ov)!.layouts?.["16:9"]?.anchor;
+      expect(anchor?.[0], `${id}/${ov}`).toBeLessThan(0.3);
+    }
+  });
   it("illustrative system everywhere: hybrid 5 kW, 5 kWp, 10 kWh battery, export disabled; grid normal", () => {
     for (const s of raw.scenes)
       for (const k of s.electrical) {

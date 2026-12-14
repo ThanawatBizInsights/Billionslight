@@ -65,7 +65,7 @@ const sAB = {
     wtag("rated", "arrayCenter", "โซลาร์ {v}", { value: "pvRatedKw", style: "large", from: 10, untilLine: "narr-o2" }),
     wtag("now", ARRAY_TOP, "ขณะนี้ผลิตได้ {v} (จำลอง)", { value: "pvKw", style: "large", onLine: "narr-o2", offset: 6 }),
     wtag("rated2", ARRAY_TOP, "กำลังพิกัด 5 kWp", { onLine: "narr-o2", offset: 6, lift: 175, color: "solarDC" }),
-    hook("q", "ผลิตได้วันละกี่ kWh?", [0.5, 0.06], { onLine: "narr-o2", offset: 30 }),
+    hook("q", "ผลิตได้วันละกี่ kWh?", [0.5, 0.06], { onLine: "narr-o2", offset: 30, layouts: { "16:9": { anchor: [0.8, 0.1] } } }),
   ],
   claimIds: ["c-kwp", "c-kwp-not-constant"],
 };
@@ -102,6 +102,8 @@ const sD = {
   environment: { id: "modern-thai-house" },
   lighting: { preset: "bright-morning" },
   camera: { shots: [{ from: 0, preset: "house-to-characters", subject: HOUSE, subject2: [3.25, 1.1, 7.7], params: { end: { distance: 7, height: 0.9, azimuth: 0.08 } }, labels: false }] },
+  // 16:9: landscape has no portrait distance boost — end further back so the house stays above Sunny and Ton
+  formats: { "16:9": { camera: { shots: [{ from: 0, preset: "house-to-characters", subject: HOUSE, subject2: [3.25, 1.4, 7.7], params: { end: { distance: 9.5, height: 1.6, azimuth: 0.08, fov: 34 } }, labels: false }] } } },
   characters: [
     { castId: "sunny", keyframes: [{ frame: 0, position: [3.9, 0, 7.8], rotationY: 0.25 }], clips: [{ clip: "wave", from: 0, onLine: "sunny-o1", durationInFrames: 50 }, { clip: "explain", from: 0, onLine: "sunny-o1", offset: 50, durationInFrames: 60 }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: [3.25, 1.2, 14] }] },
     { castId: "ton", keyframes: [{ frame: 0, position: [2.6, 0, 7.6], rotationY: 0.45 }], clips: [{ clip: "nod", from: 0, onLine: "sunny-o1", offset: 30, durationInFrames: 30 }], expression: [{ frame: 0, expression: "curious" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },

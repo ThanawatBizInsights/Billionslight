@@ -85,6 +85,15 @@ const WF = { distance: 37.49, height: 22.1, azimuth: 0.3892, fov: 31 };
 const METER_SPOT = [9.7, 1.2, 7.4];
 const fixedWide = (from, extra = {}) => ({ from, preset: "cutaway-reveal", subject: W, params: { start: WF, end: WF }, ...extra });
 
+// ---------------------------------------------------------------- 16:9 recomposition (after the 9:16 final, 2026-12-14)
+// Landscape is recomposed, never cropped: panels move to a left column, cameras put the house / action on the right.
+// Landscape framings get no portrait distance boost, so character shots sit further back.
+const L169 = (anchor, extra = {}) => ({ layouts: { "16:9": { anchor, ...extra } } });
+const wide = (shots) => ({ "16:9": { camera: { shots } } });
+/** WF framing with its target moved ~5 m to camera-left → the cutaway house fills the right two-thirds. */
+const W169 = [-2.0, -2.6, 2.4];
+const fixedWide169 = (from, extra = {}) => ({ from, preset: "cutaway-reveal", subject: W169, params: { start: WF, end: WF }, ...extra });
+
 // S02 --------------------------------------------------------------------------------------------- kW
 const d2 = lines(
   ["narr-01", null, "กิโลวัตต์ (kW) คือหน่วยกำลังไฟฟ้า บอกอัตราการใช้หรือผลิตพลังงานไฟฟ้า ณ ขณะนั้น", "[warmly] กิโลวัตต์ คือหน่วยกำลังไฟฟ้า… บอกอัตราการใช้ หรือผลิตพลังงานไฟฟ้า ณ ขณะนั้น"],
@@ -111,13 +120,17 @@ const s02 = {
       fixedWide(0, { onLine: "narr-01", offset: 12, labels: false }),
     ],
   },
+  formats: wide([
+    { from: 0, preset: "cutaway-reveal", subject: "roofArray", subject2: W169, params: { start: { distance: 12, height: 5, azimuth: 0.39, fov: 34 }, end: WF }, labels: false },
+    fixedWide169(0, { onLine: "narr-01", offset: 12, labels: false }),
+  ]),
   electrical: [key(day(0, 0)), ...ON.map((a, i) => key(day(0, cum(i)), { onLine: "narr-01", offset: a.offset, transitionFrames: 4 }))],
   energyFlow: { labels: false },
   dialogue: d2,
   overlays: [
-    { id: "meter", kind: "power-meter", text: "กำลังไฟฟ้าขณะนี้", unit: "W", color: "householdLoad", maxKw: 5, from: 0, durationInFrames: LONG, anchor: [0.5, 0.05], items: ON.map((a) => ({ label: a.label, kw: a.w / 1000, from: 0, onLine: "narr-01", offset: a.offset })) },
-    { id: "cards", kind: "power-cards", unit: "W", totalUnit: "W", from: 0, durationInFrames: LONG, anchor: [0.5, 0.66], items: ON.map((a) => ({ label: `${a.label} (ค่าตัวอย่าง)`, kw: a.w / 1000, from: 0, onLine: "narr-01", offset: a.offset })) },
-    tag("kw", "1 kW = 1,000 W", [0.5, 0.25], { onLine: "sunny-02" }),
+    { id: "meter", kind: "power-meter", text: "กำลังไฟฟ้าขณะนี้", unit: "W", color: "householdLoad", maxKw: 5, from: 0, durationInFrames: LONG, anchor: [0.5, 0.05], ...L169([0.22, 0.04]), items: ON.map((a) => ({ label: a.label, kw: a.w / 1000, from: 0, onLine: "narr-01", offset: a.offset })) },
+    { id: "cards", kind: "power-cards", unit: "W", totalUnit: "W", from: 0, durationInFrames: LONG, anchor: [0.5, 0.66], ...L169([0.22, 0.6]), items: ON.map((a) => ({ label: `${a.label} (ค่าตัวอย่าง)`, kw: a.w / 1000, from: 0, onLine: "narr-01", offset: a.offset })) },
+    tag("kw", "1 kW = 1,000 W", [0.5, 0.25], { onLine: "sunny-02", ...L169([0.22, 0.3]) }),
   ],
   claimIds: ["c-kw-definition", "c-w-kw", "c-appliance-examples"],
 };
@@ -146,12 +159,14 @@ const s03 = {
       { from: 0, preset: "cutaway-reveal", subject: W, subject2: "livingRoom", params: { start: WF, end: { distance: 13, height: 5, azimuth: 0.39, fov: 34 }, lookLift: -0.6 }, labels: false },
     ],
   },
+  // 16:9: the move ends with the living room on the right, the graph in the left column
+  formats: wide([{ from: 0, preset: "cutaway-reveal", subject: W169, subject2: [-6.0, 1.0, 0.95], params: { start: WF, end: { distance: 13, height: 5, azimuth: 0.39, fov: 34 }, lookLift: -0.6 }, labels: false }]),
   electrical: [key(day(0.9, 0)), key(day(0.9, 1), { onLine: "narr-02", offset: 40, transitionFrames: 6 })],
   energyFlow: { labels: false },
   dialogue: d3,
   overlays: [
     wtag("ac", "ac-living", "แอร์ {v}", { value: "houseKw", onLine: "narr-02", offset: 46 }),
-    { id: "graph", kind: "power-time-graph", text: "พลังงาน = กำลังไฟ × เวลา · แอร์ 1 kW (ค่าตัวอย่าง)", color: "householdLoad", maxKw: 1.5, clockStart: "13:00", from: 0, onLine: "sunny-03", offset: 0, durationInFrames: LONG, anchor: [0.5, 0.2], profiles: [{ label: "แอร์", segments: [{ kw: 1, hours: 3 }] }], countdown: { hours: 3, frames: S03_FRAMES, from: 0, onLine: "sunny-03" } },
+    { id: "graph", kind: "power-time-graph", text: "พลังงาน = กำลังไฟ × เวลา · แอร์ 1 kW (ค่าตัวอย่าง)", color: "householdLoad", maxKw: 1.5, clockStart: "13:00", from: 0, onLine: "sunny-03", offset: 0, durationInFrames: LONG, anchor: [0.5, 0.2], ...L169([0.28, 0.2]), profiles: [{ label: "แอร์", segments: [{ kw: 1, hours: 3 }] }], countdown: { hours: 3, frames: S03_FRAMES, from: 0, onLine: "sunny-03" } },
   ],
   claimIds: ["c-kwh-definition", "c-constant-load"],
 };
@@ -215,6 +230,10 @@ const s05 = {
     { castId: "ton", keyframes: [{ frame: 0, position: [8.85, 0, 7.7], rotationY: 0.45 }], clips: [{ clip: "scratch-head", from: 0, onLine: "ton-03", offset: 20, durationInFrames: 60 }], props: [{ prop: "tablet", joint: "wristL", from: 0, durationInFrames: LONG }], expression: [{ frame: 0, expression: "curious" }, { frame: 0, onLine: "sunny-05", expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
     { castId: "sunny", keyframes: [{ frame: 0, position: [10.55, 0, 7.9], rotationY: -0.45 }], clips: [{ clip: "thumbs-up", from: 0, onLine: "sunny-05", durationInFrames: 45 }, { clip: "point", from: 0, onLine: "sunny-05", offset: 50, durationInFrames: 60, params: { target: "meterPillar" } }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }] },
   ],
+  formats: wide([
+    { from: 0, preset: "front-exterior", subject: METER_SPOT, params: { start: { distance: 8.6, height: 0.7, azimuth: 0.05, fov: 40 }, end: { distance: 8.0, height: 0.6, azimuth: 0.0, fov: 40 }, lookLift: -0.9 }, labels: false },
+    { from: 0, onLine: "narr-03", preset: "house-zoom-out", subject: METER_SPOT, subject2: HOUSE, params: { start: { distance: 8.0, height: 1.5, azimuth: 0.0, fov: 40 }, end: { distance: 36, height: 15, azimuth: 0.5, fov: 34 }, lookLift: -2.2 }, labels: false },
+  ]),
   electrical: [key({ ...day(0, 1) })],
   energyFlow: { labels: false },
   dialogue: d5,
@@ -222,7 +241,7 @@ const s05 = {
     tag("unit", "ไฟฟ้า 1 หน่วย = 1 kWh", [0.5, 0.04], { onLine: "sunny-05", offset: 10 }),
     wtag("meter", "meterPillar", "มิเตอร์นับหน่วยไฟ (kWh)", { color: "householdLoad", onLine: "sunny-05", offset: 20, untilLine: "narr-03" }),
     {
-      id: "bill", kind: "bill-card", text: "ตัวอย่างสมมติ · ไม่ใช่บิลค่าไฟจริง", bill: BILL, from: 0, onLine: "narr-03", durationInFrames: LONG, anchor: [0.5, 0.66],
+      id: "bill", kind: "bill-card", text: "ตัวอย่างสมมติ · ไม่ใช่บิลค่าไฟจริง", bill: BILL, from: 0, onLine: "narr-03", durationInFrames: LONG, anchor: [0.5, 0.66], ...L169([0.24, 0.6]),
       steps: [{ from: 0, onLine: "narr-03", offset: 0 }, { from: 0, onLine: "narr-03", offset: 70 }, { from: 0, onLine: "narr-03", offset: 130 }],
     },
   ],
@@ -258,7 +277,7 @@ const s06 = {
     wtag("pv", "roofArray", "แผงโซลาร์ 5 kWp · กำลังพิกัด", { color: "solarDC", onLine: "narr-04", offset: 30, untilLine: "sunny-06" }),
     wtag("inv", "inverter", "อินเวอร์เตอร์ 5 kW · กำลังจ่ายไฟ AC", { color: "inverterAC", onLine: "narr-04", offset: 100, untilLine: "sunny-06" }),
     wtag("bat", "battery", "แบตเตอรี่ 10 kWh · ความจุพลังงาน", { color: "batteryDC", onLine: "narr-04", offset: 170, untilLine: "sunny-06" }),
-    tag("note", "5 kWp ≠ 5 kW ตลอดวัน", [0.5, 0.03], { onLine: "sunny-06", offset: 70 }),
+    tag("note", "5 kWp ≠ 5 kW ตลอดวัน", [0.5, 0.03], { onLine: "sunny-06", offset: 70, ...L169([0.8, 0.06]) }),
   ],
   claimIds: ["c-kwp", "c-inverter-kw", "c-battery-kwh", "c-kwp-not-constant"],
 };
@@ -285,12 +304,13 @@ const s07 = {
   },
   // house-first: slow rooftop orbit through the simulated day; the live PV kW sits on the panels
   camera: { shots: [{ from: 0, preset: "roof-orbit", subject: "arrayCenter", params: { start: { distance: 16, height: 7.5, azimuth: 0.6, fov: 36 }, end: { distance: 14, height: 6.5, azimuth: 0.1, fov: 36 }, lookLift: -1.2 }, labels: false }] },
+  formats: wide([{ from: 0, preset: "roof-orbit", subject: [-3.1, 6.6, -0.2], params: { start: { distance: 16, height: 7.5, azimuth: 0.6, fov: 36 }, end: { distance: 14, height: 6.5, azimuth: 0.1, fov: 36 }, lookLift: -1.2 }, labels: false }]),
   // PV output follows the same interval averages as the graph (irradiance = interval kW ÷ kWp), on the same anchors.
   electrical: [key(day(SOLAR_DAY[0].kw / PV_KWP, 1, 0.5)), ...SOLAR_DAY.map((s, i) => key(day(s.kw / PV_KWP, 1, 0.5), { onLine: "narr-05", offset: Math.round(i * seg), transitionFrames: 8 }))],
   energyFlow: { labels: false },
   dialogue: d7,
   overlays: [
-    { id: "solar", kind: "power-time-graph", style: "bars", text: "การผลิตไฟจากแผง 5 kWp (ตัวอย่างจำลอง)", color: "solarDC", maxKw: 5, clockStart: "07:00", from: 0, onLine: "narr-05", durationInFrames: LONG, anchor: [0.5, 0.66], profiles: [{ label: "PV", segments: SOLAR_DAY }], countdown: { hours: 10, frames: S07_FRAMES, from: 0, onLine: "narr-05" } },
+    { id: "solar", kind: "power-time-graph", style: "bars", text: "การผลิตไฟจากแผง 5 kWp (ตัวอย่างจำลอง)", color: "solarDC", maxKw: 5, clockStart: "07:00", from: 0, onLine: "narr-05", durationInFrames: LONG, anchor: [0.5, 0.66], ...L169([0.25, 0.5]), profiles: [{ label: "PV", segments: SOLAR_DAY }], countdown: { hours: 10, frames: S07_FRAMES, from: 0, onLine: "narr-05" } },
     wtag("pvnow", ARRAY_TOP, "แผงผลิตขณะนี้ {v}", { value: "pvKw", style: "large", onLine: "narr-05", offset: 10 }),
     tag("sim", "ผลจำลอง · ไม่ใช่ค่ารับประกันการผลิตไฟ", [0.5, 0.04], { onLine: "sunny-07" }, "tag"),
   ],
@@ -321,11 +341,15 @@ const s08 = {
     { castId: "ton", keyframes: [{ frame: 0, position: [2.6, 0, 7.6], rotationY: 0.4 }], clips: [{ clip: "nod", from: 0, onLine: "ton-04", offset: 20, durationInFrames: 30 }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
   ],
   electrical: [key(day(0.3, 1, 0.9))],
+  formats: wide([
+    { from: 0, preset: "orbit-around-equipment", subject: [2.4, 1.2, 7.7], params: { distance: 4.3, height: 0.15, azimuth: 0.35, fov: 48, orbit: 0 }, labels: false },
+    { from: 0, onLine: "sunny-08", offset: 40, preset: "house-zoom-out", subject: [2.4, 1.2, 7.7], subject2: HOUSE, params: { start: { distance: 4.6, height: 0.3, azimuth: 0.35, fov: 44 }, end: { distance: 36, height: 15, azimuth: 0.55, fov: 34 } }, labels: false },
+  ]),
   energyFlow: { hidden: ["pv-inverter", "inverter-house", "grid", "battery"] },
   dialogue: d8,
   overlays: [
     {
-      id: "summary", kind: "summary-cards", from: 0, onLine: "ton-04", durationInFrames: LONG, untilLine: "sunny-08", anchor: [0.5, 0.04],
+      id: "summary", kind: "summary-cards", from: 0, onLine: "ton-04", durationInFrames: LONG, untilLine: "sunny-08", anchor: [0.5, 0.04], ...L169([0.23, 0.2]),
       cards: [
         { title: "kW", text: "กำลังไฟฟ้า (ขณะนั้น)", color: "inverterAC" },
         { title: "kWh", text: "พลังงานไฟฟ้า (กำลังไฟ × เวลา)", color: "batteryDC" },
@@ -348,6 +372,7 @@ const episode = {
     "Power vs energy: kW is power at an instant, kWh is energy over time (E = P × t; changing power: Σ P × Δt). W → kW conversions (10 / 50 / 1,000 / 3,500 W illustrative); 1 kW for 1 h = 1 kWh, 3 h = 3 kWh; equal energy from 1 kW × 1 h, 0.5 kW × 2 h, 0.1 kW × 10 h; the bill counts หน่วย = kWh (1 kW × 8 h × 30 d = 240 kWh; × an ASSUMED 4.50 baht = 1,080 baht energy-only, real bills are tiered and add Ft, service charge and VAT); kWp (rated at STC) vs inverter kW vs battery kWh; a simulated 5 kWp solar day of 20 kWh. Illustrative values only.",
   language: "th",
   aspectRatio: "9:16",
+  formats: ["16:9"],
   fps: 30,
   cast: [{ id: "sunny", characterId: "sunny" }, { id: "ton", characterId: "homeowner_male_01" }],
   subtitles: { enabled: true, maxCharsPerLine: 26, maxLines: 2, speakerNames: false },
