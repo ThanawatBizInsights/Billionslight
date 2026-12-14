@@ -55,6 +55,15 @@
       "language": "TH",
       "titleTh": "kW กับ kWh ต่างกันอย่างไร?",
       "titleEn": "Understanding Electrical Power and Energy"
+    },
+    "ep007-zero-export": {
+      "code": "EP007",
+      "tag": "Zero_Export",
+      "category": "OnGrid",
+      "topic": "Where excess solar goes: export, zero export (CT/meter control, curtailment), battery charging",
+      "language": "TH",
+      "titleTh": "ไฟโซลาร์ส่วนเกินไปไหน?",
+      "titleEn": "Understanding Zero Export and Excess Solar Energy"
     }
   }
 }
