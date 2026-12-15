@@ -97,3 +97,7 @@ D8 cover concept (1 / 2 / 3) · D9 paid voice samples 330 characters · D10 EP00
 - Cover sources: `scripts/episodes/build-ep007-cover-scenes.mjs` (cutaway, zero-export state, "3 kW ?" at the pole,
   Sunny on open ground at the lower right, never in front of the house); composed with SceneCover 9:16 / 4:5 / 16:9.
 - Waiting for the owner: samples + covers approval, then full narration (remaining 17 lines, 1,354 credits, dry run first).
+- Narration: 17 more lines (1,354 = dry run); owner approved all 21 lines. Timing lock 143.2 s. Vault v11 `b882dca`
+  (vault-check run 49459792834), pinned.
+- 9:16 DRAFT v01: run 49459957627 (4 machines + parallel audio, 8 min 33 s wall), 480×854, 151.1 s incl. outro, 15/15 QC,
+  SHA-256 matches the production manifest; delivered decrypted in Claude 2026-12-15; artifact until 2026-12-22.
