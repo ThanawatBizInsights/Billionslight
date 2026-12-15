@@ -104,3 +104,6 @@ D8 cover concept (1 / 2 / 3) · D9 paid voice samples 330 characters · D10 EP00
 - Draft v01 approved by the owner 2026-12-15. 9:16 FINAL v01: run 49463424617 (owner approved final-approval), single machine
   44 min 32 s, peak RAM 8.4 GB, 1080×1920, 151.1 s incl. outro, 15/15 QC, SHA-256 matches; delivered decrypted in Claude
   2026-12-15 with covers 9:16 / 4:5 / 16:9; artifact until 2027-03-15.
+- 16:9 recomposition (commit 58010cc): landscape cameras shifted so the house sits right of the panels column; same
+  timing lock. 16:9 DRAFT v01: run 49483307952 (4 machines + parallel audio, 7 min 49 s wall), 854×480, 151.1 s incl.
+  16:9 outro, 15/15 QC, SHA-256 matches; delivered decrypted in Claude 2026-12-15; artifact until 2026-12-22.
