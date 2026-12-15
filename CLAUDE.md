@@ -527,8 +527,9 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   approved by the owner in final-approval, 1080×1920, 151.1 s incl. outro, 15/15 QC, single machine 44 min 32 s, artifact
   until 2027-03-15). 16:9 recomposed (commit 58010cc: landscape cameras, panels in a left column, same timing lock);
   16:9 DRAFT v01 delivered 2026-12-15 (run 49483307952, 854×480, 151.1 s incl. 16:9 outro, 15/15 QC, 4-machine parallel
-  7 min 49 s, artifact until 2026-12-22) — APPROVED by the owner 2026-12-15; 16:9 FINAL started (run 49492302335, waiting
-  in final-approval). Next: social copy. Claims stay needs-human-review.
+  7 min 49 s, artifact until 2026-12-22) — APPROVED by the owner 2026-12-15; 16:9 FINAL v01 delivered 2026-12-15 (run 49492302335, approved by
+  the owner in final-approval, 1920×1080, 151.1 s incl. outro, 14/15 QC + 1 warning = intended static-camera holds in S05/S06,
+  single machine 38 min 28 s, artifact until 2027-03-15). Next: social copy. Claims stay needs-human-review.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).

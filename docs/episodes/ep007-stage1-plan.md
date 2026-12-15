@@ -107,3 +107,7 @@ D8 cover concept (1 / 2 / 3) · D9 paid voice samples 330 characters · D10 EP00
 - 16:9 recomposition (commit 58010cc): landscape cameras shifted so the house sits right of the panels column; same
   timing lock. 16:9 DRAFT v01: run 49483307952 (4 machines + parallel audio, 7 min 49 s wall), 854×480, 151.1 s incl.
   16:9 outro, 15/15 QC, SHA-256 matches; delivered decrypted in Claude 2026-12-15; artifact until 2026-12-22.
+- 16:9 draft approved by the owner 2026-12-15. 16:9 FINAL v01: run 49492302335 (owner approved final-approval), single
+  machine 38 min 28 s (render 2,082.5 s), peak RAM 8.4 GB, 1920×1080, 151.1 s incl. 16:9 outro, SHA-256 matches; QC 14/15
+  with one warning (frozen-frames 86.7–90.8 s and 106.3–110.8 s = intended static-camera holds with live flows, clock and
+  SOC); delivered decrypted in Claude 2026-12-15 with the three covers; artifact 16865408008 until 2027-03-15.
