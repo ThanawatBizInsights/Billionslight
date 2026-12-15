@@ -101,3 +101,6 @@ D8 cover concept (1 / 2 / 3) · D9 paid voice samples 330 characters · D10 EP00
   (vault-check run 49459792834), pinned.
 - 9:16 DRAFT v01: run 49459957627 (4 machines + parallel audio, 8 min 33 s wall), 480×854, 151.1 s incl. outro, 15/15 QC,
   SHA-256 matches the production manifest; delivered decrypted in Claude 2026-12-15; artifact until 2026-12-22.
+- Draft v01 approved by the owner 2026-12-15. 9:16 FINAL v01: run 49463424617 (owner approved final-approval), single machine
+  44 min 32 s, peak RAM 8.4 GB, 1080×1920, 151.1 s incl. outro, 15/15 QC, SHA-256 matches; delivered decrypted in Claude
+  2026-12-15 with covers 9:16 / 4:5 / 16:9; artifact until 2027-03-15.
