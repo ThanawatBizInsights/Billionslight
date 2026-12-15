@@ -57,3 +57,7 @@ secrets; generate in the session instead.
   141.7 s. Vault **v10** `07c046c` = v9 + 4 takes + EP006 owner thumbnails (cover 2); 406 files; Vault check run
   48047902394 passed (both approval gates active); pinned. Note: the first v10 push (`b0f2381`) put the blob at the
   branch root by mistake; `07c046c` moved it under `vault/` (fast-forward, no rewrite). `b0f2381` was never pinned.
+- 2026-12-15 — EP007: samples ton-o1, sunny-o1, narr-03, sunny-06 (361 characters incl. audio tags, owner-approved); then
+  17 more lines (1,354 = dry run, owner-approved). 21 lines, 143.2 s; owner approved all 21 after listening. Vault **v11**
+  `b882dca` = v10 + 21 takes (+meta) + EP007 thumbnails; all 405 other v10 files byte-identical, ledger append-only; 450
+  files. Vault check run 49459792834 passed; pinned.

@@ -287,7 +287,7 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
 - **Actions pinned to commit SHAs** (`# vN` comment); workflows read-only; `tests/workflow-security.test.ts`
   enforces pins, no write permission, no ElevenLabs key in render workflows, pinned vault, no tracked media.
 - **Pinned vault:** renders restore ONLY the commit in `src/cloud/vault-pin.json` via
-  `scripts/cloud/vault-fetch.mjs` (after `npm ci` + tests). Vault v10 `07c046c` (2026-12-08) = v9 + EP006 house-first opening takes + EP006 thumbnails (vault-check run 48047902394); v9 `b42b19e` = v8 + EP006 narration, 17 takes (vault-check run 48008277185); v8 `b59a21f` = v7 + EP005 owner thumbnails (vault-check run 47995500957); v7 `365660b` = v6 `a2f536d` + the EP005
+  `scripts/cloud/vault-fetch.mjs` (after `npm ci` + tests). Vault v11 `b882dca` (2026-12-15) = v10 + EP007 narration (21 takes, 1,715 characters) + EP007 thumbnails (vault-check run 49459792834); v10 `07c046c` (2026-12-08) = v9 + EP006 house-first opening takes + EP006 thumbnails (vault-check run 48047902394); v9 `b42b19e` = v8 + EP006 narration, 17 takes (vault-check run 48008277185); v8 `b59a21f` = v7 + EP005 owner thumbnails (vault-check run 47995500957); v7 `365660b` = v6 `a2f536d` + the EP005
   full narration (vault-check run 47976029723); v6 = v5 + EP005 samples; v5 = BLENC2 re-wrap of v4. Change the pin only after `vault-check.yml` (input `commit`) passed. Never delete old
   vault commits; never rewrite `asset-vault`.
 - **Encryption BLENC2:** scrypt N=2^17, authenticated header + context label (vault `billionslight-vault`,
@@ -521,7 +521,8 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   derived per scenario) in `src/components/ExportOverlays.tsx`; cutaway option `ctSensor` (CT clamp prop
   `src/engine/equipment/ExportProps.tsx`, anchor `ctSensor`); builder `scripts/episodes/build-ep007.mjs` (lines
   `ep007-lines.mjs`), tests `tests/ep007.test.ts`, stills `renders/ep007-stage2/`. Billable characters INCLUDE the v4
-  audio tags: samples 361 (not 330), full narration 1,715 — paid samples wait for the owner's approval of 361.
+  audio tags. Owner approved samples (361) + cover concept 2, then full narration: 21 lines, 1,715 characters billed
+  (= dry runs), 143.2 s (timing lock), approved 2026-12-15; vault v11 `b882dca` pinned. Next: 480p draft (4-machine).
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).
