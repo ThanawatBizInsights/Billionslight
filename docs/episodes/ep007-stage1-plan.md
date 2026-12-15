@@ -90,3 +90,10 @@ D8 cover concept (1 / 2 / 3) · D9 paid voice samples 330 characters · D10 EP00
 - Voice dry run (free): the 4 sample lines bill **361** characters and the full narration **1,715** — the Stage 1
   figures (330 / 1,613) left out the v4 audio tags, which ElevenLabs bills. Samples NOT generated: they exceed the
   approved 330; waiting for the owner.
+
+### 2026-12-15 — voice samples + cover concept 2
+- Owner approved 361 credits and cover concept 2. Samples generated in session: ton-o1 3.76 s, sunny-o1 6.40 s,
+  narr-03 8.96 s, sunny-06 7.28 s (billed 361 = approved); sent for listening.
+- Cover sources: `scripts/episodes/build-ep007-cover-scenes.mjs` (cutaway, zero-export state, "3 kW ?" at the pole,
+  Sunny on open ground at the lower right, never in front of the house); composed with SceneCover 9:16 / 4:5 / 16:9.
+- Waiting for the owner: samples + covers approval, then full narration (remaining 17 lines, 1,354 credits, dry run first).
