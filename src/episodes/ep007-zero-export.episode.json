@@ -216,6 +216,42 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  1.52,
+                  1.75,
+                  -1.2
+                ],
+                "subject2": [
+                  -0.28,
+                  3.6,
+                  1.8
+                ],
+                "params": {
+                  "start": {
+                    "distance": 12.32,
+                    "height": 6,
+                    "azimuth": 0.39
+                  },
+                  "end": {
+                    "distance": 33.6,
+                    "height": 13,
+                    "azimuth": 0.39,
+                    "fov": 33
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -563,6 +599,43 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  -3.88,
+                  6.5,
+                  0.8
+                ],
+                "subject2": [
+                  -0.88,
+                  3.2,
+                  1.8
+                ],
+                "params": {
+                  "start": {
+                    "distance": 15.68,
+                    "height": 6,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  },
+                  "end": {
+                    "distance": 26.88,
+                    "height": 10,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -760,6 +833,94 @@
             "onLine": "ton-02"
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  -0.88,
+                  3.2,
+                  1.8
+                ],
+                "params": {
+                  "start": {
+                    "distance": 26.88,
+                    "height": 10,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  },
+                  "end": {
+                    "distance": 26.88,
+                    "height": 10,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  }
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  -0.78,
+                  3.2,
+                  2.03
+                ],
+                "subject2": [
+                  4.42,
+                  2.4,
+                  4.23
+                ],
+                "params": {
+                  "start": {
+                    "distance": 26.88,
+                    "height": 10,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  },
+                  "end": {
+                    "distance": 16.8,
+                    "height": 6,
+                    "azimuth": 0.45,
+                    "fov": 34
+                  }
+                },
+                "labels": false,
+                "onLine": "narr-02",
+                "offset": 70
+              },
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  -0.88,
+                  3.2,
+                  1.8
+                ],
+                "params": {
+                  "start": {
+                    "distance": 26.88,
+                    "height": 10,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  },
+                  "end": {
+                    "distance": 26.88,
+                    "height": 10,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  }
+                },
+                "labels": false,
+                "onLine": "ton-02"
+              }
+            ]
+          }
+        }
       },
       "electrical": [
         {
@@ -1012,6 +1173,98 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  -0.88,
+                  3.2,
+                  1.8
+                ],
+                "params": {
+                  "start": {
+                    "distance": 26.88,
+                    "height": 10,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  },
+                  "end": {
+                    "distance": 26.88,
+                    "height": 10,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  }
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  -0.69,
+                  3.2,
+                  2.21
+                ],
+                "subject2": [
+                  5.61,
+                  0.75,
+                  4.56
+                ],
+                "params": {
+                  "start": {
+                    "distance": 26.88,
+                    "height": 10,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  },
+                  "end": {
+                    "distance": 10.08,
+                    "height": 3,
+                    "azimuth": 0.5,
+                    "fov": 34
+                  }
+                },
+                "labels": false,
+                "onLine": "narr-03"
+              },
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  5.42,
+                  0.75,
+                  4.15
+                ],
+                "subject2": [
+                  -0.88,
+                  3.2,
+                  1.8
+                ],
+                "params": {
+                  "start": {
+                    "distance": 10.08,
+                    "height": 3,
+                    "azimuth": 0.5,
+                    "fov": 34
+                  },
+                  "end": {
+                    "distance": 26.88,
+                    "height": 10,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  }
+                },
+                "labels": false,
+                "onLine": "sunny-04"
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -1226,6 +1479,38 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  -2.33,
+                  3,
+                  1.68
+                ],
+                "params": {
+                  "start": {
+                    "distance": 24.64,
+                    "height": 9,
+                    "azimuth": 0.36,
+                    "fov": 34
+                  },
+                  "end": {
+                    "distance": 24.64,
+                    "height": 9,
+                    "azimuth": 0.36,
+                    "fov": 34
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -1438,6 +1723,44 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  -0.83,
+                  3.2,
+                  1.91
+                ],
+                "subject2": [
+                  1.17,
+                  2.2,
+                  0.71
+                ],
+                "params": {
+                  "start": {
+                    "distance": 26.88,
+                    "height": 10,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  },
+                  "end": {
+                    "distance": 24.64,
+                    "height": 9,
+                    "azimuth": 0.42,
+                    "fov": 34
+                  }
+                },
+                "labels": false,
+                "onLine": "sunny-06"
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -1635,6 +1958,68 @@
             "onLine": "sunny-07"
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  1.17,
+                  2.2,
+                  0.71
+                ],
+                "params": {
+                  "start": {
+                    "distance": 24.64,
+                    "height": 9,
+                    "azimuth": 0.42,
+                    "fov": 34
+                  },
+                  "end": {
+                    "distance": 24.64,
+                    "height": 9,
+                    "azimuth": 0.42,
+                    "fov": 34
+                  }
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  1.12,
+                  2.2,
+                  0.6
+                ],
+                "subject2": [
+                  -0.88,
+                  3.2,
+                  1.8
+                ],
+                "params": {
+                  "start": {
+                    "distance": 24.64,
+                    "height": 9,
+                    "azimuth": 0.42,
+                    "fov": 34
+                  },
+                  "end": {
+                    "distance": 26.88,
+                    "height": 10,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  }
+                },
+                "labels": false,
+                "onLine": "sunny-07"
+              }
+            ]
+          }
+        }
       },
       "clock": [
         {
@@ -1869,12 +2254,12 @@
                 "onLine": "ton-05",
                 "preset": "orbit-around-equipment",
                 "subject": [
-                  2.4,
+                  1.25,
                   1.2,
-                  7.7
+                  8.1
                 ],
                 "params": {
-                  "distance": 4.3,
+                  "distance": 5,
                   "height": 0.15,
                   "azimuth": 0.35,
                   "fov": 48,
@@ -2082,8 +2467,8 @@
           "layouts": {
             "16:9": {
               "anchor": [
-                0.27,
-                0.12
+                0.24,
+                0.47
               ]
             }
           },

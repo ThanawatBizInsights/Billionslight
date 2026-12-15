@@ -75,7 +75,31 @@ const LOADS = {
   four: { "rice-cooker": 1, washer: 1, "ac-bedroom": 1 },
   six: { "water-heater": 1 },
 };
-const STAGE = { "16:9": {} };
+const LAND = { "16:9": "from the 9:16 shots" };
+
+// ---------------------------------------------------------------- 16:9 recomposition (after the 9:16 final, 2026-12-15)
+// Landscape is recomposed, never cropped: panels sit in a left column, so every cutaway camera aims ~K m to camera-left
+// (along the screen-right vector at the shot's azimuth) and backs off a little — the house, meter and pole fill the right.
+// Same shots, same line anchors, same timing lock as 9:16; only the framing changes.
+const ANCHOR_XYZ = { roofArray: [0, 6.5, -0.8], inverter: [5.4, 1.75, -2.8], ctSensor: [9.3, 0.75, 2.55] };
+const K169 = 4.2;
+const BACK169 = 1.12;
+const shiftL = (p, az, k = K169) => {
+  const v = typeof p === "string" ? ANCHOR_XYZ[p] : p;
+  return [+(v[0] - k * Math.cos(az)).toFixed(2), v[1], +(v[2] + k * Math.sin(az)).toFixed(2)];
+};
+const back = (f) => (f ? { ...f, distance: +(f.distance * BACK169).toFixed(2) } : f);
+/** 16:9 version of a 9:16 cutaway shot list. */
+const land = (shots, k = K169) => ({
+  "16:9": {
+    camera: {
+      shots: shots.map((sh) => {
+        const az = sh.params.end?.azimuth ?? sh.params.start?.azimuth ?? 0.39;
+        return { ...sh, subject: shiftL(sh.subject, az, k), ...(sh.subject2 ? { subject2: shiftL(sh.subject2, az, k) } : {}), params: { ...sh.params, start: back(sh.params.start), end: back(sh.params.end) } };
+      }),
+    },
+  },
+});
 
 // ---------------------------------------------------------------- OPENING A–D (mandatory house-first, D5)
 // A 0–3 s whole house + panels · B 3–6 s to the roof: available 5 kW vs house 2 kW · C 6–10 s cutaway + Ton's question
@@ -112,6 +136,7 @@ const sC = {
   environment: ONGRID_CUT(),
   lighting: { preset: "midday-sun" },
   camera: { shots: [move(0, "inverter", [3.6, 3.6, 0.2], { distance: 11, height: 6, azimuth: 0.39 }, { distance: 30, height: 13, azimuth: 0.39, fov: 33 })] },
+  formats: LAND,
   electrical: [key(ongrid(1, 2, false))],
   energyFlow: { labels: false },
   dialogue: dC,
@@ -158,7 +183,7 @@ const s02 = {
   environment: ONGRID_CUT({ states: [{ frame: 0, values: LOADS.base, transitionFrames: 0 }] }),
   lighting: { preset: "midday-sun" },
   camera: { shots: [move(0, "roofArray", WIDE_S, { distance: 14, height: 6, azimuth: 0.39, fov: 34 }, WIDE)] },
-  formats: STAGE,
+  formats: LAND,
   electrical: [key(ongrid(0.4, 2, true))],
   energyFlow: { labels: false, pathScale: 1.4 },
   dialogue: d2,
@@ -186,7 +211,7 @@ const s03 = {
       fixed(0, WIDE_S, WIDE, { onLine: "ton-02" }),
     ],
   },
-  formats: STAGE,
+  formats: LAND,
   electrical: [key(ongrid(0.4, 2, true)), key(ongrid(1, 2, true), { onLine: "narr-02", offset: 20, transitionFrames: 24 })],
   energyFlow: { labels: false, pathScale: 1.4 },
   dialogue: d3,
@@ -215,7 +240,7 @@ const s04 = {
       move(0, "ctSensor", WIDE_S, METER_CLOSE, WIDE, { onLine: "sunny-04" }),
     ],
   },
-  formats: STAGE,
+  formats: LAND,
   // export → zero export: export falls to 0 while the inverter lowers its output to the house demand
   electrical: [key(ongrid(1, 2, true)), key(ongrid(1, 2, false), { onLine: "sunny-03", offset: 50, transitionFrames: 30 })],
   energyFlow: { labels: false, pathScale: 1.4 },
@@ -245,7 +270,7 @@ const s05 = {
   }),
   lighting: { preset: "midday-sun" },
   camera: { shots: [fixed(0, [1.6, 3.0, 0.2], { distance: 22, height: 9, azimuth: 0.36, fov: 34 })] },
-  formats: STAGE,
+  formats: LAND,
   electrical: [
     key(ongrid(1, 2, false)),
     key(ongrid(1, 4, false), { onLine: "sunny-05", offset: 30, transitionFrames: 20 }),
@@ -272,7 +297,7 @@ const s06 = {
   environment: HYBRID_CUT({ states: [{ frame: 0, values: LOADS.base, transitionFrames: 0 }] }),
   lighting: { preset: "midday-sun" },
   camera: { shots: [move(0, WIDE_S, GARAGE_S, WIDE, GARAGE, { onLine: "sunny-06" })] },
-  formats: STAGE,
+  formats: LAND,
   electrical: [key(hybrid(1, 2, 0.6))],
   energyFlow: { labels: false, pathScale: 1.4 },
   dialogue: d6,
@@ -295,7 +320,7 @@ const s07 = {
   environment: HYBRID_CUT({ states: [{ frame: 0, values: LOADS.base, transitionFrames: 0 }] }),
   lighting: { preset: "midday-sun" },
   camera: { shots: [fixed(0, GARAGE_S, GARAGE), move(0, GARAGE_S, WIDE_S, GARAGE, WIDE, { onLine: "sunny-07" })] },
-  formats: STAGE,
+  formats: LAND,
   clock: [{ frame: 0, onLine: "narr-05", time: "12:40" }, { frame: 0, onLine: "narr-05", offset: S07_FRAMES, time: "14:10" }],
   electrical: [key(hybrid(1, 2, 0.6))],
   energyFlow: { labels: false, pathScale: 1.4 },
@@ -336,7 +361,7 @@ const s08 = {
   overlays: [
     hook("perm", "ส่งไฟออกหรือไม่ ก็ต้องขออนุญาตเชื่อมต่อก่อน", [0.5, 0.06], { onLine: "narr-06", offset: 10, untilLine: "ton-05", layouts: { "16:9": { anchor: [0.5, 0.08] } } }),
     {
-      id: "compare", kind: "compare-cards", from: 0, onLine: "ton-05", durationInFrames: LONG, untilLine: "sunny-08", anchor: [0.5, 0.04], layouts: { "16:9": { anchor: [0.27, 0.12] } },
+      id: "compare", kind: "compare-cards", from: 0, onLine: "ton-05", durationInFrames: LONG, untilLine: "sunny-08", anchor: [0.5, 0.04], layouts: { "16:9": { anchor: [0.24, 0.47] } },
       cases: [
         { label: "อนุญาตส่งไฟออก", note: "ไฟส่วนเกินไหลผ่านมิเตอร์ไปยังการไฟฟ้า", scenario: ongrid(1, 2, true) },
         { label: "Zero Export", note: "อินเวอร์เตอร์ผลิตเท่าที่บ้านใช้", scenario: ongrid(1, 2, false) },
@@ -353,7 +378,7 @@ function wideS08() {
       camera: {
         shots: [
           { from: 0, preset: "house-aerial", subject: [5.5, 3.4, 0.4], params: { start: { distance: 40, height: 18, azimuth: 0.6 }, end: { distance: 36, height: 16, azimuth: 0.52 } }, labels: false },
-          { from: 0, onLine: "ton-05", preset: "orbit-around-equipment", subject: [2.4, 1.2, 7.7], params: { distance: 4.3, height: 0.15, azimuth: 0.35, fov: 48, orbit: 0 }, labels: false },
+          { from: 0, onLine: "ton-05", preset: "orbit-around-equipment", subject: [1.25, 1.2, 8.1], params: { distance: 5.0, height: 0.15, azimuth: 0.35, fov: 48, orbit: 0 }, labels: false },
           { from: 0, onLine: "sunny-08", offset: 50, preset: "house-zoom-out", subject: [2.4, 1.2, 7.7], subject2: HOUSE, params: { start: { distance: 4.6, height: 0.3, azimuth: 0.35, fov: 44 }, end: { distance: 36, height: 15, azimuth: 0.55, fov: 34 } }, labels: false },
         ],
       },
@@ -362,8 +387,8 @@ function wideS08() {
 }
 
 const scenes = [sAB, sC, sD, s02, s03, s04, s05, s06, s07, s08];
-// 16:9 recomposition comes after the 9:16 final (owner sequence); STAGE placeholders carry no override yet.
-for (const s of scenes) if (s.formats === STAGE) delete s.formats;
+// 16:9 recomposition (2026-12-15): cutaway scenes reuse their 9:16 shots, re-aimed for the left panel column.
+for (const s of scenes) if (s.formats === LAND) s.formats = land(s.camera.shots);
 
 const episode = {
   schemaVersion: 1,

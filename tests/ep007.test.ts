@@ -196,3 +196,21 @@ describe("EP007 episode", () => {
     for (const s of raw.scenes) for (const id of s.claimIds) expect(claimIds.has(id), id).toBe(true);
   });
 });
+
+describe("EP007 16:9 recomposition (2026-12-15)", () => {
+  it("every cutaway scene and both character scenes carry a landscape camera; the 9:16 shots are untouched", () => {
+    for (const s of raw.scenes) {
+      if (s.environment.id !== "energy-cutaway-house" && s.id !== "oD-characters" && s.id !== "s08-summary") continue;
+      const land = s.formats?.["16:9"]?.camera?.shots;
+      expect(land?.length, s.id).toBe(s.camera?.shots?.length);
+      // same line anchors (timing), different aim
+      land!.forEach((sh, i) => expect(sh.onLine ?? null).toBe(s.camera!.shots![i]!.onLine ?? null));
+      expect(JSON.stringify(land)).not.toBe(JSON.stringify(s.camera?.shots));
+    }
+  });
+  it("landscape panels stay in the left column", () => {
+    for (const s of raw.scenes)
+      for (const o of s.overlays)
+        if (["grid-point", "pv-capacity", "priority-card", "compare-cards"].includes(o.kind)) expect(o.layouts?.["16:9"]?.anchor?.[0], `${s.id}/${o.id}`).toBeLessThanOrEqual(0.3);
+  });
+});
