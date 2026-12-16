@@ -234,22 +234,22 @@
             "labels": false,
             "preset": "roof-orbit",
             "subject": [
-              7,
-              3.6,
-              0
+              9.6,
+              4,
+              9.57
             ],
             "params": {
               "start": {
-                "distance": 40,
-                "height": 8,
-                "azimuth": 0.5,
-                "fov": 36
+                "distance": 30,
+                "height": 13,
+                "azimuth": 0.9,
+                "fov": 46
               },
               "end": {
-                "distance": 40,
-                "height": 8,
-                "azimuth": 0.5,
-                "fov": 36
+                "distance": 30,
+                "height": 13,
+                "azimuth": 0.9,
+                "fov": 46
               }
             }
           }
@@ -281,11 +281,11 @@
             {
               "frame": 0,
               "position": [
-                22.5,
+                22,
                 0,
-                9.6
+                6.5
               ],
-              "rotationY": 0.5
+              "rotationY": 0.9
             }
           ],
           "clips": [

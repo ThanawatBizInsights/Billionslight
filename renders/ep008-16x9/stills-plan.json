@@ -1,0 +1,145 @@
+{
+ "outDir": "renders/ep008-16x9",
+ "jobs": [
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 29,
+   "out": "oA-houses-12.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 208,
+   "out": "oA-houses-85.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 331,
+   "out": "oC-cutaway-85.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 429,
+   "out": "oD-characters-40.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 541,
+   "out": "oD-characters-90.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 683,
+   "out": "s02-dc-ac-40.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 846,
+   "out": "s02-dc-ac-90.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 1078,
+   "out": "s03-string-85.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 1269,
+   "out": "s04-micro-45.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 1434,
+   "out": "s04-micro-90.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 1615,
+   "out": "s05-shading-20.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 1887,
+   "out": "s05-shading-55.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 2197,
+   "out": "s05-shading-95.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 2575,
+   "out": "s06-monitoring-92.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 2676,
+   "out": "s06b-access-40.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 2768,
+   "out": "s06b-access-85.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 3028,
+   "out": "s07-compare-35.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 3420,
+   "out": "s07-compare-92.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 3660,
+   "out": "s08-decision-40.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep008-inverter-comparison/timed.json",
+   "frame": 3916,
+   "out": "s08-decision-92.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  }
+ ]
+}

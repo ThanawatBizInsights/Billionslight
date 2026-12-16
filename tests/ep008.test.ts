@@ -251,3 +251,27 @@ describe("EP008 episode", () => {
     for (const s of raw.scenes) for (const id of s.claimIds) expect(claimIds.has(id), id).toBe(true);
   });
 });
+
+describe("EP008 16:9 recomposition (2026-12-16)", () => {
+  const ep16 = JSON.parse(fs.readFileSync(path.join(__dirname, "../src/episodes/ep008-inverter-comparison.episode.json"), "utf8"));
+  it("lists 16:9 and every scene carries a landscape camera with the same line anchors", () => {
+    expect(ep16.formats).toEqual(["16:9"]);
+    for (const s of ep16.scenes) {
+      if (s.id === "s04-micro" || s.id === "s02-dc-ac") continue; // single-house close framings work in both aspects
+      const land = s.formats?.["16:9"]?.camera?.shots;
+      expect(land?.length, s.id).toBe(s.camera.shots.length);
+      land.forEach((sh: { onLine?: string; from: number }, i: number) => {
+        expect(sh.onLine ?? null, s.id).toBe(s.camera.shots[i].onLine ?? null);
+        expect(sh.from, s.id).toBe(s.camera.shots[i].from);
+      });
+    }
+  });
+  it("landscape: module grids sit above their own house; cards and monitors in the left column", () => {
+    for (const s of ep16.scenes)
+      for (const o of s.overlays) {
+        const a = o.layouts?.["16:9"]?.anchor;
+        if (o.kind === "module-grid" && s.id === "s05-shading") expect(a[0] < 0.5).toBe(o.system === "a");
+        if (["summary-cards", "monitor-card"].includes(o.kind)) expect(a?.[0], `${s.id}/${o.id}`).toBeLessThanOrEqual(0.3);
+      }
+  });
+});

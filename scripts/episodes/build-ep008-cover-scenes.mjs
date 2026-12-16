@@ -27,7 +27,9 @@ const still = (id, shot, sunnyPos, rotY) => ({
 export const scenes = [
   still("9x16", fixed([12, 4, 0], { distance: 38, height: 5, azimuth: 1.2, fov: 50 }), [35.8, 0, 6.7], 1.2),
   still("4x5", fixed([12, 3.4, 0], { distance: 40, height: 6, azimuth: 1.15, fov: 44 }), [34.8, 0, 7.4], 1.2),
-  still("16x9", fixed([7, 3.6, 0], { distance: 40, height: 8, azimuth: 0.5, fov: 36 }), [22.5, 0, 9.6], 0.5),
+  // 16:9 v2 (2026-12-16, with the 16:9 recomposition): along the street from house B's side — B's array large on the
+  // right, A behind it, both clear of the headline column; Sunny on the lawn between the houses, facing the camera.
+  still("16x9", fixed([9.6, 4, 9.57], { distance: 30, height: 13, azimuth: 0.9, fov: 46 }), [22, 0, 6.5], 0.9),
 ];
 const ep = {
   schemaVersion: 1, id: "ep008-cover-a", title: "EP008 cover concept A scenes (internal)", aspectRatio: "9:16", formats: ["16:9", "4:5"], fps: 30,

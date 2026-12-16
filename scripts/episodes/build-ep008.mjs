@@ -98,6 +98,22 @@ const SUNNY_AT = (rotationY = -0.3) => ({ castId: "sunny", keyframes: [{ frame: 
 const TON_AT = (rotationY = 0.45) => ({ castId: "ton", keyframes: [{ frame: 0, position: TON_POS, rotationY }] });
 const TABLET = [{ prop: "tablet", joint: "wristL", from: 0, durationInFrames: LONG }];
 
+// ---------------------------------------------------------------- 16:9 recomposition (after the 9:16 final, 2026-12-16)
+// Landscape is recomposed, never cropped: the twin shots look at the houses from the front so A sits left and B right
+// (the 9:16 diagonal stacks them); module grids sit above their own house; two-shots reuse the EP007 landscape framing
+// of the same front-of-house spot (characters right, cards in a left column). Same shots, line anchors and timing lock.
+const W = (shots) => ({ "16:9": { camera: { shots } } });
+const AERIAL_S169 = [GAP / 2, 2.5, 0.5];
+const AERIAL169 = { distance: 42, height: 20, azimuth: 0.22, fov: 40 };
+const ROOFS_S169 = [GAP / 2, 5.6, -1];
+const ROOFS169 = { distance: 33, height: 15, azimuth: 0.18, fov: 38 };
+const CUT_S169 = [CGAP / 2 + 0.6, 2.8, 0];
+const CUT169 = { distance: 33, height: 15, azimuth: 0.24, fov: 42 };
+const TWO_S169 = [1.25, 1.2, 8.1];
+const TWO169 = { distance: 5.0, height: 0.15, azimuth: 0.35, fov: 48, orbit: 0 };
+const two169 = (from, extra = {}) => ({ from, preset: "orbit-around-equipment", subject: TWO_S169, params: TWO169, labels: false, ...extra });
+const L = (anchor) => ({ layouts: { "16:9": { anchor } } });
+
 // ---------------------------------------------------------------- OPENING A–D (mandatory house-first)
 // A 0–3 s both houses · B 3–6 s both roofs (same 10 × 500 W) · C 6–10 s twin cutaway (central inverter vs micros,
 // live per-house flows) · D 10–15 s → Sunny + Ton between the houses.
@@ -114,6 +130,10 @@ const sAB = {
       move(0, "aerial-to-roof", AERIAL_S, ROOFS_S, AERIAL, ROOFS, { onLine: "narr-o2", offset: -6 }),
     ],
   },
+  formats: W([
+    { from: 0, preset: "house-aerial", subject: AERIAL_S169, params: { start: { ...AERIAL169, distance: 46, height: 22 }, end: AERIAL169 }, labels: false },
+    move(0, "aerial-to-roof", AERIAL_S169, ROOFS_S169, AERIAL169, ROOFS169, { onLine: "narr-o2", offset: -6 }),
+  ]),
   electrical: [key()],
   energyFlow: { labels: false },
   dialogue: dAB,
@@ -135,6 +155,7 @@ const sC = {
   environment: CUT({ revealPanel: { row: 1, col: 2, lift: 0.95 } }),
   lighting: { preset: "midday-sun" },
   camera: { shots: [move(0, "cutaway-reveal", CUT_S, CUT_S, { ...CUT_F, distance: 32, height: 18 }, CUT_F)] },
+  formats: W([move(0, "cutaway-reveal", CUT_S169, CUT_S169, { ...CUT169, distance: 28, height: 13 }, CUT169)]),
   electrical: [key()],
   energyFlow: { labels: false, pathScale: 1.4 },
   dialogue: dC,
@@ -155,6 +176,7 @@ const sD = {
   environment: TWIN(),
   lighting: { preset: "midday-sun" },
   camera: { shots: [{ from: 0, preset: "house-to-characters", subject: AERIAL_S, subject2: FRONT, params: { start: { distance: 26, height: 9, azimuth: 0.5 }, end: { distance: 7, height: 0.9, azimuth: 0.08 } }, labels: false }] },
+  formats: W([{ from: 0, preset: "house-to-characters", subject: AERIAL_S169, subject2: TWO_S169, params: { start: AERIAL169, end: TWO169 }, labels: false }]),
   characters: [
     { ...SUNNY_AT(-0.2), clips: [{ clip: "wave", from: 0, onLine: "sunny-o1", durationInFrames: 50 }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }, { frame: 0, onLine: "sunny-o1", target: [3.25, 1.2, 14] }] },
     { ...TON_AT(0.45), clips: [{ clip: "scratch-head", from: 0, onLine: "ton-o1", durationInFrames: 60 }], expression: [{ frame: 0, expression: "curious" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
@@ -162,7 +184,7 @@ const sD = {
   electrical: [key()],
   energyFlow: { labels: false },
   dialogue: dD,
-  overlays: [hook("t", "String Inverter\nกับ Microinverter\nต่างกันยังไง?", [0.5, 0.07], { onLine: "ton-o1", offset: 6, untilLine: "sunny-o1" })],
+  overlays: [hook("t", "String Inverter\nกับ Microinverter\nต่างกันยังไง?", [0.5, 0.07], { onLine: "ton-o1", offset: 6, untilLine: "sunny-o1", ...L([0.27, 0.12]) })],
   claimIds: [],
 };
 
@@ -196,11 +218,12 @@ const s03 = {
   environment: CUT(),
   lighting: { preset: "midday-sun" },
   camera: { shots: [move(0, "cutaway-reveal", "roofArrayA", "inverterA", A_ROOF, { distance: 16, height: 6, azimuth: 0.42, fov: 34 })] },
+  formats: W([move(0, "cutaway-reveal", [-2.6, 5.6, 0.6], [1.2, 2.6, -0.6], { ...A_ROOF, distance: 16 }, { distance: 18, height: 6, azimuth: 0.42, fov: 34 })]),
   electrical: [key()],
   energyFlow: { labels: true, pathScale: 1.4, labelText: { "a/pv-inverter": "DC จาก String" } },
   dialogue: d3,
   overlays: [
-    panel("grid", "module-grid", [0.5, 0.05], { system: "a", text: "บ้าน A: 1 String (แนวคิด)", from: 20 }),
+    panel("grid", "module-grid", [0.5, 0.05], { system: "a", text: "บ้าน A: 1 String (แนวคิด)", from: 20, ...L([0.2, 0.13]) }),
     hook("note", "ภาพแนวคิด ไม่ใช่แบบติดตั้งจริง", [0.5, 0.9], { from: 20 }),
     wtag("inv", "inverterA", "อินเวอร์เตอร์ส่วนกลาง", { color: "inverterAC", onLine: "narr-02", offset: 120 }),
   ],
@@ -239,13 +262,14 @@ const s05 = {
   environment: { ...TWIN({}, { microinverters: true }, { trees: TREES, roofShadow: SHADOW_PATH }), states: [{ frame: 0, values: { shadow: 0 }, transitionFrames: 0 }, ...shadowStates] },
   lighting: { preset: "midday-sun" },
   camera: { shots: [fixed(0, "roof-orbit", ROOFS_S, ROOFS)] },
+  formats: W([fixed(0, "roof-orbit", [GAP / 2, 4.2, -1], { distance: 34, height: 12, azimuth: 0.12, fov: 38 })]),
   electrical: [key(), ...shadowKeys],
   energyFlow: { labels: false },
   dialogue: d5,
   overlays: [
-    panel("ga", "module-grid", [0.5, 0.04], { system: "a", text: "บ้าน A: String Inverter", onLine: "ton-01", offset: 20 }),
-    panel("gb", "module-grid", [0.5, 0.74], { system: "b", text: "บ้าน B: Microinverter", onLine: "ton-01", offset: 20 }),
-    hook("opt", "String ที่มีหลาย MPPT\nหรือใช้ Optimizer ก็ช่วยได้", [0.5, 0.25], { onLine: "narr-05", offset: 10 }),
+    panel("ga", "module-grid", [0.5, 0.04], { system: "a", text: "บ้าน A: String Inverter", onLine: "ton-01", offset: 20, ...L([0.25, 0.13]) }),
+    panel("gb", "module-grid", [0.5, 0.74], { system: "b", text: "บ้าน B: Microinverter", onLine: "ton-01", offset: 20, ...L([0.75, 0.13]) }),
+    hook("opt", "String ที่มีหลาย MPPT\nหรือใช้ Optimizer ก็ช่วยได้", [0.5, 0.25], { onLine: "narr-05", offset: 10, ...L([0.5, 0.3]) }),
   ],
   claimIds: ["c-shade-module", "c-shade-depends", "c-micro-shade", "c-mppt-optimizer"],
 };
@@ -260,6 +284,7 @@ const s06 = {
   environment: TWIN(),
   lighting: { preset: "midday-sun" },
   camera: { shots: [{ from: 0, preset: "two-character", subject: { castId: "sunny" }, subject2: { castId: "ton" }, params: { side: -1 }, labels: false }] },
+  formats: W([two169(0)]),
   characters: [
     { ...SUNNY_AT(-0.35), props: TABLET, clips: [{ clip: "hold-tablet", from: 0, durationInFrames: LONG }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }] },
     { ...TON_AT(0.45), clips: [{ clip: "lean-in", from: 0, onLine: "sunny-04", durationInFrames: 60 }], expression: [{ frame: 0, expression: "curious" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
@@ -268,8 +293,8 @@ const s06 = {
   energyFlow: { labels: false },
   dialogue: d6,
   overlays: [
-    panel("ma", "monitor-card", [0.5, 0.02], { system: "a", text: "บ้าน A: ดูระดับระบบ / String", onLine: "sunny-04", offset: 0 }),
-    panel("mb", "monitor-card", [0.5, 0.215], { system: "b", style: "module", text: "บ้าน B: ดูรายแผง", onLine: "sunny-04", offset: 30 }),
+    panel("ma", "monitor-card", [0.5, 0.02], { system: "a", text: "บ้าน A: ดูระดับระบบ / String", onLine: "sunny-04", offset: 0, ...L([0.24, 0.12]) }),
+    panel("mb", "monitor-card", [0.5, 0.215], { system: "b", style: "module", text: "บ้าน B: ดูรายแผง", onLine: "sunny-04", offset: 30, ...L([0.24, 0.5]) }),
   ],
   claimIds: ["c-monitoring"],
 };
@@ -283,13 +308,14 @@ const s06b = {
   environment: CUT(),
   lighting: { preset: "midday-sun" },
   camera: { shots: [fixed(0, "cutaway-reveal", "inverterA", { distance: 14, height: 5, azimuth: 0.45, fov: 34 }), move(80, "cutaway-reveal", "inverterA", [CGAP / 2 + 6, 2.6, 0], { distance: 14, height: 5, azimuth: 0.45, fov: 34 }, CUT_F)] },
+  formats: W([fixed(0, "cutaway-reveal", "inverterA", { distance: 10, height: 3, azimuth: 0.45, fov: 40 }), move(80, "cutaway-reveal", "inverterA", CUT_S169, { distance: 10, height: 3, azimuth: 0.45, fov: 40 }, CUT169)]),
   electrical: [key()],
   energyFlow: { labels: false, pathScale: 1.4 },
   dialogue: d6b,
   overlays: [
     wtag("inv", "inverterA", "อินเวอร์เตอร์ส่วนกลาง: เข้าถึงง่าย", { color: "inverterAC", style: "large", from: 10, durationInFrames: 75 }),
     wtag("roof", "roofArrayB", "อุปกรณ์บนหลังคา", { color: "inverterAC", style: "large", from: 90 }),
-    hook("safe", "งานบนหลังคาและงานไฟฟ้า\nให้ช่างผู้ชำนาญพร้อมอุปกรณ์ความปลอดภัยเท่านั้น", [0.5, 0.88], { from: 90 }),
+    hook("safe", "งานบนหลังคาและงานไฟฟ้า\nให้ช่างผู้ชำนาญพร้อมอุปกรณ์ความปลอดภัยเท่านั้น", [0.5, 0.88], { from: 90, ...L([0.5, 0.08]) }),
   ],
   claimIds: ["c-access", "c-no-diy"],
 };
@@ -309,6 +335,7 @@ const s07 = {
       { from: 0, onLine: "ton-03", preset: "two-character", subject: { castId: "sunny" }, subject2: { castId: "ton" }, params: { side: -1 }, labels: false },
     ],
   },
+  formats: W([fixed(0, "roof-orbit", [GAP / 2 + 3, 3.2, -1], { distance: 38, height: 14, azimuth: 0.14, fov: 38 }), two169(0, { onLine: "ton-03" })]),
   characters: [
     { ...SUNNY_AT(-0.35), clips: [{ clip: "explain", from: 0, onLine: "sunny-06", durationInFrames: 90 }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }] },
     { ...TON_AT(0.45), clips: [{ clip: "think", from: 0, onLine: "ton-03", durationInFrames: 50 }], expression: [{ frame: 0, expression: "curious" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
@@ -318,14 +345,14 @@ const s07 = {
   dialogue: d7,
   overlays: [
     {
-      id: "cards", kind: "summary-cards", from: 0, onLine: "narr-07", durationInFrames: LONG, untilLine: "ton-03", anchor: [0.5, 0.05],
+      id: "cards", kind: "summary-cards", from: 0, onLine: "narr-07", durationInFrames: LONG, untilLine: "ton-03", anchor: [0.5, 0.05], ...L([0.25, 0.13]),
       cards: [
         { title: "String Inverter", text: "มักมีต้นทุนเริ่มต้นต่ำกว่า เหมาะกับหลังคาแดดสม่ำเสมอ", color: "inverterAC" },
         { title: "Microinverter", text: "อาจเหมาะกับหลังคาหลายทิศ หรือมีเงาบางช่วง", color: "inverterAC" },
       ],
     },
     {
-      id: "bat", kind: "summary-cards", from: 0, onLine: "sunny-06", durationInFrames: LONG, anchor: [0.5, 0.05],
+      id: "bat", kind: "summary-cards", from: 0, onLine: "sunny-06", durationInFrames: LONG, anchor: [0.5, 0.05], ...L([0.25, 0.22]),
       cards: [
         { title: "เพิ่มแบตเตอรี่", text: "เช็กว่าอินเวอร์เตอร์กับแบตเตอรี่เข้ากันได้", color: "batteryDC" },
         { title: "ต่อฝั่ง DC", text: "เช่น Hybrid Inverter ที่รองรับ", color: "batteryDC" },
@@ -351,6 +378,7 @@ const s08 = {
       { from: 0, onLine: "narr-08", offset: 10, preset: "house-zoom-out", subject: FRONT, subject2: AERIAL_S, params: { start: { distance: 6, height: 0.8, azimuth: 0.15, fov: 36 }, end: AERIAL }, labels: false },
     ],
   },
+  formats: W([two169(0), { from: 0, onLine: "narr-08", offset: 10, preset: "house-zoom-out", subject: TWO_S169, subject2: AERIAL_S169, params: { start: TWO169, end: AERIAL169 }, labels: false }]),
   characters: [
     { ...SUNNY_AT(-0.35), clips: [{ clip: "thumbs-up", from: 0, onLine: "sunny-07", durationInFrames: 50 }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }] },
     { ...TON_AT(0.45), clips: [{ clip: "nod", from: 0, onLine: "ton-04", offset: 20, durationInFrames: 30 }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
@@ -360,7 +388,7 @@ const s08 = {
   dialogue: d8,
   overlays: [
     {
-      id: "decide", kind: "summary-cards", from: 0, onLine: "ton-04", durationInFrames: LONG, untilLine: "narr-08", anchor: [0.5, 0.04],
+      id: "decide", kind: "summary-cards", from: 0, onLine: "ton-04", durationInFrames: LONG, untilLine: "narr-08", anchor: [0.5, 0.04], ...L([0.25, 0.28]),
       cards: [
         { title: "หลังคาทิศเดียว แดดสม่ำเสมอ", text: "String Inverter มักตอบโจทย์", color: "solarDC" },
         { title: "หลายทิศ หรือมีเงาบางช่วง", text: "พิจารณา Microinverter หรือ Optimizer", color: "solarDC" },
@@ -383,6 +411,7 @@ const episode = {
     "String inverters vs microinverters on two identical houses (10 × 500 W, same sun, same load): where DC becomes AC (central inverter vs under each module), how partial shade affects each (simplified bypass-diode + global-MPPT model, shown qualitatively; multiple MPPT inputs and DC optimizers also reduce mismatch), monitoring level (system/string vs per module, model-dependent), maintenance access, cost and roof fit as qualitative tendencies, and battery compatibility (DC- or AC-coupled, product-dependent). No universal cost, efficiency, warranty or safety claims; no wiring instructions; electrical and roof work by qualified installers only.",
   language: "th",
   aspectRatio: "9:16",
+  formats: ["16:9"],
   fps: 30,
   cast: [{ id: "sunny", characterId: "sunny" }, { id: "ton", characterId: "homeowner_male_01" }],
   subtitles: { enabled: true, maxCharsPerLine: 26, maxLines: 2, speakerNames: false },

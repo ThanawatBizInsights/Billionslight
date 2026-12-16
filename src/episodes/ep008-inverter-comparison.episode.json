@@ -5,6 +5,9 @@
   "topic": "String inverters vs microinverters on two identical houses (10 × 500 W, same sun, same load): where DC becomes AC (central inverter vs under each module), how partial shade affects each (simplified bypass-diode + global-MPPT model, shown qualitatively; multiple MPPT inputs and DC optimizers also reduce mismatch), monitoring level (system/string vs per module, model-dependent), maintenance access, cost and roof fit as qualitative tendencies, and battery compatibility (DC- or AC-coupled, product-dependent). No universal cost, efficiency, warranty or safety claims; no wiring instructions; electrical and roof work by qualified installers only.",
   "language": "th",
   "aspectRatio": "9:16",
+  "formats": [
+    "16:9"
+  ],
   "fps": 30,
   "cast": [
     {
@@ -117,6 +120,69 @@
             "offset": -6
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "house-aerial",
+                "subject": [
+                  12,
+                  2.5,
+                  0.5
+                ],
+                "params": {
+                  "start": {
+                    "distance": 46,
+                    "height": 22,
+                    "azimuth": 0.22,
+                    "fov": 40
+                  },
+                  "end": {
+                    "distance": 42,
+                    "height": 20,
+                    "azimuth": 0.22,
+                    "fov": 40
+                  }
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "preset": "aerial-to-roof",
+                "subject": [
+                  12,
+                  2.5,
+                  0.5
+                ],
+                "subject2": [
+                  12,
+                  5.6,
+                  -1
+                ],
+                "params": {
+                  "start": {
+                    "distance": 42,
+                    "height": 20,
+                    "azimuth": 0.22,
+                    "fov": 40
+                  },
+                  "end": {
+                    "distance": 33,
+                    "height": 15,
+                    "azimuth": 0.18,
+                    "fov": 38
+                  }
+                },
+                "labels": false,
+                "onLine": "narr-o2",
+                "offset": -6
+              }
+            ]
+          }
+        }
       },
       "electrical": [
         {
@@ -276,6 +342,43 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  10.1,
+                  2.8,
+                  0
+                ],
+                "subject2": [
+                  10.1,
+                  2.8,
+                  0
+                ],
+                "params": {
+                  "start": {
+                    "distance": 28,
+                    "height": 13,
+                    "azimuth": 0.24,
+                    "fov": 42
+                  },
+                  "end": {
+                    "distance": 33,
+                    "height": 15,
+                    "azimuth": 0.24,
+                    "fov": 42
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -407,6 +510,44 @@
             "labels": false
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "house-to-characters",
+                "subject": [
+                  12,
+                  2.5,
+                  0.5
+                ],
+                "subject2": [
+                  1.25,
+                  1.2,
+                  8.1
+                ],
+                "params": {
+                  "start": {
+                    "distance": 42,
+                    "height": 20,
+                    "azimuth": 0.22,
+                    "fov": 40
+                  },
+                  "end": {
+                    "distance": 5,
+                    "height": 0.15,
+                    "azimuth": 0.35,
+                    "fov": 48,
+                    "orbit": 0
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
       },
       "characters": [
         {
@@ -555,7 +696,15 @@
           ],
           "onLine": "ton-o1",
           "offset": 6,
-          "untilLine": "sunny-o1"
+          "untilLine": "sunny-o1",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.12
+              ]
+            }
+          }
         }
       ],
       "claimIds": []
@@ -762,6 +911,43 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  -2.6,
+                  5.6,
+                  0.6
+                ],
+                "subject2": [
+                  1.2,
+                  2.6,
+                  -0.6
+                ],
+                "params": {
+                  "start": {
+                    "distance": 16,
+                    "height": 7,
+                    "azimuth": 0.39,
+                    "fov": 34
+                  },
+                  "end": {
+                    "distance": 18,
+                    "height": 6,
+                    "azimuth": 0.42,
+                    "fov": 34
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -819,7 +1005,15 @@
             0.05
           ],
           "system": "a",
-          "text": "บ้าน A: 1 String (แนวคิด)"
+          "text": "บ้าน A: 1 String (แนวคิด)",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.2,
+                0.13
+              ]
+            }
+          }
         },
         {
           "id": "note",
@@ -1116,6 +1310,38 @@
             "labels": false
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "roof-orbit",
+                "subject": [
+                  12,
+                  4.2,
+                  -1
+                ],
+                "params": {
+                  "start": {
+                    "distance": 34,
+                    "height": 12,
+                    "azimuth": 0.12,
+                    "fov": 38
+                  },
+                  "end": {
+                    "distance": 34,
+                    "height": 12,
+                    "azimuth": 0.12,
+                    "fov": 38
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
       },
       "electrical": [
         {
@@ -1493,7 +1719,15 @@
           "system": "a",
           "text": "บ้าน A: String Inverter",
           "onLine": "ton-01",
-          "offset": 20
+          "offset": 20,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.25,
+                0.13
+              ]
+            }
+          }
         },
         {
           "id": "gb",
@@ -1507,7 +1741,15 @@
           "system": "b",
           "text": "บ้าน B: Microinverter",
           "onLine": "ton-01",
-          "offset": 20
+          "offset": 20,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.75,
+                0.13
+              ]
+            }
+          }
         },
         {
           "id": "opt",
@@ -1521,7 +1763,15 @@
             0.25
           ],
           "onLine": "narr-05",
-          "offset": 10
+          "offset": 10,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.5,
+                0.3
+              ]
+            }
+          }
         }
       ],
       "claimIds": [
@@ -1568,6 +1818,31 @@
             "labels": false
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "orbit-around-equipment",
+                "subject": [
+                  1.25,
+                  1.2,
+                  8.1
+                ],
+                "params": {
+                  "distance": 5,
+                  "height": 0.15,
+                  "azimuth": 0.35,
+                  "fov": 48,
+                  "orbit": 0
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
       },
       "characters": [
         {
@@ -1719,7 +1994,15 @@
           "system": "a",
           "text": "บ้าน A: ดูระดับระบบ / String",
           "onLine": "sunny-04",
-          "offset": 0
+          "offset": 0,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.24,
+                0.12
+              ]
+            }
+          }
         },
         {
           "id": "mb",
@@ -1734,7 +2017,15 @@
           "style": "module",
           "text": "บ้าน B: ดูรายแผง",
           "onLine": "sunny-04",
-          "offset": 30
+          "offset": 30,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.24,
+                0.5
+              ]
+            }
+          }
         }
       ],
       "claimIds": [
@@ -1812,6 +2103,59 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": "inverterA",
+                "params": {
+                  "start": {
+                    "distance": 10,
+                    "height": 3,
+                    "azimuth": 0.45,
+                    "fov": 40
+                  },
+                  "end": {
+                    "distance": 10,
+                    "height": 3,
+                    "azimuth": 0.45,
+                    "fov": 40
+                  }
+                },
+                "labels": false
+              },
+              {
+                "from": 80,
+                "preset": "cutaway-reveal",
+                "subject": "inverterA",
+                "subject2": [
+                  10.1,
+                  2.8,
+                  0
+                ],
+                "params": {
+                  "start": {
+                    "distance": 10,
+                    "height": 3,
+                    "azimuth": 0.45,
+                    "fov": 40
+                  },
+                  "end": {
+                    "distance": 33,
+                    "height": 15,
+                    "azimuth": 0.24,
+                    "fov": 42
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -1886,7 +2230,15 @@
           "anchor": [
             0.5,
             0.88
-          ]
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.5,
+                0.08
+              ]
+            }
+          }
         }
       ],
       "claimIds": [
@@ -1956,6 +2308,56 @@
             "labels": false
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "roof-orbit",
+                "subject": [
+                  15,
+                  3.2,
+                  -1
+                ],
+                "params": {
+                  "start": {
+                    "distance": 38,
+                    "height": 14,
+                    "azimuth": 0.14,
+                    "fov": 38
+                  },
+                  "end": {
+                    "distance": 38,
+                    "height": 14,
+                    "azimuth": 0.14,
+                    "fov": 38
+                  }
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "preset": "orbit-around-equipment",
+                "subject": [
+                  1.25,
+                  1.2,
+                  8.1
+                ],
+                "params": {
+                  "distance": 5,
+                  "height": 0.15,
+                  "azimuth": 0.35,
+                  "fov": 48,
+                  "orbit": 0
+                },
+                "labels": false,
+                "onLine": "ton-03"
+              }
+            ]
+          }
+        }
       },
       "characters": [
         {
@@ -2106,6 +2508,14 @@
             0.5,
             0.05
           ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.25,
+                0.13
+              ]
+            }
+          },
           "cards": [
             {
               "title": "String Inverter",
@@ -2129,6 +2539,14 @@
             0.5,
             0.05
           ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.25,
+                0.22
+              ]
+            }
+          },
           "cards": [
             {
               "title": "เพิ่มแบตเตอรี่",
@@ -2222,6 +2640,63 @@
             "labels": false
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "orbit-around-equipment",
+                "subject": [
+                  1.25,
+                  1.2,
+                  8.1
+                ],
+                "params": {
+                  "distance": 5,
+                  "height": 0.15,
+                  "azimuth": 0.35,
+                  "fov": 48,
+                  "orbit": 0
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "onLine": "narr-08",
+                "offset": 10,
+                "preset": "house-zoom-out",
+                "subject": [
+                  1.25,
+                  1.2,
+                  8.1
+                ],
+                "subject2": [
+                  12,
+                  2.5,
+                  0.5
+                ],
+                "params": {
+                  "start": {
+                    "distance": 5,
+                    "height": 0.15,
+                    "azimuth": 0.35,
+                    "fov": 48,
+                    "orbit": 0
+                  },
+                  "end": {
+                    "distance": 42,
+                    "height": 20,
+                    "azimuth": 0.22,
+                    "fov": 40
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
       },
       "characters": [
         {
@@ -2366,6 +2841,14 @@
             0.5,
             0.04
           ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.25,
+                0.28
+              ]
+            }
+          },
           "cards": [
             {
               "title": "หลังคาทิศเดียว แดดสม่ำเสมอ",
