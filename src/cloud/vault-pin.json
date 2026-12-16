@@ -1,11 +1,11 @@
 {
   "comment": "Production renders restore THIS asset-vault commit (never the branch head). Change only after the new vault passed vault-check, and record why. Phase 6 Stage B, 2026-12-06.",
-  "version": 11,
-  "commit": "b882dca672af6e4a18cad6b9c33071974b6d10cf",
+  "version": 12,
+  "commit": "6585d57e23e3d32794a0ebb4203c0efd2fa37405",
   "format": "BLENC2+BLVAULT1",
-  "sha256": "dd2f20978427f8aa9d4690a9f66eb8ad95db655198bf09796324de89ff4f9584",
-  "archiveSha256": "985d78097be6f70eb5eff883c030ec90c9abe1393f5b7bd7386c2e74c2f66437",
-  "files": 450,
+  "sha256": "81cbf5e8b25d4a3fdafafb9eb63e2ff18cc5903479f3d5b522c9337068331454",
+  "archiveSha256": "719aad1dfcd049f1069aabb90baddd7d5b0f222e9c5ed1ff8eca75aa7b6805e2",
+  "files": 498,
   "history": [
     {
       "version": 4,
@@ -19,7 +19,7 @@
       "commit": "ea60a17",
       "format": "BLENC2+BLVAULT1",
       "sha256": "ddcc8d4228e0f95db98d0f59662b8f3c090a06512ca0945ddbba30a1e8826cf6",
-      "note": "re-wrap of v4, identical archive 42361d31…; verified locally 2026-12-06"
+      "note": "re-wrap of v4, identical archive 42361d31\u2026; verified locally 2026-12-06"
     },
     {
       "version": 6,

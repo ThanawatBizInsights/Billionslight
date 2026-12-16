@@ -61,3 +61,8 @@ secrets; generate in the session instead.
   17 more lines (1,354 = dry run, owner-approved). 21 lines, 143.2 s; owner approved all 21 after listening. Vault **v11**
   `b882dca` = v10 + 21 takes (+meta) + EP007 thumbnails; all 405 other v10 files byte-identical, ledger append-only; 450
   files. Vault check run 49459792834 passed; pinned.
+- 2026-12-16 — EP008: samples ton-o1, sunny-03, narr-05, sunny-04 (344 characters = dry run, D9); owner approved all 20
+  remaining lines ("approve all 20 narration lines"): 1,152 characters billed (= dry run). 24 lines, 1,496 characters,
+  131.8 s; timing lock `src/episodes/timing/ep008-inverter-comparison.timing.json`. Vault **v12** `6585d57` = v11 + 24 takes
+  (+meta); all 450 v11 files byte-identical (ledger append-only); 498 files. Vault check run 49727865585 passed (both
+  approval gates pause for the owner); pinned.
