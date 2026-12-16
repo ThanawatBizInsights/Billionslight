@@ -546,7 +546,11 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   `tests/ep008.test.ts`, stills `renders/ep008-stage2/`, cover A 9:16/4:5/16:9 (`build-ep008-cover-scenes.mjs`).
   No technician model (D7 shown with captions). Samples generated in session: 4 lines, 344 characters (= dry run); owner
   approved the remaining 20 lines 2026-12-16: 1,152 characters billed (= dry run), 24 lines, 1,496 characters, 131.8 s
-  (timing lock). Vault **v12** `6585d57` = v11 + 24 EP008 takes (vault-check run 49727865585), pinned.
+  (timing lock). Vault **v12** `6585d57` = v11 + 24 EP008 takes (vault-check run 49727865585), pinned. 9:16 DRAFT v01 delivered 2026-12-16
+  (run 49728251502, 480×854, 139.8 s incl. outro, 15/15 QC, 4-machine parallel 7 min 32 s, artifact until 2026-12-23) — APPROVED
+  by the owner 2026-12-16; 9:16 FINAL v01 delivered 2026-12-16 (run 49730977148, approved by the owner in final-approval,
+  1080×1920, 139.8 s incl. outro, 15/15 QC, single machine 47 min 42 s, artifact until 2027-03-16). Next: 16:9 recomposition
+  (improve cover A 16:9 panels), social copy. Claims stay needs-human-review.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).
