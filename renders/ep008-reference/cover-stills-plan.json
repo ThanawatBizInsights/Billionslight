@@ -1,0 +1,23 @@
+{
+  "outDir": "renders/ep008-reference",
+  "jobs": [
+    {
+      "episode": "src/episodes/review/ep008-cover-scenes.json",
+      "frame": 40,
+      "out": "ep008-cA.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep008-cover-scenes.json",
+      "frame": 100,
+      "out": "ep008-cB.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep008-cover-scenes.json",
+      "frame": 160,
+      "out": "ep008-cC.png",
+      "quality": "final"
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "id": "ep008-cover-scenes",
+  "title": "EP008 cover concept scenes (internal)",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "cA",
+      "title": "Cover A two houses, two technologies",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              12,
+              4,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 38,
+                "height": 5,
+                "azimuth": 1.2,
+                "fov": 50
+              },
+              "end": {
+                "distance": 38,
+                "height": 5,
+                "azimuth": 1.2,
+                "fov": 50
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [],
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                35.8,
+                0,
+                6.7
+              ],
+              "rotationY": 1.2
+            }
+          ],
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "durationInFrames": 60,
+              "params": {
+                "target": "between"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cB",
+      "title": "Cover B shading challenge",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true
+          },
+          "trees": [
+            {
+              "x": -6.4,
+              "z": -1.2,
+              "height": 14,
+              "spread": 3.8
+            },
+            {
+              "x": 17.6,
+              "z": -1.2,
+              "height": 14,
+              "spread": 3.8
+            }
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              11.5,
+              5,
+              -1
+            ],
+            "params": {
+              "start": {
+                "distance": 36,
+                "height": 8,
+                "azimuth": 1.1,
+                "fov": 50
+              },
+              "end": {
+                "distance": 36,
+                "height": 8,
+                "azimuth": 1.1,
+                "fov": 50
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [],
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                29.3,
+                0,
+                4.8
+              ],
+              "rotationY": 1.1
+            }
+          ],
+          "clips": [
+            {
+              "clip": "shade-eyes",
+              "from": 0,
+              "durationInFrames": 60,
+              "params": {
+                "target": "between"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cC",
+      "title": "Cover C inside the solar system",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "twin-cutaway-houses",
+        "options": {
+          "pvCols": 5,
+          "a": {},
+          "b": {
+            "microinverters": true,
+            "centralInverter": false,
+            "revealPanel": {
+              "row": 1,
+              "col": 2,
+              "lift": 0.95
+            }
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              11.1,
+              2.6,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 34,
+                "height": 14,
+                "azimuth": 1,
+                "fov": 50
+              },
+              "end": {
+                "distance": 34,
+                "height": 14,
+                "azimuth": 1,
+                "fov": 50
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [],
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                27.5,
+                0,
+                9.5
+              ],
+              "rotationY": 1
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "durationInFrames": 60,
+              "params": {
+                "target": "roofArrayB"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

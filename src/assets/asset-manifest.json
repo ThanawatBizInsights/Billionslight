@@ -1077,7 +1077,7 @@
       "id": "microinverter",
       "name": "Microinverter",
       "category": "equipment",
-      "status": "reference-supplied",
+      "status": "in-progress",
       "modelType": "procedural-mesh",
       "phase": 3,
       "references": [
@@ -1101,7 +1101,7 @@
       "animationCapabilities": [
         "status-led"
       ],
-      "implementation": null,
+      "implementation": "src/engine/equipment/InverterProps.tsx",
       "palette": {
         "housing": {
           "hex": "#EEF0F3",
@@ -1115,7 +1115,7 @@
         }
       },
       "issues": [],
-      "notes": " Supplied references show dark ribbed housings in 1-, 2- and 4-input sizes with a mounting tab, DC connector pairs and an AC trunk lead; build a generic unbranded model (no vendor name)."
+      "notes": "Supplied references show dark ribbed housings in 1-, 2- and 4-input sizes with a mounting tab, DC connector pairs and an AC trunk lead; build a generic unbranded model (no vendor name). EP008 Stage 1 prototype: dark ribbed 1-input box under a roof panel (RoofPanel adds an optional lift-to-reveal hinge); LED cyan when producing."
     },
     {
       "id": "cables",
@@ -3551,6 +3551,44 @@
       "implementation": "src/compositions/SceneCover.tsx",
       "issues": [],
       "animationCapabilities": []
+    },
+    {
+      "references": [],
+      "palette": {},
+      "issues": [],
+      "phase": 6,
+      "status": "in-progress",
+      "category": "environment",
+      "modelType": "procedural-environment",
+      "id": "twin-solar-houses",
+      "name": "Twin solar houses (comparison exterior)",
+      "animationCapabilities": [
+        "per-house-options",
+        "microinverters",
+        "panel-reveal",
+        "canopy-trees"
+      ],
+      "implementation": "src/engine/environments/registry.tsx",
+      "notes": "Two copies of modern-thai-house 24 m apart (anchors suffixed A/B plus 'between'). EP008 Stage 1 prototype; approved houses unchanged by default."
+    },
+    {
+      "references": [],
+      "palette": {},
+      "issues": [],
+      "phase": 6,
+      "status": "in-progress",
+      "category": "environment",
+      "modelType": "procedural-environment",
+      "id": "twin-cutaway-houses",
+      "name": "Twin cutaway houses (comparison section)",
+      "animationCapabilities": [
+        "per-house-options",
+        "microinverters",
+        "panel-reveal",
+        "central-inverter-toggle"
+      ],
+      "implementation": "src/engine/environments/registry.tsx",
+      "notes": "Two copies of energy-cutaway-house 19 m apart. No energy flows yet: per-house simulation is EP008 Stage 2 work."
     }
   ]
 }

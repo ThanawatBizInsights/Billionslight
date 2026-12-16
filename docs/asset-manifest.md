@@ -2,7 +2,7 @@
 
 _Generated from `src/assets/asset-manifest.json` by `node scripts/manifest-report.mjs` — edit the JSON, not this file._
 
-Updated: 2026-12-05 · 154 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
+Updated: 2026-12-05 · 156 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
 
 | Status | Count |
 |---|---|
@@ -11,9 +11,9 @@ Updated: 2026-12-05 · 154 assets · reference files live (git-ignored) under `p
 | missing-reference | 8 |
 | deferred | 2 |
 | superseded | 3 |
-| reference-supplied | 32 |
+| reference-supplied | 31 |
+| in-progress | 5 |
 | reference-only | 3 |
-| in-progress | 2 |
 | awaiting-visual-approval | 7 |
 
 ## character
@@ -80,6 +80,8 @@ Updated: 2026-12-05 · 154 assets · reference files live (git-ignored) under `p
 | `gable-house-prototype` | Phase 1 gable-roof house prototype | superseded | procedural-environment | 1 |  | — |
 | `energy-cutaway-house` | ENV04 Energy cutaway house | approved | procedural-environment | 3 |  | — |
 | `neighbour-street` | Neighbouring houses + street (night blackout) | awaiting-visual-approval | procedural-environment | 6 |  | — |
+| `twin-solar-houses` | Twin solar houses (comparison exterior) | in-progress | procedural-environment | 6 |  | — |
+| `twin-cutaway-houses` | Twin cutaway houses (comparison section) | in-progress | procedural-environment | 6 |  | — |
 
 **`modern-thai-house`** — Rebuilt to board 05 ENV01: flat-roof two-storey block, recessed glazing with lit interiors, terrace planters, tilted PV array on racks, garage/service wing, utility meter on a separate boundary-wall pillar, tropical landscaping. Day/golden/night/blackout via lighting presets + power state.
 - Palette: concrete `#D9D6CF` (estimated), render-white `#F2EFE8` (estimated), window-frame `#2A2A2E` (estimated), interior-warm `#F59E0B` (sheet-swatch), pv-glass `#1E3A8A` (estimated), foliage `#4E8C3A` (estimated)
@@ -112,6 +114,14 @@ Updated: 2026-12-05 · 154 assets · reference files live (git-ignored) under `p
 **`neighbour-street`** — modern-thai-house option neighbours:true; backupRooms lights only selected windows.
 - Implementation: `src/engine/environments/Neighbours.tsx`
 
+**`twin-solar-houses`** — Two copies of modern-thai-house 24 m apart (anchors suffixed A/B plus 'between'). EP008 Stage 1 prototype; approved houses unchanged by default.
+- Animation: per-house-options, microinverters, panel-reveal, canopy-trees
+- Implementation: `src/engine/environments/registry.tsx`
+
+**`twin-cutaway-houses`** — Two copies of energy-cutaway-house 19 m apart. No energy flows yet: per-house simulation is EP008 Stage 2 work.
+- Animation: per-house-options, microinverters, panel-reveal, central-inverter-toggle
+- Implementation: `src/engine/environments/registry.tsx`
+
 ## equipment
 
 | ID | Name | Status | Model | Phase | Scale | Reference |
@@ -128,7 +138,7 @@ Updated: 2026-12-05 · 154 assets · reference files live (git-ignored) under `p
 | `transformer` | Pole-mounted transformer | reference-supplied | procedural-mesh | 3 | 1 m (real-world-typical) | 05-solar-house-environment-sheet.png ENV06 label |
 | `ev-charger` | EV charger (wallbox) | approved | procedural-mesh | 3 | 0.5 m (real-world-typical) | 02-cinematic-reference-board.png §08; 05-solar-house-environment-sheet.png ENV03 |
 | `electric-vehicle` | Electric vehicle | approved | procedural-mesh | 3 | 1.5 m (real-world-typical) | 02-cinematic-reference-board.png §08; 05-solar-house-environment-sheet.png ENV03 |
-| `microinverter` | Microinverter | reference-supplied | procedural-mesh | 3 | 0.25 m (real-world-typical) | vendor-microinverter.webp; micro-inverter-2-panel.webp; micro-inverter-4-panel.webp |
+| `microinverter` | Microinverter | in-progress | procedural-mesh | 3 | 0.25 m (real-world-typical) | vendor-microinverter.webp; micro-inverter-2-panel.webp; micro-inverter-4-panel.webp |
 | `cables` | Electrical cables / conduit routes | reference-supplied | procedural-mesh | 3 |  | 05-solar-house-environment-sheet.png ENV05 |
 | `light-switch` | Light switch | approved | procedural-mesh | 2 |  | — |
 | `essential-load-board` | Essential-load (backup) distribution board | awaiting-visual-approval | procedural-mesh | 6 |  | — |
@@ -181,9 +191,10 @@ Updated: 2026-12-05 · 154 assets · reference files live (git-ignored) under `p
 - Animation: charging-port-glow
 - Implementation: `src/engine/equipment/Electrical.tsx`
 
-**`microinverter`** —  Supplied references show dark ribbed housings in 1-, 2- and 4-input sizes with a mounting tab, DC connector pairs and an AC trunk lead; build a generic unbranded model (no vendor name).
+**`microinverter`** — Supplied references show dark ribbed housings in 1-, 2- and 4-input sizes with a mounting tab, DC connector pairs and an AC trunk lead; build a generic unbranded model (no vendor name). EP008 Stage 1 prototype: dark ribbed 1-input box under a roof panel (RoofPanel adds an optional lift-to-reveal hinge); LED cyan when producing.
 - Palette: housing `#EEF0F3` (estimated), indicator-ok `#22D3EE` (official)
 - Animation: status-led
+- Implementation: `src/engine/equipment/InverterProps.tsx`
 
 **`cables`**
 - Animation: energy-flow-pulse

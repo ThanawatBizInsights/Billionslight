@@ -11,6 +11,7 @@
  */
 import { rand } from "../animation/core";
 import { SolarPanel } from "../equipment/Solar";
+import { RoofPanel } from "../equipment/InverterProps";
 import { UtilityMeter } from "../equipment/Electrical";
 import type { EnergyState } from "../energy-flow/scenario";
 import type { Vec3 } from "../../schemas/episode";
@@ -175,9 +176,17 @@ export interface SolarHouseProps {
   backupGlow?: number;
   /** Neighbouring houses along the street (option `neighbours: true`); their windows follow utility power. */
   neighbourLight?: number;
+  /**
+   * EP008 (opt-in, 2026-12-16): module-level inverters on the PV rails, and an optional underside reveal of one
+   * module ({ row, col, lift } with lift in radians). Unset = the approved array, unchanged.
+   */
+  microinverters?: boolean;
+  revealPanel?: { row: number; col: number; lift: number };
+  /** Background neighbour silhouettes (default true = approved look; twin layouts turn them off). */
+  backdrop?: boolean;
 }
 
-export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLights, backupRooms, backupGlow = 0, neighbourLight }: SolarHouseProps) {
+export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLights, backupRooms, backupGlow = 0, neighbourLight, microinverters, revealPanel, backdrop = true }: SolarHouseProps) {
   const glow = interiorGlow;
   const living = backupRooms?.includes("living") ?? false;
   const upperBackup = backupRooms?.includes("upper") ?? false;
@@ -238,9 +247,14 @@ export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLig
       {/* tilted PV array on racks (flat roof) */}
       {pvRowsZ.map((z, r) => (
         <group key={r} position={[PV.cx, ROOF_Y + 0.55 + (r === 0 ? 0.15 : 0), z]}>
-          {Array.from({ length: PV.cols }, (_, c) => (
-            <SolarPanel key={c} position={[(c - (PV.cols - 1) / 2) * 1.08, 0, 0]} rotation={[PV.tilt, 0, 0]} generation={pvGeneration} scale={1} />
-          ))}
+          {Array.from({ length: PV.cols }, (_, c) =>
+            microinverters || revealPanel ? (
+              <RoofPanel key={c} position={[(c - (PV.cols - 1) / 2) * 1.08, 0, 0]} tilt={PV.tilt} generation={pvGeneration} micro={microinverters === true}
+                lift={revealPanel && revealPanel.row === r && revealPanel.col === c ? revealPanel.lift : 0} producing={pvGeneration > 0.01} />
+            ) : (
+              <SolarPanel key={c} position={[(c - (PV.cols - 1) / 2) * 1.08, 0, 0]} rotation={[PV.tilt, 0, 0]} generation={pvGeneration} scale={1} />
+            ),
+          )}
           {[-3, 3].map((x) => (
             <group key={x}>
               <Box size={[0.06, 0.55, 0.06]} position={[x, -0.25, -0.6]} color="#8D96A3" />
@@ -303,7 +317,7 @@ export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLig
       <Bollard position={[5.2, 0, 7.6]} glow={gardenLights} />
       {neighbourLight !== undefined && <Street windowLight={neighbourLight} />}
       {/* background neighbours (silhouettes) */}
-      {[
+      {backdrop && [
         [-16, -10, 7, 6],
         [17, -8, 8, 5],
         [-2, -18, 10, 7],

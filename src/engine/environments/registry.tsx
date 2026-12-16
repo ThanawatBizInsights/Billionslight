@@ -15,6 +15,7 @@ import { ModernSolarHouse, SOLAR_HOUSE_ANCHORS, SOLAR_HOUSE_CABLES } from "./Mod
 import { LIVING_ROOM_ANCHORS, LivingRoom } from "./LivingRoom";
 import { GARAGE_ANCHORS, GarageServiceArea, garageCables } from "./GarageServiceArea";
 import { ReviewStudio } from "./ReviewStudio";
+import { CanopyTree } from "./nature";
 import { EssentialLoadBoard, StandFan, WaterHeater, WifiRouter } from "../equipment/BackupProps";
 import { CUTAWAY_ANCHORS, CUTAWAY_APPLIANCES, CUTAWAY_EXTRA_APPLIANCES, CutawayHouse, cutawayCables } from "./CutawayHouse";
 
@@ -222,6 +223,79 @@ export const ENVIRONMENTS: Record<string, EnvironmentDefinition> = {
       />
     ),
   },
+};
+
+// ---------------------------------------------------------------- EP008 twin houses (Stage 1 prototype, 2026-12-16)
+/** Two identical houses side by side (house B = house A shifted +x). Same sun, same array; only the options differ. */
+const TWIN_SOLAR_GAP = 24;
+const TWIN_CUTAWAY_GAP = 19;
+const shiftX = (p: Vec3, dx: number): Vec3 => [p[0] + dx, p[1], p[2]];
+const twinAnchors = (base: Record<string, Vec3>, gap: number): Record<string, Vec3> => ({
+  ...Object.fromEntries(Object.entries(base).flatMap(([k, v]) => [[`${k}A`, v], [`${k}B`, shiftX(v, gap)]])),
+  between: [gap / 2, 2.5, 3],
+});
+const sub = (options: Record<string, unknown>, k: "a" | "b") => ({ ...options, ...((options[k] as Record<string, unknown> | undefined) ?? {}) });
+
+ENVIRONMENTS["twin-solar-houses"] = {
+  id: "twin-solar-houses",
+  label: "EP008 Two identical solar houses (A = string inverter, B = microinverters)",
+  anchors: twinAnchors(SOLAR_HOUSE_ANCHORS, TWIN_SOLAR_GAP),
+  cables: {},
+  focus: [TWIN_SOLAR_GAP / 2, 3.2, 0],
+  shadowExtent: 30,
+  atmosphere: { center: [TWIN_SOLAR_GAP / 2, 3, 5], size: [44, 7, 12], count: 90 },
+  defaultState: (l, e) => ({ power: e?.housePower ?? 1, lights: lightsFor(l), gardenLights: lightsFor(l) }),
+  render: ({ frame, lighting, energy, state, options }) =>
+    (["a", "b"] as const).map((k, i) => {
+      const o = sub(options, k);
+      return (
+        <group key={k} position={[i * TWIN_SOLAR_GAP, 0, 0]}>
+          <ModernSolarHouse
+            frame={frame}
+            interiorGlow={Math.max(lighting.interiorGlow * state.lights!, 0) * state.power!}
+            energy={energy?.state ?? IDLE_ENERGY_STATE}
+            pvGeneration={energy?.pvGeneration ?? 0}
+            gardenLights={state.gardenLights! * state.power!}
+            microinverters={o.microinverters === true}
+            revealPanel={o.revealPanel as { row: number; col: number; lift: number } | undefined}
+            backdrop={false}
+          />
+        </group>
+      );
+    }).concat(
+      // optional shade trees (world positions), e.g. one tree per house at the same relative spot for a fair shading demo
+      ((options.trees as { x: number; z: number; height?: number; spread?: number; seed?: number }[] | undefined) ?? []).map((t, i) => (
+        <CanopyTree key={`tree${i}`} position={[t.x, 0, t.z]} seed={t.seed ?? 11} height={t.height ?? 7} spread={t.spread ?? 3} />
+      )),
+    ),
+};
+
+ENVIRONMENTS["twin-cutaway-houses"] = {
+  id: "twin-cutaway-houses",
+  label: "EP008 Two identical cutaway houses (A = string inverter, B = microinverters)",
+  anchors: twinAnchors(CUTAWAY_ANCHORS, TWIN_CUTAWAY_GAP),
+  cables: {},
+  focus: [TWIN_CUTAWAY_GAP / 2 + 1.6, 2.6, 0],
+  shadowExtent: 26,
+  atmosphere: { center: [TWIN_CUTAWAY_GAP / 2, 3, 2], size: [36, 6, 8], count: 60 },
+  defaultState: ENVIRONMENTS["energy-cutaway-house"]!.defaultState,
+  adjustLighting: ENVIRONMENTS["energy-cutaway-house"]!.adjustLighting,
+  render: ({ frame, energy, options, state, lighting, batterySoc }) =>
+    (["a", "b"] as const).map((k, i) => (
+      <group key={k} position={[i * TWIN_CUTAWAY_GAP, 0, 0]}>
+        <CutawayHouse
+          batterySoc={batterySoc}
+          night={lighting.interiorGlow}
+          frame={frame}
+          energy={energy?.state ?? IDLE_ENERGY_STATE}
+          housePower={energy?.housePower ?? 1}
+          backupPower={energy?.backupPower ?? 0}
+          pvGeneration={energy?.pvGeneration ?? 0}
+          options={sub(options, k)}
+          state={state}
+        />
+      </group>
+    )),
 };
 
 export function getEnvironment(id: string): EnvironmentDefinition {

@@ -531,6 +531,13 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   the owner in final-approval, 1920×1080, 151.1 s incl. outro, 14/15 QC + 1 warning = intended static-camera holds in S05/S06,
   single machine 38 min 28 s, artifact until 2027-03-15). Social copy drafted 2026-12-16 (`docs/episodes/ep007-social.md`,
   awaiting owner approval). Claims stay needs-human-review.
+- **EP008** `ep008-inverter-comparison` (tag `Inverter_Comparison`) — Stage 1 presented 2026-12-16
+  (`docs/episodes/ep008-stage1-plan.md`, D1–D9 awaiting the owner). Narrative `scripts/episodes/ep008-lines.mjs` (24 lines,
+  1,496 billable characters, ≈ 126 s). Prototype (opt-in, unapproved) engine additions: `Microinverter` + `RoofPanel`
+  lift-to-reveal (`src/engine/equipment/InverterProps.tsx`); `ModernSolarHouse` options `microinverters` / `revealPanel` /
+  `backdrop`; `CutawayHouse` options `pvCols` / `microinverters` / `revealPanel` / `centralInverter`; environments
+  `twin-solar-houses` (24 m apart, anchors suffixed A/B + `between`, optional `trees`) and `twin-cutaway-houses` (19 m).
+  Defaults unchanged for EP001–EP007. Reference frames + covers: `scripts/episodes/build-ep008-reference.mjs`.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).

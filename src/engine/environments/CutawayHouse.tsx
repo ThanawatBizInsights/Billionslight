@@ -12,10 +12,13 @@
  *   system: "on-grid" | "hybrid"   battery: boolean (hybrid only)
  *   backupLoads: string[]          default ["fridge", "light-living", "fan"]
  *   clouds: boolean                drifting clouds (visual only)
+ *   EP008 (opt-in, defaults = approved look): pvCols (6) modules per row; microinverters: boolean;
+ *   centralInverter (true): false hides the wall inverter; revealPanel { row, col, lift } lifts one module.
  * Simplified educational model — not a wiring or installation diagram.
  */
 import { EssentialLoadBoard, WaterHeater, WifiRouter } from "../equipment/BackupProps";
 import { CtClamp } from "../equipment/ExportProps";
+import { RoofPanel } from "../equipment/InverterProps";
 import { RoundedBox } from "@react-three/drei";
 import { EQUIPMENT_INDICATOR_COLORS } from "../../config/energy-flow";
 import { rand } from "../animation/core";
@@ -418,6 +421,9 @@ export function CutawayHouse({ frame, energy, housePower, backupPower, pvGenerat
   const invOut = Math.min(1, (f["inverter-to-house"].kw + f["inverter-to-backup"].kw + f["inverter-to-grid"].kw) / 5);
   const W = H.x1 - H.x0;
   const D = H.z1 - H.z0;
+  const pvCols = typeof options.pvCols === "number" ? options.pvCols : 6;
+  const micro = options.microinverters === true;
+  const reveal = options.revealPanel as { row: number; col: number; lift: number } | undefined;
   return (
     <group>
       {/* ground */}
@@ -456,9 +462,14 @@ export function CutawayHouse({ frame, energy, housePower, backupPower, pvGenerat
       <Box size={[W + 0.4, 0.2, D + 0.4]} position={[0, ROOF + 0.1, 0]} color={C.roof} />
       {[-1.2, 0.6].map((zz, r) => (
         <group key={r} position={[0, ROOF + 0.55 + (r ? 0 : 0.12), zz]}>
-          {Array.from({ length: 6 }, (_, c) => (
-            <SolarPanel key={c} position={[(c - 2.5) * 1.1, 0, 0]} rotation={[0.3, 0, 0]} generation={pvGeneration} />
-          ))}
+          {Array.from({ length: pvCols }, (_, c) =>
+            micro || reveal ? (
+              <RoofPanel key={c} position={[(c - (pvCols - 1) / 2) * 1.1, 0, 0]} tilt={0.3} generation={pvGeneration} micro={micro}
+                lift={reveal && reveal.row === r && reveal.col === c ? reveal.lift : 0} producing={pvGeneration > 0.01} />
+            ) : (
+              <SolarPanel key={c} position={[(c - (pvCols - 1) / 2) * 1.1, 0, 0]} rotation={[0.3, 0, 0]} generation={pvGeneration} />
+            ),
+          )}
         </group>
       ))}
       {/* garage: roof cut away so the service equipment stays visible; a thin beam marks the roofline */}
@@ -485,7 +496,7 @@ export function CutawayHouse({ frame, energy, housePower, backupPower, pvGenerat
       ))}
 
       {/* garage service area */}
-      <WallInverter position={EQUIP.inverter} variant={hybrid ? "hybrid" : "on-grid"} mode={energy.inverterMode} output={invOut} frame={frame} />
+      {options.centralInverter !== false && <WallInverter position={EQUIP.inverter} variant={hybrid ? "hybrid" : "on-grid"} mode={energy.inverterMode} output={invOut} frame={frame} />}
       {battery && <BatteryStack position={EQUIP.battery} modules={3} stateOfCharge={batterySoc ?? 0.7} charging={f["inverter-to-battery"].active} discharging={f["battery-to-inverter"].active} />}
       <DistributionBoard position={EQUIP.db} doorOpen={state.dbDoor ?? 0.9} powered={housePower > 0.5 || backupPower > 0.5} />
       {hybrid && options.essentialBoard === true && <EssentialLoadBoard position={[EQUIP.backup[0], EQUIP.backup[1] - 0.05, EQUIP.backup[2] + 0.02]} scale={0.85} powered={backupPower > 0.5} doorOpen={state.dbDoor ?? 0.9} />}
