@@ -2,7 +2,7 @@
 
 _Generated from `src/assets/asset-manifest.json` by `node scripts/manifest-report.mjs` — edit the JSON, not this file._
 
-Updated: 2026-12-05 · 156 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
+Updated: 2026-12-05 · 158 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
 
 | Status | Count |
 |---|---|
@@ -12,9 +12,9 @@ Updated: 2026-12-05 · 156 assets · reference files live (git-ignored) under `p
 | deferred | 2 |
 | superseded | 3 |
 | reference-supplied | 31 |
-| in-progress | 5 |
+| in-progress | 6 |
 | reference-only | 3 |
-| awaiting-visual-approval | 7 |
+| awaiting-visual-approval | 8 |
 
 ## character
 
@@ -114,12 +114,12 @@ Updated: 2026-12-05 · 156 assets · reference files live (git-ignored) under `p
 **`neighbour-street`** — modern-thai-house option neighbours:true; backupRooms lights only selected windows.
 - Implementation: `src/engine/environments/Neighbours.tsx`
 
-**`twin-solar-houses`** — Two copies of modern-thai-house 24 m apart (anchors suffixed A/B plus 'between'). EP008 Stage 1 prototype; approved houses unchanged by default.
-- Animation: per-house-options, microinverters, panel-reveal, canopy-trees
+**`twin-solar-houses`** — Two copies of modern-thai-house 24 m apart (anchors suffixed A/B plus 'between'). EP008: per-house energy via keyframe `systems`, optional `roofShadow` path driven by state `shadow` (same path feeds shadeFromEllipse). Approved houses unchanged by default.
+- Animation: per-house-options, microinverters, panel-reveal, canopy-trees, per-house-simulation, roof-shadow
 - Implementation: `src/engine/environments/registry.tsx`
 
-**`twin-cutaway-houses`** — Two copies of energy-cutaway-house 19 m apart. No energy flows yet: per-house simulation is EP008 Stage 2 work.
-- Animation: per-house-options, microinverters, panel-reveal, central-inverter-toggle
+**`twin-cutaway-houses`** — Two copies of energy-cutaway-house 19 m apart. EP008 Stage 2: each house draws its own derived flows on cables prefixed a/ and b/ (microinverter house: short DC run on the roof, AC trunk down the wall).
+- Animation: per-house-options, microinverters, panel-reveal, central-inverter-toggle, per-house-simulation, prefixed-flow-cables
 - Implementation: `src/engine/environments/registry.tsx`
 
 ## equipment
@@ -430,6 +430,8 @@ Updated: 2026-12-05 · 156 assets · reference files live (git-ignored) under `p
 | `drive-storage` | Google Drive production storage (drive.file) | superseded | data-preset | 6 |  | — |
 | `asset-vault` | Encrypted asset vault (cloud runners) | approved | data-preset | 6 |  | — |
 | `backup-overlays` | Backup overlays: grid status, backup badge, capacity gauge, power cards, load groups, runtime card | awaiting-visual-approval | 2d-overlay | 6 |  | — |
+| `inverter-overlays` | Inverter comparison overlays: module grid, monitoring card (example screen) | awaiting-visual-approval | 2d-overlay | 6 |  | — |
+| `pv-module-model` | Module-level PV array model (string / optimizer / micro, bypass diodes, global MPPT, shading) | in-progress | 2d-overlay | 6 |  | — |
 
 **`energy-flow-language`** —  Superseded palette: see energy-flow-standard (V3).
 - Palette: solarDC `#FBBF24` (official), utilityGridAC `#3B82F6` (official), batteryDC `#22C55E` (official), inverterAC `#22D3EE` (official), householdLoad `#F8FAFC` (official), inactive `#64748B` (official), fault `#EF4444` (official)
@@ -470,6 +472,13 @@ Updated: 2026-12-05 · 156 assets · reference files live (git-ignored) under `p
 
 **`backup-overlays`** — Values derived from the rules engine per frame (EP004 D6/D7).
 - Implementation: `src/components/BackupOverlays.tsx`
+
+**`inverter-overlays`** — Values derived per frame from the module-level PV model (src/engine/energy-flow/pv-array.ts, simplified and illustrative). Module grid is qualitative (brightness, bypass marks, no kW).
+- Animation: module-grid, monitor-card, cross-fade
+- Implementation: `src/components/InverterOverlays.tsx`
+
+**`pv-module-model`** — Generic, deterministic, opt-in via scenario.pvArray (EP001–EP007 unaffected). Simplified educational model, not a yield prediction.
+- Implementation: `src/engine/energy-flow/pv-array.ts`
 
 ## animation-clip
 

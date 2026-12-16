@@ -41,6 +41,10 @@ const GAR = { x0: 5, x1: 9, z0: -4, z1: 3, h: 3.2 }; // garage wing
 
 /** Tilted PV rack layout on the flat roof (exported for cables/anchors). */
 const PV = { cx: -0.9, cz: -1.0, rows: 2, cols: 5, tilt: 0.32, y: ROOF_Y + 0.6 };
+/** Module centres on the roof plane [x, z] (local coordinates), index = row × cols + col — shared with the PV model. */
+export const SOLAR_HOUSE_MODULES: [number, number][] = [PV.cz - 1.0, PV.cz + 0.75].flatMap((z) =>
+  Array.from({ length: PV.cols }, (_, c) => [PV.cx + (c - (PV.cols - 1) / 2) * 1.08, z] as [number, number]),
+);
 
 export const SOLAR_HOUSE_ANCHORS: Record<string, Vec3> = {
   arrayCenter: [PV.cx, PV.y, PV.cz],
@@ -184,9 +188,11 @@ export interface SolarHouseProps {
   revealPanel?: { row: number; col: number; lift: number };
   /** Background neighbour silhouettes (default true = approved look; twin layouts turn them off). */
   backdrop?: boolean;
+  /** EP008: soft tree-shadow footprint over the array (roof coordinates); drawn as a translucent dark patch. */
+  roofShadow?: { x: number; z: number; rx: number; rz: number } | null;
 }
 
-export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLights, backupRooms, backupGlow = 0, neighbourLight, microinverters, revealPanel, backdrop = true }: SolarHouseProps) {
+export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLights, backupRooms, backupGlow = 0, neighbourLight, microinverters, revealPanel, backdrop = true, roofShadow }: SolarHouseProps) {
   const glow = interiorGlow;
   const living = backupRooms?.includes("living") ?? false;
   const upperBackup = backupRooms?.includes("upper") ?? false;
@@ -244,6 +250,16 @@ export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLig
       <Box size={[UF.x1 - UF.x0 + 0.5, 0.22, UF.z1 - UF.z0 + 0.5]} position={[(UF.x0 + UF.x1) / 2, ROOF_Y + 0.11, (UF.z0 + UF.z1) / 2]} color={C.render} />
       <Box size={[GF.x1 - UF.x1, 0.1, UF.z1 - UF.z0]} position={[(UF.x1 + GF.x1) / 2, GF.y0 + GF.h + 0.36, (UF.z0 + UF.z1) / 2]} color={C.roof} />
 
+      {roofShadow && (
+        <group position={[roofShadow.x, ROOF_Y + 1.02, roofShadow.z]} rotation={[-Math.PI / 2, 0, 0]}>
+          {[1, 0.8, 0.6].map((k, i) => (
+            <mesh key={i} scale={[roofShadow.rx * k, roofShadow.rz * k, 1]} renderOrder={5 + i}>
+              <circleGeometry args={[1, 28]} />
+              <meshBasicMaterial color="#0B1A30" transparent opacity={0.17} depthWrite={false} />
+            </mesh>
+          ))}
+        </group>
+      )}
       {/* tilted PV array on racks (flat roof) */}
       {pvRowsZ.map((z, r) => (
         <group key={r} position={[PV.cx, ROOF_Y + 0.55 + (r === 0 ? 0.15 : 0), z]}>

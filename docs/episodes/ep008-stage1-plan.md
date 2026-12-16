@@ -206,3 +206,30 @@ Known Stage 1 limits: no flows in the twin environments yet; the garage inverter
 - **D7** Maintenance: technician with harness + hard hat at the roof edge, no tools in hand, no DIY.
 - **D8** Cover concept: A, B or C.
 - **D9** Voice samples ≈ 360 characters (4 lines) after the free dry run; full narration only after you approve samples.
+
+## 16. Owner decision + Stage 2 log (2026-12-16)
+
+**Owner: "approve, Cover A"** — D1–D9 approved, cover concept A.
+
+Stage 2 built (generic, opt-in; EP001–EP007 unchanged — 371/371 tests incl. their regressions):
+- `src/engine/energy-flow/pv-array.ts` — simplified module-level model: cell groups + bypass diodes, global MPPT over the
+  stepped curve, `string` / `optimizer` / `micro` (units may serve several modules, own AC limit), temperature,
+  one illustrative efficiency; `shadowAt` + `shadeFromEllipse` turn a moving roof shadow into shading inputs.
+  Rules engine: `scenario.pvArray` replaces "irradiance × rating" (central inverter still clips at `inverterRatedKw`).
+- Two independent systems under one environment: electrical keyframe `systems` (`a` / `b` patches); twin cutaway cables
+  prefixed `a/` / `b/` draw each house's own derived flows (house B: short DC run on the roof, AC trunk down the wall).
+- `twin-solar-houses` option `roofShadow` (path) driven by environment state `shadow` 0→1 — the same path generates the
+  keyframe shading, so the picture and the numbers stay in step (tested).
+- Overlays (`src/components/InverterOverlays.tsx`): `module-grid` (qualitative tiles: full / reduced / bypass diode, no
+  kW — D4) and `monitor-card` (labelled "ตัวอย่างหน้าจอ": system / String level vs per module).
+- Builder `scripts/episodes/build-ep008.mjs` (`npx tsx`), tests `tests/ep008.test.ts` (21), stills
+  `scripts/episodes/ep008-stage2-stills.mjs` → `renders/ep008-stage2/`, cover A in 9:16 / 4:5 / 16:9
+  (`scripts/episodes/build-ep008-cover-scenes.mjs`, `renders/ep008-covers/`).
+- Illustrative values: both houses 10 × 500 W, same sun, same 4.85 kW load (= clear-sky AC of both, so no import),
+  grid-tied, export never assumed. Under the tree shadow: house A (one String, one MPPT) loses more than house B; house B's
+  shaded modules still produce less. Monitoring scene uses one example underperforming module (7).
+- **D7 deviation:** no approved technician model exists (`temp-engineer` must not be used), so S06b shows the access
+  difference with captions ("ให้ช่างผู้ชำนาญพร้อมอุปกรณ์ความปลอดภัยเท่านั้น") and no person on the roof. A technician
+  needs a separate character approval.
+- Voice: free dry run 1,496 characters (= plan). Samples generated in session under D9: ton-o1, sunny-03, narr-05,
+  sunny-04 = **344 characters billed** (= dry run). Remaining 20 lines = 1,152 characters, awaiting approval.

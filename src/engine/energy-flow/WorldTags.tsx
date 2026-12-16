@@ -91,7 +91,7 @@ export function worldTagText(o: Pick<Overlay, "text" | "value">, inputs: WorldVa
   return base.includes("{v}") ? base.replace("{v}", v) : base ? `${base} ${v}` : v;
 }
 
-export function WorldTags({ tags, frame, shot, resolve, inputs }: { tags: Overlay[]; frame: number; shot: CameraShot; resolve: (p: Vec3 | string) => Vec3 | null; inputs: WorldValueInputs }) {
+export function WorldTags({ tags, frame, shot, resolve, inputs }: { tags: Overlay[]; frame: number; shot: CameraShot; resolve: (p: Vec3 | string) => Vec3 | null; inputs: WorldValueInputs | ((system?: string) => WorldValueInputs) }) {
   const { width, height } = useVideoConfig();
   const u = layoutUnit(width, height);
   const vertical = height > width * 1.2;
@@ -114,7 +114,7 @@ export function WorldTags({ tags, frame, shot, resolve, inputs }: { tags: Overla
       const py = s.y * height;
       const lx = Math.min(Math.max(px, (sa.left + 0.14) * width), (1 - sa.right - 0.14) * width);
       const ly = Math.min(Math.max(py - lift, (sa.top + 0.03) * height), (1 - sa.bottom - 0.05) * height);
-      return { o, opacity, color, px, py, lx, ly, text: worldTagText(o, inputs) };
+      return { o, opacity, color, px, py, lx, ly, text: worldTagText(o, typeof inputs === "function" ? inputs(o.system) : inputs) };
     })
     .filter((x): x is NonNullable<typeof x> => x !== null);
   if (items.length === 0) return null;

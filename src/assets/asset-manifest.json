@@ -3566,10 +3566,12 @@
         "per-house-options",
         "microinverters",
         "panel-reveal",
-        "canopy-trees"
+        "canopy-trees",
+        "per-house-simulation",
+        "roof-shadow"
       ],
       "implementation": "src/engine/environments/registry.tsx",
-      "notes": "Two copies of modern-thai-house 24 m apart (anchors suffixed A/B plus 'between'). EP008 Stage 1 prototype; approved houses unchanged by default."
+      "notes": "Two copies of modern-thai-house 24 m apart (anchors suffixed A/B plus 'between'). EP008: per-house energy via keyframe `systems`, optional `roofShadow` path driven by state `shadow` (same path feeds shadeFromEllipse). Approved houses unchanged by default."
     },
     {
       "references": [],
@@ -3585,10 +3587,44 @@
         "per-house-options",
         "microinverters",
         "panel-reveal",
-        "central-inverter-toggle"
+        "central-inverter-toggle",
+        "per-house-simulation",
+        "prefixed-flow-cables"
       ],
       "implementation": "src/engine/environments/registry.tsx",
-      "notes": "Two copies of energy-cutaway-house 19 m apart. No energy flows yet: per-house simulation is EP008 Stage 2 work."
+      "notes": "Two copies of energy-cutaway-house 19 m apart. EP008 Stage 2: each house draws its own derived flows on cables prefixed a/ and b/ (microinverter house: short DC run on the roof, AC trunk down the wall)."
+    },
+    {
+      "id": "inverter-overlays",
+      "name": "Inverter comparison overlays: module grid, monitoring card (example screen)",
+      "category": "visual-language",
+      "status": "awaiting-visual-approval",
+      "modelType": "2d-overlay",
+      "phase": 6,
+      "references": [],
+      "palette": {},
+      "notes": "Values derived per frame from the module-level PV model (src/engine/energy-flow/pv-array.ts, simplified and illustrative). Module grid is qualitative (brightness, bypass marks, no kW).",
+      "implementation": "src/components/InverterOverlays.tsx",
+      "issues": [],
+      "animationCapabilities": [
+        "module-grid",
+        "monitor-card",
+        "cross-fade"
+      ]
+    },
+    {
+      "id": "pv-module-model",
+      "name": "Module-level PV array model (string / optimizer / micro, bypass diodes, global MPPT, shading)",
+      "category": "visual-language",
+      "status": "in-progress",
+      "modelType": "2d-overlay",
+      "phase": 6,
+      "references": [],
+      "palette": {},
+      "notes": "Generic, deterministic, opt-in via scenario.pvArray (EP001–EP007 unaffected). Simplified educational model, not a yield prediction.",
+      "implementation": "src/engine/energy-flow/pv-array.ts",
+      "issues": [],
+      "animationCapabilities": []
     }
   ]
 }

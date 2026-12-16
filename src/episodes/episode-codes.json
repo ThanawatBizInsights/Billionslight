@@ -64,6 +64,15 @@
       "language": "TH",
       "titleTh": "ไฟโซลาร์ส่วนเกินไปไหน?",
       "titleEn": "Understanding Zero Export and Excess Solar Energy"
+    },
+    "ep008-inverter-comparison": {
+      "code": "EP008",
+      "tag": "Inverter_Comparison",
+      "category": "Equipment",
+      "topic": "String inverters vs microinverters: DC/AC conversion point, partial shading (qualitative), monitoring, access, cost and battery compatibility",
+      "language": "TH",
+      "titleTh": "String Inverter กับ Microinverter ต่างกันอย่างไร?",
+      "titleEn": "String Inverter vs Microinverter"
     }
   }
 }

@@ -279,8 +279,32 @@ export const ElectricalScenario = z.object({
    * resolveGridReconnect(), which inserts the reconnection keyframe.
    */
   reconnectDelayMinutes: z.number().nonnegative().optional(),
+  /**
+   * Module-level PV array (EP008, optional): when set, the PV power available to the rules engine comes from the
+   * simplified module model (src/engine/energy-flow/pv-array.ts — shading, bypass diodes, MPPT, string / optimizer /
+   * microinverter architecture, conversion efficiency) instead of pvRatedKw × solarIrradiance. Illustrative only.
+   */
+  pvArray: z
+    .object({
+      architecture: z.enum(["string", "optimizer", "micro"]),
+      modules: z.number().int().positive(),
+      moduleRatedW: z.number().positive(),
+      subStrings: z.number().int().positive().optional(),
+      shading: z.record(z.string(), z.union([z.number().min(0).max(1), z.array(z.number().min(0).max(1))])).optional(),
+      diffuseFraction: z.number().min(0).max(1).optional(),
+      cellTempC: z.number().optional(),
+      tempCoeff: z.number().optional(),
+      mpptInputs: z.array(z.array(z.number().int().nonnegative())).optional(),
+      units: z.array(z.array(z.number().int().nonnegative())).optional(),
+      unitRatedW: z.number().positive().optional(),
+      efficiency: z.number().gt(0).max(1).optional(),
+      optimizerEfficiency: z.number().gt(0).max(1).optional(),
+    })
+    .optional(),
 });
 export type ElectricalScenario = z.infer<typeof ElectricalScenario>;
+/** Partial scenario applied on top of a keyframe's scenario for one named system (no defaults are filled in). */
+export const ElectricalScenarioPatch = ElectricalScenario.partial();
 
 export const ElectricalStateKeyframe = z.object({
   frame: Frame,
@@ -294,6 +318,11 @@ export const ElectricalStateKeyframe = z.object({
    * time is implied (it varies by equipment). 0 / unset = no gap (legacy).
    */
   transferFrames: z.number().int().nonnegative().optional(),
+  /**
+   * Named sub-systems sharing this keyframe's conditions (EP008 twin houses): each patch overrides the scenario for
+   * that system only. Environments whose cable ids start with "<system>/" draw that system's derived flows.
+   */
+  systems: z.record(z.string(), ElectricalScenarioPatch).optional(),
 });
 
 // ----------------------------------------------------------------- dialogue
@@ -388,7 +417,7 @@ export const EnergyBalanceRow = z.enum(["solar", "solarAvailable", "solarActual"
 const Anchor = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 export const OverlayItem = z.object({
   id: z.string(),
-  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps", "power-meter", "energy-counter", "power-time-graph", "equal-energy", "bill-card", "pv-capacity", "grid-point", "priority-card", "compare-cards", "world-tag"]),
+  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps", "power-meter", "energy-counter", "power-time-graph", "equal-energy", "bill-card", "pv-capacity", "grid-point", "priority-card", "compare-cards", "module-grid", "monitor-card", "world-tag"]),
   text: z.string().optional(),
   /**
    * world-tag: label pinned to a 3D point of the scene (environment anchor name or [x, y, z]) and projected with
@@ -514,6 +543,10 @@ export const OverlayItem = z.object({
    * engine (never typed). `note` is a short Thai caption under the card's title.
    */
   cases: z.array(z.object({ label: z.string(), note: z.string().optional(), scenario: ElectricalScenario })).min(1).max(3).optional(),
+  /** module-grid / monitor-card / world-tag: read this sub-system of the keyframes (`systems`), e.g. "a" or "b". */
+  system: z.string().optional(),
+  /** module-grid / monitor-card: tiles per row (default 5). */
+  columns: z.number().int().positive().optional(),
   bill: z.object({ kw: z.number().nonnegative(), hoursPerDay: z.number().min(0).max(24), days: z.number().int().positive(), rate: z.number().nonnegative() }).optional(),
   /** bill-card: footnote text (defaults to the tiered-rate / Ft / service / VAT disclaimer). */
   footnote: z.string().optional(),

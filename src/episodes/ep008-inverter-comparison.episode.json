@@ -1,0 +1,2681 @@
+{
+  "schemaVersion": 1,
+  "id": "ep008-inverter-comparison",
+  "title": "String Inverter กับ Microinverter ต่างกันอย่างไร?",
+  "topic": "String inverters vs microinverters on two identical houses (10 × 500 W, same sun, same load): where DC becomes AC (central inverter vs under each module), how partial shade affects each (simplified bypass-diode + global-MPPT model, shown qualitatively; multiple MPPT inputs and DC optimizers also reduce mismatch), monitoring level (system/string vs per module, model-dependent), maintenance access, cost and roof fit as qualitative tendencies, and battery compatibility (DC- or AC-coupled, product-dependent). No universal cost, efficiency, warranty or safety claims; no wiring instructions; electrical and roof work by qualified installers only.",
+  "language": "th",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "subtitles": {
+    "enabled": true,
+    "maxCharsPerLine": 26,
+    "maxLines": 2,
+    "speakerNames": false
+  },
+  "audio": [
+    {
+      "id": "bed",
+      "kind": "music",
+      "asset": "music-bright-bed",
+      "from": 0,
+      "volume": 0.3,
+      "fadeInFrames": 20,
+      "fadeOutFrames": 45,
+      "duckUnderDialogue": true
+    }
+  ],
+  "audioMix": {
+    "dialogueVolume": 1,
+    "duckTo": 0.25,
+    "duckRampFrames": 8
+  },
+  "branding": {
+    "showLogo": true
+  },
+  "scenes": [
+    {
+      "id": "oA-houses",
+      "title": "A/B Two identical houses → both roofs: 10 × 500 W, same sun",
+      "durationInFrames": 210,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-aerial",
+            "subject": [
+              13,
+              2.5,
+              0.5
+            ],
+            "params": {
+              "start": {
+                "distance": 50,
+                "height": 32,
+                "azimuth": 0.92,
+                "fov": 44
+              },
+              "end": {
+                "distance": 46,
+                "height": 30,
+                "azimuth": 0.92,
+                "fov": 44
+              }
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "preset": "aerial-to-roof",
+            "subject": [
+              13,
+              2.5,
+              0.5
+            ],
+            "subject2": [
+              11.1,
+              6.5,
+              -1
+            ],
+            "params": {
+              "start": {
+                "distance": 46,
+                "height": 30,
+                "azimuth": 0.92,
+                "fov": 44
+              },
+              "end": {
+                "distance": 38,
+                "height": 22,
+                "azimuth": 0.95,
+                "fov": 42
+              }
+            },
+            "labels": false,
+            "onLine": "narr-o2",
+            "offset": -6
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-o1",
+          "text": "บ้านสองหลังนี้ ติดแผงโซลาร์เหมือนกันทุกอย่าง",
+          "speak": "[warmly] บ้านสองหลังนี้… ติดแผงโซลาร์เหมือนกันทุกอย่าง",
+          "from": 4
+        },
+        {
+          "id": "narr-o2",
+          "text": "10 แผง รวม 5 kWp แดดเท่ากัน",
+          "speak": "สิบแผง รวมห้ากิโลวัตต์… แดดเท่ากัน",
+          "from": 120
+        }
+      ],
+      "overlays": [
+        {
+          "id": "a",
+          "kind": "world-tag",
+          "world": "frontStepsA",
+          "text": "บ้าน A",
+          "from": 10,
+          "durationInFrames": 3000,
+          "style": "large",
+          "untilLine": "narr-o2"
+        },
+        {
+          "id": "b",
+          "kind": "world-tag",
+          "world": "frontStepsB",
+          "text": "บ้าน B",
+          "from": 10,
+          "durationInFrames": 3000,
+          "style": "large",
+          "untilLine": "narr-o2"
+        },
+        {
+          "id": "pa",
+          "kind": "world-tag",
+          "world": "arrayCenterA",
+          "text": "10 แผง × 500 W",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC",
+          "onLine": "narr-o2",
+          "offset": 14
+        },
+        {
+          "id": "pb",
+          "kind": "world-tag",
+          "world": "arrayCenterB",
+          "text": "10 แผง × 500 W",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC",
+          "onLine": "narr-o2",
+          "offset": 14
+        }
+      ],
+      "claimIds": [
+        "c-identical"
+      ]
+    },
+    {
+      "id": "oC-cutaway",
+      "title": "C Twin cutaway: A sends DC to a central inverter · B converts to AC under the panels (live per-house flows)",
+      "durationInFrames": 111,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 8
+      },
+      "environment": {
+        "id": "twin-cutaway-houses",
+        "options": {
+          "pvCols": 5,
+          "a": {},
+          "b": {
+            "microinverters": true,
+            "centralInverter": false,
+            "revealPanel": {
+              "row": 1,
+              "col": 2,
+              "lift": 0.95
+            }
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              11.1,
+              2.6,
+              0
+            ],
+            "subject2": [
+              11.1,
+              2.6,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 32,
+                "height": 18,
+                "azimuth": 1,
+                "fov": 46
+              },
+              "end": {
+                "distance": 38,
+                "height": 22,
+                "azimuth": 1,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "dialogue": [
+        {
+          "id": "narr-o3",
+          "text": "แต่ใช้อินเวอร์เตอร์ต่างกัน",
+          "speak": "แต่… ใช้อินเวอร์เตอร์ต่างกัน",
+          "from": 8
+        }
+      ],
+      "overlays": [
+        {
+          "id": "inv",
+          "kind": "world-tag",
+          "world": "inverterA",
+          "text": "A: อินเวอร์เตอร์ส่วนกลาง",
+          "from": 8,
+          "durationInFrames": 3000,
+          "color": "inverterAC"
+        },
+        {
+          "id": "micro",
+          "kind": "world-tag",
+          "world": "roofArrayB",
+          "text": "B: Microinverter ใต้แผง",
+          "from": 20,
+          "durationInFrames": 3000,
+          "color": "inverterAC"
+        },
+        {
+          "id": "q",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "แผงเหมือนกัน\nแต่อินเวอร์เตอร์ต่างกัน!",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.06
+          ],
+          "onLine": "narr-o3",
+          "offset": 10
+        }
+      ],
+      "claimIds": [
+        "c-architectures"
+      ]
+    },
+    {
+      "id": "oD-characters",
+      "title": "D Between the houses → Sunny + Ton",
+      "durationInFrames": 219,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 8
+      },
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-to-characters",
+            "subject": [
+              13,
+              2.5,
+              0.5
+            ],
+            "subject2": [
+              3.25,
+              1.1,
+              7.7
+            ],
+            "params": {
+              "start": {
+                "distance": 26,
+                "height": 9,
+                "azimuth": 0.5
+              },
+              "end": {
+                "distance": 7,
+                "height": 0.9,
+                "azimuth": 0.08
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.2
+            }
+          ],
+          "clips": [
+            {
+              "clip": "wave",
+              "from": 0,
+              "onLine": "sunny-o1",
+              "durationInFrames": 50
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            },
+            {
+              "frame": 0,
+              "onLine": "sunny-o1",
+              "target": [
+                3.25,
+                1.2,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "scratch-head",
+              "from": 0,
+              "onLine": "ton-o1",
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "ton-o1",
+          "castId": "ton",
+          "text": "String Inverter กับ Microinverter ต่างกันยังไง?",
+          "speak": "[curious] สตริงอินเวอร์เตอร์ กับไมโครอินเวอร์เตอร์… ต่างกันยังไง?",
+          "from": 30
+        },
+        {
+          "id": "sunny-o1",
+          "castId": "sunny",
+          "text": "ไปดูกันครับ!",
+          "speak": "[cheerful] ไปดูกันครับ!",
+          "from": 167
+        }
+      ],
+      "overlays": [
+        {
+          "id": "t",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "String Inverter\nกับ Microinverter\nต่างกันยังไง?",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.07
+          ],
+          "onLine": "ton-o1",
+          "offset": 6,
+          "untilLine": "sunny-o1"
+        }
+      ],
+      "claimIds": []
+    },
+    {
+      "id": "s02-dc-ac",
+      "title": "S02 Panels make DC, the house uses AC; the inverter converts (house A, live flows with DC / AC labels)",
+      "durationInFrames": 316,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "twin-cutaway-houses",
+        "options": {
+          "pvCols": 5,
+          "a": {},
+          "b": {
+            "microinverters": true,
+            "centralInverter": false
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": "roofArrayA",
+            "subject2": [
+              3,
+              3.2,
+              0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 14,
+                "height": 7,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 24,
+                "height": 10,
+                "azimuth": 0.39,
+                "fov": 34
+              }
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": "inverterA",
+            "params": {
+              "start": {
+                "distance": 9,
+                "height": 3,
+                "azimuth": 0.45,
+                "fov": 34
+              },
+              "end": {
+                "distance": 9,
+                "height": 3,
+                "azimuth": 0.45,
+                "fov": 34
+              }
+            },
+            "labels": false,
+            "onLine": "sunny-01"
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.4,
+        "labelText": {
+          "a/pv-inverter": "ไฟ DC",
+          "a/inverter-house": "ไฟ AC"
+        }
+      },
+      "dialogue": [
+        {
+          "id": "narr-01",
+          "text": "แผงโซลาร์ผลิตไฟ DC แต่เครื่องใช้ไฟฟ้าในบ้านส่วนใหญ่ใช้ไฟ AC",
+          "speak": "แผงโซลาร์ผลิตไฟดีซี… แต่เครื่องใช้ไฟฟ้าในบ้านส่วนใหญ่ ใช้ไฟเอซี",
+          "from": 10
+        },
+        {
+          "id": "sunny-01",
+          "castId": "sunny",
+          "text": "อินเวอร์เตอร์จึงทำหน้าที่เปลี่ยน DC เป็น AC ครับ",
+          "speak": "อินเวอร์เตอร์ จึงทำหน้าที่เปลี่ยนดีซี เป็นเอซีครับ",
+          "from": 165
+        }
+      ],
+      "overlays": [
+        {
+          "id": "dc",
+          "kind": "world-tag",
+          "world": "roofArrayA",
+          "text": "แผงผลิตไฟ DC",
+          "from": 10,
+          "durationInFrames": 3000,
+          "color": "solarDC",
+          "style": "large",
+          "untilLine": "sunny-01"
+        },
+        {
+          "id": "inv",
+          "kind": "world-tag",
+          "world": "inverterA",
+          "text": "อินเวอร์เตอร์: DC → AC",
+          "from": 0,
+          "durationInFrames": 3000,
+          "color": "inverterAC",
+          "style": "large",
+          "onLine": "sunny-01",
+          "offset": 10
+        }
+      ],
+      "claimIds": [
+        "c-dc-ac"
+      ]
+    },
+    {
+      "id": "s03-string",
+      "title": "S03 House A: modules in series (a String) → DC down to the central inverter — conceptual, not a wiring plan",
+      "durationInFrames": 243,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "twin-cutaway-houses",
+        "options": {
+          "pvCols": 5,
+          "a": {},
+          "b": {
+            "microinverters": true,
+            "centralInverter": false
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": "roofArrayA",
+            "subject2": "inverterA",
+            "params": {
+              "start": {
+                "distance": 14,
+                "height": 7,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 16,
+                "height": 6,
+                "azimuth": 0.42,
+                "fov": 34
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.4,
+        "labelText": {
+          "a/pv-inverter": "DC จาก String"
+        }
+      },
+      "dialogue": [
+        {
+          "id": "narr-02",
+          "text": "บ้าน A ต่อแผงหลายแผงเป็นชุด เรียกว่า String แล้วส่งไฟ DC ไปที่อินเวอร์เตอร์ส่วนกลาง",
+          "speak": "บ้านเอ… ต่อแผงหลายแผงเป็นชุด เรียกว่าสตริง แล้วส่งไฟดีซี ไปที่อินเวอร์เตอร์ส่วนกลาง",
+          "from": 10
+        }
+      ],
+      "overlays": [
+        {
+          "id": "grid",
+          "kind": "module-grid",
+          "from": 20,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.05
+          ],
+          "system": "a",
+          "text": "บ้าน A: 1 String (แนวคิด)"
+        },
+        {
+          "id": "note",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ภาพแนวคิด ไม่ใช่แบบติดตั้งจริง",
+          "from": 20,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.9
+          ]
+        },
+        {
+          "id": "inv",
+          "kind": "world-tag",
+          "world": "inverterA",
+          "text": "อินเวอร์เตอร์ส่วนกลาง",
+          "from": 0,
+          "durationInFrames": 3000,
+          "color": "inverterAC",
+          "onLine": "narr-02",
+          "offset": 120
+        }
+      ],
+      "claimIds": [
+        "c-string"
+      ]
+    },
+    {
+      "id": "s04-micro",
+      "title": "S04 House B: a panel lifts to show the microinverter; AC from the roof (a unit may serve one or several modules)",
+      "durationInFrames": 354,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true,
+            "revealPanel": {
+              "row": 1,
+              "col": 2,
+              "lift": 0.95
+            }
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              23.1,
+              6.6,
+              -1.1
+            ],
+            "subject2": [
+              23.1,
+              6.6,
+              -1.1
+            ],
+            "params": {
+              "start": {
+                "distance": 13,
+                "height": 8,
+                "azimuth": 0.6,
+                "fov": 36
+              },
+              "end": {
+                "distance": 9,
+                "height": 5.5,
+                "azimuth": 0.35,
+                "fov": 36
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-03",
+          "text": "บ้าน B มี Microinverter ใต้แผง เปลี่ยนเป็น AC ตั้งแต่บนหลังคา",
+          "speak": "ส่วนบ้านบี… มีไมโครอินเวอร์เตอร์อยู่ใต้แผง เปลี่ยนเป็นเอซี ตั้งแต่บนหลังคา",
+          "from": 10
+        },
+        {
+          "id": "sunny-02",
+          "castId": "sunny",
+          "text": "หนึ่งตัวอาจดูแลหนึ่งแผง หรือหลายแผง แล้วแต่รุ่นครับ",
+          "speak": "หนึ่งตัว อาจดูแลหนึ่งแผง หรือหลายแผง… แล้วแต่รุ่นครับ",
+          "from": 188
+        }
+      ],
+      "overlays": [
+        {
+          "id": "micro",
+          "kind": "world-tag",
+          "world": "arrayCenterB",
+          "text": "Microinverter: DC → AC บนหลังคา",
+          "from": 0,
+          "durationInFrames": 3000,
+          "color": "inverterAC",
+          "style": "large",
+          "onLine": "narr-03",
+          "offset": 40
+        },
+        {
+          "id": "unit",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "1 ตัว อาจดูแล 1 แผง หรือหลายแผง\nแล้วแต่รุ่น",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.06
+          ],
+          "onLine": "sunny-02",
+          "offset": 6
+        }
+      ],
+      "claimIds": [
+        "c-micro",
+        "c-micro-units"
+      ]
+    },
+    {
+      "id": "s05-shading",
+      "title": "S05 Same tree shadow on both roofs: shaded modules produce less in both; how much the others are affected depends on stringing / bypass diodes / MPPT (qualitative)",
+      "durationInFrames": 740,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true
+          },
+          "trees": [
+            {
+              "x": -6.4,
+              "z": -1.2,
+              "height": 14,
+              "spread": 3.8
+            },
+            {
+              "x": 17.6,
+              "z": -1.2,
+              "height": 14,
+              "spread": 3.8
+            }
+          ],
+          "roofShadow": {
+            "from": [
+              -5,
+              -1.5
+            ],
+            "to": [
+              -2.5,
+              -1.4
+            ],
+            "rx": 1.3,
+            "rz": 1
+          }
+        },
+        "states": [
+          {
+            "frame": 0,
+            "values": {
+              "shadow": 0
+            },
+            "transitionFrames": 0
+          },
+          {
+            "frame": 0,
+            "onLine": "ton-01",
+            "offset": 30,
+            "values": {
+              "shadow": 0
+            },
+            "transitionFrames": 0
+          },
+          {
+            "frame": 0,
+            "onLine": "ton-01",
+            "offset": 66,
+            "values": {
+              "shadow": 0.25
+            },
+            "transitionFrames": 36
+          },
+          {
+            "frame": 0,
+            "onLine": "ton-01",
+            "offset": 102,
+            "values": {
+              "shadow": 0.5
+            },
+            "transitionFrames": 36
+          },
+          {
+            "frame": 0,
+            "onLine": "ton-01",
+            "offset": 138,
+            "values": {
+              "shadow": 0.75
+            },
+            "transitionFrames": 36
+          },
+          {
+            "frame": 0,
+            "onLine": "ton-01",
+            "offset": 174,
+            "values": {
+              "shadow": 1
+            },
+            "transitionFrames": 36
+          }
+        ]
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              11.1,
+              6.5,
+              -1
+            ],
+            "params": {
+              "start": {
+                "distance": 38,
+                "height": 22,
+                "azimuth": 0.95,
+                "fov": 42
+              },
+              "end": {
+                "distance": 38,
+                "height": 22,
+                "azimuth": 0.95,
+                "fov": 42
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            }
+          },
+          "transitionFrames": 0
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            }
+          },
+          "transitionFrames": 0,
+          "onLine": "ton-01",
+          "offset": 30
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500,
+                "shading": {
+                  "0": [
+                    0.5,
+                    0.15,
+                    0
+                  ],
+                  "5": [
+                    0.1,
+                    0,
+                    0
+                  ]
+                }
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500,
+                "shading": {
+                  "0": [
+                    0.5,
+                    0.15,
+                    0
+                  ],
+                  "5": [
+                    0.1,
+                    0,
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          "transitionFrames": 36,
+          "onLine": "ton-01",
+          "offset": 66
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500,
+                "shading": {
+                  "0": [
+                    0.65,
+                    0.6,
+                    0.5
+                  ],
+                  "5": [
+                    0.3,
+                    0.2,
+                    0.1
+                  ]
+                }
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500,
+                "shading": {
+                  "0": [
+                    0.65,
+                    0.6,
+                    0.5
+                  ],
+                  "5": [
+                    0.3,
+                    0.2,
+                    0.1
+                  ]
+                }
+              }
+            }
+          },
+          "transitionFrames": 36,
+          "onLine": "ton-01",
+          "offset": 102
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500,
+                "shading": {
+                  "0": [
+                    0.65,
+                    0.65,
+                    0.65
+                  ],
+                  "1": [
+                    0.55,
+                    0.35,
+                    0
+                  ],
+                  "5": [
+                    0.3,
+                    0.3,
+                    0.3
+                  ],
+                  "6": [
+                    0.2,
+                    0.05,
+                    0
+                  ]
+                }
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500,
+                "shading": {
+                  "0": [
+                    0.65,
+                    0.65,
+                    0.65
+                  ],
+                  "1": [
+                    0.55,
+                    0.35,
+                    0
+                  ],
+                  "5": [
+                    0.3,
+                    0.3,
+                    0.3
+                  ],
+                  "6": [
+                    0.2,
+                    0.05,
+                    0
+                  ]
+                }
+              }
+            }
+          },
+          "transitionFrames": 36,
+          "onLine": "ton-01",
+          "offset": 138
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500,
+                "shading": {
+                  "0": [
+                    0.5,
+                    0.6,
+                    0.65
+                  ],
+                  "1": [
+                    0.65,
+                    0.6,
+                    0.5
+                  ],
+                  "2": [
+                    0.15,
+                    0,
+                    0
+                  ],
+                  "5": [
+                    0.2,
+                    0.3,
+                    0.3
+                  ],
+                  "6": [
+                    0.3,
+                    0.3,
+                    0.2
+                  ]
+                }
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500,
+                "shading": {
+                  "0": [
+                    0.5,
+                    0.6,
+                    0.65
+                  ],
+                  "1": [
+                    0.65,
+                    0.6,
+                    0.5
+                  ],
+                  "2": [
+                    0.15,
+                    0,
+                    0
+                  ],
+                  "5": [
+                    0.2,
+                    0.3,
+                    0.3
+                  ],
+                  "6": [
+                    0.3,
+                    0.3,
+                    0.2
+                  ]
+                }
+              }
+            }
+          },
+          "transitionFrames": 36,
+          "onLine": "ton-01",
+          "offset": 174
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "ton-01",
+          "castId": "ton",
+          "text": "ถ้ามีเงาต้นไม้บังบางแผงล่ะ?",
+          "speak": "[curious] ถ้ามีเงาต้นไม้ บังบางแผงล่ะ?",
+          "from": 10
+        },
+        {
+          "id": "sunny-03",
+          "castId": "sunny",
+          "text": "แผงที่โดนเงาผลิตไฟได้น้อยลงครับ แต่จะกระทบแผงอื่นแค่ไหน ขึ้นกับการต่อแผง Bypass Diode และ MPPT",
+          "speak": "แผงที่โดนเงา ผลิตไฟได้น้อยลงครับ… แต่จะกระทบแผงอื่นแค่ไหน ขึ้นกับการต่อแผง บายพาสไดโอด และเอ็มพีพีที",
+          "from": 87
+        },
+        {
+          "id": "narr-04",
+          "text": "Microinverter มักช่วยลดผลกระทบนี้ได้ แต่แผงในเงาก็ยังผลิตได้น้อยกว่า",
+          "speak": "ไมโครอินเวอร์เตอร์ มักช่วยลดผลกระทบนี้ได้… แต่แผงในเงา ก็ยังผลิตได้น้อยกว่า",
+          "from": 321
+        },
+        {
+          "id": "narr-05",
+          "text": "String Inverter ที่มีหลาย MPPT หรือใช้ Optimizer ก็ช่วยได้เช่นกัน",
+          "speak": "ส่วนสตริงอินเวอร์เตอร์ ที่มีหลายเอ็มพีพีที หรือใช้ออปติไมเซอร์… ก็ช่วยได้เช่นกัน",
+          "from": 502
+        }
+      ],
+      "overlays": [
+        {
+          "id": "ga",
+          "kind": "module-grid",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "system": "a",
+          "text": "บ้าน A: String Inverter",
+          "onLine": "ton-01",
+          "offset": 20
+        },
+        {
+          "id": "gb",
+          "kind": "module-grid",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.74
+          ],
+          "system": "b",
+          "text": "บ้าน B: Microinverter",
+          "onLine": "ton-01",
+          "offset": 20
+        },
+        {
+          "id": "opt",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "String ที่มีหลาย MPPT\nหรือใช้ Optimizer ก็ช่วยได้",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.25
+          ],
+          "onLine": "narr-05",
+          "offset": 10
+        }
+      ],
+      "claimIds": [
+        "c-shade-module",
+        "c-shade-depends",
+        "c-micro-shade",
+        "c-mppt-optimizer"
+      ]
+    },
+    {
+      "id": "s06-monitoring",
+      "title": "S06 Monitoring example: system / string level (A) vs per module (B); the same underperforming module",
+      "durationInFrames": 365,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "subject2": {
+              "castId": "ton"
+            },
+            "params": {
+              "side": -1
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.35
+            }
+          ],
+          "props": [
+            {
+              "prop": "tablet",
+              "joint": "wristL",
+              "from": 0,
+              "durationInFrames": 3000
+            }
+          ],
+          "clips": [
+            {
+              "clip": "hold-tablet",
+              "from": 0,
+              "durationInFrames": 3000
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "lean-in",
+              "from": 0,
+              "onLine": "sunny-04",
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500,
+                "shading": {
+                  "7": 0.75
+                }
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500,
+                "shading": {
+                  "7": 0.75
+                }
+              }
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "ton-02",
+          "castId": "ton",
+          "text": "แล้วถ้าแผงไหนมีปัญหา จะรู้ได้ยังไง?",
+          "speak": "[curious] แล้วถ้าแผงไหนมีปัญหา… จะรู้ได้ยังไง?",
+          "from": 10
+        },
+        {
+          "id": "sunny-04",
+          "castId": "sunny",
+          "text": "Microinverter หลายรุ่นดูได้รายแผงครับ ส่วน String Inverter มักดูได้ระดับระบบหรือระดับ String",
+          "speak": "ไมโครอินเวอร์เตอร์หลายรุ่น ดูได้รายแผงครับ… ส่วนสตริงอินเวอร์เตอร์ มักดูได้ระดับระบบ หรือระดับสตริง",
+          "from": 105
+        }
+      ],
+      "overlays": [
+        {
+          "id": "ma",
+          "kind": "monitor-card",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.02
+          ],
+          "system": "a",
+          "text": "บ้าน A: ดูระดับระบบ / String",
+          "onLine": "sunny-04",
+          "offset": 0
+        },
+        {
+          "id": "mb",
+          "kind": "monitor-card",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.215
+          ],
+          "system": "b",
+          "style": "module",
+          "text": "บ้าน B: ดูรายแผง",
+          "onLine": "sunny-04",
+          "offset": 30
+        }
+      ],
+      "claimIds": [
+        "c-monitoring"
+      ]
+    },
+    {
+      "id": "s06b-access",
+      "title": "S06b Access: the central inverter is reachable on the ground; rooftop units need roof access by qualified installers",
+      "durationInFrames": 203,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "twin-cutaway-houses",
+        "options": {
+          "pvCols": 5,
+          "a": {},
+          "b": {
+            "microinverters": true,
+            "centralInverter": false
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": "inverterA",
+            "params": {
+              "start": {
+                "distance": 14,
+                "height": 5,
+                "azimuth": 0.45,
+                "fov": 34
+              },
+              "end": {
+                "distance": 14,
+                "height": 5,
+                "azimuth": 0.45,
+                "fov": 34
+              }
+            },
+            "labels": false
+          },
+          {
+            "from": 80,
+            "preset": "cutaway-reveal",
+            "subject": "inverterA",
+            "subject2": [
+              15.5,
+              2.6,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 14,
+                "height": 5,
+                "azimuth": 0.45,
+                "fov": 34
+              },
+              "end": {
+                "distance": 38,
+                "height": 22,
+                "azimuth": 1,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "dialogue": [
+        {
+          "id": "narr-06",
+          "text": "แต่อินเวอร์เตอร์ส่วนกลาง เข้าถึงเพื่อดูแลได้ง่ายกว่าอุปกรณ์บนหลังคา",
+          "speak": "แต่อินเวอร์เตอร์ส่วนกลาง… เข้าถึงเพื่อดูแลได้ง่ายกว่าอุปกรณ์บนหลังคา",
+          "from": 8
+        }
+      ],
+      "overlays": [
+        {
+          "id": "inv",
+          "kind": "world-tag",
+          "world": "inverterA",
+          "text": "อินเวอร์เตอร์ส่วนกลาง: เข้าถึงง่าย",
+          "from": 10,
+          "durationInFrames": 75,
+          "color": "inverterAC",
+          "style": "large"
+        },
+        {
+          "id": "roof",
+          "kind": "world-tag",
+          "world": "roofArrayB",
+          "text": "อุปกรณ์บนหลังคา",
+          "from": 90,
+          "durationInFrames": 3000,
+          "color": "inverterAC",
+          "style": "large"
+        },
+        {
+          "id": "safe",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "งานบนหลังคาและงานไฟฟ้า\nให้ช่างผู้ชำนาญพร้อมอุปกรณ์ความปลอดภัยเท่านั้น",
+          "from": 90,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.88
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-access",
+        "c-no-diy"
+      ]
+    },
+    {
+      "id": "s07-compare",
+      "title": "S07 Cost, roof conditions, battery compatibility — qualitative cards (no universal claims)",
+      "durationInFrames": 687,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              11.1,
+              6.5,
+              -1
+            ],
+            "params": {
+              "start": {
+                "distance": 38,
+                "height": 22,
+                "azimuth": 0.95,
+                "fov": 42
+              },
+              "end": {
+                "distance": 38,
+                "height": 22,
+                "azimuth": 0.95,
+                "fov": 42
+              }
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "ton-03",
+            "preset": "two-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "subject2": {
+              "castId": "ton"
+            },
+            "params": {
+              "side": -1
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "onLine": "sunny-06",
+              "durationInFrames": 90
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "think",
+              "from": 0,
+              "onLine": "ton-03",
+              "durationInFrames": 50
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-07",
+          "text": "String Inverter มักมีต้นทุนเริ่มต้นต่ำกว่า เหมาะกับหลังคาที่แดดสม่ำเสมอ",
+          "speak": "สตริงอินเวอร์เตอร์ มักมีต้นทุนเริ่มต้นต่ำกว่า… เหมาะกับหลังคาที่แดดสม่ำเสมอ",
+          "from": 10
+        },
+        {
+          "id": "sunny-05",
+          "castId": "sunny",
+          "text": "Microinverter อาจเหมาะกับหลังคาหลายทิศ หรือมีเงาบางช่วงครับ",
+          "speak": "ส่วนไมโครอินเวอร์เตอร์ อาจเหมาะกับหลังคาหลายทิศ… หรือมีเงาบางช่วงครับ",
+          "from": 193
+        },
+        {
+          "id": "ton-03",
+          "castId": "ton",
+          "text": "แล้วถ้าอยากเพิ่มแบตเตอรี่ล่ะ?",
+          "speak": "[curious] แล้วถ้าอยากเพิ่มแบตเตอรี่ล่ะ?",
+          "from": 362
+        },
+        {
+          "id": "sunny-06",
+          "castId": "sunny",
+          "text": "ต้องเช็กว่าอินเวอร์เตอร์กับแบตเตอรี่เข้ากันได้ครับ แต่ละระบบต่อแบตเตอรี่ต่างกัน",
+          "speak": "ต้องเช็กว่าอินเวอร์เตอร์กับแบตเตอรี่ เข้ากันได้ครับ… เพราะแต่ละระบบ ต่อแบตเตอรี่ต่างกัน",
+          "from": 443
+        }
+      ],
+      "overlays": [
+        {
+          "id": "cards",
+          "kind": "summary-cards",
+          "from": 0,
+          "onLine": "narr-07",
+          "durationInFrames": 3000,
+          "untilLine": "ton-03",
+          "anchor": [
+            0.5,
+            0.05
+          ],
+          "cards": [
+            {
+              "title": "String Inverter",
+              "text": "มักมีต้นทุนเริ่มต้นต่ำกว่า เหมาะกับหลังคาแดดสม่ำเสมอ",
+              "color": "inverterAC"
+            },
+            {
+              "title": "Microinverter",
+              "text": "อาจเหมาะกับหลังคาหลายทิศ หรือมีเงาบางช่วง",
+              "color": "inverterAC"
+            }
+          ]
+        },
+        {
+          "id": "bat",
+          "kind": "summary-cards",
+          "from": 0,
+          "onLine": "sunny-06",
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.05
+          ],
+          "cards": [
+            {
+              "title": "เพิ่มแบตเตอรี่",
+              "text": "เช็กว่าอินเวอร์เตอร์กับแบตเตอรี่เข้ากันได้",
+              "color": "batteryDC"
+            },
+            {
+              "title": "ต่อฝั่ง DC",
+              "text": "เช่น Hybrid Inverter ที่รองรับ",
+              "color": "batteryDC"
+            },
+            {
+              "title": "ต่อฝั่ง AC",
+              "text": "เช่น อุปกรณ์แบตเตอรี่แบบ AC-coupled ที่รองรับ",
+              "color": "batteryDC"
+            }
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-cost",
+        "c-roof-fit",
+        "c-battery-compat"
+      ]
+    },
+    {
+      "id": "s08-decision",
+      "title": "S08 No single best: decide by roof, shade, monitoring needs and battery plans; EP009 teaser",
+      "durationInFrames": 492,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "subject2": {
+              "castId": "ton"
+            },
+            "params": {
+              "side": -1
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "narr-08",
+            "offset": 10,
+            "preset": "house-zoom-out",
+            "subject": [
+              3.25,
+              1.1,
+              7.7
+            ],
+            "subject2": [
+              13,
+              2.5,
+              0.5
+            ],
+            "params": {
+              "start": {
+                "distance": 6,
+                "height": 0.8,
+                "azimuth": 0.15,
+                "fov": 36
+              },
+              "end": {
+                "distance": 46,
+                "height": 30,
+                "azimuth": 0.92,
+                "fov": 44
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "thumbs-up",
+              "from": 0,
+              "onLine": "sunny-07",
+              "durationInFrames": 50
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "nod",
+              "from": 0,
+              "onLine": "ton-04",
+              "offset": 20,
+              "durationInFrames": 30
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4.85,
+            "exportPermitted": false
+          },
+          "systems": {
+            "a": {
+              "pvArray": {
+                "architecture": "string",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            },
+            "b": {
+              "pvArray": {
+                "architecture": "micro",
+                "modules": 10,
+                "moduleRatedW": 500
+              }
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "ton-04",
+          "castId": "ton",
+          "text": "เข้าใจแล้ว! ไม่มีแบบไหนดีที่สุด ต้องเลือกให้เหมาะกับบ้านเรา",
+          "speak": "[excited] เข้าใจแล้ว! ไม่มีแบบไหนดีที่สุด… ต้องเลือกให้เหมาะกับบ้านเรา",
+          "from": 10
+        },
+        {
+          "id": "sunny-07",
+          "castId": "sunny",
+          "text": "ถูกต้องครับ! ต้องออกแบบตามหลังคาและการใช้ไฟของแต่ละบ้าน",
+          "speak": "[cheerful] ถูกต้องครับ! ต้องออกแบบตามหลังคา และการใช้ไฟของแต่ละบ้าน",
+          "from": 158
+        },
+        {
+          "id": "narr-08",
+          "text": "แล้วบ้านเราควรติดโซลาร์กี่ kW? ติดตามตอนหน้าครับ",
+          "speak": "แล้วบ้านเรา ควรติดโซลาร์กี่กิโลวัตต์?… ติดตามตอนหน้าครับ",
+          "from": 297
+        }
+      ],
+      "overlays": [
+        {
+          "id": "decide",
+          "kind": "summary-cards",
+          "from": 0,
+          "onLine": "ton-04",
+          "durationInFrames": 3000,
+          "untilLine": "narr-08",
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "cards": [
+            {
+              "title": "หลังคาทิศเดียว แดดสม่ำเสมอ",
+              "text": "String Inverter มักตอบโจทย์",
+              "color": "solarDC"
+            },
+            {
+              "title": "หลายทิศ หรือมีเงาบางช่วง",
+              "text": "พิจารณา Microinverter หรือ Optimizer",
+              "color": "solarDC"
+            },
+            {
+              "title": "อยากดูข้อมูลรายแผง",
+              "text": "เลือกระบบที่ดูรายแผงได้",
+              "color": "inverterAC"
+            },
+            {
+              "title": "อยากเพิ่มแบตเตอรี่",
+              "text": "เช็กความเข้ากันได้ก่อน",
+              "color": "batteryDC"
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ตอนหน้า: บ้านเราควรติดโซลาร์กี่ kW?",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.1
+          ],
+          "onLine": "narr-08",
+          "offset": 50
+        }
+      ],
+      "claimIds": [
+        "c-no-best",
+        "c-design"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "r-energysage",
+      "title": "String inverters, power optimizers and microinverters compared",
+      "source": "EnergySage (consumer guide)",
+      "url": "https://www.energysage.com/solar/string-inverters-power-optimizers-microinverters-compared/"
+    },
+    {
+      "id": "r-aurora-mppt",
+      "title": "Global MPPT and bypass diodes",
+      "source": "Aurora Solar (design software help)",
+      "url": "https://help.aurorasolar.com/hc/en-us/articles/115001339907-Global-MPPT-and-Bypass-Diodes"
+    },
+    {
+      "id": "r-nrel-shade",
+      "title": "Partial-shade evaluation of distributed power electronics for PV systems",
+      "source": "NREL (research)",
+      "url": "https://research-hub.nrel.gov/en/publications/partial-shade-evaluation-of-distributed-power-electronics-for-pho-2/"
+    },
+    {
+      "id": "r-nrel-54876",
+      "title": "NREL TP-5200-54876 (distributed power electronics under shade)",
+      "source": "NREL (research)",
+      "url": "https://www.nrel.gov/docs/fy12osti/54876.pdf"
+    },
+    {
+      "id": "r-sma-shadefix",
+      "title": "SMA ShadeFix (string inverter shade management)",
+      "source": "SMA (manufacturer)",
+      "url": "https://www.sma.de/en/shadefix"
+    },
+    {
+      "id": "r-fronius-dpm",
+      "title": "Fronius Dynamic Peak Manager",
+      "source": "Fronius (manufacturer)",
+      "url": "https://www.fronius.com/en/solar-energy/solar-solutions/dynamic-peak-manager"
+    },
+    {
+      "id": "r-hoymiles-4t",
+      "title": "Hoymiles HMS-1600/1800/2000-4T datasheet (one unit, four modules)",
+      "source": "Hoymiles (manufacturer)",
+      "url": "https://www.hoymiles.com/wp-content/uploads/2022/06/Datasheet_HMS-160018002000-4T_NA_EN_V202301.pdf"
+    },
+    {
+      "id": "r-enphase-iq8",
+      "title": "Enphase IQ8 microinverter datasheet",
+      "source": "Enphase (manufacturer)",
+      "url": "https://www.santansolar.com/wp-content/uploads/Enphase-IQ8-Microinverter-Datasheet.pdf"
+    },
+    {
+      "id": "r-enphase-coupling",
+      "title": "AC-coupled vs DC-coupled batteries",
+      "source": "Enphase (manufacturer)",
+      "url": "https://enphase.com/stories/ac-coupled-vs-dc-coupled-batteries-which-better?page=0"
+    },
+    {
+      "id": "r-hoymiles-coupling",
+      "title": "DC vs AC vs hybrid storage",
+      "source": "Hoymiles (manufacturer)",
+      "url": "https://www.hoymiles.com/tech-pro/dc-coupled-vs-ac-coupled-vs-hybrid-solar-battery-storage-which-is-best-for-your-home.html"
+    },
+    {
+      "id": "r-pea-gridcode",
+      "title": "PEA grid code (DER integration)",
+      "source": "PEA (utility, official)",
+      "url": "https://www.pea.co.th/about-pea/sgi/der-integration/gridcode"
+    },
+    {
+      "id": "r-mea-selfuse",
+      "title": "MEA self-use generators in parallel",
+      "source": "MEA (utility, official)",
+      "url": "https://www.mea.or.th/other-services/electricity-producers/generator-for-self-use/Jh40vVljX"
+    },
+    {
+      "id": "r-bl-model",
+      "title": "Billionslight simplified PV module model (bypass diodes, global MPPT) — illustrative",
+      "source": "src/engine/energy-flow/pv-array.ts (internal)"
+    },
+    {
+      "id": "r-bl-policy",
+      "title": "Billionslight electrical-accuracy and safety policy",
+      "source": "docs/electrical-accuracy.md (internal)"
+    }
+  ],
+  "technicalClaims": [
+    {
+      "id": "c-identical",
+      "text": "บ้านสองหลัง แผงเหมือนกัน 10 แผง × 500 W แดดเท่ากัน (ตัวอย่าง)",
+      "meaning": "Illustrative identical arrays; not a product or a design.",
+      "referenceIds": [
+        "r-bl-model"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-architectures",
+      "text": "String Inverter รับไฟ DC จากหลายแผงไปแปลงที่อินเวอร์เตอร์ส่วนกลาง; Microinverter แปลงเป็น AC ที่หลังคา",
+      "meaning": "Where DC becomes AC in each architecture.",
+      "referenceIds": [
+        "r-energysage"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-dc-ac",
+      "text": "แผงผลิตไฟ DC เครื่องใช้ไฟฟ้าในบ้านส่วนใหญ่ใช้ไฟ AC อินเวอร์เตอร์เปลี่ยน DC เป็น AC",
+      "meaning": "Basic conversion role.",
+      "referenceIds": [
+        "r-energysage",
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-string",
+      "text": "บ้าน A ต่อแผงหลายแผงเป็นชุด (String) ส่งไฟ DC ไปอินเวอร์เตอร์ส่วนกลาง (ภาพแนวคิด)",
+      "meaning": "Series string concept; real string design depends on voltage windows and products.",
+      "referenceIds": [
+        "r-energysage",
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-micro",
+      "text": "Microinverter อยู่ใต้แผง เปลี่ยนเป็น AC ตั้งแต่บนหลังคา",
+      "meaning": "Module-level conversion.",
+      "referenceIds": [
+        "r-enphase-iq8"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-micro-units",
+      "text": "Microinverter หนึ่งตัวอาจดูแลหนึ่งแผงหรือหลายแผง แล้วแต่รุ่น",
+      "meaning": "Multi-module units exist (e.g. 4-input).",
+      "referenceIds": [
+        "r-hoymiles-4t"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-shade-module",
+      "text": "แผงที่โดนเงาผลิตไฟได้น้อยลง",
+      "meaning": "Shaded modules produce less in every architecture.",
+      "referenceIds": [
+        "r-nrel-shade",
+        "r-aurora-mppt"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-shade-depends",
+      "text": "ผลกระทบต่อแผงอื่น ขึ้นกับการต่อแผง Bypass Diode และ MPPT",
+      "meaning": "One shaded module does not necessarily stop a string; bypass diodes and global MPPT limit the loss.",
+      "referenceIds": [
+        "r-aurora-mppt",
+        "r-nrel-54876"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-micro-shade",
+      "text": "Microinverter มักช่วยลดผลกระทบ แต่แผงในเงายังผลิตได้น้อยกว่า",
+      "meaning": "Module-level MPPT reduces mismatch; it does not remove shading loss.",
+      "referenceIds": [
+        "r-nrel-shade"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-mppt-optimizer",
+      "text": "String Inverter ที่มีหลาย MPPT หรือใช้ Optimizer ก็ช่วยได้เช่นกัน",
+      "meaning": "Multiple MPPT inputs, shade-management firmware and DC optimizers also reduce mismatch.",
+      "referenceIds": [
+        "r-sma-shadefix",
+        "r-fronius-dpm",
+        "r-energysage"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-monitoring",
+      "text": "Microinverter หลายรุ่นดูได้รายแผง String Inverter มักดูได้ระดับระบบหรือ String (หน้าจอตัวอย่าง)",
+      "meaning": "Monitoring granularity depends on the product; optimizers can also give module data.",
+      "referenceIds": [
+        "r-energysage"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-access",
+      "text": "อินเวอร์เตอร์ส่วนกลาง เข้าถึงเพื่อดูแลได้ง่ายกว่าอุปกรณ์บนหลังคา",
+      "meaning": "Maintenance access; no reliability or warranty claim.",
+      "referenceIds": [
+        "r-energysage"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-no-diy",
+      "text": "งานบนหลังคาและงานไฟฟ้า ให้ช่างผู้ชำนาญพร้อมอุปกรณ์ความปลอดภัย",
+      "meaning": "Safety; never DIY.",
+      "referenceIds": [
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-cost",
+      "text": "String Inverter มักมีต้นทุนเริ่มต้นต่ำกว่า",
+      "meaning": "General tendency only; no prices.",
+      "referenceIds": [
+        "r-energysage"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-roof-fit",
+      "text": "Microinverter อาจเหมาะกับหลังคาหลายทิศหรือมีเงาบางช่วง",
+      "meaning": "Qualitative fit; optimizers / multi-MPPT are alternatives.",
+      "referenceIds": [
+        "r-energysage",
+        "r-nrel-shade"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-battery-compat",
+      "text": "เพิ่มแบตเตอรี่ต้องเช็กความเข้ากันได้ ต่อได้ทั้งฝั่ง DC และฝั่ง AC แล้วแต่ระบบ",
+      "meaning": "Both architectures can have storage via compatible products; no product named.",
+      "referenceIds": [
+        "r-enphase-coupling",
+        "r-hoymiles-coupling"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-no-best",
+      "text": "ไม่มีแบบไหนดีที่สุด ต้องเลือกให้เหมาะกับบ้าน",
+      "meaning": "Summary.",
+      "referenceIds": [
+        "r-energysage"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-design",
+      "text": "ออกแบบตามหลังคาและการใช้ไฟของแต่ละบ้าน (และต้องขออนุญาตเชื่อมต่อ)",
+      "meaning": "Design by qualified installers; grid connection requires approval.",
+      "referenceIds": [
+        "r-pea-gridcode",
+        "r-mea-selfuse"
+      ],
+      "status": "needs-human-review"
+    }
+  ],
+  "approval": {
+    "status": "draft",
+    "history": [
+      {
+        "status": "draft",
+        "by": "owner",
+        "at": "2026-12-16",
+        "note": "Stage 1 approved (D1–D9, cover A). Stage 2 built from the approved lines; claims await human verification."
+      }
+    ]
+  }
+}

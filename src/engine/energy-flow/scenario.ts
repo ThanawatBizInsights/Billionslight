@@ -23,6 +23,7 @@
 import type { z } from "zod";
 import type { ElectricalScenario as ParsedScenario } from "../../schemas/episode";
 import type { ElectricalScenario as ScenarioSchema } from "../../schemas/episode";
+import { simulateArray } from "./pv-array";
 
 /** Battery as authored (new limits optional); see batteryParams for the defaults. */
 export type BatteryInput = NonNullable<z.input<typeof ScenarioSchema>["battery"]>;
@@ -175,7 +176,8 @@ export function deriveEnergyState(s: ElectricalScenario): EnergyState {
   const gridConnected = s.gridStatus === "connected";
   const battery = batteryParams(s.battery);
   const hasBattery = s.inverterType === "hybrid" && battery.present;
-  const pvAvailableKw = s.inverterType === "none" ? 0 : Math.min(s.pvRatedKw * s.solarIrradiance, s.pvRatedKw);
+  const pvAvailableKw =
+    s.inverterType === "none" ? 0 : s.pvArray ? simulateArray(s.pvArray, s.solarIrradiance).acW / 1000 : Math.min(s.pvRatedKw * s.solarIrradiance, s.pvRatedKw);
   const inv = s.inverterRatedKw;
 
   const bk = backupParams(s);

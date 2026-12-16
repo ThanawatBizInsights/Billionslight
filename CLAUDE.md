@@ -538,6 +538,14 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   `backdrop`; `CutawayHouse` options `pvCols` / `microinverters` / `revealPanel` / `centralInverter`; environments
   `twin-solar-houses` (24 m apart, anchors suffixed A/B + `between`, optional `trees`) and `twin-cutaway-houses` (19 m).
   Defaults unchanged for EP001–EP007. Reference frames + covers: `scripts/episodes/build-ep008-reference.mjs`.
+  **Stage 1 APPROVED 2026-12-16 ("approve, Cover A": D1–D9, cover A).** Stage 2 built (generic, opt-in): module-level
+  PV model `src/engine/energy-flow/pv-array.ts` (bypass diodes, global MPPT, string/optimizer/micro, units, shading from a
+  moving roof shadow) via `scenario.pvArray`; per-house simulations via electrical keyframe `systems` (twin cutaway cables
+  prefixed `a/` `b/`); `twin-solar-houses` `roofShadow` + state `shadow`; overlays `module-grid` / `monitor-card`
+  (`src/components/InverterOverlays.tsx`); builder `scripts/episodes/build-ep008.mjs` (run with `npx tsx`), tests
+  `tests/ep008.test.ts`, stills `renders/ep008-stage2/`, cover A 9:16/4:5/16:9 (`build-ep008-cover-scenes.mjs`).
+  No technician model (D7 shown with captions). Samples generated in session: 4 lines, 344 characters (= dry run);
+  remaining 20 lines = 1,152 characters await the owner.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).

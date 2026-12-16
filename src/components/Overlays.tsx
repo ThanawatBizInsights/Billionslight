@@ -2,6 +2,7 @@
  * 2D overlay layer: titles, labels, legend, subtitles. Positioned inside the
  * social-media safe area; sizes scale with the render resolution.
  */
+import { ModuleGrid, MonitorCard } from "./InverterOverlays";
 import { BillCard, EnergyCounter, EqualEnergy, PowerMeter, PowerTimeGraph } from "./EnergyOverlays";
 import { BatteryGauge, ClockBadge, SummaryCards } from "./BatteryOverlays";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
@@ -210,6 +211,8 @@ export function SceneOverlays({ scene }: { scene: Scene }) {
           else if (o.kind === "grid-point") el = <GridPoint o={o} scene={scene} u={u} />;
           else if (o.kind === "priority-card") el = <PriorityCard o={o} scene={scene} u={u} />;
           else if (o.kind === "compare-cards") el = <CompareCards o={o} u={u} />;
+          else if (o.kind === "module-grid") el = <ModuleGrid o={o} scene={scene} u={u} />;
+          else if (o.kind === "monitor-card") el = <MonitorCard o={o} scene={scene} u={u} />;
           else el = <Tag text={o.text ?? ""} u={u} />;
           return (
             <div key={o.id} style={{ opacity, transform: `translateY(${rise * u}px)` }}>

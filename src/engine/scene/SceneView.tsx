@@ -22,7 +22,7 @@ import { getShot, SHOTS } from "../cameras/shots";
 import { environmentCables, getEnvironment, type EnvironmentDefinition } from "../environments/registry";
 import { LightingRig } from "../lighting/LightingRig";
 import { blendPresets, getLightingPreset, type LightingPreset } from "../lighting/presets";
-import { sampleElectrical, sampleFlowLinks } from "../energy-flow/timeline";
+import { sampleElectrical, sampleFlowLinks, systemIdsOf, systemKeys } from "../energy-flow/timeline";
 import { socAt } from "../energy-flow/soc";
 import { lineAnchorFrame } from "./anchors";
 import { mouthForCast } from "../audio/lipsync";
@@ -352,58 +352,78 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
   });
 
   // Approved energy-flow style (travelling pulse) for every scene with electrical data.
+  // Sub-systems (keyframe `systems`, e.g. two houses side by side) own the cables prefixed "<system>/".
+  const systemIds = systemIdsOf(scene.electrical);
+  const systemFlows = Object.fromEntries(systemIds.map((id) => [id, sampleFlowLinks(systemKeys(scene.electrical, id), frame)]));
+  const systemVisuals = systemIds.length ? Object.fromEntries(systemIds.map((id) => [id, sampleElectrical(systemKeys(scene.electrical, id), frame)])) : undefined;
   const flowSample = sampleFlowLinks(scene.electrical, frame);
-  const cables = environmentCables(env, scene.environment.options);
+  const allCables = environmentCables(env, scene.environment.options);
   const hidden = new Set(scene.energyFlow.hidden);
-  let labelItems: FlowLabelItem[] = [];
-  let legendCats: EnergyFlowCategory[] = [];
-  let paths: ReactNode = null;
-  if (flowSample) {
+  const labelItems: FlowLabelItem[] = [];
+  const presentAll = new Set<string>();
+  const pathNodes: ReactNode[] = [];
+  const groups = new Map<string, Record<string, Vec3[]>>();
+  for (const [id, pts] of Object.entries(allCables)) {
+    const slash = id.indexOf("/");
+    const sys = slash > 0 && systemIds.includes(id.slice(0, slash)) ? id.slice(0, slash) : "";
+    const g = groups.get(sys) ?? {};
+    g[sys ? id.slice(slash + 1) : id] = pts;
+    groups.set(sys, g);
+  }
+  for (const [sys, cables] of groups) {
+    const sample = sys ? systemFlows[sys] : flowSample;
+    if (!sample) continue;
+    const pre = sys ? `${sys}/` : "";
+    const isHidden = (...ids: string[]) => ids.some((x) => hidden.has(x) || (pre && hidden.has(pre + x)));
     const routeIds = Object.keys(cables);
-    const loadKw = loadRouteKw(routeIds, flowSample.household, env.loadWeights ?? {}, envState);
-    paths = Object.entries(cables).map(([id, pts]) => {
+    const loadKw = loadRouteKw(routeIds, sample.household, env.loadWeights ?? {}, envState);
+    for (const [id, pts] of Object.entries(cables)) {
       if (id.startsWith("load:")) {
         const kw = loadKw[id] ?? 0;
         // backup-circuit routes are only drawn when they carry power (avoid doubled cables)
-        if (id.startsWith("load:backup:") && kw <= 0) return null;
-        return <EnergyFlowPath key={id} points={pts} frame={frame} fps={fps} kw={kw} direction={1} category={kw > 0.005 ? "householdLoad" : "inactive"} pathScale={scene.energyFlow.pathScale} travelSeconds={scene.energyFlow.pulseSeconds} visible={!hidden.has(id)} />;
+        if (id.startsWith("load:backup:") && kw <= 0) continue;
+        pathNodes.push(<EnergyFlowPath key={pre + id} points={pts} frame={frame} fps={fps} kw={kw} direction={1} category={kw > 0.005 ? "householdLoad" : "inactive"} pathScale={scene.energyFlow.pathScale} travelSeconds={scene.energyFlow.pulseSeconds} visible={!isHidden(id)} />);
+        continue;
       }
       const linkId = ROUTE_TO_LINK[id];
-      if (!linkId) return null;
-      const l = flowSample.links[linkId];
-      return <EnergyFlowPath key={id} points={pts} frame={frame} fps={fps} kw={l.kw} direction={l.direction} category={l.category} warning={l.warning} pathScale={scene.energyFlow.pathScale} travelSeconds={scene.energyFlow.pulseSeconds} visible={!hidden.has(id) && !hidden.has(linkId)} />;
-    });
-    const present = new Set(Object.keys(cables).map((id) => (id.startsWith("load:") ? "load" : ROUTE_TO_LINK[id])).filter(Boolean));
+      if (!linkId) continue;
+      const l = sample.links[linkId];
+      pathNodes.push(<EnergyFlowPath key={pre + id} points={pts} frame={frame} fps={fps} kw={l.kw} direction={l.direction} category={l.category} warning={l.warning} pathScale={scene.energyFlow.pathScale} travelSeconds={scene.energyFlow.pulseSeconds} visible={!isHidden(id, linkId)} />);
+    }
+    const present = new Set(Object.keys(cables).map((id) => (id.startsWith("load:") ? "load" : ROUTE_TO_LINK[id])).filter(Boolean) as string[]);
+    present.forEach((x) => presentAll.add(x));
     const mid = (pts: Vec3[], lift = 0.35): Vec3 => {
       const p = pts[Math.floor(pts.length / 2)]!;
       return [p[0], p[1] + lift, p[2]];
     };
     if (scene.energyFlow.labels) {
       for (const [routeId, linkId] of Object.entries(ROUTE_TO_LINK) as [string, LinkId][]) {
-        const l = flowSample.links[linkId];
-        if (!cables[routeId] || hidden.has(linkId) || !l.label || labelItems.some((x) => x.id === linkId)) continue;
-        const sceneAt = scene.energyFlow.labelAnchors?.[linkId];
-        const envAt = env.flowLabelAnchors?.[linkId];
-        labelItems.push({ id: linkId, at: sceneAt ?? envAt ?? mid(cables[routeId]!), pointAt: !sceneAt && envAt ? mid(cables[routeId]!, 0) : undefined, label: l.label, text: l.active && !l.warning ? scene.energyFlow.labelText?.[linkId] : undefined, category: l.warning ? "fault" : l.category, kw: l.active ? l.kw : undefined, warning: l.warning });
+        const l = sample.links[linkId];
+        if (!cables[routeId] || isHidden(linkId) || !l.label || labelItems.some((x) => x.id === pre + linkId)) continue;
+        const sceneAt = scene.energyFlow.labelAnchors?.[pre + linkId] ?? (pre ? undefined : scene.energyFlow.labelAnchors?.[linkId]);
+        const envAt = env.flowLabelAnchors?.[pre + linkId];
+        labelItems.push({ id: pre + linkId, at: sceneAt ?? envAt ?? mid(cables[routeId]!), pointAt: !sceneAt && envAt ? mid(cables[routeId]!, 0) : undefined, label: l.label, text: l.active && !l.warning ? scene.energyFlow.labelText?.[pre + linkId] ?? scene.energyFlow.labelText?.[linkId] : undefined, category: l.warning ? "fault" : l.category, kw: l.active ? l.kw : undefined, warning: l.warning });
       }
-      if (present.has("load") && flowSample.household.kw > 0.005) {
-        const at = scene.energyFlow.labelAnchors?.household ?? env.flowLabelAnchors?.household ?? env.anchors.distributionBoard ?? env.focus;
-        const firstLoad = Object.entries(cables).find(([id]) => id.startsWith(`load:${flowSample.household.circuit}:`))?.[1];
-        labelItems.push({ id: "household", at, pointAt: firstLoad ? mid(firstLoad, 0) : undefined, label: "householdUse", text: scene.energyFlow.labelText?.household, category: "householdLoad", kw: flowSample.household.kw });
+      if (present.has("load") && sample.household.kw > 0.005 && !isHidden("household")) {
+        const at = scene.energyFlow.labelAnchors?.[pre + "household"] ?? env.flowLabelAnchors?.[pre + "household"] ?? env.anchors[pre ? `distributionBoard${sys.toUpperCase()}` : "distributionBoard"] ?? env.focus;
+        const firstLoad = Object.entries(cables).find(([id]) => id.startsWith(`load:${sample.household.circuit}:`))?.[1];
+        labelItems.push({ id: pre + "household", at, pointAt: firstLoad ? mid(firstLoad, 0) : undefined, label: "householdUse", text: scene.energyFlow.labelText?.[pre + "household"] ?? scene.energyFlow.labelText?.household, category: "householdLoad", kw: sample.household.kw });
       }
     }
-    if (scene.energyFlow.legend) {
-      const cats = new Set<EnergyFlowCategory>();
-      for (const id of present) {
-        if (id === "load") cats.add("householdLoad");
-        else if (id === "pv-inverter") cats.add("solarDC");
-        else if (id === "grid") cats.add("utilityGridAC");
-        else if (id === "battery") cats.add("batteryDC");
-        else cats.add("inverterAC");
-      }
-      legendCats = (["solarDC", "utilityGridAC", "batteryDC", "inverterAC", "householdLoad"] as EnergyFlowCategory[]).filter((c) => cats.has(c));
-      legendCats.push("inactive", "fault");
+  }
+  const paths: ReactNode = pathNodes.length ? pathNodes : null;
+  let legendCats: EnergyFlowCategory[] = [];
+  if (scene.energyFlow.legend && (flowSample || systemIds.length)) {
+    const cats = new Set<EnergyFlowCategory>();
+    for (const id of presentAll) {
+      if (id === "load") cats.add("householdLoad");
+      else if (id === "pv-inverter") cats.add("solarDC");
+      else if (id === "grid") cats.add("utilityGridAC");
+      else if (id === "battery") cats.add("batteryDC");
+      else cats.add("inverterAC");
     }
+    legendCats = (["solarDC", "utilityGridAC", "batteryDC", "inverterAC", "householdLoad"] as EnergyFlowCategory[]).filter((c) => cats.has(c));
+    legendCats.push("inactive", "fault");
   }
   const worldTags = scene.overlays.filter((o) => o.kind === "world-tag");
   const activeScenario = [...scene.electrical].sort((a, b) => a.frame - b.frame).filter((k) => k.frame <= frame).pop()?.scenario ?? scene.electrical[0]?.scenario;
@@ -419,7 +439,7 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
     >
       <CameraRig shot={shot} aspect={width / height} />
       <LightingRig preset={lighting} shadowMapSize={quality.shadowMapSize} shadowExtent={env.shadowExtent} skyVisible={env.skyVisible ?? true} />
-      {env.render({ frame, fps, lighting, energy, options: scene.environment.options, state: envState, batterySoc: batterySocAt(scene, frame) })}
+      {env.render({ frame, fps, lighting, energy, options: scene.environment.options, state: envState, batterySoc: batterySocAt(scene, frame), systems: systemVisuals })}
       {characters}
       {paths}
       {atmosphere !== false && (
@@ -441,7 +461,11 @@ export function SceneView({ scene, episode, quality }: { scene: Scene; episode: 
         frame={frame}
         shot={shot}
         resolve={(p) => (typeof p === "string" ? env.anchors[p] ?? null : p)}
-        inputs={{ pvGeneration: energy?.pvGeneration, pvRatedKw: activeScenario?.pvRatedKw, links: flowSample, batterySoc: batterySocAt(scene, frame) }}
+        inputs={(sys) =>
+          sys && systemIds.includes(sys)
+            ? { pvGeneration: systemVisuals?.[sys]?.pvGeneration, pvRatedKw: systemFlows[sys]?.scenario.pvRatedKw, links: systemFlows[sys], batterySoc: batterySocAt(scene, frame) }
+            : { pvGeneration: energy?.pvGeneration, pvRatedKw: activeScenario?.pvRatedKw, links: flowSample, batterySoc: batterySocAt(scene, frame) }
+        }
       />
     )}
     </>

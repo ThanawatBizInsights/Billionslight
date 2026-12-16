@@ -17,6 +17,7 @@ import { GARAGE_ANCHORS, GarageServiceArea, garageCables } from "./GarageService
 import { ReviewStudio } from "./ReviewStudio";
 import { CanopyTree } from "./nature";
 import { EssentialLoadBoard, StandFan, WaterHeater, WifiRouter } from "../equipment/BackupProps";
+import { shadowAt } from "../energy-flow/pv-array";
 import { CUTAWAY_ANCHORS, CUTAWAY_APPLIANCES, CUTAWAY_EXTRA_APPLIANCES, CutawayHouse, cutawayCables } from "./CutawayHouse";
 
 type ShowcaseItem = { prop: string; position: Vec3; rotationY?: number; on?: number; scale?: number };
@@ -33,6 +34,8 @@ export interface EnvironmentRenderProps {
   state: Record<string, number>;
   /** Simulated battery SOC (0–1) in clocked scenes (soc.ts); undefined → the environment's default look. */
   batterySoc?: number;
+  /** Per sub-system electrical visuals (keyframe `systems`), e.g. { a, b } for two houses side by side. */
+  systems?: Record<string, EnergyVisual | null>;
 }
 
 export interface EnvironmentDefinition {
@@ -245,9 +248,10 @@ ENVIRONMENTS["twin-solar-houses"] = {
   shadowExtent: 30,
   atmosphere: { center: [TWIN_SOLAR_GAP / 2, 3, 5], size: [44, 7, 12], count: 90 },
   defaultState: (l, e) => ({ power: e?.housePower ?? 1, lights: lightsFor(l), gardenLights: lightsFor(l) }),
-  render: ({ frame, lighting, energy, state, options }) =>
+  render: ({ frame, lighting, energy: shared, systems, state, options }) =>
     (["a", "b"] as const).map((k, i) => {
       const o = sub(options, k);
+      const energy = systems?.[k] ?? shared;
       return (
         <group key={k} position={[i * TWIN_SOLAR_GAP, 0, 0]}>
           <ModernSolarHouse
@@ -259,6 +263,7 @@ ENVIRONMENTS["twin-solar-houses"] = {
             microinverters={o.microinverters === true}
             revealPanel={o.revealPanel as { row: number; col: number; lift: number } | undefined}
             backdrop={false}
+            roofShadow={o.roofShadow ? shadowAt(o.roofShadow as Parameters<typeof shadowAt>[0], state.shadow ?? 0) : null}
           />
         </group>
       );
@@ -274,14 +279,28 @@ ENVIRONMENTS["twin-cutaway-houses"] = {
   id: "twin-cutaway-houses",
   label: "EP008 Two identical cutaway houses (A = string inverter, B = microinverters)",
   anchors: twinAnchors(CUTAWAY_ANCHORS, TWIN_CUTAWAY_GAP),
-  cables: {},
+  // each house's routes, prefixed "a/" / "b/" so they draw the matching sub-system's derived flows
+  cables: (options) =>
+    Object.fromEntries(
+      (["a", "b"] as const).flatMap((k, i) =>
+        Object.entries(cutawayCables(sub(options, k))).map(([id, pts]) => [`${k}/${id}`, pts.map((p) => shiftX(p, i * TWIN_CUTAWAY_GAP))]),
+      ),
+    ),
+  flowLabelAnchors: Object.fromEntries(
+    (["a", "b"] as const).flatMap((k, i) =>
+      Object.entries(ENVIRONMENTS["energy-cutaway-house"]!.flowLabelAnchors ?? {}).map(([id, p]) => [`${k}/${id}`, shiftX(p, i * TWIN_CUTAWAY_GAP)]),
+    ),
+  ),
+  loadWeights: ENVIRONMENTS["energy-cutaway-house"]!.loadWeights,
   focus: [TWIN_CUTAWAY_GAP / 2 + 1.6, 2.6, 0],
   shadowExtent: 26,
   atmosphere: { center: [TWIN_CUTAWAY_GAP / 2, 3, 2], size: [36, 6, 8], count: 60 },
   defaultState: ENVIRONMENTS["energy-cutaway-house"]!.defaultState,
   adjustLighting: ENVIRONMENTS["energy-cutaway-house"]!.adjustLighting,
-  render: ({ frame, energy, options, state, lighting, batterySoc }) =>
-    (["a", "b"] as const).map((k, i) => (
+  render: ({ frame, energy: shared, systems, options, state, lighting, batterySoc }) =>
+    (["a", "b"] as const).map((k, i) => {
+      const energy = systems?.[k] ?? shared;
+      return (
       <group key={k} position={[i * TWIN_CUTAWAY_GAP, 0, 0]}>
         <CutawayHouse
           batterySoc={batterySoc}
@@ -295,7 +314,8 @@ ENVIRONMENTS["twin-cutaway-houses"] = {
           state={state}
         />
       </group>
-    )),
+      );
+    }),
 };
 
 export function getEnvironment(id: string): EnvironmentDefinition {

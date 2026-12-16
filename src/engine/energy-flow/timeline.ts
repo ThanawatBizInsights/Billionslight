@@ -13,6 +13,22 @@ export interface ElectricalKey {
   scenario: ElectricalScenario;
   transitionFrames: number;
   transferFrames?: number;
+  /** Named sub-systems (scenario patches), e.g. the two houses of a side-by-side comparison. */
+  systems?: Record<string, Partial<ElectricalScenario>>;
+}
+
+/** Names of the sub-systems used by any keyframe (sorted, stable). */
+export function systemIdsOf(keys: ElectricalKey[]): string[] {
+  return [...new Set(keys.flatMap((k) => Object.keys(k.systems ?? {})))].sort();
+}
+
+/** The keyframes of one sub-system: each scenario with that system's patch applied (nested objects replaced). */
+export function systemKeys(keys: ElectricalKey[], id: string): ElectricalKey[] {
+  return keys.map((k) => {
+    const patch = k.systems?.[id];
+    const scenario = patch ? ({ ...k.scenario, ...Object.fromEntries(Object.entries(patch).filter(([, v]) => v !== undefined)) } as ElectricalScenario) : k.scenario;
+    return { frame: k.frame, scenario, transitionFrames: k.transitionFrames, transferFrames: k.transferFrames };
+  });
 }
 
 /**

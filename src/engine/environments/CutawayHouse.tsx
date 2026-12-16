@@ -165,6 +165,24 @@ export function cutawayCables(options: Record<string, unknown>): Record<string, 
       [db[0] + 0.1, db[1] + 0.2, z + 0.05],
     ],
   };
+  if (options.microinverters === true) {
+    // module-level conversion (EP008): DC only along the array to the units under the panels; AC trunk from the roof
+    // down to the distribution board (conceptual route, not a wiring plan)
+    const cols = typeof options.pvCols === "number" ? options.pvCols : 6;
+    const xEdge = ((cols - 1) / 2) * 1.1;
+    routes["pv-to-inverter"] = [
+      [-xEdge, ROOF + 0.42, -0.95],
+      [xEdge, ROOF + 0.42, -0.95],
+    ];
+    routes["inverter-to-house"] = [
+      [xEdge, ROOF + 0.35, -0.6],
+      [4.4, ROOF + 0.15, -1.6],
+      [4.65, ROOF - 0.2, z],
+      [4.65, H.slab + H.floor + 0.05, z],
+      [db[0] - 0.15, H.slab + H.floor - 0.1, z + 0.05],
+      [db[0] - 0.15, db[1] + 0.2, z + 0.05],
+    ];
+  }
   routes["inverter-to-grid"] = [...routes["grid-to-house"]!].reverse();
   if (hybrid) {
     routes["inverter-to-backup"] = [
