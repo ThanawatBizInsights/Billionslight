@@ -224,7 +224,7 @@ const s03 = {
   dialogue: d3,
   overlays: [
     panel("grid", "module-grid", [0.5, 0.05], { system: "a", text: "บ้าน A: 1 String (แนวคิด)", from: 20, ...L([0.2, 0.13]) }),
-    hook("note", "ภาพแนวคิด ไม่ใช่แบบติดตั้งจริง", [0.5, 0.9], { from: 20 }),
+    hook("note", "ภาพแนวคิด ไม่ใช่แบบติดตั้งจริง", [0.5, 0.9], { from: 20, ...L([0.74, 0.06]) }),
     wtag("inv", "inverterA", "อินเวอร์เตอร์ส่วนกลาง", { color: "inverterAC", onLine: "narr-02", offset: 120 }),
   ],
   claimIds: ["c-string"],

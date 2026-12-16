@@ -275,3 +275,12 @@ describe("EP008 16:9 recomposition (2026-12-16)", () => {
       }
   });
 });
+
+describe("EP008 16:9 captions stay clear of the subtitles", () => {
+  const ep16 = JSON.parse(fs.readFileSync(path.join(__dirname, "../src/episodes/ep008-inverter-comparison.episode.json"), "utf8"));
+  it("every label anchored low in 9:16 has a 16:9 position above the subtitle band", () => {
+    for (const s of ep16.scenes)
+      for (const o of s.overlays)
+        if (o.kind === "label" && o.anchor[1] >= 0.75) expect(o.layouts?.["16:9"]?.anchor?.[1], `${s.id}/${o.id}`).toBeLessThan(0.75);
+  });
+});
