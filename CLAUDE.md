@@ -581,7 +581,8 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   47.4–51.9 s, single machine 51 min 28 s, peak RAM 12.1 GB, artifact until 2027-03-17). 16:9 recomposed (commit f729f85: front
   cameras A/B/C left → right, graphs and cards in a left column, S03 cutaway on the right, same timing lock); 16:9 DRAFT v01
   delivered 2026-12-17 (run 49995554976, 854×480, 151.2 s incl. 16:9 outro, 15/15 QC, 4-machine parallel 8 min 10 s, artifact
-  until 2026-12-24) — awaiting the owner's review. Next: covers, social copy.
+  until 2026-12-24) — APPROVED by the owner 2026-12-17; 16:9 FINAL run 49997924972 waiting in final-approval.
+  Next: covers, social copy.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).
