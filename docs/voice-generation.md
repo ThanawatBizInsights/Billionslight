@@ -66,3 +66,8 @@ secrets; generate in the session instead.
   131.8 s; timing lock `src/episodes/timing/ep008-inverter-comparison.timing.json`. Vault **v12** `6585d57` = v11 + 24 takes
   (+meta); all 450 v11 files byte-identical (ledger append-only); 498 files. Vault check run 49727865585 passed (both
   approval gates pause for the owner); pinned.
+- 2026-12-17 — EP009: samples narr-o1, sunny-03, sunny-04, sunny-05 (323 characters = dry run, D11); owner approved the
+  remaining 19 lines ("Approve 19 lines"): 1,250 characters billed (= dry run). 23 lines, 1,573 characters, 143.2 s;
+  owner approved the narration after listening. Timing lock `src/episodes/timing/ep009-solar-sizing.timing.json`. Vault
+  **v13** `841f261` = v12 + 23 takes (+meta); all 497 other v12 files byte-identical (ledger append-only); 544 files. Vault
+  check run 49978010366 passed (both approval gates pause for the owner); pinned.

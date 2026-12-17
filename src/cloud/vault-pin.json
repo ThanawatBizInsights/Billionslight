@@ -1,11 +1,11 @@
 {
   "comment": "Production renders restore THIS asset-vault commit (never the branch head). Change only after the new vault passed vault-check, and record why. Phase 6 Stage B, 2026-12-06.",
-  "version": 12,
-  "commit": "6585d57e23e3d32794a0ebb4203c0efd2fa37405",
+  "version": 13,
+  "commit": "841f261de6809f72e8df235e911c62f1165eb5a5",
   "format": "BLENC2+BLVAULT1",
-  "sha256": "81cbf5e8b25d4a3fdafafb9eb63e2ff18cc5903479f3d5b522c9337068331454",
-  "archiveSha256": "719aad1dfcd049f1069aabb90baddd7d5b0f222e9c5ed1ff8eca75aa7b6805e2",
-  "files": 498,
+  "sha256": "cef294964d4adadcbfd873124cd7389460d57b5be3a37b0083b90c9467fb5ab6",
+  "archiveSha256": "3e60a358b8cffa103b6a1d8bcaaa05b2b7d5bc45ef8a51c444c377cf4c1a0b70",
+  "files": 544,
   "history": [
     {
       "version": 4,
@@ -62,6 +62,13 @@
       "format": "BLENC2+BLVAULT1",
       "sha256": "dd2f20978427f8aa9d4690a9f66eb8ad95db655198bf09796324de89ff4f9584",
       "note": "v10 + EP007 narration (21 takes, 1,715 characters, owner-approved 2026-12-15) + EP007 owner thumbnails (cover concept 2); all 405 other v10 files byte-identical, ledger append-only; vault-check run 49459792834"
+    },
+    {
+      "version": 12,
+      "commit": "6585d57",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "81cbf5e8b25d4a3fdafafb9eb63e2ff18cc5903479f3d5b522c9337068331454",
+      "note": "v11 + EP008 narration (24 takes, 1,496 characters, owner-approved 2026-12-16); vault-check run 49727865585"
     }
   ]
 }
