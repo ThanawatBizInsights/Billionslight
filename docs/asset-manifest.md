@@ -486,7 +486,7 @@ Updated: 2026-12-05 · 160 assets · reference files live (git-ignored) under `p
 **`pv-module-model`** — Generic, deterministic, opt-in via scenario.pvArray (EP001–EP007 unaffected). Simplified educational model, not a yield prediction.
 - Implementation: `src/engine/energy-flow/pv-array.ts`
 
-**`solar-sizing-model`** — Generic pure module, opt-in (EP001–EP008 unaffected). Two separate yield methods (never combined), time-resolved direct use, curtailment tracked apart from generation. Illustrative, not a yield prediction.
+**`solar-sizing-model`** — Generic pure module, opt-in (EP001–EP008 unaffected). Two separate yield methods (never combined), time-resolved direct use, curtailment tracked apart from generation. Illustrative, not a yield prediction. Stage 2 (2026-12-17): overlays `day-profile` and `sizing-compare` (src/components/SolarSizingOverlays.tsx) render the model; `houseState` gives twin layouts per-house environment states.
 - Implementation: `src/engine/energy-flow/sizing.ts`
 
 ## animation-clip

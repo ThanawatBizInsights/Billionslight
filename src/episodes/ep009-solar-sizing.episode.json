@@ -1,0 +1,2944 @@
+{
+  "schemaVersion": 1,
+  "id": "ep009-solar-sizing",
+  "title": "บ้านเราควรติดโซลาร์เซลล์กี่ kW?",
+  "topic": "Preliminary rooftop solar sizing for a Thai home: read units (kWh) on the bill, not baht; WHEN power is used matters as much as how much (two houses with the same 20 kWh/day, day-heavy vs night-heavy); an illustrative net specific yield of 4 kWh/kWp/day (losses included; Method B = peak sun hours × PR is a cross-check, never combined); peak sun hours are not daylight hours; a 5 kWp array is not 5 kW all day; 15 ÷ 4 = 3.75 kWp → 8 × 500 W = 4 kWp; direct use is time-resolved (min(PV, load) per interval); under Zero Export without a battery a larger array curtails more. Roof, shade, structure, service capacity, utility approval, EV/battery plans; design by qualified professionals. No prices, tariffs, savings or regulatory thresholds (savings/payback = EP010).",
+  "language": "th",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "subtitles": {
+    "enabled": true,
+    "maxCharsPerLine": 26,
+    "maxLines": 2,
+    "speakerNames": false
+  },
+  "audio": [
+    {
+      "id": "bed",
+      "kind": "music",
+      "asset": "music-bright-bed",
+      "from": 0,
+      "volume": 0.3,
+      "fadeInFrames": 20,
+      "fadeOutFrames": 45,
+      "duckUnderDialogue": true
+    }
+  ],
+  "audioMix": {
+    "dialogueVolume": 1,
+    "duckTo": 0.25,
+    "duckRampFrames": 8
+  },
+  "branding": {
+    "showLogo": true
+  },
+  "scenes": [
+    {
+      "id": "oA-houses",
+      "title": "A/B Three identical houses with 6 / 10 / 20 panels (3 / 5 / 10 kWp) → across the roofs + hook",
+      "durationInFrames": 226,
+      "environment": {
+        "id": "triple-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 6
+          },
+          "b": {
+            "pvPanels": 10
+          },
+          "c": {
+            "pvPanels": 20
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-aerial",
+            "subject": [
+              23,
+              2.5,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 56,
+                "height": 38,
+                "azimuth": 1.18,
+                "fov": 48
+              },
+              "end": {
+                "distance": 50,
+                "height": 34,
+                "azimuth": 1.18,
+                "fov": 48
+              }
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "preset": "aerial-to-roof",
+            "subject": [
+              23,
+              2.5,
+              0
+            ],
+            "subject2": [
+              40,
+              5.5,
+              -1
+            ],
+            "params": {
+              "start": {
+                "distance": 50,
+                "height": 34,
+                "azimuth": 1.18,
+                "fov": 48
+              },
+              "end": {
+                "distance": 34,
+                "height": 20,
+                "azimuth": 1.35,
+                "fov": 44
+              }
+            },
+            "labels": false,
+            "onLine": "narr-o2",
+            "offset": -6
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5913866717478283,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-o1",
+          "text": "บ้านสามหลังนี้ ติดโซลาร์ 3, 5 และ 10 kWp",
+          "speak": "[warmly] บ้านสามหลังนี้… ติดโซลาร์สาม ห้า และสิบกิโลวัตต์พีก",
+          "from": 4
+        },
+        {
+          "id": "narr-o2",
+          "text": "แล้วบ้านเรา ควรติดขนาดเท่าไรกันแน่?",
+          "speak": "แล้วบ้านเรา… ควรติดขนาดเท่าไรกันแน่?",
+          "from": 129
+        }
+      ],
+      "overlays": [
+        {
+          "id": "size-a",
+          "kind": "world-tag",
+          "world": "arrayCenterA",
+          "text": "3 kWp · 6 แผง",
+          "from": 8,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "size-b",
+          "kind": "world-tag",
+          "world": "arrayCenterB",
+          "text": "5 kWp · 10 แผง",
+          "from": 8,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "size-c",
+          "kind": "world-tag",
+          "world": "arrayCenterC",
+          "text": "10 kWp · 20 แผง",
+          "from": 8,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "hook",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "บ้านเราควรติดโซลาร์\nกี่ kW?",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.36,
+            0.7
+          ],
+          "onLine": "narr-o2",
+          "offset": 10
+        }
+      ],
+      "claimIds": [
+        "c-panels"
+      ]
+    },
+    {
+      "id": "oC-cutaway",
+      "title": "C Twin cutaway at 13:00: house A runs its daytime loads, house B only fridge + router (live per-house flows)",
+      "durationInFrames": 144,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 8
+      },
+      "environment": {
+        "id": "twin-cutaway-houses",
+        "options": {
+          "pvCols": 4,
+          "a": {},
+          "b": {}
+        },
+        "states": [
+          {
+            "frame": 0,
+            "values": {
+              "a:ac-bedroom": 0,
+              "a:fan": 0,
+              "a:rice-cooker": 0,
+              "a:light-living": 0,
+              "a:light-kitchen": 0,
+              "a:light-bedroom": 0,
+              "a:light-study": 0,
+              "b:ac-living": 0,
+              "b:laptop": 0,
+              "b:washer": 0,
+              "b:rice-cooker": 0,
+              "b:light-living": 0,
+              "b:light-kitchen": 0,
+              "b:light-bedroom": 0,
+              "b:light-study": 0,
+              "a:ac-living": 1,
+              "a:tv": 1,
+              "a:laptop": 1,
+              "a:washer": 1,
+              "b:ac-bedroom": 0,
+              "b:tv": 0,
+              "b:fan": 0
+            },
+            "transitionFrames": 0
+          }
+        ]
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              12,
+              2.4,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 36,
+                "height": 11,
+                "azimuth": 0.62,
+                "fov": 48
+              },
+              "end": {
+                "distance": 36,
+                "height": 11,
+                "azimuth": 0.62,
+                "fov": 48
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.531975586555263,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.4634146341463417,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 1.4634146341463417
+            },
+            "b": {
+              "householdLoadKw": 0.3030303030303031
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "dialogue": [
+        {
+          "id": "ton-o1",
+          "castId": "ton",
+          "text": "ติดระบบใหญ่ขึ้น จะประหยัดได้มากขึ้นเสมอไหม?",
+          "speak": "[curious] ติดระบบใหญ่ขึ้น… จะประหยัดได้มากขึ้นเสมอไหม?",
+          "from": 8
+        }
+      ],
+      "overlays": [
+        {
+          "id": "a",
+          "kind": "world-tag",
+          "world": "roofArrayA",
+          "text": "บ้าน A: ใช้ไฟกลางวันมาก",
+          "from": 6,
+          "durationInFrames": 3000,
+          "color": "solarDC",
+          "style": "large"
+        },
+        {
+          "id": "b",
+          "kind": "world-tag",
+          "world": "roofArrayB",
+          "text": "บ้าน B: ใช้ไฟกลางคืนมาก",
+          "from": 14,
+          "durationInFrames": 3000,
+          "color": "utilityGridAC",
+          "style": "large"
+        }
+      ],
+      "claimIds": []
+    },
+    {
+      "id": "oD-characters",
+      "title": "D Back to the houses → Sunny + Ton in front of house A",
+      "durationInFrames": 181,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 8
+      },
+      "environment": {
+        "id": "triple-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 6
+          },
+          "b": {
+            "pvPanels": 10
+          },
+          "c": {
+            "pvPanels": 20
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-to-characters",
+            "subject": [
+              3,
+              3,
+              0
+            ],
+            "subject2": [
+              3.25,
+              1.1,
+              7.7
+            ],
+            "params": {
+              "start": {
+                "distance": 26,
+                "height": 10,
+                "azimuth": 0.55
+              },
+              "end": {
+                "distance": 7,
+                "height": 0.9,
+                "azimuth": 0.08
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.2
+            }
+          ],
+          "clips": [
+            {
+              "clip": "wave",
+              "from": 0,
+              "onLine": "sunny-o1",
+              "durationInFrames": 50
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            },
+            {
+              "frame": 0,
+              "onLine": "sunny-o1",
+              "target": [
+                3.25,
+                1.2,
+                14
+              ]
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "scratch-head",
+              "from": 0,
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5913866717478283,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "sunny-o1",
+          "castId": "sunny",
+          "text": "ไม่เสมอไปครับ! ต้องดูว่าบ้านเราใช้ไฟเท่าไร และใช้ช่วงไหน",
+          "speak": "[cheerful] ไม่เสมอไปครับ!… ต้องดูว่าบ้านเราใช้ไฟเท่าไร และใช้ช่วงไหน",
+          "from": 30
+        }
+      ],
+      "overlays": [
+        {
+          "id": "t",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ใช้ไฟเท่าไร\n+ ใช้ช่วงไหน",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.07
+          ],
+          "onLine": "sunny-o1",
+          "offset": 40
+        }
+      ],
+      "claimIds": [
+        "c-not-bigger"
+      ]
+    },
+    {
+      "id": "s02-units",
+      "title": "S02 Read the units on the bill: 600 หน่วย/เดือน ÷ 30 = 20 หน่วย/วัน; 1 หน่วย = 1 kWh",
+      "durationInFrames": 291,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "triple-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 6
+          },
+          "b": {
+            "pvPanels": 10
+          },
+          "c": {
+            "pvPanels": 20
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "subject2": {
+              "castId": "ton"
+            },
+            "params": {
+              "side": -1
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "onLine": "sunny-01",
+              "durationInFrames": 90
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "props": [
+            {
+              "prop": "tablet",
+              "joint": "wristL",
+              "from": 0,
+              "durationInFrames": 3000
+            }
+          ],
+          "clips": [
+            {
+              "clip": "hold-tablet",
+              "from": 0,
+              "durationInFrames": 3000
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5913866717478283,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-01",
+          "text": "ขั้นแรก ดูจำนวนหน่วยไฟในบิล ไม่ใช่แค่ยอดเงิน",
+          "speak": "ขั้นแรก… ดูจำนวนหน่วยไฟในบิล ไม่ใช่แค่ยอดเงิน",
+          "from": 10
+        },
+        {
+          "id": "sunny-01",
+          "castId": "sunny",
+          "text": "ใช้ไฟเดือนละ 600 หน่วย ก็เฉลี่ยวันละ 20 หน่วยครับ",
+          "speak": "ถ้าใช้ไฟเดือนละหกร้อยหน่วย… ก็เฉลี่ยวันละยี่สิบหน่วยครับ",
+          "from": 124
+        }
+      ],
+      "overlays": [
+        {
+          "id": "bill",
+          "kind": "calc-steps",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.05
+          ],
+          "text": "อ่านบิล: ดูหน่วยไฟ ไม่ใช่แค่ยอดเงิน",
+          "steps": [
+            {
+              "label": "ใช้ไฟต่อเดือน",
+              "text": "600 หน่วย",
+              "onLine": "narr-01",
+              "offset": 40
+            },
+            {
+              "label": "÷ 30 วัน",
+              "text": "≈ 20 หน่วย/วัน",
+              "emphasis": true,
+              "onLine": "sunny-01",
+              "offset": 50
+            },
+            {
+              "label": "1 หน่วย",
+              "text": "= 1 kWh",
+              "onLine": "sunny-01",
+              "offset": 100
+            }
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-units",
+        "c-history"
+      ]
+    },
+    {
+      "id": "s03-day-night",
+      "title": "S03 Same 20 units/day, different hours: twin cutaway time-lapse 06:00 → 24:00; graphs shade direct use (A ≈ 12.3 vs B ≈ 3.7 units)",
+      "durationInFrames": 622,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "twin-cutaway-houses",
+        "options": {
+          "pvCols": 4,
+          "a": {},
+          "b": {}
+        },
+        "states": [
+          {
+            "frame": 0,
+            "values": {
+              "a:ac-bedroom": 0,
+              "a:fan": 0,
+              "a:rice-cooker": 0,
+              "a:light-living": 0,
+              "a:light-kitchen": 0,
+              "a:light-bedroom": 0,
+              "a:light-study": 0,
+              "b:ac-living": 0,
+              "b:laptop": 0,
+              "b:washer": 0,
+              "b:rice-cooker": 0,
+              "b:light-living": 0,
+              "b:light-kitchen": 0,
+              "b:light-bedroom": 0,
+              "b:light-study": 0,
+              "a:ac-living": 0,
+              "a:tv": 0,
+              "a:laptop": 0,
+              "a:washer": 0,
+              "b:ac-bedroom": 0,
+              "b:tv": 0,
+              "b:fan": 0
+            },
+            "transitionFrames": 0
+          },
+          {
+            "frame": 0,
+            "onLine": "narr-02",
+            "offset": 72,
+            "values": {
+              "a:ac-bedroom": 0,
+              "a:fan": 0,
+              "a:rice-cooker": 0,
+              "a:light-living": 0,
+              "a:light-kitchen": 0,
+              "a:light-bedroom": 0,
+              "a:light-study": 0,
+              "b:ac-living": 0,
+              "b:laptop": 0,
+              "b:washer": 0,
+              "b:rice-cooker": 0,
+              "b:light-living": 0,
+              "b:light-kitchen": 0,
+              "b:light-bedroom": 0,
+              "b:light-study": 0,
+              "a:ac-living": 1,
+              "a:tv": 1,
+              "a:laptop": 1,
+              "a:washer": 1,
+              "b:ac-bedroom": 0,
+              "b:tv": 0,
+              "b:fan": 0
+            },
+            "transitionFrames": 8
+          },
+          {
+            "frame": 0,
+            "onLine": "narr-02",
+            "offset": 288,
+            "values": {
+              "a:ac-bedroom": 0,
+              "a:fan": 0,
+              "a:rice-cooker": 0,
+              "a:light-living": 0,
+              "a:light-kitchen": 0,
+              "a:light-bedroom": 0,
+              "a:light-study": 0,
+              "b:ac-living": 0,
+              "b:laptop": 0,
+              "b:washer": 0,
+              "b:rice-cooker": 0,
+              "b:light-living": 0,
+              "b:light-kitchen": 0,
+              "b:light-bedroom": 0,
+              "b:light-study": 0,
+              "a:ac-living": 0,
+              "a:tv": 0,
+              "a:laptop": 0,
+              "a:washer": 0,
+              "b:ac-bedroom": 0,
+              "b:tv": 0,
+              "b:fan": 0
+            },
+            "transitionFrames": 8
+          },
+          {
+            "frame": 0,
+            "onLine": "narr-02",
+            "offset": 312,
+            "values": {
+              "a:ac-bedroom": 0,
+              "a:fan": 0,
+              "a:rice-cooker": 0,
+              "a:light-living": 1,
+              "a:light-kitchen": 1,
+              "a:light-bedroom": 0,
+              "a:light-study": 0,
+              "b:ac-living": 0,
+              "b:laptop": 0,
+              "b:washer": 0,
+              "b:rice-cooker": 0,
+              "b:light-living": 1,
+              "b:light-kitchen": 1,
+              "b:light-bedroom": 1,
+              "b:light-study": 1,
+              "a:ac-living": 0,
+              "a:tv": 0,
+              "a:laptop": 0,
+              "a:washer": 0,
+              "b:ac-bedroom": 1,
+              "b:tv": 1,
+              "b:fan": 1
+            },
+            "transitionFrames": 8
+          },
+          {
+            "frame": 0,
+            "onLine": "narr-02",
+            "offset": 444,
+            "values": {
+              "a:ac-bedroom": 0,
+              "a:fan": 0,
+              "a:rice-cooker": 0,
+              "a:light-living": 0,
+              "a:light-kitchen": 0,
+              "a:light-bedroom": 0,
+              "a:light-study": 0,
+              "b:ac-living": 0,
+              "b:laptop": 0,
+              "b:washer": 0,
+              "b:rice-cooker": 0,
+              "b:light-living": 0,
+              "b:light-kitchen": 0,
+              "b:light-bedroom": 0,
+              "b:light-study": 0,
+              "a:ac-living": 0,
+              "a:tv": 0,
+              "a:laptop": 0,
+              "a:washer": 0,
+              "b:ac-bedroom": 0,
+              "b:tv": 0,
+              "b:fan": 0
+            },
+            "transitionFrames": 8
+          }
+        ]
+      },
+      "lighting": {
+        "preset": "golden-hour",
+        "transitions": [
+          {
+            "frame": 0,
+            "onLine": "narr-02",
+            "offset": 72,
+            "preset": "midday-sun",
+            "transitionFrames": 40
+          },
+          {
+            "frame": 0,
+            "onLine": "narr-02",
+            "offset": 276,
+            "preset": "golden-hour",
+            "transitionFrames": 30
+          },
+          {
+            "frame": 0,
+            "onLine": "narr-02",
+            "offset": 317,
+            "preset": "evening",
+            "transitionFrames": 24
+          },
+          {
+            "frame": 0,
+            "onLine": "narr-02",
+            "offset": 343,
+            "preset": "night",
+            "transitionFrames": 24
+          }
+        ]
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              12,
+              2.4,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 40,
+                "height": 12,
+                "azimuth": 0.62,
+                "fov": 48
+              },
+              "end": {
+                "distance": 40,
+                "height": 12,
+                "azimuth": 0.62,
+                "fov": 48
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0.5853658536585367,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 0.5853658536585367
+            },
+            "b": {
+              "householdLoadKw": 0.7070707070707072
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 24,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.028249787563368395,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0.5853658536585367,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 0.5853658536585367
+            },
+            "b": {
+              "householdLoadKw": 0.7070707070707072
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 48,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.14181696082284387,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0.878048780487805,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 0.878048780487805
+            },
+            "b": {
+              "householdLoadKw": 0.5050505050505051
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 72,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.28453741060767324,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.1707317073170733,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 1.1707317073170733
+            },
+            "b": {
+              "householdLoadKw": 0.3535353535353536
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 96,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.42331988076024796,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.3902439024390247,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 1.3902439024390247
+            },
+            "b": {
+              "householdLoadKw": 0.3030303030303031
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 120,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5319755865552629,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.4634146341463417,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 1.4634146341463417
+            },
+            "b": {
+              "householdLoadKw": 0.3030303030303031
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 144,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5913866717478283,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.4634146341463417,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 1.4634146341463417
+            },
+            "b": {
+              "householdLoadKw": 0.3030303030303031
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 168,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5913866717478283,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.4634146341463417,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 1.4634146341463417
+            },
+            "b": {
+              "householdLoadKw": 0.3030303030303031
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 192,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.531975586555263,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.4634146341463417,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 1.4634146341463417
+            },
+            "b": {
+              "householdLoadKw": 0.3030303030303031
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 216,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.42331988076024796,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.4634146341463417,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 1.4634146341463417
+            },
+            "b": {
+              "householdLoadKw": 0.3030303030303031
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 240,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.2845374106076734,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.3902439024390247,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 1.3902439024390247
+            },
+            "b": {
+              "householdLoadKw": 0.3535353535353536
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 264,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.14181696082284395,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.2439024390243905,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 1.2439024390243905
+            },
+            "b": {
+              "householdLoadKw": 0.4545454545454546
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 288,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.02824978756336853,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.0243902439024393,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 1.0243902439024393
+            },
+            "b": {
+              "householdLoadKw": 0.8080808080808082
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 312,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0.7228915662650601,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 0.7228915662650601
+            },
+            "b": {
+              "householdLoadKw": 1.348314606741573
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 336,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0.6626506024096385,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 0.6626506024096385
+            },
+            "b": {
+              "householdLoadKw": 1.6853932584269662
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 360,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0.6024096385542168,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 0.6024096385542168
+            },
+            "b": {
+              "householdLoadKw": 1.6853932584269662
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 384,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0.5421686746987951,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 0.5421686746987951
+            },
+            "b": {
+              "householdLoadKw": 1.601123595505618
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 408,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0.4216867469879518,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 0.4216867469879518
+            },
+            "b": {
+              "householdLoadKw": 1.5168539325842696
+            }
+          }
+        },
+        {
+          "frame": 0,
+          "transitionFrames": 24,
+          "onLine": "narr-02",
+          "offset": 432,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0.36144578313253006,
+            "exportPermitted": true
+          },
+          "systems": {
+            "a": {
+              "householdLoadKw": 0.36144578313253006
+            },
+            "b": {
+              "householdLoadKw": 1.348314606741573
+            }
+          }
+        }
+      ],
+      "clock": [
+        {
+          "frame": 0,
+          "time": "06:00"
+        },
+        {
+          "frame": 0,
+          "onLine": "narr-02",
+          "offset": 24,
+          "time": "06:00"
+        },
+        {
+          "frame": 0,
+          "onLine": "narr-02",
+          "offset": 456,
+          "time": "23:59"
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "dialogue": [
+        {
+          "id": "narr-02",
+          "text": "สองบ้านนี้ใช้ไฟวันละ 20 หน่วยเท่ากัน แต่บ้าน A ใช้กลางวัน 15 หน่วย บ้าน B ใช้กลางคืน 15 หน่วย",
+          "speak": "สองบ้านนี้ ใช้ไฟวันละยี่สิบหน่วยเท่ากัน… แต่บ้านเอ ใช้ตอนกลางวันสิบห้าหน่วย ส่วนบ้านบี ใช้ตอนกลางคืนสิบห้าหน่วย",
+          "from": 10
+        },
+        {
+          "id": "sunny-02",
+          "castId": "sunny",
+          "text": "โซลาร์ผลิตไฟตอนมีแดด บ้านที่ใช้ไฟกลางวันมาก จึงมักใช้ไฟโซลาร์ได้โดยตรงมากกว่าครับ",
+          "speak": "โซลาร์ผลิตไฟตอนมีแดด… บ้านที่ใช้ไฟกลางวันมาก จึงมักใช้ไฟโซลาร์ได้โดยตรงมากกว่าครับ",
+          "from": 269
+        },
+        {
+          "id": "ton-01",
+          "castId": "ton",
+          "text": "ส่วนบ้าน B ไฟโซลาร์ตอนกลางวันก็เหลือเยอะเลยสิ",
+          "speak": "[curious] ส่วนบ้านบี… ไฟโซลาร์ตอนกลางวัน ก็เหลือเยอะเลยสิ",
+          "from": 468
+        }
+      ],
+      "overlays": [
+        {
+          "id": "ga",
+          "kind": "day-profile",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0
+          ],
+          "style": "compact",
+          "text": "บ้าน A · กลางวัน 15 / กลางคืน 5 หน่วย",
+          "sizing": {
+            "netYield": 4,
+            "dayKwh": 15,
+            "nightKwh": 5,
+            "shape": "dayHeavy",
+            "arrayKwp": 4
+          },
+          "clockStart": "06:00",
+          "countdown": {
+            "hours": 18,
+            "frames": 432,
+            "onLine": "narr-02",
+            "offset": 24
+          },
+          "maxKw": 3
+        },
+        {
+          "id": "gb",
+          "kind": "day-profile",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.275
+          ],
+          "style": "compact",
+          "text": "บ้าน B · กลางวัน 5 / กลางคืน 15 หน่วย",
+          "sizing": {
+            "netYield": 4,
+            "dayKwh": 5,
+            "nightKwh": 15,
+            "shape": "nightHeavy",
+            "arrayKwp": 4
+          },
+          "clockStart": "06:00",
+          "countdown": {
+            "hours": 18,
+            "frames": 432,
+            "onLine": "narr-02",
+            "offset": 24
+          },
+          "maxKw": 3
+        },
+        {
+          "id": "note",
+          "kind": "label",
+          "style": "tag",
+          "text": "ตัวอย่างสมมติ · 4 kWp ทั้งสองบ้าน · ไม่มีแบตเตอรี่",
+          "from": 10,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.79
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-timing",
+        "c-direct"
+      ]
+    },
+    {
+      "id": "s04-yield",
+      "title": "S04 Production depends on sun, roof direction, temperature, shade and system losses; illustrative net yield 4 units/kWp/day; 5 kWp ≠ 5 kW all day; 12 / 20 / 40 units",
+      "durationInFrames": 595,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "triple-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 6
+          },
+          "b": {
+            "pvPanels": 10
+          },
+          "c": {
+            "pvPanels": 20
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              22.5,
+              5.2,
+              -0.6
+            ],
+            "subject2": [
+              22.5,
+              5.2,
+              -0.6
+            ],
+            "params": {
+              "start": {
+                "distance": 20,
+                "height": 8,
+                "azimuth": 0.9,
+                "fov": 40
+              },
+              "end": {
+                "distance": 15,
+                "height": 8,
+                "azimuth": 0.55,
+                "fov": 40
+              }
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "preset": "house-zoom-out",
+            "subject": [
+              22.5,
+              5.2,
+              -0.6
+            ],
+            "subject2": [
+              23,
+              2.5,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 15,
+                "height": 8,
+                "azimuth": 0.55,
+                "fov": 40
+              },
+              "end": {
+                "distance": 50,
+                "height": 34,
+                "azimuth": 1.18,
+                "fov": 48
+              }
+            },
+            "labels": false,
+            "onLine": "narr-05",
+            "offset": -10
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5913866717478283,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-04",
+          "text": "ไฟที่ผลิตได้ ขึ้นกับแดด ทิศหลังคา อุณหภูมิ เงา และประสิทธิภาพระบบ",
+          "speak": "ไฟที่ผลิตได้… ขึ้นกับแดด ทิศหลังคา อุณหภูมิ เงา และประสิทธิภาพระบบ",
+          "from": 10
+        },
+        {
+          "id": "sunny-03",
+          "castId": "sunny",
+          "text": "ตัวอย่างนี้ สมมติ 1 kWp ผลิตได้เฉลี่ยวันละ 4 หน่วย หักการสูญเสียแล้วครับ",
+          "speak": "ตัวอย่างนี้… สมมติว่าหนึ่งกิโลวัตต์พีก ผลิตได้เฉลี่ยวันละสี่หน่วย หักการสูญเสียแล้วครับ",
+          "from": 165
+        },
+        {
+          "id": "narr-05",
+          "text": "3, 5 และ 10 kWp จึงผลิตได้ราว 12, 20 และ 40 หน่วยต่อวัน",
+          "speak": "สาม ห้า และสิบกิโลวัตต์พีก… จึงผลิตได้ราวสิบสอง ยี่สิบ และสี่สิบหน่วยต่อวัน",
+          "from": 373
+        }
+      ],
+      "overlays": [
+        {
+          "id": "curve",
+          "kind": "day-profile",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.02
+          ],
+          "text": "ระบบ 5 kWp ≠ 5 kW ทั้งวัน",
+          "sizing": {
+            "netYield": 4,
+            "dayKwh": 0,
+            "nightKwh": 0,
+            "shape": "dayHeavy",
+            "arrayKwp": 5,
+            "showLoad": false
+          },
+          "clockStart": "06:00",
+          "countdown": {
+            "hours": 12,
+            "frames": 150,
+            "onLine": "narr-04",
+            "offset": 10
+          },
+          "untilLine": "narr-05"
+        },
+        {
+          "id": "yield",
+          "kind": "calc-steps",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.6
+          ],
+          "text": "ตัวอย่างสมมติ ไม่ใช่ค่าการผลิตไฟฟ้าที่รับประกัน",
+          "onLine": "sunny-03",
+          "untilLine": "narr-05",
+          "steps": [
+            {
+              "label": "1 kWp ผลิตได้",
+              "text": "≈ 4 หน่วย/วัน (หักการสูญเสียแล้ว)",
+              "emphasis": true
+            },
+            {
+              "label": "Peak Sun Hours",
+              "text": "≠ จำนวนชั่วโมงที่มีแดด",
+              "from": 60
+            }
+          ]
+        },
+        {
+          "id": "gen-a",
+          "kind": "world-tag",
+          "world": "arrayCenterA",
+          "text": "3 kWp ≈ 12 หน่วย/วัน",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC",
+          "onLine": "narr-05",
+          "offset": 20
+        },
+        {
+          "id": "gen-b",
+          "kind": "world-tag",
+          "world": "arrayCenterB",
+          "text": "5 kWp ≈ 20 หน่วย/วัน",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC",
+          "onLine": "narr-05",
+          "offset": 32
+        },
+        {
+          "id": "gen-c",
+          "kind": "world-tag",
+          "world": "arrayCenterC",
+          "text": "10 kWp ≈ 40 หน่วย/วัน",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC",
+          "onLine": "narr-05",
+          "offset": 44
+        }
+      ],
+      "claimIds": [
+        "c-factors",
+        "c-yield",
+        "c-psh",
+        "c-kwp-not-kw"
+      ]
+    },
+    {
+      "id": "s05-sizing",
+      "title": "S05 House A: 15 ÷ 4 = 3.75 kWp → 8 × 500 W = 4 kWp → ≈ 16 units; used directly ≈ 12.3 (timing)",
+      "durationInFrames": 609,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "triple-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 8
+          },
+          "b": {
+            "pvPanels": 10
+          },
+          "c": {
+            "pvPanels": 20
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "subject2": {
+              "castId": "ton"
+            },
+            "params": {
+              "side": -1
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              0.5,
+              5.2,
+              -0.6
+            ],
+            "subject2": [
+              0.5,
+              5.2,
+              -0.6
+            ],
+            "params": {
+              "start": {
+                "distance": 19,
+                "height": 8,
+                "azimuth": 0.95,
+                "fov": 40
+              },
+              "end": {
+                "distance": 15,
+                "height": 8,
+                "azimuth": 0.55,
+                "fov": 40
+              }
+            },
+            "labels": false,
+            "onLine": "sunny-04",
+            "offset": 20
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.35
+            }
+          ],
+          "props": [
+            {
+              "prop": "tablet",
+              "joint": "wristL",
+              "from": 0,
+              "durationInFrames": 3000
+            }
+          ],
+          "clips": [
+            {
+              "clip": "hold-tablet",
+              "from": 0,
+              "durationInFrames": 3000
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "scratch-head",
+              "from": 0,
+              "onLine": "ton-02",
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5913866717478283,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "ton-02",
+          "castId": "ton",
+          "text": "บ้านผมใช้ไฟกลางวันราว 15 หน่วย ควรติดเท่าไร?",
+          "speak": "[curious] บ้านผมใช้ไฟกลางวันราวสิบห้าหน่วย… ควรติดเท่าไรครับ?",
+          "from": 10
+        },
+        {
+          "id": "sunny-04",
+          "castId": "sunny",
+          "text": "15 ÷ 4 = 3.75 kWp ปัดเป็นแผง 500 W 8 แผง = 4 kWp ครับ",
+          "speak": "สิบห้า หารสี่… ได้สามจุดเจ็ดห้ากิโลวัตต์พีก ปัดเป็นแผงห้าร้อยวัตต์แปดแผง… ก็สี่กิโลวัตต์พีกครับ",
+          "from": 140
+        },
+        {
+          "id": "narr-06",
+          "text": "ผลิตราววันละ 16 หน่วย แต่ไม่ได้แทนไฟกลางวันได้หมด เพราะต้องผลิตตรงช่วงที่ใช้",
+          "speak": "ผลิตราววันละสิบหกหน่วย… แต่ไม่ได้แทนไฟกลางวันได้หมด เพราะต้องผลิตตรงช่วงที่ใช้ด้วย",
+          "from": 364
+        }
+      ],
+      "overlays": [
+        {
+          "id": "calc",
+          "kind": "calc-steps",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.03
+          ],
+          "text": "ประมาณการเบื้องต้น · บ้าน A",
+          "onLine": "sunny-04",
+          "untilLine": "narr-06",
+          "steps": [
+            {
+              "label": "ไฟกลางวัน ÷ ผลผลิต",
+              "text": "15 ÷ 4 = 3.75 kWp"
+            },
+            {
+              "label": "÷ แผง 500 W",
+              "text": "7.5 → 8 แผง",
+              "from": 70
+            },
+            {
+              "label": "ขนาดระบบ",
+              "text": "8 × 500 W = 4 kWp",
+              "emphasis": true,
+              "from": 130
+            }
+          ]
+        },
+        {
+          "id": "panels",
+          "kind": "world-tag",
+          "world": "arrayCenterA",
+          "text": "8 แผง = 4 kWp",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC",
+          "onLine": "sunny-04",
+          "offset": 150,
+          "untilLine": "narr-06"
+        },
+        {
+          "id": "day",
+          "kind": "day-profile",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.03
+          ],
+          "text": "บ้าน A · 4 kWp ผลิต ≈ 16 หน่วย/วัน",
+          "sizing": {
+            "netYield": 4,
+            "dayKwh": 15,
+            "nightKwh": 5,
+            "shape": "dayHeavy",
+            "arrayKwp": 4
+          },
+          "onLine": "narr-06",
+          "maxKw": 3
+        }
+      ],
+      "claimIds": [
+        "c-sizing",
+        "c-preliminary",
+        "c-direct"
+      ]
+    },
+    {
+      "id": "s06-compare",
+      "title": "S06 Same load (house A) and sun on 3 / 5 / 10 kWp, Zero Export, no battery: import vs unused (curtailed, not generated)",
+      "durationInFrames": 452,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "triple-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 6
+          },
+          "b": {
+            "pvPanels": 10
+          },
+          "c": {
+            "pvPanels": 20
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              40,
+              5.5,
+              -1
+            ],
+            "params": {
+              "start": {
+                "distance": 40,
+                "height": 22,
+                "azimuth": 1.35,
+                "fov": 44
+              },
+              "end": {
+                "distance": 40,
+                "height": 22,
+                "azimuth": 1.35,
+                "fov": 44
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5913866717478283,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-07",
+          "text": "ระบบเล็กไป ยังต้องซื้อไฟจากการไฟฟ้ามาก ใหญ่เกินไป อาจมีไฟเหลือที่ใช้ได้ไม่เต็มที่",
+          "speak": "ระบบเล็กไป… ยังต้องซื้อไฟจากการไฟฟ้ามาก ใหญ่เกินไป… อาจมีไฟเหลือ ที่ใช้ได้ไม่เต็มที่",
+          "from": 10
+        },
+        {
+          "id": "sunny-05",
+          "castId": "sunny",
+          "text": "ถ้าเป็น Zero Export ไม่มีแบตเตอรี่ อินเวอร์เตอร์อาจต้องลดกำลังผลิตลงครับ",
+          "speak": "ถ้าเป็นระบบซีโร่เอ็กซ์ปอร์ต ไม่มีแบตเตอรี่… อินเวอร์เตอร์อาจต้องลดกำลังผลิตลงครับ",
+          "from": 209
+        }
+      ],
+      "overlays": [
+        {
+          "id": "size-a",
+          "kind": "world-tag",
+          "world": "arrayCenterA",
+          "text": "3 kWp · 6 แผง",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC",
+          "untilLine": "narr-07"
+        },
+        {
+          "id": "size-b",
+          "kind": "world-tag",
+          "world": "arrayCenterB",
+          "text": "5 kWp · 10 แผง",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC",
+          "untilLine": "narr-07"
+        },
+        {
+          "id": "size-c",
+          "kind": "world-tag",
+          "world": "arrayCenterC",
+          "text": "10 kWp · 20 แผง",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC",
+          "untilLine": "narr-07"
+        },
+        {
+          "id": "cmp",
+          "kind": "sizing-compare",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.03
+          ],
+          "text": "ใช้ไฟเท่ากัน (กลางวัน 15 / กลางคืน 5) · แดดเท่ากัน · Zero Export",
+          "onLine": "narr-07",
+          "offset": 10,
+          "sizing": {
+            "netYield": 4,
+            "dayKwh": 15,
+            "nightKwh": 5,
+            "shape": "dayHeavy",
+            "exportLimitKw": 0,
+            "cases": [
+              {
+                "label": "3 kWp",
+                "arrayKwp": 3
+              },
+              {
+                "label": "5 kWp",
+                "arrayKwp": 5
+              },
+              {
+                "label": "10 kWp",
+                "arrayKwp": 10
+              }
+            ]
+          }
+        }
+      ],
+      "claimIds": [
+        "c-too-small",
+        "c-zero-export"
+      ]
+    },
+    {
+      "id": "s07-roof-checks",
+      "title": "S07 Roof checks: area, direction + tilt, shade, structure; utility requirements",
+      "durationInFrames": 228,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "triple-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 8
+          },
+          "b": {
+            "pvPanels": 10
+          },
+          "c": {
+            "pvPanels": 20
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              0.5,
+              5.2,
+              -0.6
+            ],
+            "subject2": [
+              0.5,
+              5.2,
+              -0.6
+            ],
+            "params": {
+              "start": {
+                "distance": 15,
+                "height": 8,
+                "azimuth": 0.2,
+                "fov": 40
+              },
+              "end": {
+                "distance": 15,
+                "height": 8,
+                "azimuth": 1.2,
+                "fov": 40
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5913866717478283,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-08",
+          "text": "ยังต้องดูพื้นที่หลังคา ทิศ เงา โครงสร้าง และข้อกำหนดของการไฟฟ้า",
+          "speak": "ยังต้องดูพื้นที่หลังคา ทิศ เงา… โครงสร้าง และข้อกำหนดของการไฟฟ้าด้วย",
+          "from": 10
+        }
+      ],
+      "overlays": [
+        {
+          "id": "roof",
+          "kind": "summary-cards",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "onLine": "narr-08",
+          "cards": [
+            {
+              "title": "พื้นที่หลังคา",
+              "text": "วางแผงได้กี่แผง",
+              "color": "solarDC"
+            },
+            {
+              "title": "ทิศและความลาดเอียง",
+              "text": "รับแดดได้แค่ไหน",
+              "color": "solarDC"
+            },
+            {
+              "title": "เงา",
+              "text": "ต้นไม้ อาคาร เสา",
+              "color": "solarDC"
+            },
+            {
+              "title": "โครงสร้างหลังคา",
+              "text": "รับน้ำหนักได้หรือไม่",
+              "color": "solarDC"
+            }
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-checks"
+      ]
+    },
+    {
+      "id": "s07b-future",
+      "title": "S07b Future EV and an optional battery (garage storytelling location); design + inspection by qualified professionals",
+      "durationInFrames": 316,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "garage-service-area",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "evCharger": true,
+          "car": true
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "orbit-around-equipment",
+            "subject": [
+              -0.85,
+              0.95,
+              -2.9
+            ],
+            "params": {
+              "distance": 5.6,
+              "height": 0.6,
+              "azimuth": 0.15,
+              "fov": 52,
+              "orbit": 0
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.2,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "stateOfCharge": 0.6,
+              "maxPowerKw": 5,
+              "minSoc": 0.2
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "ton-03",
+          "castId": "ton",
+          "text": "ถ้าอนาคตผมมีรถยนต์ไฟฟ้า หรือเพิ่มแบตเตอรี่ล่ะ?",
+          "speak": "[curious] ถ้าอนาคตผมมีรถยนต์ไฟฟ้า… หรือเพิ่มแบตเตอรี่ล่ะ?",
+          "from": 8
+        },
+        {
+          "id": "sunny-06",
+          "castId": "sunny",
+          "text": "ก็วางแผนเผื่อไว้ และให้ผู้เชี่ยวชาญออกแบบและตรวจสอบระบบครับ",
+          "speak": "ก็วางแผนเผื่อไว้… และให้ผู้เชี่ยวชาญ ออกแบบและตรวจสอบระบบครับ",
+          "from": 129
+        }
+      ],
+      "overlays": [
+        {
+          "id": "ev",
+          "kind": "label",
+          "style": "tag",
+          "text": "รถยนต์ไฟฟ้า (EV) ในอนาคต?",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.4,
+            0.74
+          ],
+          "onLine": "ton-03",
+          "offset": 6
+        },
+        {
+          "id": "bat",
+          "kind": "world-tag",
+          "world": "battery",
+          "text": "แบตเตอรี่ (ทางเลือก)",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "batteryDC",
+          "onLine": "ton-03",
+          "offset": 40
+        },
+        {
+          "id": "plan",
+          "kind": "summary-cards",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "onLine": "sunny-06",
+          "cards": [
+            {
+              "title": "ขนาดมิเตอร์และระบบไฟของบ้าน",
+              "text": "รองรับได้หรือไม่",
+              "color": "utilityGridAC"
+            },
+            {
+              "title": "อุปกรณ์เข้ากันได้",
+              "text": "แผง อินเวอร์เตอร์ (และแบตเตอรี่)",
+              "color": "inverterAC"
+            },
+            {
+              "title": "ขออนุญาตเชื่อมต่อ",
+              "text": "กับการไฟฟ้า ใช้อุปกรณ์ที่ขึ้นทะเบียน",
+              "color": "utilityGridAC"
+            },
+            {
+              "title": "แผนอนาคต",
+              "text": "EV หรือแบตเตอรี่ วางแผนเผื่อไว้",
+              "color": "batteryDC"
+            }
+          ]
+        },
+        {
+          "id": "pro",
+          "kind": "label",
+          "style": "tag",
+          "text": "ออกแบบและตรวจสอบโดยผู้เชี่ยวชาญ",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.79
+          ],
+          "onLine": "sunny-06",
+          "offset": 60
+        }
+      ],
+      "claimIds": [
+        "c-checks",
+        "c-approval",
+        "c-future",
+        "c-no-diy"
+      ]
+    },
+    {
+      "id": "s08-summary",
+      "title": "S08 Four takeaways; EP010 teaser (savings & payback)",
+      "durationInFrames": 476,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "environment": {
+        "id": "triple-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 6
+          },
+          "b": {
+            "pvPanels": 10
+          },
+          "c": {
+            "pvPanels": 20
+          }
+        }
+      },
+      "lighting": {
+        "preset": "golden-hour"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "subject2": {
+              "castId": "ton"
+            },
+            "params": {
+              "side": -1
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "narr-09",
+            "offset": 6,
+            "preset": "house-zoom-out",
+            "subject": [
+              3.25,
+              1.1,
+              7.7
+            ],
+            "subject2": [
+              1.5,
+              3,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 6,
+                "height": 0.8,
+                "azimuth": 0.15,
+                "fov": 36
+              },
+              "end": {
+                "distance": 26,
+                "height": 15,
+                "azimuth": 0.55,
+                "fov": 44
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "thumbs-up",
+              "from": 0,
+              "onLine": "sunny-07",
+              "durationInFrames": 50
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "nod",
+              "from": 0,
+              "onLine": "ton-04",
+              "offset": 20,
+              "durationInFrames": 30
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5913866717478283,
+            "pvRatedKw": 4,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "ton-04",
+          "castId": "ton",
+          "text": "เข้าใจแล้ว! ไม่ใช่ดูแค่ขนาดบ้าน หรือค่าไฟต่อเดือน",
+          "speak": "[excited] เข้าใจแล้ว!… ไม่ใช่ดูแค่ขนาดบ้าน หรือค่าไฟต่อเดือน",
+          "from": 10
+        },
+        {
+          "id": "sunny-07",
+          "castId": "sunny",
+          "text": "ถูกต้องครับ! ต้องเหมาะกับการใช้ไฟ หลังคา และงบประมาณของเรา",
+          "speak": "[cheerful] ถูกต้องครับ!… ต้องเหมาะกับการใช้ไฟ หลังคา และงบประมาณของเรา",
+          "from": 135
+        },
+        {
+          "id": "narr-09",
+          "text": "แล้วจะประหยัดได้เท่าไร กี่ปีถึงคืนทุน? ติดตามตอนหน้าครับ",
+          "speak": "แล้วจะประหยัดได้เท่าไร… กี่ปีถึงคืนทุน? ติดตามตอนหน้าครับ",
+          "from": 279
+        }
+      ],
+      "overlays": [
+        {
+          "id": "sum",
+          "kind": "summary-cards",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "onLine": "ton-04",
+          "untilLine": "narr-09",
+          "cards": [
+            {
+              "title": "ดูหน่วยไฟ (kWh)",
+              "text": "ไม่ใช่แค่ยอดเงินในบิล",
+              "color": "householdLoad"
+            },
+            {
+              "title": "ดูช่วงเวลาที่ใช้ไฟ",
+              "text": "กลางวันหรือกลางคืน",
+              "color": "solarDC"
+            },
+            {
+              "title": "kWp × ผลผลิตต่อวัน",
+              "text": "= ไฟที่ผลิตได้ (ประมาณการ)",
+              "color": "solarDC"
+            },
+            {
+              "title": "ใหญ่สุดไม่ใช่คำตอบเสมอไป",
+              "text": "ให้ผู้เชี่ยวชาญออกแบบ",
+              "color": "inverterAC"
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ตอนหน้า: ประหยัดได้เท่าไร\nคืนทุนกี่ปี?",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.1
+          ],
+          "onLine": "narr-09",
+          "offset": 40
+        }
+      ],
+      "claimIds": [
+        "c-summary"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "r-gsa",
+      "title": "Global Solar Atlas (PVOUT, specific yield)",
+      "source": "World Bank / Solargis",
+      "url": "https://globalsolaratlas.info/detail?c=13%2C101%2C6&s=13%2C101"
+    },
+    {
+      "id": "r-pakkret",
+      "title": "Rooftop PV assessment, Pak Kret (GSA PVOUT 1,452.6 kWh/kWp/year)",
+      "source": "Journal article",
+      "url": "https://journals.e-palli.com/home/index.php/ajise/article/view/8726"
+    },
+    {
+      "id": "r-eppo",
+      "title": "Thailand solar energy potential (18.2 MJ/m²/day national mean)",
+      "source": "EPPO (government)",
+      "url": "https://eppo.go.th/images/Power/renewable-energy/19.pdf"
+    },
+    {
+      "id": "r-pvwatts",
+      "title": "PVWatts Version 5 manual (system losses, DC/AC ratio)",
+      "source": "NREL (research)",
+      "url": "https://www.nrel.gov/docs/fy14osti/62641.pdf"
+    },
+    {
+      "id": "r-module",
+      "title": "500 Wp module datasheet example (dimensions)",
+      "source": "Manufacturer datasheet",
+      "url": "https://shop.krannich-solar.com/en-au/VERTEX-N-TSM-500NEG18R.28/6656012"
+    },
+    {
+      "id": "r-mea-selfuse",
+      "title": "MEA self-use generators in parallel",
+      "source": "MEA (utility, official)",
+      "url": "https://www.mea.or.th/other-services/electricity-producers/generator-for-self-use/Jh40vVljX"
+    },
+    {
+      "id": "r-pea-ppim",
+      "title": "PEA self-use connection requests (PPIM)",
+      "source": "PEA (utility, official)",
+      "url": "https://ppim.pea.co.th/app/v2/emr/project/parallel/DG-SELF"
+    },
+    {
+      "id": "r-erc",
+      "title": "ERC notice on self-use generation (2025)",
+      "source": "ERC (regulator, official)",
+      "url": "https://www.erc.or.th/th/media/1307"
+    },
+    {
+      "id": "r-bl-sizing",
+      "title": "Billionslight illustrative sizing model (net yield, panel rounding, 24-hour direct-use simulation)",
+      "source": "src/engine/energy-flow/sizing.ts (internal)"
+    },
+    {
+      "id": "r-bl-policy",
+      "title": "Billionslight electrical-accuracy and safety policy",
+      "source": "docs/electrical-accuracy.md (internal)"
+    }
+  ],
+  "technicalClaims": [
+    {
+      "id": "c-panels",
+      "text": "3, 5 และ 10 kWp = แผง 500 W จำนวน 6, 10 และ 20 แผง",
+      "meaning": "kWp = panels × Wp ÷ 1000; illustrative houses.",
+      "referenceIds": [
+        "r-bl-sizing",
+        "r-module"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-not-bigger",
+      "text": "ระบบใหญ่ขึ้นไม่ได้ประหยัดมากขึ้นเสมอไป ต้องดูว่าใช้ไฟเท่าไรและช่วงไหน",
+      "meaning": "Self-use depends on load timing; no savings figures.",
+      "referenceIds": [
+        "r-bl-sizing"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-units",
+      "text": "ดูจำนวนหน่วยไฟ (kWh) ในบิล 600 หน่วย/เดือน ≈ 20 หน่วย/วัน · 1 หน่วย = 1 kWh",
+      "meaning": "Billing unit = kWh; ÷ 30 days.",
+      "referenceIds": [
+        "r-mea-selfuse",
+        "r-bl-sizing"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-history",
+      "text": "ควรดูการใช้ไฟย้อนหลังหลายเดือน",
+      "meaning": "Use varies by season; not from one bill alone.",
+      "referenceIds": [
+        "r-bl-sizing"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-timing",
+      "text": "บ้านที่ใช้ไฟกลางวันมาก มักใช้ไฟโซลาร์โดยตรงได้มากกว่า",
+      "meaning": "Direct use = min(PV, load) per interval.",
+      "referenceIds": [
+        "r-bl-sizing"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-direct",
+      "text": "ตัวอย่าง: 4 kWp บ้าน A ใช้โดยตรง ≈ 12.3 หน่วย บ้าน B ≈ 3.7 หน่วย (จาก 16 หน่วย)",
+      "meaning": "Illustrative clear-day simulation, 15-min steps, export allowed, no battery.",
+      "referenceIds": [
+        "r-bl-sizing"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-factors",
+      "text": "ไฟที่ผลิตได้ ขึ้นกับแดด ทิศหลังคา อุณหภูมิ เงา และประสิทธิภาพระบบ",
+      "meaning": "General PV yield factors.",
+      "referenceIds": [
+        "r-pvwatts",
+        "r-gsa"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-yield",
+      "text": "ตัวอย่างสมมติ 1 kWp ≈ 4 หน่วย/วัน หักการสูญเสียแล้ว",
+      "meaning": "Net specific yield ≈ GSA 3.8–4.0 near Bangkok; illustrative, not a guarantee.",
+      "referenceIds": [
+        "r-gsa",
+        "r-pakkret",
+        "r-eppo"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-psh",
+      "text": "Peak Sun Hours ไม่ใช่จำนวนชั่วโมงที่มีแดด",
+      "meaning": "PSH = daily irradiation ÷ 1 kW/m².",
+      "referenceIds": [
+        "r-eppo",
+        "r-pvwatts"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-kwp-not-kw",
+      "text": "ระบบ 5 kWp ไม่ได้ผลิต 5 kW ตลอดวัน",
+      "meaning": "Power follows the sun; the illustrative curve peaks ≈ 3 kW.",
+      "referenceIds": [
+        "r-pvwatts",
+        "r-bl-sizing"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-sizing",
+      "text": "15 ÷ 4 = 3.75 kWp → 8 แผง × 500 W = 4 kWp → ≈ 16 หน่วย/วัน",
+      "meaning": "Preliminary sizing with panel rounding.",
+      "referenceIds": [
+        "r-bl-sizing"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-preliminary",
+      "text": "เป็นการประมาณการเบื้องต้น ต้องสำรวจหน้างานจริง",
+      "meaning": "Not a design.",
+      "referenceIds": [
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-too-small",
+      "text": "ระบบเล็กไปยังซื้อไฟมาก ใหญ่เกินไปอาจมีไฟเหลือที่ใช้ได้ไม่เต็มที่",
+      "meaning": "Diminishing returns at the same load.",
+      "referenceIds": [
+        "r-bl-sizing"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-zero-export",
+      "text": "Zero Export ไม่มีแบตเตอรี่ อินเวอร์เตอร์อาจต้องลดกำลังผลิต",
+      "meaning": "Curtailed energy is not generated (EP007).",
+      "referenceIds": [
+        "r-bl-sizing",
+        "r-mea-selfuse"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-checks",
+      "text": "ดูพื้นที่หลังคา ทิศ เงา โครงสร้าง ระบบไฟของบ้าน และอุปกรณ์ที่เข้ากันได้",
+      "meaning": "Site survey items.",
+      "referenceIds": [
+        "r-bl-policy",
+        "r-mea-selfuse"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-approval",
+      "text": "ต้องขออนุญาตเชื่อมต่อกับการไฟฟ้า และใช้อุปกรณ์ที่ขึ้นทะเบียน",
+      "meaning": "General wording only; no thresholds or rates.",
+      "referenceIds": [
+        "r-mea-selfuse",
+        "r-pea-ppim",
+        "r-erc"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-future",
+      "text": "วางแผนเผื่อ EV หรือแบตเตอรี่ในอนาคต",
+      "meaning": "Battery optional; EV adds load.",
+      "referenceIds": [
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-no-diy",
+      "text": "ให้ผู้เชี่ยวชาญออกแบบและตรวจสอบระบบ",
+      "meaning": "Never DIY.",
+      "referenceIds": [
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-summary",
+      "text": "สรุป: หน่วยไฟ ช่วงเวลา ผลผลิตต่อ kWp และใหญ่สุดไม่ใช่คำตอบเสมอไป",
+      "meaning": "Summary.",
+      "referenceIds": [
+        "r-bl-sizing"
+      ],
+      "status": "needs-human-review"
+    }
+  ],
+  "approval": {
+    "status": "draft",
+    "history": [
+      {
+        "status": "draft",
+        "by": "owner",
+        "at": "2026-12-17",
+        "note": "Stage 1 approved (D1–D12, cover B). Stage 2 built from the approved lines; claims await human verification."
+      }
+    ]
+  }
+}

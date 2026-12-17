@@ -417,7 +417,7 @@ export const EnergyBalanceRow = z.enum(["solar", "solarAvailable", "solarActual"
 const Anchor = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 export const OverlayItem = z.object({
   id: z.string(),
-  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps", "power-meter", "energy-counter", "power-time-graph", "equal-energy", "bill-card", "pv-capacity", "grid-point", "priority-card", "compare-cards", "module-grid", "monitor-card", "world-tag"]),
+  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps", "power-meter", "energy-counter", "power-time-graph", "equal-energy", "bill-card", "pv-capacity", "grid-point", "priority-card", "compare-cards", "module-grid", "monitor-card", "world-tag", "day-profile", "sizing-compare"]),
   text: z.string().optional(),
   /**
    * world-tag: label pinned to a 3D point of the scene (environment anchor name or [x, y, z]) and projected with
@@ -563,6 +563,27 @@ export const OverlayItem = z.object({
   groups: z.object({ essential: z.array(z.string()), other: z.array(z.string()) }).optional(),
   /** load-groups: stack the two groups vertically (narrow panel, e.g. beside a 16:9 cutaway). */
   stacked: z.boolean().optional(),
+  /**
+   * day-profile / sizing-compare (EP009, generic): a 24-hour illustrative solar day, COMPUTED by
+   * src/engine/energy-flow/sizing.ts (simulateDay: direct = min(PV, load) per 15 min, export limit, curtailment kept
+   * apart). day-profile draws one house (PV curve, load, shaded direct use) with an optional simulated-clock cursor
+   * (`countdown` + `clockStart`); sizing-compare runs `cases` (array sizes) under the same load and sun.
+   */
+  sizing: z
+    .object({
+      arrayKwp: z.number().nonnegative().default(0),
+      /** Net specific yield, kWh per kWp per day (Method A; losses already included). */
+      netYield: z.number().positive(),
+      dayKwh: z.number().nonnegative().default(0),
+      nightKwh: z.number().nonnegative().default(0),
+      shape: z.enum(["dayHeavy", "nightHeavy"]).default("dayHeavy"),
+      /** Export allowed at the grid point (kW): omitted = no limit, 0 = zero export. */
+      exportLimitKw: z.number().nonnegative().optional(),
+      /** day-profile: draw the household load (false = solar curve only, e.g. "5 kWp ≠ 5 kW all day"). */
+      showLoad: z.boolean().default(true),
+      cases: z.array(z.object({ label: z.string(), arrayKwp: z.number().nonnegative() })).max(4).optional(),
+    })
+    .optional(),
   /** Per-aspect layout (e.g. a different anchor in 16:9); unlisted aspects use `anchor`. */
   layouts: z.record(z.string(), z.object({ anchor: Anchor.optional(), hidden: z.boolean().optional(), stacked: z.boolean().optional() })).optional(),
 });

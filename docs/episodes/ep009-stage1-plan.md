@@ -1,6 +1,6 @@
 # EP009 · บ้านเราควรติดโซลาร์เซลล์กี่ kW? — Stage 1 plan
 
-`ep009-solar-sizing` · tag `Solar_Sizing` · presented 2026-12-17 · **awaiting owner approval** (D1–D12).
+`ep009-solar-sizing` · tag `Solar_Sizing` · presented 2026-12-17 · **APPROVED by the owner 2026-12-17 ("Approve Cover B": D1–D12, cover B)**. Stage 2 notes at the end.
 Subtitle: เลือกขนาดระบบโซลาร์เซลล์ให้เหมาะกับการใช้ไฟ · English: How to Choose the Right Solar System Size for Your Home.
 9:16 first (1080 × 1920), 16:9 second · 30 fps · Thai · target ≈ 110–140 s + branded outro.
 
@@ -128,3 +128,22 @@ Roof plausibility: 20 real 500 Wp modules need ≈ 45–48 m² plus row spacing;
 | D10 | Cover | A, B or C |
 | D11 | Voice samples | 4 lines ≈ 323 credits after the free dry run |
 | D12 | Highlight | Optional 30–45 s cut of S03 (day vs night) — proposal only, not rendered |
+
+## Stage 2 (2026-12-17)
+
+- **Overlays (generic, opt-in):** `day-profile` — a 24 h PV curve against hourly load bars; direct use = min(PV, load)
+  is filled; the cursor follows the overlay `countdown` clock; `showLoad: false` shows PV only. `sizing-compare` — several
+  array sizes under the same load and sun: available, actual, curtailed and imported energy per day.
+  Both use `src/components/SolarSizingOverlays.tsx` and the `sizing` field; every number comes from `sizing.ts`.
+- **Per-house states:** `houseState` lets twin layouts switch appliances per house (`a:tv`, `b:ac-bedroom`).
+  Unprefixed keys stay shared, so EP008 is unchanged.
+- **Episode:** `scripts/episodes/build-ep009.mjs`, 11 scenes, 23 lines.
+  - S03 runs 06:00 → 23:59 at 24 frames per simulated hour. The clock badge, both graphs, the hourly electrical
+    keyframes, the per-house appliances and the lighting all follow it.
+  - Same 4 kWp on both houses: direct use A ≈ 12.3 kWh vs B ≈ 3.7 kWh.
+  - S06 zero export, 3 / 5 / 10 kWp:
+    - import 8.86 / 7.09 / 6.07 kWh
+    - curtailed 0.86 / 7.09 / 26.07 kWh
+- **Tests:** `tests/ep009.test.ts` (22) + `tests/ep009-sizing.test.ts` (20).
+- **Voice samples (D11):** narr-o1, sunny-03, sunny-04, sunny-05. Dry run 323 characters = billed 323.
+  The owner listens before the remaining 19 lines.

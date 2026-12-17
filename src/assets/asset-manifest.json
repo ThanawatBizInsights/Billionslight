@@ -3653,7 +3653,7 @@
       "phase": 6,
       "references": [],
       "palette": {},
-      "notes": "Generic pure module, opt-in (EP001–EP008 unaffected). Two separate yield methods (never combined), time-resolved direct use, curtailment tracked apart from generation. Illustrative, not a yield prediction.",
+      "notes": "Generic pure module, opt-in (EP001–EP008 unaffected). Two separate yield methods (never combined), time-resolved direct use, curtailment tracked apart from generation. Illustrative, not a yield prediction. Stage 2 (2026-12-17): overlays `day-profile` and `sizing-compare` (src/components/SolarSizingOverlays.tsx) render the model; `houseState` gives twin layouts per-house environment states.",
       "implementation": "src/engine/energy-flow/sizing.ts",
       "issues": [],
       "animationCapabilities": []

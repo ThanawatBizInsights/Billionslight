@@ -563,7 +563,16 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   optional battery; tests `tests/ep009-sizing.test.ts`). Prototype (opt-in, unapproved): `ModernSolarHouse` `pvPanels`
   (6/8/10/20 via `solarHouseRacks`), environment `triple-solar-houses` (22 m apart, anchors A/B/C + `middle`),
   `CutawayHouse` `options.switches` (per-house appliances). Illustrative yield 4 kWh/kWp/day (GSA ≈ 3.8–4.0). Reference
-  frames + covers A/B/C: `scripts/episodes/build-ep009-reference.mjs`. No paid voice or episode render before approval.
+  frames + covers A/B/C: `scripts/episodes/build-ep009-reference.mjs`. **Stage 1 APPROVED 2026-12-17 ("Approve Cover B": D1–D12, cover B).**
+  Stage 2 built (generic, opt-in): overlays `day-profile` (24 h PV curve vs hourly load, direct use = min(PV, load) filled,
+  cursor on the `countdown` clock; `showLoad: false` = PV only) and `sizing-compare` (cases under the same load and sun:
+  available / actual / curtailed / import) in `src/components/SolarSizingOverlays.tsx`, overlay field `sizing`;
+  `houseState` (twin layouts: `"<house>:<id>"` environment states override shared keys per house; unprefixed keys stay
+  shared). Builder `scripts/episodes/build-ep009.mjs` (run with `npx tsx`; 11 scenes, S03 time-lapse 24 frames per
+  simulated hour shared by clock, graphs, keyframes and lighting), tests `tests/ep009.test.ts`, stills
+  `renders/ep009-stage2/` (`ep009-stage2-stills.mjs`). EP009 registered in `episode-codes.json`. Samples generated in
+  session 2026-12-17: narr-o1, sunny-03, sunny-04, sunny-05 = 323 characters billed (= dry run), awaiting the owner's
+  listen; remaining 19 lines (≈ 1,250) need separate approval. No episode render before approval.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).

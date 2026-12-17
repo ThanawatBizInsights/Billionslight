@@ -16,6 +16,7 @@ import { EnergyBalance } from "./EnergyBalance";
 import { BackupCapacity, BackupStatusBadge, GridStatus, LoadGroups, PowerCards, RuntimeCard } from "./BackupOverlays";
 import { BatteryScenarios, CalcSteps, EnergyBreakdown } from "./SizingOverlays";
 import { CompareCards, GridPoint, PriorityCard, PvCapacity } from "./ExportOverlays";
+import { DayProfile, SizingCompare } from "./SolarSizingOverlays";
 
 /** Overlay style keys → energy-flow categories (old short keys still accepted). */
 const OVERLAY_ENERGY_KEYS: Record<string, EnergyFlowCategory> = {
@@ -213,6 +214,8 @@ export function SceneOverlays({ scene }: { scene: Scene }) {
           else if (o.kind === "compare-cards") el = <CompareCards o={o} u={u} />;
           else if (o.kind === "module-grid") el = <ModuleGrid o={o} scene={scene} u={u} />;
           else if (o.kind === "monitor-card") el = <MonitorCard o={o} scene={scene} u={u} />;
+          else if (o.kind === "day-profile") el = <DayProfile o={o} u={u} />;
+          else if (o.kind === "sizing-compare") el = <SizingCompare o={o} u={u} />;
           else el = <Tag text={o.text ?? ""} u={u} />;
           return (
             <div key={o.id} style={{ opacity, transform: `translateY(${rise * u}px)` }}>

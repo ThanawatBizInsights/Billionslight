@@ -73,6 +73,15 @@
       "language": "TH",
       "titleTh": "String Inverter กับ Microinverter ต่างกันอย่างไร?",
       "titleEn": "String Inverter vs Microinverter"
+    },
+    "ep009-solar-sizing": {
+      "code": "EP009",
+      "tag": "Solar_Sizing",
+      "category": "Sizing",
+      "topic": "Choosing a solar array size from daily kWh use, timing of use (day vs night), net specific yield and panel rounding; bigger is not always better under zero export",
+      "language": "TH",
+      "titleTh": "บ้านเราควรติดโซลาร์เซลล์กี่ kW?",
+      "titleEn": "How to Choose the Right Solar System Size for Your Home"
     }
   }
 }

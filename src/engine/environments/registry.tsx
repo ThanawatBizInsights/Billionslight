@@ -275,6 +275,17 @@ ENVIRONMENTS["twin-solar-houses"] = {
     ),
 };
 
+/**
+ * Per-house environment state for twin layouts (EP009, opt-in): keys "<house>:<id>" (e.g. "b:ac-living") override the
+ * shared key for that house only, so each house can switch its own appliances over time. Unprefixed keys stay shared.
+ */
+export function houseState(state: Record<string, number>, k: string): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [key, v] of Object.entries(state)) if (!key.includes(":")) out[key] = v;
+  for (const [key, v] of Object.entries(state)) if (key.startsWith(`${k}:`)) out[key.slice(k.length + 1)] = v;
+  return out;
+}
+
 ENVIRONMENTS["twin-cutaway-houses"] = {
   id: "twin-cutaway-houses",
   label: "EP008 Two identical cutaway houses (A = string inverter, B = microinverters)",
@@ -311,7 +322,7 @@ ENVIRONMENTS["twin-cutaway-houses"] = {
           backupPower={energy?.backupPower ?? 0}
           pvGeneration={energy?.pvGeneration ?? 0}
           options={sub(options, k)}
-          state={state}
+          state={houseState(state, k)}
         />
       </group>
       );
