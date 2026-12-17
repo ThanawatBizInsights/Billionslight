@@ -117,6 +117,25 @@ const SUNNY_AT = (rotationY = -0.3) => ({ castId: "sunny", keyframes: [{ frame: 
 const TON_AT = (rotationY = 0.45) => ({ castId: "ton", keyframes: [{ frame: 0, position: TON_POS, rotationY }] });
 const TABLET = [{ prop: "tablet", joint: "wristL", from: 0, durationInFrames: LONG }];
 const twoShot = (from, extra = {}) => ({ from, preset: "two-character", subject: { castId: "sunny" }, subject2: { castId: "ton" }, params: { side: -1 }, labels: false, ...extra });
+// ---------------------------------------------------------------- 16:9 recomposition (after the 9:16 final, 2026-12-17)
+// Landscape is recomposed, never cropped: house shots look at the row from the front so A / B / C read left → right;
+// two-shots reuse the EP007/EP008 landscape framing of the same front-of-house spot (characters right, cards in a left
+// column); graphs and cards sit in a left column with the house or cutaway on the right. Same line anchors + timing lock.
+const W = (shots) => ({ "16:9": { camera: { shots } } });
+const L = (anchor) => ({ layouts: { "16:9": { anchor } } });
+const AERIAL_S169 = [GAP, 2.5, 0];
+const AERIAL169 = { distance: 62, height: 26, azimuth: 0.2, fov: 40 };
+const ROOFS_S169 = [GAP, 5.2, -1];
+const ROOFS169 = { distance: 52, height: 24, azimuth: 0.16, fov: 40 };
+const CUT_S169 = [CGAP / 2, 2.6, 0];
+const CUT169 = { distance: 33, height: 14, azimuth: 0.22, fov: 42 };
+const CUTR_S169 = [CGAP / 2 - 12, 2.6, 0]; // cutaway pushed right, graphs on the left
+const CUTR169 = { distance: 40, height: 13, azimuth: 0.22, fov: 44 };
+const roofR = (x) => [x - 5.5, 5, -0.6]; // one roof on the right third, card column on the left
+const ROOF169 = { distance: 18, height: 7, azimuth: 0.3, fov: 40 };
+const TWO_S169 = [1.25, 1.2, 8.1];
+const TWO169 = { distance: 5.0, height: 0.15, azimuth: 0.35, fov: 48, orbit: 0 };
+const two169 = (from, extra = {}) => ({ from, preset: "orbit-around-equipment", subject: TWO_S169, params: TWO169, labels: false, ...extra });
 const sizeTags = (extra = {}) =>
   SIZES.map((s, i) => wtag(`size-${"abc"[i]}`, `arrayCenter${"ABC"[i]}`, `${n1(s.kwp)} kWp · ${s.panels} แผง`, { style: "large", color: "solarDC", ...extra }));
 
@@ -134,10 +153,14 @@ const sAB = {
       move(0, "aerial-to-roof", AERIAL_S, ROOFS_S, AERIAL, ROOFS, { onLine: "narr-o2", offset: -6 }),
     ],
   },
+  formats: W([
+    { from: 0, preset: "house-aerial", subject: AERIAL_S169, params: { start: { ...AERIAL169, distance: 70, height: 34 }, end: AERIAL169 }, labels: false },
+    move(0, "aerial-to-roof", AERIAL_S169, ROOFS_S169, AERIAL169, ROOFS169, { onLine: "narr-o2", offset: -6 }),
+  ]),
   electrical: [noonKey()],
   energyFlow: { labels: false },
   dialogue: dAB,
-  overlays: [...sizeTags({ from: 8 }), hook("hook", "บ้านเราควรติดโซลาร์\nกี่ kW?", [0.36, 0.7], { onLine: "narr-o2", offset: 10 })],
+  overlays: [...sizeTags({ from: 8 }), hook("hook", "บ้านเราควรติดโซลาร์\nกี่ kW?", [0.36, 0.7], { onLine: "narr-o2", offset: 10, ...L([0.5, 0.1]) })],
   claimIds: ["c-panels"],
 };
 
@@ -151,6 +174,7 @@ const sC = {
   environment: { ...CUT(), states: [{ frame: 0, values: applianceStates(C_HOUR), transitionFrames: 0 }] },
   lighting: { preset: "midday-sun" },
   camera: { shots: [fixed(0, "cutaway-reveal", CUT_S, CUT_F)] },
+  formats: W([fixed(0, "cutaway-reveal", CUT_S169, CUT169)]),
   electrical: [twinKey(C_HOUR + 0.5)],
   energyFlow: { labels: false, pathScale: 1.4 },
   dialogue: dC,
@@ -170,6 +194,7 @@ const sD = {
   environment: TRIPLE(),
   lighting: { preset: "midday-sun" },
   camera: { shots: [{ from: 0, preset: "house-to-characters", subject: [3, 3, 0], subject2: FRONT, params: { start: { distance: 26, height: 10, azimuth: 0.55 }, end: { distance: 7, height: 0.9, azimuth: 0.08 } }, labels: false }] },
+  formats: W([{ from: 0, preset: "house-to-characters", subject: AERIAL_S169, subject2: TWO_S169, params: { start: AERIAL169, end: TWO169 }, labels: false }]),
   characters: [
     { ...SUNNY_AT(-0.2), clips: [{ clip: "wave", from: 0, onLine: "sunny-o1", durationInFrames: 50 }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }, { frame: 0, onLine: "sunny-o1", target: [3.25, 1.2, 14] }] },
     { ...TON_AT(0.45), clips: [{ clip: "scratch-head", from: 0, durationInFrames: 60 }], expression: [{ frame: 0, expression: "curious" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
@@ -177,7 +202,7 @@ const sD = {
   electrical: [noonKey()],
   energyFlow: { labels: false },
   dialogue: dD,
-  overlays: [hook("t", "ใช้ไฟเท่าไร\n+ ใช้ช่วงไหน", [0.5, 0.07], { onLine: "sunny-o1", offset: 40 })],
+  overlays: [hook("t", "ใช้ไฟเท่าไร\n+ ใช้ช่วงไหน", [0.5, 0.07], { onLine: "sunny-o1", offset: 40, ...L([0.27, 0.14]) })],
   claimIds: ["c-not-bigger"],
 };
 
@@ -191,6 +216,7 @@ const s02 = {
   environment: TRIPLE(),
   lighting: { preset: "midday-sun" },
   camera: { shots: [twoShot(0)] },
+  formats: W([two169(0)]),
   characters: [
     { ...SUNNY_AT(-0.35), clips: [{ clip: "explain", from: 0, onLine: "sunny-01", durationInFrames: 90 }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }] },
     { ...TON_AT(0.45), props: TABLET, clips: [{ clip: "hold-tablet", from: 0, durationInFrames: LONG }], expression: [{ frame: 0, expression: "curious" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
@@ -200,6 +226,7 @@ const s02 = {
   dialogue: d2,
   overlays: [
     panel("bill", "calc-steps", [0.5, 0.05], {
+      ...L([0.27, 0.12]),
       text: "อ่านบิล: ดูหน่วยไฟ ไม่ใช่แค่ยอดเงิน",
       steps: [
         { label: "ใช้ไฟต่อเดือน", text: `${MONTHLY_KWH} หน่วย`, onLine: "narr-01", offset: 40 },
@@ -240,14 +267,15 @@ const s03 = {
     ],
   },
   camera: { shots: [fixed(0, "cutaway-reveal", CUT_S, { ...CUT_F, distance: 40, height: 12 })] },
+  formats: W([fixed(0, "cutaway-reveal", CUTR_S169, CUTR169)]),
   electrical: [twinKey(6), ...hours.map((h) => twinKey(h + 0.5, { ...onSweep(h), transitionFrames: 24 }))],
   clock: [{ frame: 0, time: "06:00" }, { ...onSweep(6), time: "06:00" }, { ...onSweep(23.98), time: "23:59" }],
   energyFlow: { labels: false, pathScale: 1.4 },
   dialogue: d3,
   overlays: [
-    panel("ga", "day-profile", [0.5, 0.0], { style: "compact", text: "บ้าน A · กลางวัน 15 / กลางคืน 5 หน่วย", sizing: sz(HOUSE_A, { arrayKwp: S03_KWP }), clockStart: "06:00", countdown: { hours: S03_SWEEP.hours, frames: S03_SWEEP.frames, onLine: S03_SWEEP.line, offset: S03_SWEEP.offset }, maxKw: 3 }),
-    panel("gb", "day-profile", [0.5, 0.275], { style: "compact", text: "บ้าน B · กลางวัน 5 / กลางคืน 15 หน่วย", sizing: sz(HOUSE_B, { arrayKwp: S03_KWP }), clockStart: "06:00", countdown: { hours: S03_SWEEP.hours, frames: S03_SWEEP.frames, onLine: S03_SWEEP.line, offset: S03_SWEEP.offset }, maxKw: 3 }),
-    hook("note", `ตัวอย่างสมมติ · ${n1(S03_KWP)} kWp ทั้งสองบ้าน · ไม่มีแบตเตอรี่`, [0.5, 0.79], { style: "tag", from: 10 }),
+    panel("ga", "day-profile", [0.5, 0.0], { style: "compact", text: "บ้าน A · กลางวัน 15 / กลางคืน 5 หน่วย", sizing: sz(HOUSE_A, { arrayKwp: S03_KWP }), clockStart: "06:00", countdown: { hours: S03_SWEEP.hours, frames: S03_SWEEP.frames, onLine: S03_SWEEP.line, offset: S03_SWEEP.offset }, maxKw: 3, ...L([0.26, 0.18]) }),
+    panel("gb", "day-profile", [0.5, 0.275], { style: "compact", text: "บ้าน B · กลางวัน 5 / กลางคืน 15 หน่วย", sizing: sz(HOUSE_B, { arrayKwp: S03_KWP }), clockStart: "06:00", countdown: { hours: S03_SWEEP.hours, frames: S03_SWEEP.frames, onLine: S03_SWEEP.line, offset: S03_SWEEP.offset }, maxKw: 3, ...L([0.26, 0.52]) }),
+    hook("note", `ตัวอย่างสมมติ · ${n1(S03_KWP)} kWp ทั้งสองบ้าน · ไม่มีแบตเตอรี่`, [0.5, 0.79], { style: "tag", from: 10, ...L([0.74, 0.05]) }),
   ],
   claimIds: ["c-timing", "c-direct"],
 };
@@ -267,12 +295,17 @@ const s04 = {
       move(0, "house-zoom-out", B_ROOF_S, AERIAL_S, A_ROOF, AERIAL, { onLine: "narr-05", offset: -10 }),
     ],
   },
+  formats: W([
+    move(0, "roof-orbit", roofR(GAP), roofR(GAP), { ...ROOF169, distance: 21, azimuth: 0.6 }, ROOF169),
+    move(0, "house-zoom-out", roofR(GAP), AERIAL_S169, ROOF169, AERIAL169, { onLine: "narr-05", offset: -10 }),
+  ]),
   electrical: [noonKey()],
   energyFlow: { labels: false },
   dialogue: d4,
   overlays: [
-    panel("curve", "day-profile", [0.5, 0.02], { text: `ระบบ ${n1(SIZES[1].kwp)} kWp ≠ ${n1(SIZES[1].kwp)} kW ทั้งวัน`, sizing: sz({ dayKwh: 0, nightKwh: 0, shape: "dayHeavy" }, { arrayKwp: SIZES[1].kwp, showLoad: false }), clockStart: "06:00", countdown: { hours: 12, frames: 150, onLine: "narr-04", offset: 10 }, untilLine: "narr-05" }),
+    panel("curve", "day-profile", [0.5, 0.02], { text: `ระบบ ${n1(SIZES[1].kwp)} kWp ≠ ${n1(SIZES[1].kwp)} kW ทั้งวัน`, sizing: sz({ dayKwh: 0, nightKwh: 0, shape: "dayHeavy" }, { arrayKwp: SIZES[1].kwp, showLoad: false }), clockStart: "06:00", countdown: { hours: 12, frames: 150, onLine: "narr-04", offset: 10 }, untilLine: "narr-05", ...L([0.27, 0.2]) }),
     panel("yield", "calc-steps", [0.5, 0.6], {
+      ...L([0.27, 0.6]),
       text: "ตัวอย่างสมมติ ไม่ใช่ค่าการผลิตไฟฟ้าที่รับประกัน",
       onLine: "sunny-03", untilLine: "narr-05",
       steps: [
@@ -301,6 +334,7 @@ const s05 = {
       move(0, "roof-orbit", A_ROOF_S, A_ROOF_S, { ...A_ROOF, distance: 19, azimuth: 0.95 }, A_ROOF, { onLine: "sunny-04", offset: 20 }),
     ],
   },
+  formats: W([two169(0), move(0, "roof-orbit", roofR(0), roofR(0), { ...ROOF169, distance: 21, azimuth: 0.6 }, ROOF169, { onLine: "sunny-04", offset: 20 })]),
   characters: [
     { ...SUNNY_AT(-0.35), props: TABLET, clips: [{ clip: "hold-tablet", from: 0, durationInFrames: LONG }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }] },
     { ...TON_AT(0.45), clips: [{ clip: "scratch-head", from: 0, onLine: "ton-02", durationInFrames: 60 }], expression: [{ frame: 0, expression: "curious" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
@@ -310,6 +344,7 @@ const s05 = {
   dialogue: d5,
   overlays: [
     panel("calc", "calc-steps", [0.5, 0.03], {
+      ...L([0.27, 0.12]),
       text: "ประมาณการเบื้องต้น · บ้าน A",
       onLine: "sunny-04", untilLine: "narr-06",
       steps: [
@@ -319,7 +354,7 @@ const s05 = {
       ],
     }),
     wtag("panels", "arrayCenterA", `${SIZING.panels} แผง = ${num(SIZING.arrayKwp)} kWp`, { style: "large", color: "solarDC", onLine: "sunny-04", offset: 150, untilLine: "narr-06" }),
-    panel("day", "day-profile", [0.5, 0.03], { text: `บ้าน A · ${num(SIZING.arrayKwp)} kWp ผลิต ≈ ${n1(SIZING.estimatedDailyKwh)} หน่วย/วัน`, sizing: sz(HOUSE_A, { arrayKwp: SIZING.arrayKwp }), onLine: "narr-06", maxKw: 3 }),
+    panel("day", "day-profile", [0.5, 0.03], { text: `บ้าน A · ${num(SIZING.arrayKwp)} kWp ผลิต ≈ ${n1(SIZING.estimatedDailyKwh)} หน่วย/วัน`, sizing: sz(HOUSE_A, { arrayKwp: SIZING.arrayKwp }), onLine: "narr-06", maxKw: 3, ...L([0.27, 0.2]) }),
   ],
   claimIds: ["c-sizing", "c-preliminary", "c-direct"],
 };
@@ -334,12 +369,14 @@ const s06 = {
   environment: TRIPLE(),
   lighting: { preset: "midday-sun" },
   camera: { shots: [fixed(0, "roof-orbit", ROOFS_S, { ...ROOFS, distance: 40, height: 22 })] },
+  formats: W([fixed(0, "roof-orbit", [GAP - 12, 4, -1], { distance: 54, height: 22, azimuth: 0.42, fov: 40 })]),
   electrical: [noonKey()],
   energyFlow: { labels: false },
   dialogue: d6,
   overlays: [
     ...sizeTags({ from: 0, untilLine: "narr-07" }),
     panel("cmp", "sizing-compare", [0.5, 0.03], {
+      ...L([0.27, 0.22]),
       text: `ใช้ไฟเท่ากัน (กลางวัน ${HOUSE_A.dayKwh} / กลางคืน ${HOUSE_A.nightKwh}) · แดดเท่ากัน · Zero Export`,
       onLine: "narr-07", offset: 10,
       sizing: sz(HOUSE_A, { exportLimitKw: 0, cases: SIZES.map((s) => ({ label: `${n1(s.kwp)} kWp`, arrayKwp: s.kwp })) }),
@@ -358,11 +395,13 @@ const s07 = {
   environment: TRIPLE(SIZING.panels),
   lighting: { preset: "midday-sun" },
   camera: { shots: [move(0, "roof-orbit", A_ROOF_S, A_ROOF_S, { ...A_ROOF, azimuth: 0.2 }, { ...A_ROOF, azimuth: 1.2 })] },
+  formats: W([move(0, "roof-orbit", roofR(0), roofR(0), { ...ROOF169, azimuth: 0.1 }, { ...ROOF169, azimuth: 0.8 })]),
   electrical: [noonKey()],
   energyFlow: { labels: false },
   dialogue: d7,
   overlays: [
     panel("roof", "summary-cards", [0.5, 0.04], {
+      ...L([0.27, 0.14]),
       onLine: "narr-08",
       cards: [
         { title: "พื้นที่หลังคา", text: "วางแผงได้กี่แผง", color: "solarDC" },
@@ -388,13 +427,15 @@ const s07b = {
       { from: 0, preset: "orbit-around-equipment", subject: [-0.85, 0.95, -2.9], params: { distance: 5.6, height: 0.6, azimuth: 0.15, fov: 52, orbit: 0 }, labels: false },
     ],
   },
+  formats: W([{ from: 0, preset: "orbit-around-equipment", subject: [-2.4, 1.1, -2.9], params: { distance: 6.2, height: 0.7, azimuth: 0.15, fov: 50, orbit: 0 }, labels: false }]),
   electrical: [{ frame: 0, transitionFrames: 0, scenario: { inverterType: "hybrid", gridStatus: "connected", solarIrradiance: 0.6, pvRatedKw: S03_KWP, inverterRatedKw: 5, householdLoadKw: 1.2, exportPermitted: false, battery: { present: true, capacityKwh: 10, stateOfCharge: 0.6, maxPowerKw: 5, minSoc: 0.2 } } }],
   energyFlow: { labels: false },
   dialogue: d7b,
   overlays: [
-    hook("ev", "รถยนต์ไฟฟ้า (EV) ในอนาคต?", [0.4, 0.74], { style: "tag", onLine: "ton-03", offset: 6 }),
+    hook("ev", "รถยนต์ไฟฟ้า (EV) ในอนาคต?", [0.4, 0.74], { style: "tag", onLine: "ton-03", offset: 6, ...L([0.75, 0.06]) }),
     wtag("bat", "battery", "แบตเตอรี่ (ทางเลือก)", { style: "large", color: "batteryDC", onLine: "ton-03", offset: 40 }),
     panel("plan", "summary-cards", [0.5, 0.04], {
+      ...L([0.27, 0.2]),
       onLine: "sunny-06",
       cards: [
         { title: "ขนาดมิเตอร์และระบบไฟของบ้าน", text: "รองรับได้หรือไม่", color: "utilityGridAC" },
@@ -403,7 +444,7 @@ const s07b = {
         { title: "แผนอนาคต", text: "EV หรือแบตเตอรี่ วางแผนเผื่อไว้", color: "batteryDC" },
       ],
     }),
-    hook("pro", "ออกแบบและตรวจสอบโดยผู้เชี่ยวชาญ", [0.5, 0.79], { style: "tag", onLine: "sunny-06", offset: 60 }),
+    hook("pro", "ออกแบบและตรวจสอบโดยผู้เชี่ยวชาญ", [0.5, 0.79], { style: "tag", onLine: "sunny-06", offset: 60, ...L([0.75, 0.15]) }),
   ],
   claimIds: ["c-checks", "c-approval", "c-future", "c-no-diy"],
 };
@@ -423,6 +464,7 @@ const s08 = {
       { from: 0, onLine: "narr-09", offset: 6, preset: "house-zoom-out", subject: FRONT, subject2: [1.5, 3, 0], params: { start: { distance: 6, height: 0.8, azimuth: 0.15, fov: 36 }, end: { distance: 26, height: 15, azimuth: 0.55, fov: 44 } }, labels: false },
     ],
   },
+  formats: W([two169(0), { from: 0, onLine: "narr-09", offset: 6, preset: "house-zoom-out", subject: TWO_S169, subject2: AERIAL_S169, params: { start: TWO169, end: AERIAL169 }, labels: false }]),
   characters: [
     { ...SUNNY_AT(-0.35), clips: [{ clip: "thumbs-up", from: 0, onLine: "sunny-07", durationInFrames: 50 }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }] },
     { ...TON_AT(0.45), clips: [{ clip: "nod", from: 0, onLine: "ton-04", offset: 20, durationInFrames: 30 }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
@@ -432,6 +474,7 @@ const s08 = {
   dialogue: d8,
   overlays: [
     panel("sum", "summary-cards", [0.5, 0.04], {
+      ...L([0.27, 0.2]),
       onLine: "ton-04", untilLine: "narr-09",
       cards: [
         { title: "ดูหน่วยไฟ (kWh)", text: "ไม่ใช่แค่ยอดเงินในบิล", color: "householdLoad" },
@@ -440,7 +483,7 @@ const s08 = {
         { title: "ใหญ่สุดไม่ใช่คำตอบเสมอไป", text: "ให้ผู้เชี่ยวชาญออกแบบ", color: "inverterAC" },
       ],
     }),
-    hook("next", "ตอนหน้า: ประหยัดได้เท่าไร\nคืนทุนกี่ปี?", [0.5, 0.1], { onLine: "narr-09", offset: 40 }),
+    hook("next", "ตอนหน้า: ประหยัดได้เท่าไร\nคืนทุนกี่ปี?", [0.5, 0.1], { onLine: "narr-09", offset: 40, ...L([0.5, 0.1]) }),
   ],
   claimIds: ["c-summary"],
 };
@@ -457,6 +500,7 @@ const episode = {
     "Preliminary rooftop solar sizing for a Thai home: read units (kWh) on the bill, not baht; WHEN power is used matters as much as how much (two houses with the same 20 kWh/day, day-heavy vs night-heavy); an illustrative net specific yield of 4 kWh/kWp/day (losses included; Method B = peak sun hours × PR is a cross-check, never combined); peak sun hours are not daylight hours; a 5 kWp array is not 5 kW all day; 15 ÷ 4 = 3.75 kWp → 8 × 500 W = 4 kWp; direct use is time-resolved (min(PV, load) per interval); under Zero Export without a battery a larger array curtails more. Roof, shade, structure, service capacity, utility approval, EV/battery plans; design by qualified professionals. No prices, tariffs, savings or regulatory thresholds (savings/payback = EP010).",
   language: "th",
   aspectRatio: "9:16",
+  formats: ["16:9"],
   fps: 30,
   cast: [{ id: "sunny", characterId: "sunny" }, { id: "ton", characterId: "homeowner_male_01" }],
   subtitles: { enabled: true, maxCharsPerLine: 26, maxLines: 2, speakerNames: false },
