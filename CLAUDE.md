@@ -571,8 +571,9 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   shared). Builder `scripts/episodes/build-ep009.mjs` (run with `npx tsx`; 11 scenes, S03 time-lapse 24 frames per
   simulated hour shared by clock, graphs, keyframes and lighting), tests `tests/ep009.test.ts`, stills
   `renders/ep009-stage2/` (`ep009-stage2-stills.mjs`). EP009 registered in `episode-codes.json`. Samples generated in
-  session 2026-12-17: narr-o1, sunny-03, sunny-04, sunny-05 = 323 characters billed (= dry run), awaiting the owner's
-  listen; remaining 19 lines (≈ 1,250) need separate approval. No episode render before approval.
+  session 2026-12-17: narr-o1, sunny-03, sunny-04, sunny-05 = 323 characters billed (= dry run); owner approved the
+  remaining 19 lines 2026-12-17: 1,250 characters billed (= dry run), 23 lines, 1,573 characters, 143.2 s timed (≈ 3 s over
+  the 140 s brief target). Awaiting the owner's listen → timing lock → vault v13 → 480p draft.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).
