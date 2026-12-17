@@ -574,7 +574,9 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   session 2026-12-17: narr-o1, sunny-03, sunny-04, sunny-05 = 323 characters billed (= dry run); owner approved the
   remaining 19 lines 2026-12-17: 1,250 characters billed (= dry run), 23 lines, 1,573 characters, 143.2 s timed (≈ 3 s over
   the 140 s brief target); narration APPROVED by the owner 2026-12-17; timing lock
-  `src/episodes/timing/ep009-solar-sizing.timing.json`; vault **v13** `841f261` (vault-check run 49978010366), pinned.
+  `src/episodes/timing/ep009-solar-sizing.timing.json`; vault **v13** `841f261` (vault-check run 49978010366), pinned. 9:16 DRAFT v01 delivered 2026-12-17
+  (run 49978259649, 480×854, 151.2 s incl. outro, 15/15 QC, 4-machine parallel 8 min 52 s, artifact until 2026-12-24) —
+  awaiting the owner's review.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).
