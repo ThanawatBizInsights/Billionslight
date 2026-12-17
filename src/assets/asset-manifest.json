@@ -3625,6 +3625,38 @@
       "implementation": "src/engine/energy-flow/pv-array.ts",
       "issues": [],
       "animationCapabilities": []
+    },
+    {
+      "references": [],
+      "palette": {},
+      "issues": [],
+      "phase": 6,
+      "status": "in-progress",
+      "category": "environment",
+      "modelType": "procedural-environment",
+      "id": "triple-solar-houses",
+      "name": "Three solar houses (array-size comparison exterior)",
+      "animationCapabilities": [
+        "per-house-options",
+        "panel-count",
+        "per-house-simulation"
+      ],
+      "implementation": "src/engine/environments/registry.tsx",
+      "notes": "EP009 Stage 1 prototype: three copies of modern-thai-house 22 m apart (anchors suffixed A/B/C plus 'middle'); per-house option pvPanels (6 / 8 / 10 / 20 modules via solarHouseRacks: upper roof, lower roof, garage roof). Approved houses unchanged by default."
+    },
+    {
+      "id": "solar-sizing-model",
+      "name": "Solar sizing + 24-hour energy balance (net yield or PSH × PR, panel count, direct use, import/export, curtailment, clipping, battery, ratios)",
+      "category": "visual-language",
+      "status": "in-progress",
+      "modelType": "2d-overlay",
+      "phase": 6,
+      "references": [],
+      "palette": {},
+      "notes": "Generic pure module, opt-in (EP001–EP008 unaffected). Two separate yield methods (never combined), time-resolved direct use, curtailment tracked apart from generation. Illustrative, not a yield prediction.",
+      "implementation": "src/engine/energy-flow/sizing.ts",
+      "issues": [],
+      "animationCapabilities": []
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 _Generated from `src/assets/asset-manifest.json` by `node scripts/manifest-report.mjs` — edit the JSON, not this file._
 
-Updated: 2026-12-05 · 158 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
+Updated: 2026-12-05 · 160 assets · reference files live (git-ignored) under `public/assets/references/drive/`.
 
 | Status | Count |
 |---|---|
@@ -12,7 +12,7 @@ Updated: 2026-12-05 · 158 assets · reference files live (git-ignored) under `p
 | deferred | 2 |
 | superseded | 3 |
 | reference-supplied | 31 |
-| in-progress | 6 |
+| in-progress | 8 |
 | reference-only | 3 |
 | awaiting-visual-approval | 8 |
 
@@ -82,6 +82,7 @@ Updated: 2026-12-05 · 158 assets · reference files live (git-ignored) under `p
 | `neighbour-street` | Neighbouring houses + street (night blackout) | awaiting-visual-approval | procedural-environment | 6 |  | — |
 | `twin-solar-houses` | Twin solar houses (comparison exterior) | in-progress | procedural-environment | 6 |  | — |
 | `twin-cutaway-houses` | Twin cutaway houses (comparison section) | in-progress | procedural-environment | 6 |  | — |
+| `triple-solar-houses` | Three solar houses (array-size comparison exterior) | in-progress | procedural-environment | 6 |  | — |
 
 **`modern-thai-house`** — Rebuilt to board 05 ENV01: flat-roof two-storey block, recessed glazing with lit interiors, terrace planters, tilted PV array on racks, garage/service wing, utility meter on a separate boundary-wall pillar, tropical landscaping. Day/golden/night/blackout via lighting presets + power state.
 - Palette: concrete `#D9D6CF` (estimated), render-white `#F2EFE8` (estimated), window-frame `#2A2A2E` (estimated), interior-warm `#F59E0B` (sheet-swatch), pv-glass `#1E3A8A` (estimated), foliage `#4E8C3A` (estimated)
@@ -120,6 +121,10 @@ Updated: 2026-12-05 · 158 assets · reference files live (git-ignored) under `p
 
 **`twin-cutaway-houses`** — Two copies of energy-cutaway-house 19 m apart. EP008 Stage 2: each house draws its own derived flows on cables prefixed a/ and b/ (microinverter house: short DC run on the roof, AC trunk down the wall).
 - Animation: per-house-options, microinverters, panel-reveal, central-inverter-toggle, per-house-simulation, prefixed-flow-cables
+- Implementation: `src/engine/environments/registry.tsx`
+
+**`triple-solar-houses`** — EP009 Stage 1 prototype: three copies of modern-thai-house 22 m apart (anchors suffixed A/B/C plus 'middle'); per-house option pvPanels (6 / 8 / 10 / 20 modules via solarHouseRacks: upper roof, lower roof, garage roof). Approved houses unchanged by default.
+- Animation: per-house-options, panel-count, per-house-simulation
 - Implementation: `src/engine/environments/registry.tsx`
 
 ## equipment
@@ -432,6 +437,7 @@ Updated: 2026-12-05 · 158 assets · reference files live (git-ignored) under `p
 | `backup-overlays` | Backup overlays: grid status, backup badge, capacity gauge, power cards, load groups, runtime card | awaiting-visual-approval | 2d-overlay | 6 |  | — |
 | `inverter-overlays` | Inverter comparison overlays: module grid, monitoring card (example screen) | awaiting-visual-approval | 2d-overlay | 6 |  | — |
 | `pv-module-model` | Module-level PV array model (string / optimizer / micro, bypass diodes, global MPPT, shading) | in-progress | 2d-overlay | 6 |  | — |
+| `solar-sizing-model` | Solar sizing + 24-hour energy balance (net yield or PSH × PR, panel count, direct use, import/export, curtailment, clipping, battery, ratios) | in-progress | 2d-overlay | 6 |  | — |
 
 **`energy-flow-language`** —  Superseded palette: see energy-flow-standard (V3).
 - Palette: solarDC `#FBBF24` (official), utilityGridAC `#3B82F6` (official), batteryDC `#22C55E` (official), inverterAC `#22D3EE` (official), householdLoad `#F8FAFC` (official), inactive `#64748B` (official), fault `#EF4444` (official)
@@ -479,6 +485,9 @@ Updated: 2026-12-05 · 158 assets · reference files live (git-ignored) under `p
 
 **`pv-module-model`** — Generic, deterministic, opt-in via scenario.pvArray (EP001–EP007 unaffected). Simplified educational model, not a yield prediction.
 - Implementation: `src/engine/energy-flow/pv-array.ts`
+
+**`solar-sizing-model`** — Generic pure module, opt-in (EP001–EP008 unaffected). Two separate yield methods (never combined), time-resolved direct use, curtailment tracked apart from generation. Illustrative, not a yield prediction.
+- Implementation: `src/engine/energy-flow/sizing.ts`
 
 ## animation-clip
 

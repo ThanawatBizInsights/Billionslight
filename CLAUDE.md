@@ -556,6 +556,14 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   owner 2026-12-16; 16:9 FINAL v01 delivered 2026-12-17 (run 49755320326, approved by the owner in final-approval,
   1920×1080, 139.8 s incl. outro, 15/15 QC, single machine 74 min, peak RAM 5.7 GB, artifact until 2027-03-16; thumbnail
   = video frame, no owner 16:9 thumbnail in the vault). Next: social copy. Claims stay needs-human-review.
+- **EP009** `ep009-solar-sizing` (tag `Solar_Sizing`) — Stage 1 presented 2026-12-17 (`docs/episodes/ep009-stage1-plan.md`,
+  D1–D12 awaiting the owner). Narrative `scripts/episodes/ep009-lines.mjs` (23 lines, 1,573 billable characters, ≈ 139 s).
+  Generic sizing engine `src/engine/energy-flow/sizing.ts` (Method A net yield vs Method B PSH × PR — never combined;
+  panel rounding; 24-hour simulation in 15-min steps: direct = min(PV, load), export limit, curtailment kept separate,
+  optional battery; tests `tests/ep009-sizing.test.ts`). Prototype (opt-in, unapproved): `ModernSolarHouse` `pvPanels`
+  (6/8/10/20 via `solarHouseRacks`), environment `triple-solar-houses` (22 m apart, anchors A/B/C + `middle`),
+  `CutawayHouse` `options.switches` (per-house appliances). Illustrative yield 4 kWh/kWp/day (GSA ≈ 3.8–4.0). Reference
+  frames + covers A/B/C: `scripts/episodes/build-ep009-reference.mjs`. No paid voice or episode render before approval.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).

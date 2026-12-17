@@ -425,6 +425,8 @@ export interface CutawayProps {
   backupPower: number;
   pvGeneration: number;
   options: Record<string, unknown>;
+  /** options.switches (EP009, opt-in): per-house appliance switches { id: 0|1 } on top of the shared state — lets twin
+   *  cutaways show different usage. Unset = unchanged. */
   /** Environment state: per-appliance switch (0/1, keyed by appliance id, default 1), dbDoor (0–1), clouds (0–1). */
   state: Record<string, number>;
   /** 0–1: how dark it is outside (lighting.interiorGlow); powered room lights carry the scene at night. */
@@ -510,7 +512,7 @@ export function CutawayHouse({ frame, energy, housePower, backupPower, pvGenerat
 
       {/* appliances, powered from the electrical scenario */}
       {cutawayAppliances(options).map((a) => (
-        <ApplianceModel key={a.id} a={a} frame={frame} on={appliancePowered(a, { housePower, backupPower }, options) * (state[a.id] ?? 1)} backup={hybrid && backupSet.has(a.id)} night={night} />
+        <ApplianceModel key={a.id} a={a} frame={frame} on={appliancePowered(a, { housePower, backupPower }, options) * (state[a.id] ?? 1) * (((options.switches as Record<string, number> | undefined) ?? {})[a.id] ?? 1)} backup={hybrid && backupSet.has(a.id)} night={night} />
       ))}
 
       {/* garage service area */}

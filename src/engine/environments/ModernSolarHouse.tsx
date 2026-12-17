@@ -46,6 +46,27 @@ export const SOLAR_HOUSE_MODULES: [number, number][] = [PV.cz - 1.0, PV.cz + 0.7
   Array.from({ length: PV.cols }, (_, c) => [PV.cx + (c - (PV.cols - 1) / 2) * 1.08, z] as [number, number]),
 );
 
+/**
+ * EP009 (opt-in, 2026-12-17): configurable panel count. Each rack = rows × cols of modules on one roof surface
+ * (local coordinates). Unset = the approved 2 × 5 array, rendered by the original code path (unchanged).
+ *   6 → upper roof 2 × 3 · 8 → upper roof 2 × 4 · 10 → upper roof 2 × 5
+ *   20 → upper roof 2 × 5 + lower roof beside the upper floor 2 × 2 + garage roof 2 × 3
+ */
+export interface PvRack { cx: number; cz: number; y: number; rows: number; cols: number }
+const LOWER_ROOF_Y = GF.y0 + GF.h + 0.41;
+const GARAGE_ROOF_Y = GAR.h + 0.2;
+const upperRack = (cols: number): PvRack => ({ cx: PV.cx, cz: PV.cz, y: ROOF_Y, rows: 2, cols });
+export function solarHouseRacks(panels: number): PvRack[] {
+  switch (panels) {
+    case 6: return [upperRack(3)];
+    case 8: return [upperRack(4)];
+    case 10: return [upperRack(5)];
+    case 20: return [upperRack(5), { cx: 3.7, cz: PV.cz, y: LOWER_ROOF_Y, rows: 2, cols: 2 }, { cx: 7, cz: -0.9, y: GARAGE_ROOF_Y, rows: 2, cols: 3 }];
+    default: throw new Error(`no roof layout for ${panels} panels (supported: 6, 8, 10, 20)`);
+  }
+}
+export const rackPanelCount = (racks: PvRack[]) => racks.reduce((n, r) => n + r.rows * r.cols, 0);
+
 export const SOLAR_HOUSE_ANCHORS: Record<string, Vec3> = {
   arrayCenter: [PV.cx, PV.y, PV.cz],
   roofLookTarget: [PV.cx, ROOF_Y + 0.3, PV.cz + 1.2],
@@ -140,6 +161,28 @@ function Glazing({ x0, x1, y0, h, z, glow, mullion = 1.2, door, spill = 8, dimWh
   );
 }
 
+/** EP009 generic rack: rows × cols tilted modules + legs, row 0 raised like the approved array. */
+function PvRackGroup({ rack, generation }: { rack: PvRack; generation: number }) {
+  const half = ((rack.cols - 1) / 2) * 1.08 + 0.4;
+  return (
+    <>
+      {Array.from({ length: rack.rows }, (_, r) => (
+        <group key={r} position={[rack.cx, rack.y + 0.55 + (r === 0 && rack.rows > 1 ? 0.15 : 0), rack.cz + (r - (rack.rows - 1) / 2) * 1.75 - 0.125]}>
+          {Array.from({ length: rack.cols }, (_, c) => (
+            <SolarPanel key={c} position={[(c - (rack.cols - 1) / 2) * 1.08, 0, 0]} rotation={[PV.tilt, 0, 0]} generation={generation} scale={1} />
+          ))}
+          {[-half, half].map((x) => (
+            <group key={x}>
+              <Box size={[0.06, 0.55, 0.06]} position={[x, -0.25, -0.6]} color="#8D96A3" />
+              <Box size={[0.06, 0.22, 0.06]} position={[x, -0.42, 0.6]} color="#8D96A3" />
+            </group>
+          ))}
+        </group>
+      ))}
+    </>
+  );
+}
+
 function Box({ size, position, color, roughness = 0.92 }: { size: [number, number, number]; position: Vec3; color: string; roughness?: number }) {
   return (
     <mesh position={position} castShadow receiveShadow>
@@ -190,9 +233,11 @@ export interface SolarHouseProps {
   backdrop?: boolean;
   /** EP008: soft tree-shadow footprint over the array (roof coordinates); drawn as a translucent dark patch. */
   roofShadow?: { x: number; z: number; rx: number; rz: number } | null;
+  /** EP009: panel count (6, 8, 10 or 20) laid out by solarHouseRacks(); unset = the approved array. */
+  pvPanels?: number;
 }
 
-export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLights, backupRooms, backupGlow = 0, neighbourLight, microinverters, revealPanel, backdrop = true, roofShadow }: SolarHouseProps) {
+export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLights, backupRooms, backupGlow = 0, neighbourLight, microinverters, revealPanel, backdrop = true, roofShadow, pvPanels }: SolarHouseProps) {
   const glow = interiorGlow;
   const living = backupRooms?.includes("living") ?? false;
   const upperBackup = backupRooms?.includes("upper") ?? false;
@@ -260,8 +305,9 @@ export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLig
           ))}
         </group>
       )}
+      {pvPanels !== undefined && solarHouseRacks(pvPanels).map((rk, k) => <PvRackGroup key={`rk${k}`} rack={rk} generation={pvGeneration} />)}
       {/* tilted PV array on racks (flat roof) */}
-      {pvRowsZ.map((z, r) => (
+      {pvPanels === undefined && pvRowsZ.map((z, r) => (
         <group key={r} position={[PV.cx, ROOF_Y + 0.55 + (r === 0 ? 0.15 : 0), z]}>
           {Array.from({ length: PV.cols }, (_, c) =>
             microinverters || revealPanel ? (

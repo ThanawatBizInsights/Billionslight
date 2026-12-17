@@ -318,6 +318,45 @@ ENVIRONMENTS["twin-cutaway-houses"] = {
     }),
 };
 
+// ---------------------------------------------------------------- EP009 three houses (Stage 1 prototype, 2026-12-17)
+/** Three identical approved houses in a row (B = A + gap, C = A + 2 gap); per-house options a / b / c (e.g. pvPanels). */
+const TRIPLE_SOLAR_GAP = 22;
+const TRIPLE_KEYS = ["a", "b", "c"] as const;
+const subK = (options: Record<string, unknown>, k: string) => ({ ...options, ...((options[k] as Record<string, unknown> | undefined) ?? {}) });
+ENVIRONMENTS["triple-solar-houses"] = {
+  id: "triple-solar-houses",
+  label: "EP009 Three identical solar houses with different panel counts",
+  anchors: {
+    ...Object.fromEntries(
+      Object.entries(SOLAR_HOUSE_ANCHORS).flatMap(([k, v]) => TRIPLE_KEYS.map((key, i) => [`${k}${key.toUpperCase()}`, shiftX(v, i * TRIPLE_SOLAR_GAP)])),
+    ),
+    middle: [TRIPLE_SOLAR_GAP, 2.5, 3],
+  },
+  cables: {},
+  focus: [TRIPLE_SOLAR_GAP, 3.2, 0],
+  shadowExtent: 40,
+  atmosphere: { center: [TRIPLE_SOLAR_GAP, 3, 5], size: [66, 7, 12], count: 120 },
+  defaultState: (l, e) => ({ power: e?.housePower ?? 1, lights: lightsFor(l), gardenLights: lightsFor(l) }),
+  render: ({ frame, lighting, energy: shared, systems, state, options }) =>
+    TRIPLE_KEYS.map((k, i) => {
+      const o = subK(options, k);
+      const energy = systems?.[k] ?? shared;
+      return (
+        <group key={k} position={[i * TRIPLE_SOLAR_GAP, 0, 0]}>
+          <ModernSolarHouse
+            frame={frame}
+            interiorGlow={Math.max(lighting.interiorGlow * state.lights!, 0) * state.power!}
+            energy={energy?.state ?? IDLE_ENERGY_STATE}
+            pvGeneration={energy?.pvGeneration ?? 0}
+            gardenLights={state.gardenLights! * state.power!}
+            backdrop={false}
+            pvPanels={typeof o.pvPanels === "number" ? o.pvPanels : undefined}
+          />
+        </group>
+      );
+    }),
+};
+
 export function getEnvironment(id: string): EnvironmentDefinition {
   const e = ENVIRONMENTS[id];
   if (!e) throw new Error(`Environment "${id}" not found`);
