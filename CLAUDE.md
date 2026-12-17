@@ -549,8 +549,13 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   (timing lock). Vault **v12** `6585d57` = v11 + 24 EP008 takes (vault-check run 49727865585), pinned. 9:16 DRAFT v01 delivered 2026-12-16
   (run 49728251502, 480×854, 139.8 s incl. outro, 15/15 QC, 4-machine parallel 7 min 32 s, artifact until 2026-12-23) — APPROVED
   by the owner 2026-12-16; 9:16 FINAL v01 delivered 2026-12-16 (run 49730977148, approved by the owner in final-approval,
-  1080×1920, 139.8 s incl. outro, 15/15 QC, single machine 47 min 42 s, artifact until 2027-03-16). Next: 16:9 recomposition
-  (improve cover A 16:9 panels), social copy. Claims stay needs-human-review.
+  1080×1920, 139.8 s incl. outro, 15/15 QC, single machine 47 min 42 s, artifact until 2027-03-16). 16:9 recomposed (commits 658cb01 +
+  c77b1ed: front/landscape cameras, panels in a left column or above each house, S03 note moved above the subtitles;
+  cover A 16:9 v2 along the street); 16:9 DRAFT v01 delivered 2026-12-16 (run 49749926493, 854×480, 139.8 s incl. 16:9
+  outro, 15/15 QC, 9 min 26 s; audio leg failed on an apt 403, assembler fallback rendered the audio) — APPROVED by the
+  owner 2026-12-16; 16:9 FINAL v01 delivered 2026-12-17 (run 49755320326, approved by the owner in final-approval,
+  1920×1080, 139.8 s incl. outro, 15/15 QC, single machine 74 min, peak RAM 5.7 GB, artifact until 2027-03-16; thumbnail
+  = video frame, no owner 16:9 thumbnail in the vault). Next: social copy. Claims stay needs-human-review.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).
