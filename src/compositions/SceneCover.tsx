@@ -111,3 +111,13 @@ export const EP006_COVER: SceneCoverProps = {
   episode: "EP006 · kW กับ kWh",
   callout: "กำลังไฟฟ้า กับ พลังงานไฟฟ้า",
 };
+
+// EP009 (solar sizing), cover B chosen by the owner 2026-12-17: the twin solar houses from one camera per aspect,
+// midday on the left and night on the right, joined on a yellow diagonal (scripts/episodes/build-ep009-cover-scenes.mjs
+// + scripts/review/day-night-split.py); no characters, no inset.
+export const EP009_COVER: SceneCoverProps = {
+  scenes: { "9x16": "assets/thumbnails/src/ep009cB-9x16.png", "4x5": "assets/thumbnails/src/ep009cB-4x5.png", "16x9": "assets/thumbnails/src/ep009cB-16x9.png" },
+  headline: ["ค่าไฟเท่ากัน", "*ทำไมติดโซลาร์", "*ไม่เท่ากัน?"],
+  episode: "EP009 · ขนาดระบบโซลาร์",
+  callout: "ใช้ไฟกลางวัน ☀ · ใช้ไฟกลางคืน ☾",
+};
