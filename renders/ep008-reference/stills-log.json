@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-16T04:32:04.913Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/ep008-reference/ep008-w1-aerial.png",
+      "frame": 40,
+      "size": "1920x1080",
+      "sec": 2.3,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-reference/ep008-w2-roofs.png",
+      "frame": 100,
+      "size": "1920x1080",
+      "sec": 2.4,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-reference/ep008-w3-cutaway.png",
+      "frame": 160,
+      "size": "1920x1080",
+      "sec": 2.7,
+      "ok": true
+    }
+  ]
+}

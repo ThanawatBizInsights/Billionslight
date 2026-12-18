@@ -1,0 +1,69 @@
+{
+  "at": "2026-12-14T05:47:24.052Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/ep007-reference/ep007-f1-aerial.png",
+      "frame": 40,
+      "size": "1080x1920",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-reference/ep007-f2-roof.png",
+      "frame": 100,
+      "size": "1080x1920",
+      "sec": 2.9,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-reference/ep007-f3-cutaway.png",
+      "frame": 160,
+      "size": "1080x1920",
+      "sec": 2.8,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-reference/ep007-s02-match.png",
+      "frame": 220,
+      "size": "1080x1920",
+      "sec": 2.9,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-reference/ep007-s03-export.png",
+      "frame": 280,
+      "size": "1080x1920",
+      "sec": 3,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-reference/ep007-s04-zero.png",
+      "frame": 340,
+      "size": "1080x1920",
+      "sec": 2.9,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-reference/ep007-s05-import.png",
+      "frame": 400,
+      "size": "1080x1920",
+      "sec": 2.9,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-reference/ep007-s06-charge.png",
+      "frame": 460,
+      "size": "1080x1920",
+      "sec": 2.9,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-reference/ep007-s07-full.png",
+      "frame": 520,
+      "size": "1080x1920",
+      "sec": 2.9,
+      "ok": true
+    }
+  ]
+}

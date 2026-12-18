@@ -7,6 +7,14 @@
  *   node scripts/render.mjs Episode --episode=src/episodes/my-episode.episode.json --quality=draft
  *   node scripts/render.mjs FoundationTest --quality=preview --frames=0-59
  *
+ * Cloud/automation options:
+ *   --timed=<timed.json>       use an already-prepared (timed) episode; skips audio preparation
+ *   --timing-lock=<lock.json>  mock placeholders keep the approved line lengths
+ *   --resolution=WxH           output size override (same aspect ratio)
+ *   --aspect=16:9              render an extra aspect the episode declares in `formats`
+ *   --muted                    video only (segment renders)      --audio-only   WAV audio only (PCM)
+ *   --out=<file> --metrics-out=<file.json> --frame-timeout-ms=<ms>
+ *
  * Env: RENDER_GL (angle|swangle|egl), BROWSER_EXECUTABLE, RENDER_CONCURRENCY.
  */
 import { bundle } from "@remotion/bundler";
@@ -35,7 +43,11 @@ const CRF = { draft: 28, preview: 23, final: 18 }[quality];
 const JPEG = { draft: 70, preview: 80, final: 92 }[quality];
 
 const inputProps = { quality };
+if (args.resolution && args.resolution !== "auto") inputProps.resolution = args.resolution;
+if (args.aspect) inputProps.aspect = args.aspect;
 if (args.episode) inputProps.episode = JSON.parse(fs.readFileSync(path.resolve(root, args.episode), "utf8"));
+const muted = args.muted === "true";
+const audioOnly = args["audio-only"] === "true";
 
 // ---- Phase 4: dialogue audio + subtitles. Renders never make paid calls:
 // --audio=mock (default; cached voices first, else free mock voices) | cache (cached/imported only) | none.
@@ -44,10 +56,17 @@ const audioMode = args.audio ?? "mock";
 if (!["mock", "cache", "none"].includes(audioMode)) throw new Error(`--audio must be mock, cache or none (paid generation is a separate approved step)`);
 let srtFile = null;
 const hasDialogue = inputProps.episode?.scenes?.some((s) => (s.dialogue ?? []).length > 0);
-if (inputProps.episode && hasDialogue && audioMode !== "none") {
+if (args.timed) {
+  inputProps.episode = JSON.parse(fs.readFileSync(path.resolve(root, args.timed), "utf8"));
+  const srt = path.join(path.dirname(path.resolve(root, args.timed)), `${inputProps.episode.id}.th.srt`);
+  srtFile = fs.existsSync(srt) ? srt : null;
+  console.log(`▶ Using timed episode ${path.relative(root, path.resolve(root, args.timed))} (audio already prepared)`);
+} else if (inputProps.episode && hasDialogue && audioMode !== "none") {
   const timedOut = path.join(root, "public/assets/audio/episodes", inputProps.episode.id, `timed-${audioMode}.json`);
   console.log(`▶ Preparing audio (${audioMode})…`);
-  const r = spawnSync("npx", ["tsx", "scripts/audio/prepare-episode-audio.ts", path.resolve(root, args.episode), `--audio=${audioMode}`, `--out=${timedOut}`], { cwd: root, stdio: "inherit", env: process.env });
+  const prepArgs = ["tsx", "scripts/audio/prepare-episode-audio.ts", path.resolve(root, args.episode), `--audio=${audioMode}`, `--out=${timedOut}`];
+  if (args["timing-lock"]) prepArgs.push(`--timing-lock=${args["timing-lock"]}`);
+  const r = spawnSync("npx", prepArgs, { cwd: root, stdio: "inherit", env: process.env });
   if (r.status !== 0) {
     console.error("✖ Render stopped: episode validation / audio preparation failed (details above). Nothing was rendered.");
     process.exit(1);
@@ -103,16 +122,16 @@ if (args.frames) {
 }
 
 let lastPct = -1;
+let renderedDoneIn = null;
+let encodedDoneIn = null;
 await renderMedia({
   composition,
   serveUrl,
-  codec: "h264",
-  audioCodec: "aac",
-  pixelFormat: "yuv420p",
-  colorSpace: "bt709",
-  crf: CRF,
-  imageFormat: "jpeg",
-  jpegQuality: JPEG,
+  codec: audioOnly ? "wav" : "h264",
+  muted,
+  timeoutInMilliseconds: Number(args["frame-timeout-ms"] ?? 120000),
+  ...(audioOnly ? {} : { audioCodec: "aac" }),
+  ...(audioOnly ? {} : { crf: CRF, imageFormat: "jpeg", jpegQuality: JPEG, pixelFormat: "yuv420p", colorSpace: "bt709" }),
   outputLocation: outFile,
   inputProps,
   concurrency,
@@ -120,8 +139,10 @@ await renderMedia({
   chromiumOptions,
   frameRange,
   // Always include an audio track (silent until Phase 4) so every MP4 has AAC audio.
-  enforceAudioTrack: true,
-  onProgress: ({ progress }) => {
+  enforceAudioTrack: !muted,
+  onProgress: ({ progress, renderedDoneIn: r, encodedDoneIn: e }) => {
+    if (r != null) renderedDoneIn = r;
+    if (e != null) encodedDoneIn = e;
     const pct = Math.floor(progress * 10) * 10;
     if (pct !== lastPct) {
       lastPct = pct;
@@ -135,7 +156,8 @@ const tEnd = performance.now();
 process.stdout.write("\n");
 
 const usage = process.resourceUsage();
-const verification = verifyVideo(outFile, {
+const verification = audioOnly ? { ok: fs.existsSync(outFile) && fs.statSync(outFile).size > 1000, errors: fs.existsSync(outFile) ? [] : ["audio file missing"], sizeBytes: fs.existsSync(outFile) ? fs.statSync(outFile).size : 0 } : verifyVideo(outFile, {
+  noAudio: muted,
   width: composition.width,
   height: composition.height,
   fps: composition.fps,
@@ -149,11 +171,15 @@ const metrics = {
   episode: episodeId,
   quality,
   output: path.relative(root, outFile),
+  kind: audioOnly ? "audio" : muted ? "video-only" : "av",
   resolution: `${composition.width}x${composition.height}`,
   frames,
   bundleSec: +((tBundle - t0) / 1000).toFixed(1),
   renderSec: +renderSec.toFixed(1),
   secondsPerFrame: +(renderSec / frames).toFixed(3),
+  framesRenderedSec: renderedDoneIn != null ? +(renderedDoneIn / 1000).toFixed(1) : null,
+  encodingDoneSec: encodedDoneIn != null ? +(encodedDoneIn / 1000).toFixed(1) : null,
+  averageRenderFps: +(frames / renderSec).toFixed(2),
   realtimeFactor: +((frames / composition.fps) / renderSec).toFixed(3),
   peakProcessTreeRssMb: Math.round(peakTreeRssMb),
   nodeCpuUserSec: +(usage.userCPUTime / 1e6).toFixed(1),
@@ -164,12 +190,13 @@ const metrics = {
   verification,
 };
 fs.appendFileSync(path.join(root, "renders", "render-log.jsonl"), JSON.stringify(metrics) + "\n");
+if (args["metrics-out"]) fs.writeFileSync(path.resolve(root, args["metrics-out"]), JSON.stringify(metrics, null, 2));
 console.log(JSON.stringify(metrics, null, 2));
 if (!verification.ok) {
   console.error("✖ Verification FAILED:", verification.errors.join("; "));
   process.exit(1);
 }
-if (srtFile && fs.existsSync(srtFile)) {
+if (srtFile && fs.existsSync(srtFile) && outFile.endsWith(".mp4") && !muted && !audioOnly) {
   const dest = outFile.replace(/\.mp4$/, ".th.srt");
   fs.copyFileSync(srtFile, dest);
   console.log(`✔ Thai subtitles: ${path.relative(root, dest)}`);

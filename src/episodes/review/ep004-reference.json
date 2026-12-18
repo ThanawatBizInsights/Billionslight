@@ -1,0 +1,946 @@
+{
+  "schemaVersion": 1,
+  "id": "ep004-reference",
+  "title": "EP004 reference frames (internal)",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "r1-living-normal",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "living-room",
+        "states": [
+          {
+            "frame": 0,
+            "values": {
+              "tv": 1,
+              "power": 1,
+              "lights": 1
+            },
+            "transitionFrames": 0
+          }
+        ]
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "medium-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "params": {
+              "azimuth": 0.35,
+              "relative": true
+            }
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                -1.1,
+                0,
+                -1.35
+              ],
+              "rotationY": 0.5
+            }
+          ],
+          "clips": [
+            {
+              "clip": "sit",
+              "from": 0,
+              "durationInFrames": 60,
+              "blendFrames": 1,
+              "params": {
+                "seatHeight": 0.56
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": "tv"
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.5
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r2-living-outage",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "living-room",
+        "states": [
+          {
+            "frame": 0,
+            "values": {
+              "tv": 0,
+              "power": 0
+            },
+            "transitionFrames": 0
+          }
+        ]
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "subject2": {
+              "castId": "sunny"
+            },
+            "params": {
+              "side": 1
+            }
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                -1.1,
+                0,
+                -1.35
+              ],
+              "rotationY": 0.5
+            }
+          ],
+          "clips": [
+            {
+              "clip": "sit",
+              "from": 0,
+              "durationInFrames": 60,
+              "blendFrames": 1,
+              "params": {
+                "seatHeight": 0.56
+              }
+            },
+            {
+              "clip": "surprised",
+              "from": 0,
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "surprised"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                0.65,
+                0,
+                -0.2
+              ],
+              "rotationY": -0.5
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.5
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r3-cutaway-normal",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "backupLoads": [
+            "fridge",
+            "light-living",
+            "fan",
+            "laptop"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              21.44,
+              24.49,
+              45.29
+            ],
+            "target": [
+              2.5,
+              -2.2,
+              0.5
+            ],
+            "fov": 30
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.5
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.8,
+        "labelAnchors": {
+          "inverter-house": [
+            6.4,
+            1.9,
+            -2.8
+          ],
+          "inverter-backup": [
+            6.4,
+            1.9,
+            -2.8
+          ],
+          "battery": [
+            7,
+            0.3,
+            -1
+          ],
+          "grid": [
+            9.3,
+            0.4,
+            2.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "r4-cutaway-backup-day",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "backupLoads": [
+            "fridge",
+            "light-living",
+            "fan",
+            "laptop"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              21.44,
+              24.49,
+              45.29
+            ],
+            "target": [
+              2.5,
+              -2.2,
+              0.5
+            ],
+            "fov": 30
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.5
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.8,
+        "labelAnchors": {
+          "inverter-house": [
+            6.4,
+            1.9,
+            -2.8
+          ],
+          "inverter-backup": [
+            6.4,
+            1.9,
+            -2.8
+          ],
+          "battery": [
+            7,
+            0.3,
+            -1
+          ],
+          "grid": [
+            9.3,
+            0.4,
+            2.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "r5-garage-backup",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "garage-service-area",
+        "options": {
+          "system": "hybrid",
+          "battery": true
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "orbit-around-equipment",
+            "subject": [
+              -0.85,
+              0.95,
+              -2.9
+            ],
+            "params": {
+              "distance": 4.6,
+              "height": 0.3,
+              "azimuth": 0,
+              "fov": 50,
+              "orbit": 0
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                0.5,
+                0,
+                -1.3
+              ],
+              "rotationY": -0.2
+            }
+          ],
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "durationInFrames": 60,
+              "params": {
+                "target": "inverter"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.5
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      }
+    },
+    {
+      "id": "r6-cutaway-backup-night",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "backupLoads": [
+            "fridge",
+            "light-living",
+            "fan",
+            "laptop"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "night"
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              21.44,
+              24.49,
+              45.29
+            ],
+            "target": [
+              2.5,
+              -2.2,
+              0.5
+            ],
+            "fov": 30
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.8,
+        "labelAnchors": {
+          "inverter-house": [
+            6.4,
+            1.9,
+            -2.8
+          ],
+          "inverter-backup": [
+            6.4,
+            1.9,
+            -2.8
+          ],
+          "battery": [
+            7,
+            0.3,
+            -1
+          ],
+          "grid": [
+            9.3,
+            0.4,
+            2.6
+          ]
+        }
+      }
+    },
+    {
+      "id": "r7-exterior-night-outage",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "power-outage"
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              9.5,
+              3.2,
+              17.5
+            ],
+            "target": [
+              2,
+              3,
+              2
+            ],
+            "fov": 46
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                4.3,
+                0,
+                8.6
+              ],
+              "rotationY": 0.3
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                5.6,
+                0,
+                9
+              ],
+              "rotationY": -0.4
+            }
+          ],
+          "clips": [
+            {
+              "clip": "look-upward",
+              "from": 0,
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 4,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      }
+    },
+    {
+      "id": "r8-summary-day",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "subject2": {
+              "castId": "ton"
+            },
+            "params": {
+              "side": -1
+            }
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "thumbs-up",
+              "from": 0,
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.4
+            }
+          ],
+          "clips": [
+            {
+              "clip": "nod",
+              "from": 0,
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.8,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.8
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      }
+    }
+  ]
+}

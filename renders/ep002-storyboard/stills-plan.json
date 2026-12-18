@@ -1,0 +1,65 @@
+{
+ "outDir": "renders/ep002-storyboard",
+ "jobs": [
+  {
+   "episode": "renders/ep002-storyboard/storyboard-9x16.episode.json",
+   "frame": 15,
+   "out": "9x16/s01-hook.png"
+  },
+  {
+   "episode": "renders/ep002-storyboard/storyboard-9x16.episode.json",
+   "frame": 45,
+   "out": "9x16/s02-pv-dc.png"
+  },
+  {
+   "episode": "renders/ep002-storyboard/storyboard-9x16.episode.json",
+   "frame": 75,
+   "out": "9x16/s03-inverter.png"
+  },
+  {
+   "episode": "renders/ep002-storyboard/storyboard-9x16.episode.json",
+   "frame": 105,
+   "out": "9x16/s04-balanced.png"
+  },
+  {
+   "episode": "renders/ep002-storyboard/storyboard-9x16.episode.json",
+   "frame": 135,
+   "out": "9x16/s05-import.png"
+  },
+  {
+   "episode": "renders/ep002-storyboard/storyboard-9x16.episode.json",
+   "frame": 165,
+   "out": "9x16/s06a-export.png"
+  },
+  {
+   "episode": "renders/ep002-storyboard/storyboard-9x16.episode.json",
+   "frame": 195,
+   "out": "9x16/s06b-zero-export.png"
+  },
+  {
+   "episode": "renders/ep002-storyboard/storyboard-9x16.episode.json",
+   "frame": 225,
+   "out": "9x16/s07-summary.png"
+  },
+  {
+   "episode": "renders/ep002-storyboard/storyboard-16x9.episode.json",
+   "frame": 15,
+   "out": "16x9/s01-hook.png"
+  },
+  {
+   "episode": "renders/ep002-storyboard/storyboard-16x9.episode.json",
+   "frame": 45,
+   "out": "16x9/s04-balanced.png"
+  },
+  {
+   "episode": "renders/ep002-storyboard/storyboard-16x9.episode.json",
+   "frame": 75,
+   "out": "16x9/s06a-export.png"
+  },
+  {
+   "episode": "renders/ep002-storyboard/storyboard-16x9.episode.json",
+   "frame": 105,
+   "out": "16x9/s07-summary.png"
+  }
+ ]
+}

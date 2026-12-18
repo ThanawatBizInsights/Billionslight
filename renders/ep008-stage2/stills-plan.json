@@ -1,0 +1,119 @@
+{
+ "outDir": "renders/ep008-stage2",
+ "jobs": [
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 25,
+   "out": "oA-houses-12.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 179,
+   "out": "oA-houses-85.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 296,
+   "out": "oC-cutaway-85.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 393,
+   "out": "oD-characters-40.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 502,
+   "out": "oD-characters-90.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 640,
+   "out": "s02-dc-ac-40.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 798,
+   "out": "s02-dc-ac-90.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 1027,
+   "out": "s03-string-85.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 1212,
+   "out": "s04-micro-45.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 1372,
+   "out": "s04-micro-90.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 1545,
+   "out": "s05-shading-20.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 1804,
+   "out": "s05-shading-55.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 2100,
+   "out": "s05-shading-95.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 2463,
+   "out": "s06-monitoring-92.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 2655,
+   "out": "s06b-access-85.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 2915,
+   "out": "s07-compare-35.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 3307,
+   "out": "s07-compare-92.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 3547,
+   "out": "s08-decision-40.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep008-inverter-comparison.episode.json",
+   "frame": 3803,
+   "out": "s08-decision-92.png",
+   "quality": "preview"
+  }
+ ]
+}

@@ -8,8 +8,7 @@
  * discharging share the battery link (green) with opposite directions.
  */
 import type { EnergyFlowCategory, EnergyFlowLabelKey } from "../../config/energy-flow";
-import type { ElectricalScenario } from "../../schemas/episode";
-import type { EnergyState } from "./scenario";
+import type { ElectricalScenario, EnergyState } from "./scenario";
 
 export type LinkId = "pv-inverter" | "inverter-house" | "inverter-backup" | "grid" | "battery";
 
@@ -67,12 +66,16 @@ export function deriveFlowLinks(state: EnergyState, scenario: ElectricalScenario
 
   const backup = mk("inverter-backup", "inverter", "backup-board", f["inverter-to-backup"].kw, "inverterAC");
   if (backup.active) backup.label = "backupSystem";
-  if (w.has("inverter-overload") || w.has("backup-capacity-insufficient")) backup.warning = true;
-  if (fault) backup.warning = true;
+  const backupFault = w.has("inverter-overload") || w.has("backup-capacity-insufficient") || w.has("backup-overload-recovering");
+  // the red indicator sits on the connection that is affected: the backup circuit, or the whole-house output
+  if (backupFault) (scenario.backup?.wiring === "whole-house" ? house : backup).warning = true;
+  if (fault && scenario.backup?.wiring !== "whole-house") backup.warning = true;
 
   const grid = mk("grid", "utility-grid", "distribution-board", gridKw, "utilityGridAC", exporting ? -1 : 1);
   if (grid.active) grid.label = exporting ? "gridExport" : "gridImport";
-  if (!state.gridConnected) grid.warning = true;
+  // outage: red warning on the grid connection only. While the restored grid is being checked the
+  // connection stays inactive (grey) without a warning; nothing flows until the inverter reconnects.
+  if (!state.gridConnected && !w.has("grid-restoring")) grid.warning = true;
 
   const battery = mk("battery", "inverter", "battery", batteryKw, "batteryDC", discharging ? -1 : 1);
   if (battery.active) battery.label = discharging ? "batteryDischarging" : "batteryCharging";

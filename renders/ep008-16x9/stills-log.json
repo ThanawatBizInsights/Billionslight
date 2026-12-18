@@ -1,0 +1,146 @@
+{
+  "at": "2026-12-16T08:01:53.662Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/ep008-16x9/oA-houses-12.png",
+      "frame": 29,
+      "size": "1280x720",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/oA-houses-85.png",
+      "frame": 208,
+      "size": "1280x720",
+      "sec": 2.7,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/oC-cutaway-85.png",
+      "frame": 331,
+      "size": "1280x720",
+      "sec": 3.2,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/oD-characters-40.png",
+      "frame": 429,
+      "size": "1280x720",
+      "sec": 2.9,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/oD-characters-90.png",
+      "frame": 541,
+      "size": "1280x720",
+      "sec": 2.9,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s02-dc-ac-40.png",
+      "frame": 683,
+      "size": "1280x720",
+      "sec": 3.4,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s02-dc-ac-90.png",
+      "frame": 846,
+      "size": "1280x720",
+      "sec": 3.4,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s03-string-85.png",
+      "frame": 1078,
+      "size": "1280x720",
+      "sec": 3.2,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s04-micro-45.png",
+      "frame": 1269,
+      "size": "1280x720",
+      "sec": 2.4,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s04-micro-90.png",
+      "frame": 1434,
+      "size": "1280x720",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s05-shading-20.png",
+      "frame": 1615,
+      "size": "1280x720",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s05-shading-55.png",
+      "frame": 1887,
+      "size": "1280x720",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s05-shading-95.png",
+      "frame": 2197,
+      "size": "1280x720",
+      "sec": 2.7,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s06-monitoring-92.png",
+      "frame": 2575,
+      "size": "1280x720",
+      "sec": 3,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s06b-access-40.png",
+      "frame": 2676,
+      "size": "1280x720",
+      "sec": 3.2,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s06b-access-85.png",
+      "frame": 2768,
+      "size": "1280x720",
+      "sec": 3.2,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s07-compare-35.png",
+      "frame": 3028,
+      "size": "1280x720",
+      "sec": 3,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s07-compare-92.png",
+      "frame": 3420,
+      "size": "1280x720",
+      "sec": 2.9,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s08-decision-40.png",
+      "frame": 3660,
+      "size": "1280x720",
+      "sec": 3,
+      "ok": true
+    },
+    {
+      "out": "renders/ep008-16x9/s08-decision-92.png",
+      "frame": 3916,
+      "size": "1280x720",
+      "sec": 2.9,
+      "ok": true
+    }
+  ]
+}
