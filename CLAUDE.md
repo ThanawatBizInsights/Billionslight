@@ -287,7 +287,7 @@ Docs: `docs/cloud-rendering.md`, `docs/storage-and-security.md`, `docs/productio
 - **Actions pinned to commit SHAs** (`# vN` comment); workflows read-only; `tests/workflow-security.test.ts`
   enforces pins, no write permission, no ElevenLabs key in render workflows, pinned vault, no tracked media.
 - **Pinned vault:** renders restore ONLY the commit in `src/cloud/vault-pin.json` via
-  `scripts/cloud/vault-fetch.mjs` (after `npm ci` + tests). Vault v13 `841f261` (2026-12-17) = v12 + EP009 narration (23 takes, 1,573 characters; vault-check run 49978010366); v12 `6585d57` (2026-12-16) = v11 + EP008 narration (24 takes, 1,496 characters; vault-check run 49727865585); v11 `b882dca` (2026-12-15) = v10 + EP007 narration (21 takes, 1,715 characters) + EP007 thumbnails (vault-check run 49459792834); v10 `07c046c` (2026-12-08) = v9 + EP006 house-first opening takes + EP006 thumbnails (vault-check run 48047902394); v9 `b42b19e` = v8 + EP006 narration, 17 takes (vault-check run 48008277185); v8 `b59a21f` = v7 + EP005 owner thumbnails (vault-check run 47995500957); v7 `365660b` = v6 `a2f536d` + the EP005
+  `scripts/cloud/vault-fetch.mjs` (after `npm ci` + tests). Vault v14 `f4c935e` (2026-12-18) = v13 + EP009 owner thumbnails (cover B 9:16 / 16:9; vault-check run 50220285857); v13 `841f261` (2026-12-17) = v12 + EP009 narration (23 takes, 1,573 characters; vault-check run 49978010366); v12 `6585d57` (2026-12-16) = v11 + EP008 narration (24 takes, 1,496 characters; vault-check run 49727865585); v11 `b882dca` (2026-12-15) = v10 + EP007 narration (21 takes, 1,715 characters) + EP007 thumbnails (vault-check run 49459792834); v10 `07c046c` (2026-12-08) = v9 + EP006 house-first opening takes + EP006 thumbnails (vault-check run 48047902394); v9 `b42b19e` = v8 + EP006 narration, 17 takes (vault-check run 48008277185); v8 `b59a21f` = v7 + EP005 owner thumbnails (vault-check run 47995500957); v7 `365660b` = v6 `a2f536d` + the EP005
   full narration (vault-check run 47976029723); v6 = v5 + EP005 samples; v5 = BLENC2 re-wrap of v4. Change the pin only after `vault-check.yml` (input `commit`) passed. Never delete old
   vault commits; never rewrite `asset-vault`.
 - **Encryption BLENC2:** scrypt N=2^17, authenticated header + context label (vault `billionslight-vault`,
@@ -585,7 +585,7 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   1920×1080, 151.2 s incl. 16:9 outro, 14/15 QC + 1 warning = intended S04 graph hold, single machine 78 min, peak RAM
   12.4 GB, artifact until 2027-03-17). Cover B 4:5 / 9:16 / 16:9 composed 2026-12-18 (`build-ep009-cover-scenes.mjs` +
   `scripts/review/day-night-split.py`, props `EP009_COVER` in `SceneCover.tsx`; 9:16 = the approved Stage 1 frame) —
-  awaiting the owner's approval, then owner thumbnails → vault. Next: social copy.
+  APPROVED by the owner 2026-12-18; owner thumbnails `ep009-solar-sizing_<9x16|16x9>.jpg` in vault v14. Next: social copy.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).

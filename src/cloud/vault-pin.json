@@ -1,11 +1,11 @@
 {
   "comment": "Production renders restore THIS asset-vault commit (never the branch head). Change only after the new vault passed vault-check, and record why. Phase 6 Stage B, 2026-12-06.",
-  "version": 13,
-  "commit": "841f261de6809f72e8df235e911c62f1165eb5a5",
+  "version": 14,
+  "commit": "f4c935efd546e23620ac33ec3329aa460a68a95e",
   "format": "BLENC2+BLVAULT1",
-  "sha256": "cef294964d4adadcbfd873124cd7389460d57b5be3a37b0083b90c9467fb5ab6",
-  "archiveSha256": "3e60a358b8cffa103b6a1d8bcaaa05b2b7d5bc45ef8a51c444c377cf4c1a0b70",
-  "files": 544,
+  "sha256": "7c93d841a34b1e89aa1ace5865cc53b7e657201b27b16845fa4ca646d920a4d8",
+  "archiveSha256": "e9f64d18917f81ce2d3862dc0bf7777561ea540bdcbd526f95db2e554e194d31",
+  "files": 546,
   "history": [
     {
       "version": 4,
@@ -69,6 +69,13 @@
       "format": "BLENC2+BLVAULT1",
       "sha256": "81cbf5e8b25d4a3fdafafb9eb63e2ff18cc5903479f3d5b522c9337068331454",
       "note": "v11 + EP008 narration (24 takes, 1,496 characters, owner-approved 2026-12-16); vault-check run 49727865585"
+    },
+    {
+      "version": 13,
+      "commit": "841f261",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "cef294964d4adadcbfd873124cd7389460d57b5be3a37b0083b90c9467fb5ab6",
+      "note": "v12 + EP009 narration (23 takes, 1,573 characters, owner-approved 2026-12-17); vault-check run 49978010366; EP009 finals 9:16 + 16:9 rendered with it"
     }
   ]
 }
