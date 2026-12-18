@@ -5,7 +5,7 @@ The copy repeats only what the episode says: no savings figures, no payback peri
 utility thresholds and no product claims. 4 หน่วย/kWp/วัน is the episode's illustrative yield (losses included), not a
 guarantee. The engagement question asks WHEN people use power (day or night), never for their bill, address, meter
 number or any other private detail. The phone number is the one confirmed by the owner (062-156-6632). EP009 claims are
-still `needs-human-review`. Draft written 2026-12-18 — awaiting the owner's approval.
+still `needs-human-review`. Draft written 2026-12-18 — APPROVED by the owner 2026-12-18.
 
 ## Facebook / Instagram caption
 

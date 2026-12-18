@@ -586,7 +586,8 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   12.4 GB, artifact until 2027-03-17). Cover B 4:5 / 9:16 / 16:9 composed 2026-12-18 (`build-ep009-cover-scenes.mjs` +
   `scripts/review/day-night-split.py`, props `EP009_COVER` in `SceneCover.tsx`; 9:16 = the approved Stage 1 frame) —
   APPROVED by the owner 2026-12-18; owner thumbnails `ep009-solar-sizing_<9x16|16x9>.jpg` in vault v14. Social copy drafted 2026-12-18
-  (`docs/episodes/ep009-social.md`, awaiting owner approval). Claims stay needs-human-review.
+  (`docs/episodes/ep009-social.md`), APPROVED by the owner 2026-12-18. EP009 complete apart from the optional highlight (not
+  rendered without approval). Claims stay needs-human-review.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).
