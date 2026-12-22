@@ -82,6 +82,15 @@
       "language": "TH",
       "titleTh": "บ้านเราควรติดโซลาร์เซลล์กี่ kW?",
       "titleEn": "How to Choose the Right Solar System Size for Your Home"
+    },
+    "ep010-solar-savings-payback": {
+      "code": "EP010",
+      "tag": "Solar_Savings_Payback",
+      "category": "Economics",
+      "topic": "Solar savings from energy actually used (utilisation × avoided rate), monthly/annual savings, simple payback with maintenance, why identical systems pay back differently; export not assumed, bill never disappears",
+      "language": "TH",
+      "titleTh": "ติดโซลาร์เซลล์ กี่ปีถึงจะคืนทุน?",
+      "titleEn": "Solar Savings, Return on Investment and Payback Period"
     }
   }
 }

@@ -58,11 +58,12 @@ const GARAGE_ROOF_Y = GAR.h + 0.2;
 const upperRack = (cols: number): PvRack => ({ cx: PV.cx, cz: PV.cz, y: ROOF_Y, rows: 2, cols });
 export function solarHouseRacks(panels: number): PvRack[] {
   switch (panels) {
+    case 0: return []; // EP010 (opt-in): the same house before solar
     case 6: return [upperRack(3)];
     case 8: return [upperRack(4)];
     case 10: return [upperRack(5)];
     case 20: return [upperRack(5), { cx: 3.7, cz: PV.cz, y: LOWER_ROOF_Y, rows: 2, cols: 2 }, { cx: 7, cz: -0.9, y: GARAGE_ROOF_Y, rows: 2, cols: 3 }];
-    default: throw new Error(`no roof layout for ${panels} panels (supported: 6, 8, 10, 20)`);
+    default: throw new Error(`no roof layout for ${panels} panels (supported: 0, 6, 8, 10, 20)`);
   }
 }
 export const rackPanelCount = (racks: PvRack[]) => racks.reduce((n, r) => n + r.rows * r.cols, 0);
@@ -233,7 +234,7 @@ export interface SolarHouseProps {
   backdrop?: boolean;
   /** EP008: soft tree-shadow footprint over the array (roof coordinates); drawn as a translucent dark patch. */
   roofShadow?: { x: number; z: number; rx: number; rz: number } | null;
-  /** EP009: panel count (6, 8, 10 or 20) laid out by solarHouseRacks(); unset = the approved array. */
+  /** EP009: panel count (0, 6, 8, 10 or 20) laid out by solarHouseRacks(); unset = the approved array. */
   pvPanels?: number;
 }
 

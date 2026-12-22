@@ -588,6 +588,18 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   APPROVED by the owner 2026-12-18; owner thumbnails `ep009-solar-sizing_<9x16|16x9>.jpg` in vault v14. Social copy drafted 2026-12-18
   (`docs/episodes/ep009-social.md`), APPROVED by the owner 2026-12-18. EP009 complete apart from the optional highlight (not
   rendered without approval). Claims stay needs-human-review.
+- **EP010** `ep010-solar-savings-payback` (tag `Solar_Savings_Payback`) — Stage 1 presented 2026-12-22
+  (`docs/episodes/ep010-stage1-plan.md`, D1–D14 awaiting the owner). Narrative `scripts/episodes/ep010-lines.mjs` (21 lines,
+  1,509 billable characters, ≈ 139 s). Generic finance engine `src/engine/energy-flow/finance.ts` (tests
+  `tests/ep010-finance.test.ts`): Mode A `simpleSavings` / `compareUtilisation` / `energyOnlyBill` (used × avoided rate +
+  eligible paid export, net = gross − maintenance, payback only when net > 0); Mode B `monthlyBill` (progressive / TOU, Ft,
+  service charge, VAT), `billBeforeAfter`, `cashFlow` (degradation, escalation, maintenance, replacements, discount rate,
+  NPV, ROI, IRR, simple + discounted payback, "not reached"; financing separate via `loanSchedule`). Reference tariff
+  `TH_RESIDENTIAL_2026_09` (PEA 11 Sep 2026 blocks, Ft 0.1623; service charge unverified) is calculator data only — never
+  "the official tariff" on screen. Standard scenario: 5 kWp, 4 kWh/kWp/day, ฿150,000, ฿4.50/kWh illustrative, ฿1,500/yr,
+  70 % → ฿63/day, ฿22,995/yr, ฿1,916.25/month, net ฿21,495, payback 6.98 yr; S06 40/70/100 % → 12.89 / 6.98 / 4.78 yr.
+  Opt-in prototypes: `pvPanels: 0` (house before solar), `pvPanels` on `twin-solar-houses`. Reference frames + covers A/B/C:
+  `scripts/episodes/build-ep010-reference.mjs`. Dashboard v70: EP010 section with the savings & payback calculator.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).

@@ -263,6 +263,7 @@ ENVIRONMENTS["twin-solar-houses"] = {
             microinverters={o.microinverters === true}
             revealPanel={o.revealPanel as { row: number; col: number; lift: number } | undefined}
             backdrop={false}
+            pvPanels={typeof o.pvPanels === "number" ? o.pvPanels : undefined}
             roofShadow={o.roofShadow ? shadowAt(o.roofShadow as Parameters<typeof shadowAt>[0], state.shadow ?? 0) : null}
           />
         </group>
