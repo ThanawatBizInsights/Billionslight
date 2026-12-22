@@ -353,14 +353,16 @@ ENVIRONMENTS["triple-solar-houses"] = {
     TRIPLE_KEYS.map((k, i) => {
       const o = subK(options, k);
       const energy = systems?.[k] ?? shared;
+      // per-house state (EP010, opt-in): "<house>:lights" etc. override the shared value for that house only
+      const st = { ...state, ...houseState(state, k) };
       return (
         <group key={k} position={[i * TRIPLE_SOLAR_GAP, 0, 0]}>
           <ModernSolarHouse
             frame={frame}
-            interiorGlow={Math.max(lighting.interiorGlow * state.lights!, 0) * state.power!}
+            interiorGlow={Math.max(lighting.interiorGlow * st.lights!, 0) * st.power!}
             energy={energy?.state ?? IDLE_ENERGY_STATE}
             pvGeneration={energy?.pvGeneration ?? 0}
-            gardenLights={state.gardenLights! * state.power!}
+            gardenLights={st.gardenLights! * st.power!}
             backdrop={false}
             pvPanels={typeof o.pvPanels === "number" ? o.pvPanels : undefined}
           />

@@ -1,6 +1,6 @@
 # EP010 · ติดโซลาร์เซลล์ กี่ปีถึงจะคืนทุน? — Stage 1 plan
 
-`ep010-solar-savings-payback` · tag `Solar_Savings_Payback` · presented 2026-12-22 · **awaiting owner approval (D1–D14)**.
+`ep010-solar-savings-payback` · tag `Solar_Savings_Payback` · presented 2026-12-22 · **Stage 1 APPROVED 2026-12-22 ("Approve Cover C": D1–D14 as proposed, cover C)**.
 
 | | |
 |---|---|
@@ -249,3 +249,14 @@ The chosen cover is then recomposed for 4:5 and 16:9.
 | D12 | Voice samples | 6 lines ≈ 523 credits after the free dry run |
 | D13 | Calculator | Dashboard calculator, Mode A default with Mode B toggles (illustrative Mode B defaults: 0.5 %/yr, 5 %, inverter ฿30,000 in year 12) |
 | D14 | Highlight | Optional 30–45 s cut of S06 (three houses, three payback periods) — proposal only, not rendered |
+
+## 13 · Stage 2 (built 2026-12-22)
+
+- Generic overlays (`src/components/FinanceOverlays.tsx`, schema fields `finance` + `financeRows`): `use-bar`,
+  `savings-calc`, `bill-compare`, `payback-timeline`, `payback-compare`. They receive only the inputs and compute every
+  value with `finance.ts`.
+- Opt-in per-house state on `triple-solar-houses` (`"<house>:lights"`, as on the twin layouts).
+- Builder `scripts/episodes/build-ep010.mjs` (run with `npx tsx`), 10 scenes; tests `tests/ep010.test.ts` (captions =
+  computed values); stills `renders/ep010-stage2/` (`scripts/episodes/ep010-stage2-stills.mjs`).
+- Free voice dry run: 6 samples = **523** characters; full narration = **1,509** characters (= Stage 1 estimate). No credits
+  spent; paid samples wait for the owner.

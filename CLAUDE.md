@@ -589,7 +589,7 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   (`docs/episodes/ep009-social.md`), APPROVED by the owner 2026-12-18. EP009 complete apart from the optional highlight (not
   rendered without approval). Claims stay needs-human-review.
 - **EP010** `ep010-solar-savings-payback` (tag `Solar_Savings_Payback`) — Stage 1 presented 2026-12-22
-  (`docs/episodes/ep010-stage1-plan.md`, D1–D14 awaiting the owner). Narrative `scripts/episodes/ep010-lines.mjs` (21 lines,
+  (`docs/episodes/ep010-stage1-plan.md`). Narrative `scripts/episodes/ep010-lines.mjs` (21 lines,
   1,509 billable characters, ≈ 139 s). Generic finance engine `src/engine/energy-flow/finance.ts` (tests
   `tests/ep010-finance.test.ts`): Mode A `simpleSavings` / `compareUtilisation` / `energyOnlyBill` (used × avoided rate +
   eligible paid export, net = gross − maintenance, payback only when net > 0); Mode B `monthlyBill` (progressive / TOU, Ft,
@@ -599,7 +599,11 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   "the official tariff" on screen. Standard scenario: 5 kWp, 4 kWh/kWp/day, ฿150,000, ฿4.50/kWh illustrative, ฿1,500/yr,
   70 % → ฿63/day, ฿22,995/yr, ฿1,916.25/month, net ฿21,495, payback 6.98 yr; S06 40/70/100 % → 12.89 / 6.98 / 4.78 yr.
   Opt-in prototypes: `pvPanels: 0` (house before solar), `pvPanels` on `twin-solar-houses`. Reference frames + covers A/B/C:
-  `scripts/episodes/build-ep010-reference.mjs`. Dashboard v70: EP010 section with the savings & payback calculator.
+  `scripts/episodes/build-ep010-reference.mjs`. Dashboard v70: EP010 section with the savings & payback calculator. **Stage 1 APPROVED 2026-12-22 ("Approve Cover C": D1–D14, cover C).**
+  Stage 2 built (generic, opt-in): overlays `use-bar` / `savings-calc` / `bill-compare` / `payback-timeline` /
+  `payback-compare` (`src/components/FinanceOverlays.tsx`, fields `finance` + `financeRows`; values computed by `finance.ts`,
+  rates shown as 4.50), per-house state on `triple-solar-houses`; builder `scripts/episodes/build-ep010.mjs` (`npx tsx`, 10
+  scenes), tests `tests/ep010.test.ts`, stills `renders/ep010-stage2/`. Free dry run: samples 523 · full 1,509 characters.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).

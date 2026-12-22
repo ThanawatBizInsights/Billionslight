@@ -1,0 +1,113 @@
+{
+ "outDir": "renders/ep010-stage2",
+ "jobs": [
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 50,
+   "out": "oA-house-20.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 212,
+   "out": "oA-house-85.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 334,
+   "out": "oC-cutaway-80.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 525,
+   "out": "oD-characters-85.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 761,
+   "out": "s02-available-used-35.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 1099,
+   "out": "s02-available-used-90.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 1438,
+   "out": "s03-savings-55.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 1648,
+   "out": "s03-savings-95.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 1886,
+   "out": "s04-bill-45.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 2132,
+   "out": "s04-bill-95.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 2328,
+   "out": "s05-payback-35.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 2639,
+   "out": "s05-payback-95.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 2837,
+   "out": "s06-three-houses-45.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 3039,
+   "out": "s06-three-houses-95.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 3275,
+   "out": "s07-battery-factors-45.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 3512,
+   "out": "s07-battery-factors-92.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 3658,
+   "out": "s08-summary-30.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "src/episodes/ep010-solar-savings-payback.episode.json",
+   "frame": 3913,
+   "out": "s08-summary-95.png",
+   "quality": "preview"
+  }
+ ]
+}

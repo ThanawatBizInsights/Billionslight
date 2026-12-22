@@ -417,7 +417,7 @@ export const EnergyBalanceRow = z.enum(["solar", "solarAvailable", "solarActual"
 const Anchor = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 export const OverlayItem = z.object({
   id: z.string(),
-  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps", "power-meter", "energy-counter", "power-time-graph", "equal-energy", "bill-card", "pv-capacity", "grid-point", "priority-card", "compare-cards", "module-grid", "monitor-card", "world-tag", "day-profile", "sizing-compare"]),
+  kind: z.enum(["label", "title", "legend", "logo", "number", "cta", "arrow", "energy-balance", "battery-gauge", "clock-badge", "summary-cards", "grid-status", "backup-status", "backup-capacity", "power-cards", "load-groups", "runtime-card", "battery-scenarios", "energy-breakdown", "calc-steps", "power-meter", "energy-counter", "power-time-graph", "equal-energy", "bill-card", "pv-capacity", "grid-point", "priority-card", "compare-cards", "module-grid", "monitor-card", "world-tag", "day-profile", "sizing-compare", "use-bar", "savings-calc", "bill-compare", "payback-timeline", "payback-compare"]),
   text: z.string().optional(),
   /**
    * world-tag: label pinned to a 3D point of the scene (environment anchor name or [x, y, z]) and projected with
@@ -584,6 +584,32 @@ export const OverlayItem = z.object({
       cases: z.array(z.object({ label: z.string(), arrayKwp: z.number().nonnegative() })).max(4).optional(),
     })
     .optional(),
+  /**
+   * use-bar / savings-calc / bill-compare / payback-timeline / payback-compare (EP010, generic): illustrative solar
+   * savings COMPUTED by src/engine/energy-flow/finance.ts (Mode A: used = available × utilisation; gross = used ×
+   * days × avoided rate (+ paid export, default 0); net = gross − maintenance; payback = investment ÷ net, only when
+   * net > 0). Nothing but labels is typed by hand. savings-calc shows `financeRows` in order, revealed by `steps`
+   * (index-aligned reveal times); payback-timeline sweeps years with `countdown` (hours = years); payback-compare
+   * runs `cases` (utilisation levels) under the same system, cost and sun.
+   */
+  finance: z
+    .object({
+      solarKwhPerDay: z.number().nonnegative(),
+      utilisation: z.number().min(0).max(1),
+      avoidedRate: z.number().nonnegative(),
+      investment: z.number().nonnegative(),
+      maintenancePerYear: z.number().nonnegative().default(0),
+      eligibleExportKwhPerDay: z.number().nonnegative().optional(),
+      exportRate: z.number().nonnegative().optional(),
+      /** bill-compare: household use per month (kWh) and days per month for the solar offset. */
+      monthlyKwh: z.number().nonnegative().optional(),
+      daysPerMonth: z.number().int().positive().default(30),
+      /** payback-timeline: years on the axis. */
+      years: z.number().int().min(1).max(50).default(25),
+      cases: z.array(z.object({ label: z.string(), utilisation: z.number().min(0).max(1), note: z.string().optional() })).max(4).optional(),
+    })
+    .optional(),
+  financeRows: z.array(z.enum(["available", "used", "daily", "annualKwh", "annual", "monthly", "maintenance", "net", "payback"])).optional(),
   /** Per-aspect layout (e.g. a different anchor in 16:9); unlisted aspects use `anchor`. */
   layouts: z.record(z.string(), z.object({ anchor: Anchor.optional(), hidden: z.boolean().optional(), stacked: z.boolean().optional() })).optional(),
 });

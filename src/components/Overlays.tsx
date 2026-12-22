@@ -16,6 +16,7 @@ import { EnergyBalance } from "./EnergyBalance";
 import { BackupCapacity, BackupStatusBadge, GridStatus, LoadGroups, PowerCards, RuntimeCard } from "./BackupOverlays";
 import { BatteryScenarios, CalcSteps, EnergyBreakdown } from "./SizingOverlays";
 import { CompareCards, GridPoint, PriorityCard, PvCapacity } from "./ExportOverlays";
+import { BillCompare, PaybackCompare, PaybackTimeline, SavingsCalc, UseBar } from "./FinanceOverlays";
 import { DayProfile, SizingCompare } from "./SolarSizingOverlays";
 
 /** Overlay style keys → energy-flow categories (old short keys still accepted). */
@@ -216,6 +217,11 @@ export function SceneOverlays({ scene }: { scene: Scene }) {
           else if (o.kind === "monitor-card") el = <MonitorCard o={o} scene={scene} u={u} />;
           else if (o.kind === "day-profile") el = <DayProfile o={o} u={u} />;
           else if (o.kind === "sizing-compare") el = <SizingCompare o={o} u={u} />;
+          else if (o.kind === "use-bar") el = <UseBar o={o} u={u} />;
+          else if (o.kind === "savings-calc") el = <SavingsCalc o={o} u={u} />;
+          else if (o.kind === "bill-compare") el = <BillCompare o={o} u={u} />;
+          else if (o.kind === "payback-timeline") el = <PaybackTimeline o={o} u={u} />;
+          else if (o.kind === "payback-compare") el = <PaybackCompare o={o} u={u} />;
           else el = <Tag text={o.text ?? ""} u={u} />;
           return (
             <div key={o.id} style={{ opacity, transform: `translateY(${rise * u}px)` }}>
