@@ -608,7 +608,7 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   986 characters billed (= dry run); 21 lines, 1,509 characters, 136.7 s timed; narration APPROVED by the owner 2026-12-23; timing lock
   `src/episodes/timing/ep010-solar-savings-payback.timing.json`; vault **v15** `a796b67` (vault-check run 51225180686), pinned. 9:16 DRAFT v01 delivered 2026-12-23 (run 51225453847,
   480×854, 144.7 s incl. outro, 14/15 QC + 1 warning = S02 wide cutaway hold 20.8–25.0 s, 4-machine parallel 6 min 31 s, artifact
-  until 2026-12-30) — awaiting the owner's review.
+  until 2026-12-30) — APPROVED by the owner 2026-12-23; 9:16 FINAL run 51228436898 waiting in final-approval.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).
