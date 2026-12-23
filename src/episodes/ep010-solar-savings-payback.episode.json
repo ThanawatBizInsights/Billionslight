@@ -118,6 +118,69 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "house-aerial",
+                "subject": [
+                  -5.82,
+                  3,
+                  5.73
+                ],
+                "params": {
+                  "start": {
+                    "distance": 40,
+                    "height": 26,
+                    "azimuth": 0.62,
+                    "fov": 46
+                  },
+                  "end": {
+                    "distance": 34,
+                    "height": 22,
+                    "azimuth": 0.62,
+                    "fov": 46
+                  }
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "preset": "aerial-to-roof",
+                "subject": [
+                  -4.44,
+                  3,
+                  7.26
+                ],
+                "subject2": [
+                  -4.44,
+                  4.2,
+                  6.56
+                ],
+                "params": {
+                  "start": {
+                    "distance": 34,
+                    "height": 22,
+                    "azimuth": 0.62,
+                    "fov": 46
+                  },
+                  "end": {
+                    "distance": 25,
+                    "height": 9,
+                    "azimuth": 0.85,
+                    "fov": 46
+                  }
+                },
+                "labels": false,
+                "onLine": "narr-o2",
+                "offset": -6
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -172,7 +235,15 @@
             0.5,
             0.08
           ],
-          "untilLine": "narr-o2"
+          "untilLine": "narr-o2",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.14
+              ]
+            }
+          }
         },
         {
           "id": "hook",
@@ -186,7 +257,15 @@
             0.08
           ],
           "onLine": "narr-o2",
-          "offset": 0
+          "offset": 0,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.14
+              ]
+            }
+          }
         }
       ],
       "claimIds": [
@@ -238,6 +317,38 @@
             "labels": false
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  1.2,
+                  2.6,
+                  0
+                ],
+                "params": {
+                  "start": {
+                    "distance": 27.6,
+                    "height": 9,
+                    "azimuth": 0.45,
+                    "fov": 48
+                  },
+                  "end": {
+                    "distance": 27.6,
+                    "height": 9,
+                    "azimuth": 0.45,
+                    "fov": 48
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
       },
       "electrical": [
         {
@@ -349,6 +460,42 @@
             "labels": false
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "house-to-characters",
+                "subject": [
+                  1.5,
+                  3,
+                  0.5
+                ],
+                "subject2": [
+                  2.4,
+                  1.2,
+                  7.7
+                ],
+                "params": {
+                  "start": {
+                    "distance": 26,
+                    "height": 10,
+                    "azimuth": 0.55
+                  },
+                  "end": {
+                    "distance": 4.6,
+                    "height": 0.3,
+                    "azimuth": 0.35,
+                    "fov": 44
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
       },
       "characters": [
         {
@@ -463,7 +610,15 @@
             0.07
           ],
           "onLine": "sunny-o1",
-          "offset": 50
+          "offset": 50,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.12
+              ]
+            }
+          }
         }
       ],
       "claimIds": [
@@ -541,6 +696,71 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  -2.58,
+                  2.6,
+                  1.83
+                ],
+                "params": {
+                  "start": {
+                    "distance": 38.08,
+                    "height": 10,
+                    "azimuth": 0.45,
+                    "fov": 48
+                  },
+                  "end": {
+                    "distance": 38.08,
+                    "height": 10,
+                    "azimuth": 0.45,
+                    "fov": 48
+                  }
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "preset": "orbit-around-equipment",
+                "subject": [
+                  1.82,
+                  1.75,
+                  -0.6
+                ],
+                "subject2": [
+                  1.82,
+                  1.75,
+                  -0.6
+                ],
+                "params": {
+                  "start": {
+                    "distance": 10.08,
+                    "height": 2.5,
+                    "azimuth": 0.4,
+                    "fov": 46,
+                    "orbit": 0
+                  },
+                  "end": {
+                    "distance": 8.96,
+                    "height": 2.2,
+                    "azimuth": 0.55,
+                    "fov": 46,
+                    "orbit": 0
+                  }
+                },
+                "labels": false,
+                "onLine": "narr-02",
+                "offset": 10
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -594,6 +814,14 @@
           "text": "ระบบ 5 kWp · ต่อวัน (ตัวอย่างสมมติ)",
           "onLine": "narr-01",
           "offset": 10,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.1
+              ]
+            }
+          },
           "finance": {
             "solarKwhPerDay": 20,
             "utilisation": 0.7,
@@ -675,6 +903,39 @@
             "labels": false
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "front-exterior",
+                "subject": [
+                  7.6,
+                  1.2,
+                  7.4
+                ],
+                "params": {
+                  "start": {
+                    "distance": 6.9,
+                    "height": 0.5,
+                    "azimuth": 0.05,
+                    "fov": 40
+                  },
+                  "end": {
+                    "distance": 6.3,
+                    "height": 0.4,
+                    "azimuth": 0,
+                    "fov": 40
+                  },
+                  "lookLift": -0.9
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
       },
       "characters": [
         {
@@ -819,6 +1080,14 @@
           ],
           "text": "อัตราค่าไฟที่ลดได้ ฿4.50/หน่วย (ตัวอย่างสมมติ)",
           "onLine": "sunny-02",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.25
+              ]
+            }
+          },
           "finance": {
             "solarKwhPerDay": 20,
             "utilisation": 0.7,
@@ -921,6 +1190,43 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "roof-orbit",
+                "subject": [
+                  6.03,
+                  3.6,
+                  10.41
+                ],
+                "subject2": [
+                  6.03,
+                  3.6,
+                  10.41
+                ],
+                "params": {
+                  "start": {
+                    "distance": 41.8,
+                    "height": 10,
+                    "azimuth": 0.95,
+                    "fov": 46
+                  },
+                  "end": {
+                    "distance": 41.8,
+                    "height": 10,
+                    "azimuth": 1.05,
+                    "fov": 46
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -986,6 +1292,14 @@
           ],
           "onLine": "narr-04",
           "offset": 10,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.28
+              ]
+            }
+          },
           "finance": {
             "solarKwhPerDay": 20,
             "utilisation": 0.7,
@@ -1099,6 +1413,74 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "roof-orbit",
+                "subject": [
+                  -3.12,
+                  4.2,
+                  5.06
+                ],
+                "subject2": [
+                  -3.12,
+                  4.2,
+                  5.06
+                ],
+                "params": {
+                  "start": {
+                    "distance": 26.25,
+                    "height": 9,
+                    "azimuth": 0.6,
+                    "fov": 46
+                  },
+                  "end": {
+                    "distance": 26.25,
+                    "height": 9,
+                    "azimuth": 0.85,
+                    "fov": 46
+                  }
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "preset": "house-zoom-out",
+                "subject": [
+                  -4.2,
+                  4.2,
+                  3.87
+                ],
+                "subject2": [
+                  -4.2,
+                  3,
+                  4.57
+                ],
+                "params": {
+                  "start": {
+                    "distance": 26.25,
+                    "height": 9,
+                    "azimuth": 0.85,
+                    "fov": 46
+                  },
+                  "end": {
+                    "distance": 42,
+                    "height": 22,
+                    "azimuth": 0.62,
+                    "fov": 46
+                  }
+                },
+                "labels": false,
+                "onLine": "sunny-04",
+                "offset": 0
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -1144,6 +1526,14 @@
           ],
           "onLine": "narr-05",
           "untilLine": "sunny-04",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.22
+              ]
+            }
+          },
           "finance": {
             "solarKwhPerDay": 20,
             "utilisation": 0.7,
@@ -1190,6 +1580,14 @@
             "maintenancePerYear": 1500,
             "years": 25
           },
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.27
+              ]
+            }
+          },
           "countdown": {
             "hours": 25,
             "frames": 210,
@@ -1208,6 +1606,14 @@
           ],
           "onLine": "sunny-04",
           "offset": 20,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.7
+              ]
+            }
+          },
           "finance": {
             "solarKwhPerDay": 20,
             "utilisation": 0.7,
@@ -1322,6 +1728,43 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "roof-orbit",
+                "subject": [
+                  23.84,
+                  10,
+                  17.24
+                ],
+                "subject2": [
+                  23.84,
+                  10,
+                  17.24
+                ],
+                "params": {
+                  "start": {
+                    "distance": 48.3,
+                    "height": 12,
+                    "azimuth": 1.18,
+                    "fov": 46
+                  },
+                  "end": {
+                    "distance": 48.3,
+                    "height": 12,
+                    "azimuth": 1.28,
+                    "fov": 46
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -1403,6 +1846,14 @@
           ],
           "onLine": "narr-06",
           "offset": 100,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.25
+              ]
+            }
+          },
           "finance": {
             "solarKwhPerDay": 20,
             "utilisation": 0.7,
@@ -1482,6 +1933,31 @@
           }
         ]
       },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "orbit-around-equipment",
+                "subject": [
+                  -2.4,
+                  1.1,
+                  -2.9
+                ],
+                "params": {
+                  "distance": 6.2,
+                  "height": 0.7,
+                  "azimuth": 0.15,
+                  "fov": 50,
+                  "orbit": 0
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
       "electrical": [
         {
           "frame": 0,
@@ -1554,6 +2030,14 @@
           ],
           "onLine": "sunny-06",
           "untilLine": "narr-08",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.16
+              ]
+            }
+          },
           "cards": [
             {
               "title": "แบตเตอรี่ ≠ คืนทุนเร็วขึ้นเสมอ",
@@ -1582,6 +2066,14 @@
             0.04
           ],
           "onLine": "narr-08",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.2
+              ]
+            }
+          },
           "cards": [
             {
               "title": "อัตราค่าไฟ",
@@ -1676,6 +2168,62 @@
             "labels": false
           }
         ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "orbit-around-equipment",
+                "subject": [
+                  1.25,
+                  1.2,
+                  8.1
+                ],
+                "params": {
+                  "distance": 5,
+                  "height": 0.15,
+                  "azimuth": 0.35,
+                  "fov": 48,
+                  "orbit": 0
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "onLine": "narr-09",
+                "offset": 6,
+                "preset": "house-zoom-out",
+                "subject": [
+                  2.4,
+                  1.2,
+                  7.7
+                ],
+                "subject2": [
+                  1.5,
+                  3,
+                  0.5
+                ],
+                "params": {
+                  "start": {
+                    "distance": 4.6,
+                    "height": 0.3,
+                    "azimuth": 0.35,
+                    "fov": 44
+                  },
+                  "end": {
+                    "distance": 36,
+                    "height": 15,
+                    "azimuth": 0.55,
+                    "fov": 34
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
       },
       "characters": [
         {
@@ -1798,6 +2346,14 @@
           ],
           "onLine": "sunny-07",
           "untilLine": "narr-09",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.24
+              ]
+            }
+          },
           "cards": [
             {
               "title": "ต้นทุนการติดตั้ง",
@@ -1833,7 +2389,15 @@
             0.1
           ],
           "onLine": "narr-09",
-          "offset": 30
+          "offset": 30,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.5,
+                0.1
+              ]
+            }
+          }
         }
       ],
       "claimIds": [

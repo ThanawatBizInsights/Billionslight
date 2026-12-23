@@ -100,6 +100,29 @@ const TWIN_F = { distance: 44, height: 10, azimuth: 1.05, fov: 46 };
 const TRIPLE_S = [GAP + 7, 10, 0];
 const TRIPLE_F = { distance: 46, height: 12, azimuth: 1.28, fov: 46 };
 
+// ---------------------------------------------------------------- 16:9 recomposition (after the 9:16 final, 2026-12-23)
+// Landscape is recomposed, never cropped: the finance panels sit in a left column, so each camera aims k m to
+// camera-left (along the screen-right vector at the shot's azimuth) and backs off a little — the house, cutaway, meter
+// or garage fills the right. Same shots, same line anchors, same timing lock as 9:16; only the framing changes.
+const W = (shots) => ({ "16:9": { camera: { shots } } });
+const L = (anchor) => ({ layouts: { "16:9": { anchor } } });
+const ANCHOR_XYZ = { inverter: [5.4, 1.75, -2.8] }; // energy-cutaway-house
+const shiftL = (p, az, k) => {
+  const v = typeof p === "string" ? ANCHOR_XYZ[p] : p;
+  return [+(v[0] - k * Math.cos(az)).toFixed(2), v[1], +(v[2] + k * Math.sin(az)).toFixed(2)];
+};
+const backOff = (f, b) => (f ? { ...f, distance: +(f.distance * b).toFixed(2) } : f);
+/** 16:9 version of a 9:16 shot list: aim k m to camera-left, back off by b. */
+const land = (shots, k = 4.2, b = 1.12) =>
+  W(shots.map((sh) => {
+    const az = sh.params.end?.azimuth ?? sh.params.start?.azimuth ?? 0.4;
+    return { ...sh, subject: shiftL(sh.subject, az, k), ...(Array.isArray(sh.subject2) || typeof sh.subject2 === "string" ? { subject2: shiftL(sh.subject2, az, k) } : {}), params: { ...sh.params, start: backOff(sh.params.start, b), end: backOff(sh.params.end, b) } };
+  }));
+const TWO_S169 = [1.25, 1.2, 8.1];
+const TWO169 = { distance: 5.0, height: 0.15, azimuth: 0.35, fov: 48, orbit: 0 };
+const two169 = (from, extra = {}) => ({ from, preset: "orbit-around-equipment", subject: TWO_S169, params: TWO169, labels: false, ...extra });
+const COL = 0.27; // left panel column centre
+
 // ---------------------------------------------------------------- OPENING A–D (mandatory house-first)
 const dAB = lines(4, "narr-o1", "narr-o2");
 const sAB = {
@@ -114,13 +137,14 @@ const sAB = {
       move(0, "aerial-to-roof", HOUSE, ROOF_S, AERIAL, ROOF, { onLine: "narr-o2", offset: -6 }),
     ],
   },
+  formats: null, // set below from the 9:16 shots (house on the right, hook in the left column)
   electrical: [NOON()],
   energyFlow: { labels: false },
   dialogue: dAB,
   overlays: [
     wtag("kwp", "arrayCenter", `${KWP} kWp · ${PANELS} แผง`, { style: "large", color: "solarDC", from: 8 }),
-    hook("cost", `ลงทุน ${STD.investment.toLocaleString("en-US")} บาท`, [0.5, 0.08], { from: 30, untilLine: "narr-o2" }),
-    hook("hook", `ลงทุน ${STD.investment.toLocaleString("en-US")} บาท\nกี่ปีคืนทุน?`, [0.5, 0.08], { onLine: "narr-o2", offset: 0 }),
+    hook("cost", `ลงทุน ${STD.investment.toLocaleString("en-US")} บาท`, [0.5, 0.08], { from: 30, untilLine: "narr-o2", ...L([COL, 0.14]) }),
+    hook("hook", `ลงทุน ${STD.investment.toLocaleString("en-US")} บาท\nกี่ปีคืนทุน?`, [0.5, 0.08], { onLine: "narr-o2", offset: 0, ...L([COL, 0.14]) }),
   ],
   claimIds: ["c-system", "c-cost"],
 };
@@ -134,6 +158,7 @@ const sC = {
   environment: CUT,
   lighting: { preset: "midday-sun" },
   camera: { shots: [fixed(0, "cutaway-reveal", CUT_S, CUT_F)] },
+  formats: land([fixed(0, "cutaway-reveal", CUT_S, CUT_F)], 0, 0.92),
   electrical: [NOON()],
   energyFlow: { labels: false, pathScale: 1.4 },
   dialogue: dC,
@@ -154,6 +179,7 @@ const sD = {
   environment: HOUSE_ENV,
   lighting: { preset: "midday-sun" },
   camera: { shots: [{ from: 0, preset: "house-to-characters", subject: HOUSE, subject2: FRONT, params: { start: { distance: 26, height: 10, azimuth: 0.55 }, end: { distance: 7, height: 0.9, azimuth: 0.08 } }, labels: false }] },
+  formats: W([{ from: 0, preset: "house-to-characters", subject: HOUSE, subject2: [2.4, 1.2, 7.7], params: { start: { distance: 26, height: 10, azimuth: 0.55 }, end: { distance: 4.6, height: 0.3, azimuth: 0.35, fov: 44 } }, labels: false }]),
   characters: [
     { ...SUNNY_AT(-0.2), clips: [{ clip: "wave", from: 0, onLine: "sunny-o1", durationInFrames: 50 }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }] },
     { ...TON_AT(0.45), clips: [{ clip: "scratch-head", from: 0, durationInFrames: 60 }], expression: [{ frame: 0, expression: "curious" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
@@ -161,7 +187,7 @@ const sD = {
   electrical: [NOON()],
   energyFlow: { labels: false },
   dialogue: dD,
-  overlays: [hook("t", "ประหยัดเท่าไร\n= ไฟที่ใช้ได้จริง", [0.5, 0.07], { onLine: "sunny-o1", offset: 50 })],
+  overlays: [hook("t", "ประหยัดเท่าไร\n= ไฟที่ใช้ได้จริง", [0.5, 0.07], { onLine: "sunny-o1", offset: 50, ...L([COL, 0.12]) })],
   claimIds: ["c-bill-remains", "c-utilisation"],
 };
 
@@ -180,12 +206,14 @@ const s02 = {
       move(0, "orbit-around-equipment", "inverter", "inverter", { distance: 9, height: 2.5, azimuth: 0.4, fov: 46, orbit: 0 }, { distance: 8, height: 2.2, azimuth: 0.55, fov: 46, orbit: 0 }, { onLine: "narr-02", offset: 10 }),
     ],
   },
+  formats: null, // set below from the 9:16 shots
+
   electrical: [NOON()],
   energyFlow: { labels: false, pathScale: 1.4 },
   dialogue: d2,
   overlays: [
     panel("bar", "use-bar", [0.5, 0.04], {
-      text: `ระบบ ${KWP} kWp · ต่อวัน (ตัวอย่างสมมติ)`, onLine: "narr-01", offset: 10,
+      text: `ระบบ ${KWP} kWp · ต่อวัน (ตัวอย่างสมมติ)`, onLine: "narr-01", offset: 10, ...L([COL, 0.1]),
       finance: fin(), steps: [{ from: 0 }, at("sunny-01", 20)],
     }),
     wtag("inv", "inverter", "อินเวอร์เตอร์ลดกำลังผลิต", { color: "inverterAC", onLine: "narr-02", offset: 30 }),
@@ -207,6 +235,7 @@ const s03 = {
       { from: 0, preset: "front-exterior", subject: METER_SPOT, params: { start: { distance: 6.2, height: 0.5, azimuth: 0.05, fov: 40 }, end: { distance: 5.6, height: 0.4, azimuth: 0.0, fov: 40 }, lookLift: -0.9 }, labels: false },
     ],
   },
+  formats: W([{ from: 0, preset: "front-exterior", subject: [7.6, 1.2, 7.4], params: { start: { distance: 6.9, height: 0.5, azimuth: 0.05, fov: 40 }, end: { distance: 6.3, height: 0.4, azimuth: 0.0, fov: 40 }, lookLift: -0.9 }, labels: false }]),
   characters: [
     { castId: "ton", keyframes: [{ frame: 0, position: [8.85, 0, 7.7], rotationY: 0.45 }], clips: [{ clip: "scratch-head", from: 0, onLine: "ton-01", durationInFrames: 50 }], props: TABLET, expression: [{ frame: 0, expression: "curious" }, { frame: 0, onLine: "narr-03", expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
     { castId: "sunny", keyframes: [{ frame: 0, position: [10.55, 0, 7.9], rotationY: -0.45 }], clips: [{ clip: "point", from: 0, onLine: "sunny-02", offset: 10, durationInFrames: 60, params: { target: "meterPillar" } }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }] },
@@ -216,7 +245,7 @@ const s03 = {
   dialogue: d3,
   overlays: [
     panel("calc", "savings-calc", [0.5, 0.03], {
-      text: "อัตราค่าไฟที่ลดได้ ฿4.50/หน่วย (ตัวอย่างสมมติ)", onLine: "sunny-02",
+      text: "อัตราค่าไฟที่ลดได้ ฿4.50/หน่วย (ตัวอย่างสมมติ)", onLine: "sunny-02", ...L([COL, 0.25]),
       finance: fin(), financeRows: ["daily", "annual", "monthly"],
       steps: [at("sunny-02", 60), at("narr-03", 0), at("narr-03", 80)],
     }),
@@ -235,6 +264,7 @@ const s04 = {
   environment: TWIN,
   lighting: { preset: "midday-sun" },
   camera: { shots: [move(0, "roof-orbit", TWIN_S, TWIN_S, { ...TWIN_F, azimuth: 0.95 }, TWIN_F)] },
+  formats: land([move(0, "roof-orbit", TWIN_S, TWIN_S, { ...TWIN_F, azimuth: 0.95 }, TWIN_F)], 12, 0.95),
   electrical: [NOON()],
   energyFlow: { labels: false },
   dialogue: d4,
@@ -242,7 +272,7 @@ const s04 = {
     wtag("before", "arrayCenterA", "ก่อนติดโซลาร์", { style: "large", color: "utilityGridAC", from: 6 }),
     wtag("after", "arrayCenterB", `หลังติด ${KWP} kWp`, { style: "large", color: "solarDC", from: 16 }),
     panel("bill", "bill-compare", [0.5, 0.03], {
-      onLine: "narr-04", offset: 10,
+      onLine: "narr-04", offset: 10, ...L([COL, 0.28]),
       finance: fin({ monthlyKwh: MONTHLY_KWH }),
       steps: [at("narr-04", 0), at("narr-04", 110), at("sunny-03", 90)],
     }),
@@ -265,21 +295,23 @@ const s05 = {
       move(0, "house-zoom-out", ROOF_S, HOUSE, ROOF, { ...AERIAL, distance: 40 }, { onLine: "sunny-04", offset: 0 }),
     ],
   },
+  formats: null, // set below from the 9:16 shots
+
   electrical: [NOON()],
   energyFlow: { labels: false },
   dialogue: d5,
   overlays: [
     panel("net", "savings-calc", [0.5, 0.03], {
-      onLine: "narr-05", untilLine: "sunny-04",
+      onLine: "narr-05", untilLine: "sunny-04", ...L([COL, 0.22]),
       finance: fin(), financeRows: ["annual", "maintenance", "net"],
       steps: [{ from: 0 }, at("narr-05", 30), at("narr-05", 90)],
     }),
     panel("timeline", "payback-timeline", [0.5, 0.03], {
-      onLine: "sunny-04", finance: fin({ years: 25 }),
+      onLine: "sunny-04", finance: fin({ years: 25 }), ...L([COL, 0.27]),
       countdown: { hours: 25, frames: 210, onLine: "sunny-04", offset: 10 },
     }),
     panel("calc", "savings-calc", [0.5, 0.62], {
-      onLine: "sunny-04", offset: 20,
+      onLine: "sunny-04", offset: 20, ...L([COL, 0.7]),
       finance: fin(), financeRows: ["payback"],
     }),
   ],
@@ -306,13 +338,14 @@ const s06 = {
     ],
   },
   camera: { shots: [move(0, "roof-orbit", TRIPLE_S, TRIPLE_S, { ...TRIPLE_F, azimuth: 1.18 }, TRIPLE_F)] },
+  formats: land([move(0, "roof-orbit", TRIPLE_S, TRIPLE_S, { ...TRIPLE_F, azimuth: 1.18 }, TRIPLE_F)], 18, 1.05),
   electrical: [NOON()],
   energyFlow: { labels: false },
   dialogue: s06Lines,
   overlays: [
     ...LEVELS.map((l, i) => wtag(`h-${"abc"[i]}`, `arrayCenter${"ABC"[i]}`, `${"ABC"[i]} · ใช้ได้ ${Math.round(l.utilisation * 100)}%`, { style: "large", color: "solarDC", onLine: "narr-06", offset: 60 + i * 14 })),
     panel("cmp", "payback-compare", [0.5, 0.03], {
-      onLine: "narr-06", offset: 100,
+      onLine: "narr-06", offset: 100, ...L([COL, 0.25]),
       finance: fin({ cases: LEVELS }),
       steps: [{ from: 0 }, { from: 14 }, { from: 28 }],
     }),
@@ -330,13 +363,14 @@ const s07 = {
   environment: { id: "garage-service-area", options: { system: "hybrid", battery: true } },
   lighting: { preset: "midday-sun" },
   camera: { shots: [{ from: 0, preset: "orbit-around-equipment", subject: [-0.85, 0.95, -2.9], params: { distance: 5.6, height: 0.6, azimuth: 0.15, fov: 52, orbit: 0 }, labels: false }] },
+  formats: W([{ from: 0, preset: "orbit-around-equipment", subject: [-2.4, 1.1, -2.9], params: { distance: 6.2, height: 0.7, azimuth: 0.15, fov: 50, orbit: 0 }, labels: false }]),
   electrical: [{ frame: 0, transitionFrames: 0, scenario: { inverterType: "hybrid", gridStatus: "connected", solarIrradiance: 0.6, pvRatedKw: KWP, inverterRatedKw: 5, householdLoadKw: 1.2, exportPermitted: false, battery: { present: true, capacityKwh: 10, stateOfCharge: 0.6, maxPowerKw: 5, minSoc: 0.2 } } }],
   energyFlow: { labels: false },
   dialogue: d7,
   overlays: [
     wtag("bat", "battery", "แบตเตอรี่ (ทางเลือก)", { style: "large", color: "batteryDC", onLine: "ton-03", offset: 20, untilLine: "narr-08" }),
     panel("battery", "summary-cards", [0.5, 0.04], {
-      onLine: "sunny-06", untilLine: "narr-08",
+      onLine: "sunny-06", untilLine: "narr-08", ...L([COL, 0.16]),
       cards: [
         { title: "แบตเตอรี่ ≠ คืนทุนเร็วขึ้นเสมอ", text: "ต้องคำนวณแยก", color: "batteryDC" },
         { title: "มีต้นทุนเพิ่ม", text: "และการสูญเสียเมื่อชาร์จ–จ่ายไฟ", color: "inactive" },
@@ -344,7 +378,7 @@ const s07 = {
       ],
     }),
     panel("factors", "summary-cards", [0.5, 0.04], {
-      onLine: "narr-08",
+      onLine: "narr-08", ...L([COL, 0.2]),
       cards: [
         { title: "อัตราค่าไฟ", text: "เปลี่ยนตามประกาศ", color: "utilityGridAC" },
         { title: "ค่า Ft", text: "ปรับทุกงวด", color: "utilityGridAC" },
@@ -371,6 +405,10 @@ const s08 = {
       { from: 0, onLine: "narr-09", offset: 6, preset: "house-zoom-out", subject: FRONT, subject2: HOUSE, params: { start: { distance: 6, height: 0.8, azimuth: 0.15, fov: 36 }, end: { distance: 30, height: 16, azimuth: 0.55, fov: 44 } }, labels: false },
     ],
   },
+  formats: W([
+    two169(0),
+    { from: 0, onLine: "narr-09", offset: 6, preset: "house-zoom-out", subject: [2.4, 1.2, 7.7], subject2: HOUSE, params: { start: { distance: 4.6, height: 0.3, azimuth: 0.35, fov: 44 }, end: { distance: 36, height: 15, azimuth: 0.55, fov: 34 } }, labels: false },
+  ]),
   characters: [
     { ...SUNNY_AT(-0.35), clips: [{ clip: "thumbs-up", from: 0, onLine: "sunny-07", offset: 30, durationInFrames: 50 }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "ton" } }] },
     { ...TON_AT(0.45), clips: [{ clip: "nod", from: 0, onLine: "sunny-07", offset: 60, durationInFrames: 30 }], expression: [{ frame: 0, expression: "happy" }], lookAt: [{ frame: 0, target: { castId: "sunny" } }] },
@@ -380,7 +418,7 @@ const s08 = {
   dialogue: d8,
   overlays: [
     panel("sum", "summary-cards", [0.5, 0.04], {
-      onLine: "sunny-07", untilLine: "narr-09",
+      onLine: "sunny-07", untilLine: "narr-09", ...L([COL, 0.24]),
       cards: [
         { title: "ต้นทุนการติดตั้ง", text: "ราคาระบบทั้งหมด", color: "inactive" },
         { title: "ปริมาณไฟที่นำมาใช้ได้จริง", text: "ใช้ตอนมีแดดได้มาก ประหยัดได้มาก", color: "solarDC" },
@@ -388,12 +426,16 @@ const s08 = {
         { title: "ค่าใช้จ่ายตลอดอายุการใช้งาน", text: "ดูแลรักษา และเปลี่ยนอุปกรณ์", color: "inverterAC" },
       ],
     }),
-    hook("next", "ตอนหน้า: แผงโซลาร์มีกี่แบบ\nเลือกอย่างไรดี?", [0.5, 0.1], { onLine: "narr-09", offset: 30 }),
+    hook("next", "ตอนหน้า: แผงโซลาร์มีกี่แบบ\nเลือกอย่างไรดี?", [0.5, 0.1], { onLine: "narr-09", offset: 30, ...L([0.5, 0.1]) }),
   ],
   claimIds: ["c-summary"],
 };
 
 const scenes = [sAB, sC, sD, s02, s03, s04, s05, s06, s07, s08];
+// 16:9: house and cutaway scenes reuse their 9:16 shots, re-aimed for the left panel column.
+sAB.formats = land(sAB.camera.shots, 9, 1.0);
+s02.formats = land(s02.camera.shots);
+s05.formats = land(s05.camera.shots, 7, 1.05);
 
 const R = (id, title, source, url) => ({ id, title, source, ...(url ? { url } : {}) });
 const claim = (id, text, meaning, referenceIds) => ({ id, text, meaning, referenceIds, status: "needs-human-review" });
