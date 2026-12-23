@@ -71,3 +71,8 @@ secrets; generate in the session instead.
   owner approved the narration after listening. Timing lock `src/episodes/timing/ep009-solar-sizing.timing.json`. Vault
   **v13** `841f261` = v12 + 23 takes (+meta); all 497 other v12 files byte-identical (ledger append-only); 544 files. Vault
   check run 49978010366 passed (both approval gates pause for the owner); pinned.
+- 2026-12-23 — EP010: samples narr-o1, narr-01, narr-02, sunny-04, narr-08, sunny-07 (523 characters = dry run); owner
+  approved the remaining 15 lines ("Approve 986 lines"): 986 characters billed (= dry run). 21 lines, 1,509 characters, 136.7 s;
+  owner approved the narration after listening. Timing lock `src/episodes/timing/ep010-solar-savings-payback.timing.json`.
+  Vault **v15** `a796b67` = v14 + 21 takes (+meta); all other v14 files byte-identical (ledger append-only); 588 files. Vault
+  check run 51225180686 passed (both approval gates pause for the owner); pinned.

@@ -1,0 +1,131 @@
+{
+ "episode": "ep010-solar-savings-payback",
+ "lines": {
+  "narr-o1": {
+   "durationMs": 6080,
+   "spokenSha": "505547d85b1f17cb",
+   "cacheKey": "el-c3fd88e5322a6056341e987e",
+   "voiceKey": "narrator"
+  },
+  "narr-o2": {
+   "durationMs": 2320,
+   "spokenSha": "9321dc3bfcff25ef",
+   "cacheKey": "el-5f34e76d5f1ba3e57bb118ab",
+   "voiceKey": "narrator"
+  },
+  "ton-o1": {
+   "durationMs": 2640,
+   "spokenSha": "f59a606105e3396a",
+   "cacheKey": "el-dfe50f0f1be9cb4350419e74",
+   "voiceKey": "homeowner"
+  },
+  "sunny-o1": {
+   "durationMs": 5520,
+   "spokenSha": "cf066389e0262a98",
+   "cacheKey": "el-7940b7320f9e04bdd9f5b98d",
+   "voiceKey": "sunny"
+  },
+  "narr-01": {
+   "durationMs": 7200,
+   "spokenSha": "8f9aa8c5c462ef0c",
+   "cacheKey": "el-e3676ce8d7778f5d122d8022",
+   "voiceKey": "narrator"
+  },
+  "sunny-01": {
+   "durationMs": 5360,
+   "spokenSha": "e960641c94abc150",
+   "cacheKey": "el-7d88770ac4dc908d3c7dd23b",
+   "voiceKey": "sunny"
+  },
+  "narr-02": {
+   "durationMs": 7520,
+   "spokenSha": "4c6e9faef4b97c37",
+   "cacheKey": "el-dd94718a920f20192dee1cef",
+   "voiceKey": "narrator"
+  },
+  "ton-01": {
+   "durationMs": 2000,
+   "spokenSha": "979636bffaef5b28",
+   "cacheKey": "el-ed75da6b6b420e428012e28e",
+   "voiceKey": "homeowner"
+  },
+  "sunny-02": {
+   "durationMs": 7760,
+   "spokenSha": "16232d79afa940f9",
+   "cacheKey": "el-cdb15287d2c898a823bf1e42",
+   "voiceKey": "sunny"
+  },
+  "narr-03": {
+   "durationMs": 7200,
+   "spokenSha": "5b4ef7877fbb709c",
+   "cacheKey": "el-9b053d1b3e9b4176e9bf9a78",
+   "voiceKey": "narrator"
+  },
+  "narr-04": {
+   "durationMs": 7200,
+   "spokenSha": "b7be22aab51c88ac",
+   "cacheKey": "el-0b9f54adbce7a93f5e6ce91a",
+   "voiceKey": "narrator"
+  },
+  "sunny-03": {
+   "durationMs": 7600,
+   "spokenSha": "322cdf815e3827e7",
+   "cacheKey": "el-0c6ea543104012cfbdda5972",
+   "voiceKey": "sunny"
+  },
+  "narr-05": {
+   "durationMs": 7360,
+   "spokenSha": "0fd95903143da493",
+   "cacheKey": "el-f697d0fa208fc2d0482e83c0",
+   "voiceKey": "narrator"
+  },
+  "sunny-04": {
+   "durationMs": 8320,
+   "spokenSha": "50b0b7fd0a82f0b5",
+   "cacheKey": "el-369d54f7d9ccd8bb31321dae",
+   "voiceKey": "sunny"
+  },
+  "narr-06": {
+   "durationMs": 8800,
+   "spokenSha": "d905355a4b79754c",
+   "cacheKey": "el-d00f40a2f2578826718c2159",
+   "voiceKey": "narrator"
+  },
+  "sunny-05": {
+   "durationMs": 5840,
+   "spokenSha": "c97fab26c95410dd",
+   "cacheKey": "el-cfae32691088ae78298ff426",
+   "voiceKey": "sunny"
+  },
+  "ton-03": {
+   "durationMs": 3360,
+   "spokenSha": "b0086afd1aa4ef96",
+   "cacheKey": "el-aa3bff2cc7eb77fcc1f272b7",
+   "voiceKey": "homeowner"
+  },
+  "sunny-06": {
+   "durationMs": 4960,
+   "spokenSha": "3f4c8c2b04a1d60f",
+   "cacheKey": "el-2e77f0b619a2e73fe9adbe03",
+   "voiceKey": "sunny"
+  },
+  "narr-08": {
+   "durationMs": 8160,
+   "spokenSha": "9fdf1aede3d5144b",
+   "cacheKey": "el-1d1aa05c60396dbef716d9be",
+   "voiceKey": "narrator"
+  },
+  "sunny-07": {
+   "durationMs": 6800,
+   "spokenSha": "45b0e2f9119627d6",
+   "cacheKey": "el-dd3363d8b783fd492f683a37",
+   "voiceKey": "sunny"
+  },
+  "narr-09": {
+   "durationMs": 5200,
+   "spokenSha": "e2cc5fab7e7dff57",
+   "cacheKey": "el-a4c6a896197486a94a43a03e",
+   "voiceKey": "narrator"
+  }
+ }
+}

@@ -1,11 +1,11 @@
 {
   "comment": "Production renders restore THIS asset-vault commit (never the branch head). Change only after the new vault passed vault-check, and record why. Phase 6 Stage B, 2026-12-06.",
-  "version": 14,
-  "commit": "f4c935efd546e23620ac33ec3329aa460a68a95e",
+  "version": 15,
+  "commit": "a796b6722025e708d2508661241e1be5b21e7936",
   "format": "BLENC2+BLVAULT1",
-  "sha256": "7c93d841a34b1e89aa1ace5865cc53b7e657201b27b16845fa4ca646d920a4d8",
-  "archiveSha256": "e9f64d18917f81ce2d3862dc0bf7777561ea540bdcbd526f95db2e554e194d31",
-  "files": 546,
+  "sha256": "9f92ae15bb661ca93be6028a0daef912fbccac778c9ed828ec5aaa90b26d65ef",
+  "archiveSha256": "e9cff41f9856dfb2451503f3d5be321a14c92147eea36515b19b0913ac97f664",
+  "files": 588,
   "history": [
     {
       "version": 4,
@@ -19,7 +19,7 @@
       "commit": "ea60a17",
       "format": "BLENC2+BLVAULT1",
       "sha256": "ddcc8d4228e0f95db98d0f59662b8f3c090a06512ca0945ddbba30a1e8826cf6",
-      "note": "re-wrap of v4, identical archive 42361d31\u2026; verified locally 2026-12-06"
+      "note": "re-wrap of v4, identical archive 42361d31…; verified locally 2026-12-06"
     },
     {
       "version": 6,
@@ -76,6 +76,13 @@
       "format": "BLENC2+BLVAULT1",
       "sha256": "cef294964d4adadcbfd873124cd7389460d57b5be3a37b0083b90c9467fb5ab6",
       "note": "v12 + EP009 narration (23 takes, 1,573 characters, owner-approved 2026-12-17); vault-check run 49978010366; EP009 finals 9:16 + 16:9 rendered with it"
+    },
+    {
+      "version": 14,
+      "commit": "f4c935e",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "7c93d841a34b1e89aa1ace5865cc53b7e657201b27b16845fa4ca646d920a4d8",
+      "note": "v13 + EP009 owner thumbnails (cover B 9:16 / 16:9); vault-check run 50220285857"
     }
   ]
 }
