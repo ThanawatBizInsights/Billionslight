@@ -260,3 +260,5 @@ The chosen cover is then recomposed for 4:5 and 16:9.
   computed values); stills `renders/ep010-stage2/` (`scripts/episodes/ep010-stage2-stills.mjs`).
 - Free voice dry run: 6 samples = **523** characters; full narration = **1,509** characters (= Stage 1 estimate). No credits
   spent; paid samples wait for the owner.
+- Voice samples generated 2026-12-23 after the owner approved 523: narr-o1, narr-01, narr-02, sunny-04, narr-08, sunny-07 —
+  **523 characters billed (= dry run)**, sent in the conversation. Remaining 15 lines = 986 characters, awaiting approval.
