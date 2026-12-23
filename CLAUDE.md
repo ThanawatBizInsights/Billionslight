@@ -604,7 +604,9 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   `payback-compare` (`src/components/FinanceOverlays.tsx`, fields `finance` + `financeRows`; values computed by `finance.ts`,
   rates shown as 4.50), per-house state on `triple-solar-houses`; builder `scripts/episodes/build-ep010.mjs` (`npx tsx`, 10
   scenes), tests `tests/ep010.test.ts`, stills `renders/ep010-stage2/`. Free dry run: samples 523 · full 1,509 characters. Samples generated in session 2026-12-23 (owner approved 523): narr-o1, narr-01, narr-02, sunny-04,
-  narr-08, sunny-07 = 523 characters billed (= dry run); remaining 15 lines = 986 characters await the owner.
+  narr-08, sunny-07 = 523 characters billed (= dry run); owner approved the remaining 15 lines 2026-12-23:
+  986 characters billed (= dry run); 21 lines, 1,509 characters, 136.7 s timed; narration awaiting the owner's listening approval
+  (then timing lock → vault v15 → pin → 480p draft).
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).

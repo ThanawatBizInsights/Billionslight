@@ -262,3 +262,5 @@ The chosen cover is then recomposed for 4:5 and 16:9.
   spent; paid samples wait for the owner.
 - Voice samples generated 2026-12-23 after the owner approved 523: narr-o1, narr-01, narr-02, sunny-04, narr-08, sunny-07 —
   **523 characters billed (= dry run)**, sent in the conversation. Remaining 15 lines = 986 characters, awaiting approval.
+- Remaining 15 lines generated 2026-12-23 after the owner approved 986: **986 characters billed (= dry run)**. All 21 lines,
+  1,509 characters, 136.7 s timed (inside 110–140 s). Full dialogue-only listening copy + Thai .srt sent in the conversation.
