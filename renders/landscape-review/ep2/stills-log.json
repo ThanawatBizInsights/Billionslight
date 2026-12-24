@@ -1,0 +1,216 @@
+{
+  "at": "2026-12-04T07:35:24.044Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/landscape-review/ep2/ep2-0015-s01-hook.png",
+      "frame": 15,
+      "size": "854x480",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-0120-s01-hook.png",
+      "frame": 120,
+      "size": "854x480",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-0225-s01-hook.png",
+      "frame": 225,
+      "size": "854x480",
+      "sec": 2,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-0330-s02-pv-dc.png",
+      "frame": 330,
+      "size": "854x480",
+      "sec": 2.7,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-0435-s02-pv-dc.png",
+      "frame": 435,
+      "size": "854x480",
+      "sec": 2.1,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-0540-s02-pv-dc.png",
+      "frame": 540,
+      "size": "854x480",
+      "sec": 2.1,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-0645-s02-pv-dc.png",
+      "frame": 645,
+      "size": "854x480",
+      "sec": 2.2,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-0750-s03-inverter.png",
+      "frame": 750,
+      "size": "854x480",
+      "sec": 2.2,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-0855-s03-inverter.png",
+      "frame": 855,
+      "size": "854x480",
+      "sec": 2.1,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-0960-s03-inverter.png",
+      "frame": 960,
+      "size": "854x480",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-1065-s03-inverter.png",
+      "frame": 1065,
+      "size": "854x480",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-1170-s04-balanced.png",
+      "frame": 1170,
+      "size": "854x480",
+      "sec": 2.7,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-1275-s04-balanced.png",
+      "frame": 1275,
+      "size": "854x480",
+      "sec": 2.4,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-1380-s04-balanced.png",
+      "frame": 1380,
+      "size": "854x480",
+      "sec": 2.4,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-1485-s04-balanced.png",
+      "frame": 1485,
+      "size": "854x480",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-1590-s04-balanced.png",
+      "frame": 1590,
+      "size": "854x480",
+      "sec": 2.7,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-1695-s05-cloud-import.png",
+      "frame": 1695,
+      "size": "854x480",
+      "sec": 2.7,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-1800-s05-cloud-import.png",
+      "frame": 1800,
+      "size": "854x480",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-1905-s05-cloud-import.png",
+      "frame": 1905,
+      "size": "854x480",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-2010-s05-cloud-import.png",
+      "frame": 2010,
+      "size": "854x480",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-2115-s05-cloud-import.png",
+      "frame": 2115,
+      "size": "854x480",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-2220-s06-export.png",
+      "frame": 2220,
+      "size": "854x480",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-2325-s06-export.png",
+      "frame": 2325,
+      "size": "854x480",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-2430-s06-export.png",
+      "frame": 2430,
+      "size": "854x480",
+      "sec": 2.4,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-2535-s06-export.png",
+      "frame": 2535,
+      "size": "854x480",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-2640-s06-export.png",
+      "frame": 2640,
+      "size": "854x480",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-2745-s07-summary.png",
+      "frame": 2745,
+      "size": "854x480",
+      "sec": 2.7,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-2850-s07-summary.png",
+      "frame": 2850,
+      "size": "854x480",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-2955-s07-summary.png",
+      "frame": 2955,
+      "size": "854x480",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/ep2/ep2-3060-s07-summary.png",
+      "frame": 3060,
+      "size": "854x480",
+      "sec": 2.7,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "outDir": "public/assets/thumbnails/src",
+  "jobs": [
+    {
+      "episode": "src/episodes/review/ep006-hf-cover-scenes.json",
+      "frame": 20,
+      "out": "ep006hf-aerial-9x16.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep006-hf-cover-scenes.json",
+      "frame": 50,
+      "out": "ep006hf-aerial-16x9.png",
+      "quality": "final",
+      "aspect": "16:9"
+    },
+    {
+      "episode": "src/episodes/review/ep006-hf-cover-scenes.json",
+      "frame": 80,
+      "out": "ep006hf-cutaway-9x16.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep006-hf-cover-scenes.json",
+      "frame": 110,
+      "out": "ep006hf-cutaway-4x5.png",
+      "quality": "final",
+      "aspect": "4:5"
+    },
+    {
+      "episode": "src/episodes/review/ep006-hf-cover-scenes.json",
+      "frame": 140,
+      "out": "ep006hf-cutaway-16x9.png",
+      "quality": "final",
+      "aspect": "16:9"
+    },
+    {
+      "episode": "src/episodes/review/ep006-hf-cover-scenes.json",
+      "frame": 170,
+      "out": "ep006hf-roof-9x16.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep006-hf-cover-scenes.json",
+      "frame": 200,
+      "out": "ep006hf-roof-16x9.png",
+      "quality": "final",
+      "aspect": "16:9"
+    }
+  ]
+}

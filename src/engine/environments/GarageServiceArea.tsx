@@ -119,13 +119,15 @@ function Conduit({ points }: { points: Vec3[] }) {
 }
 
 export interface GarageProps {
+  /** Simulated SOC (clocked scenes); undefined keeps the default 75 % look of earlier episodes. */
+  batterySoc?: number;
   energy: EnergyState;
   options: Record<string, unknown>;
   lights: number;
   frame: number;
 }
 
-export function GarageServiceArea({ energy, options, lights, frame }: GarageProps) {
+export function GarageServiceArea({ energy, options, lights, frame, batterySoc }: GarageProps) {
   const hybrid = options.system === "hybrid";
   const battery = hybrid && options.battery === true;
   const ev = options.evCharger === true;
@@ -165,7 +167,7 @@ export function GarageServiceArea({ energy, options, lights, frame }: GarageProp
       {/* equipment */}
       <WallInverter position={GARAGE_LAYOUT.inverter} variant={hybrid ? "hybrid" : "on-grid"} mode={energy.inverterMode} output={invOut} frame={frame} />
       {battery && (
-        <BatteryStack position={GARAGE_LAYOUT.battery} modules={3} charging={f["inverter-to-battery"].active} discharging={f["battery-to-inverter"].active} stateOfCharge={0.75} />
+        <BatteryStack position={GARAGE_LAYOUT.battery} modules={3} charging={f["inverter-to-battery"].active} discharging={f["battery-to-inverter"].active} stateOfCharge={batterySoc ?? 0.75} />
       )}
       <DistributionBoard position={GARAGE_LAYOUT.distributionBoard} doorOpen={0.85} powered={energy.houseLoadsPowered || energy.backupLoadsPowered} />
       {hybrid && (

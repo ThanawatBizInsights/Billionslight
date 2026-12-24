@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "id": "ep010-reference",
+  "title": "EP010 Stage 1 reference frames (internal)",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "f1-aerial",
+      "title": "0–3 s whole house + 5 kWp array",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "modern-thai-house",
+        "options": {
+          "pvPanels": 10
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-aerial",
+            "subject": [
+              1.5,
+              3,
+              0.5
+            ],
+            "params": {
+              "start": {
+                "distance": 34,
+                "height": 22,
+                "azimuth": 0.62,
+                "fov": 46
+              },
+              "end": {
+                "distance": 34,
+                "height": 22,
+                "azimuth": 0.62,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "kwp",
+          "kind": "world-tag",
+          "world": "arrayCenter",
+          "text": "5 kWp · 10 แผง",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        }
+      ]
+    },
+    {
+      "id": "f2-roof",
+      "title": "3–6 s roof + hook: ฿150,000, how many years?",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "modern-thai-house",
+        "options": {
+          "pvPanels": 10
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              1.5,
+              4.2,
+              -0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 25,
+                "height": 9,
+                "azimuth": 0.85,
+                "fov": 46
+              },
+              "end": {
+                "distance": 25,
+                "height": 9,
+                "azimuth": 0.85,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "h",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ลงทุน 150,000 บาท\nกี่ปีคืนทุน?",
+          "from": 0,
+          "durationInFrames": 60,
+          "anchor": [
+            0.5,
+            0.07
+          ]
+        },
+        {
+          "id": "kwp",
+          "kind": "world-tag",
+          "world": "arrayCenter",
+          "text": "5 kWp",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        }
+      ]
+    },
+    {
+      "id": "f3-cutaway",
+      "title": "6–10 s cutaway: 20 available · 14 used · inverter limits 6",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "pvCols": 5
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              1.2,
+              2.6,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 30,
+                "height": 9,
+                "azimuth": 0.45,
+                "fov": 48
+              },
+              "end": {
+                "distance": 30,
+                "height": 9,
+                "azimuth": 0.45,
+                "fov": 48
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "pv",
+          "kind": "world-tag",
+          "world": "roofArray",
+          "text": "ผลิตได้ ≈ 20 หน่วย/วัน",
+          "from": 0,
+          "durationInFrames": 60,
+          "color": "solarDC"
+        },
+        {
+          "id": "use",
+          "kind": "world-tag",
+          "world": "livingRoom",
+          "text": "ใช้ได้จริง 14 หน่วย (70%)",
+          "from": 0,
+          "durationInFrames": 60,
+          "color": "householdLoad"
+        },
+        {
+          "id": "inv",
+          "kind": "world-tag",
+          "world": "inverter",
+          "text": "Zero Export: ลดกำลังผลิต",
+          "from": 0,
+          "durationInFrames": 60,
+          "color": "inverterAC"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-16T05:11:52.793Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/ep008-stage2/s06b-access-85.png",
+      "frame": 2655,
+      "size": "720x1280",
+      "sec": 2.9,
+      "ok": true
+    }
+  ]
+}

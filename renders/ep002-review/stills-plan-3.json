@@ -1,0 +1,40 @@
+{
+ "outDir": "renders/ep002-review",
+ "jobs": [
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 824,
+   "aspect": "9:16",
+   "out": "9x16/s03a-inverter.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 1922,
+   "aspect": "9:16",
+   "out": "9x16/s05a-cloud.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 2548,
+   "aspect": "9:16",
+   "out": "9x16/s06b-zero.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 1922,
+   "aspect": "16:9",
+   "out": "16x9/s05a-cloud.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 2548,
+   "aspect": "16:9",
+   "out": "16x9/s06b-zero.png",
+   "quality": "preview"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+  "outDir": "renders/ep007-reference",
+  "jobs": [
+    {
+      "episode": "src/episodes/review/ep007-reference.json",
+      "frame": 40,
+      "out": "ep007-f1-aerial.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep007-reference.json",
+      "frame": 100,
+      "out": "ep007-f2-roof.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep007-reference.json",
+      "frame": 160,
+      "out": "ep007-f3-cutaway.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep007-reference.json",
+      "frame": 220,
+      "out": "ep007-s02-match.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep007-reference.json",
+      "frame": 280,
+      "out": "ep007-s03-export.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep007-reference.json",
+      "frame": 340,
+      "out": "ep007-s04-zero.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep007-reference.json",
+      "frame": 400,
+      "out": "ep007-s05-import.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep007-reference.json",
+      "frame": 460,
+      "out": "ep007-s06-charge.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep007-reference.json",
+      "frame": 520,
+      "out": "ep007-s07-full.png",
+      "quality": "final"
+    }
+  ]
+}

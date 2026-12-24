@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "id": "ep007-cover-scenes",
+  "title": "EP007 cover concept scenes (internal)",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "cA-9x16",
+      "title": "Cover A street corner",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-aerial",
+            "subject": [
+              5,
+              5.5,
+              2
+            ],
+            "params": {
+              "start": {
+                "distance": 26,
+                "height": -2.5,
+                "azimuth": 0.55,
+                "fov": 40
+              },
+              "end": {
+                "distance": 26,
+                "height": -2.5,
+                "azimuth": 0.55,
+                "fov": 40
+              },
+              "lookLift": 1.2
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "overlays": [],
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                15.47,
+                0,
+                16.68
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "durationInFrames": 60,
+              "params": {
+                "target": "arrayCenter"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cB-9x16",
+      "title": "Cover B cutaway question",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "on-grid",
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              3.8,
+              5.5,
+              0.6
+            ],
+            "params": {
+              "start": {
+                "distance": 30,
+                "height": 5,
+                "azimuth": 0.39,
+                "fov": 38
+              },
+              "end": {
+                "distance": 30,
+                "height": 5,
+                "azimuth": 0.39,
+                "fov": 38
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "overlays": [
+        {
+          "id": "left",
+          "kind": "world-tag",
+          "world": "utilityPole",
+          "text": "3 kW ?",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        }
+      ],
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                10.06,
+                0,
+                9.25
+              ],
+              "rotationY": 0.29
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "durationInFrames": 60,
+              "params": {
+                "target": "roofArray"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cC-9x16",
+      "title": "Cover C golden hour roof + grid",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "golden-hour"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-aerial",
+            "subject": [
+              3,
+              7.5,
+              1
+            ],
+            "params": {
+              "start": {
+                "distance": 24,
+                "height": 2.5,
+                "azimuth": 0.62,
+                "fov": 42
+              },
+              "end": {
+                "distance": 24,
+                "height": 2.5,
+                "azimuth": 0.62,
+                "fov": 42
+              },
+              "lookLift": 1.2
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "overlays": [],
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                11.2,
+                0,
+                10.4
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "shade-eyes",
+              "from": 0,
+              "durationInFrames": 60,
+              "params": {
+                "target": "arrayCenter"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

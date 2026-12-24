@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "id": "ep006-hf-cover-scenes",
+  "title": "EP006 house-first cover scenes (internal)",
+  "aspectRatio": "9:16",
+  "formats": [
+    "16:9",
+    "4:5"
+  ],
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "aerial-9x16",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "bright-morning"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "labels": false,
+            "preset": "house-aerial",
+            "subject": [
+              2.4,
+              6.2,
+              0.4
+            ],
+            "params": {
+              "start": {
+                "distance": 44,
+                "height": 17,
+                "azimuth": 0.62,
+                "fov": 34
+              },
+              "end": {
+                "distance": 44,
+                "height": 17,
+                "azimuth": 0.62,
+                "fov": 34
+              }
+            }
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.7,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.6
+      }
+    },
+    {
+      "id": "aerial-16x9",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "bright-morning"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "labels": false,
+            "preset": "house-aerial",
+            "subject": [
+              -4.5,
+              3.2,
+              0.4
+            ],
+            "params": {
+              "start": {
+                "distance": 26,
+                "height": 12,
+                "azimuth": 0.62,
+                "fov": 34
+              },
+              "end": {
+                "distance": 26,
+                "height": 12,
+                "azimuth": 0.62,
+                "fov": 34
+              }
+            }
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.7,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.6
+      }
+    },
+    {
+      "id": "cutaway-9x16",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "bright-morning"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "labels": false,
+            "preset": "cutaway-reveal",
+            "subject": [
+              3.8,
+              5.2,
+              0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 34,
+                "height": 14,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 34,
+                "height": 14,
+                "azimuth": 0.39,
+                "fov": 34
+              }
+            }
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.75,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.2,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.6
+      }
+    },
+    {
+      "id": "cutaway-4x5",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "bright-morning"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "labels": false,
+            "preset": "cutaway-reveal",
+            "subject": [
+              3,
+              7.6,
+              0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 36,
+                "height": 13,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 36,
+                "height": 13,
+                "azimuth": 0.39,
+                "fov": 34
+              }
+            }
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.75,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.2,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.6
+      }
+    },
+    {
+      "id": "cutaway-16x9",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "bright-morning"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "labels": false,
+            "preset": "cutaway-reveal",
+            "subject": [
+              -1.6,
+              2.4,
+              0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 25,
+                "height": 11,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 25,
+                "height": 11,
+                "azimuth": 0.39,
+                "fov": 34
+              }
+            }
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.75,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.2,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.6
+      }
+    },
+    {
+      "id": "roof-9x16",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "golden-hour"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "labels": false,
+            "preset": "roof-orbit",
+            "subject": [
+              1,
+              8.6,
+              -0.5
+            ],
+            "params": {
+              "start": {
+                "distance": 22,
+                "height": 2.5,
+                "azimuth": 0.5,
+                "fov": 40
+              },
+              "end": {
+                "distance": 22,
+                "height": 2.5,
+                "azimuth": 0.5,
+                "fov": 40
+              }
+            }
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.45,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.6
+      }
+    },
+    {
+      "id": "roof-16x9",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "golden-hour"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "labels": false,
+            "preset": "roof-orbit",
+            "subject": [
+              -4,
+              6.8,
+              -1
+            ],
+            "params": {
+              "start": {
+                "distance": 15,
+                "height": 3,
+                "azimuth": 0.45,
+                "fov": 40
+              },
+              "end": {
+                "distance": 15,
+                "height": 3,
+                "azimuth": 0.45,
+                "fov": 40
+              }
+            }
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.45,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.6
+      }
+    }
+  ]
+}

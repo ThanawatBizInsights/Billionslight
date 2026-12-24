@@ -32,7 +32,7 @@ const jobs = plan.jobs.filter((j) => !args.only || j.out.includes(args.only));
 const log = [];
 for (const job of jobs) {
   const episode = JSON.parse(fs.readFileSync(path.resolve(root, job.episode), "utf8"));
-  const inputProps = { episode, quality: args.quality ?? job.quality ?? "final" };
+  const inputProps = { episode, quality: args.quality ?? job.quality ?? "final", ...(job.aspect ? { aspect: job.aspect } : {}) };
   const t0 = performance.now();
   const composition = await selectComposition({ serveUrl, id: "Episode", inputProps, browserExecutable, chromiumOptions: { gl } });
   const output = path.join(outDir, job.out);

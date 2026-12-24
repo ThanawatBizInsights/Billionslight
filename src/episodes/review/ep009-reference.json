@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "id": "ep009-reference",
+  "title": "EP009 Stage 1 reference frames (internal)",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "f1-aerial",
+      "title": "0–3 s three houses, three array sizes",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "triple-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 6
+          },
+          "b": {
+            "pvPanels": 10
+          },
+          "c": {
+            "pvPanels": 20
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-aerial",
+            "subject": [
+              23,
+              2.5,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 50,
+                "height": 34,
+                "azimuth": 1.18,
+                "fov": 48
+              },
+              "end": {
+                "distance": 50,
+                "height": 34,
+                "azimuth": 1.18,
+                "fov": 48
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "a",
+          "kind": "world-tag",
+          "world": "arrayCenterA",
+          "text": "3 kWp · 6 แผง",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "b",
+          "kind": "world-tag",
+          "world": "arrayCenterB",
+          "text": "5 kWp · 10 แผง",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "c",
+          "kind": "world-tag",
+          "world": "arrayCenterC",
+          "text": "10 kWp · 20 แผง",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        }
+      ]
+    },
+    {
+      "id": "f2-roofs",
+      "title": "3–6 s across the roofs: 20 / 10 / 6 panels",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "triple-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 6
+          },
+          "b": {
+            "pvPanels": 10
+          },
+          "c": {
+            "pvPanels": 20
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              40,
+              5.5,
+              -1
+            ],
+            "params": {
+              "start": {
+                "distance": 34,
+                "height": 20,
+                "azimuth": 1.35,
+                "fov": 44
+              },
+              "end": {
+                "distance": 34,
+                "height": 20,
+                "azimuth": 1.35,
+                "fov": 44
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "h",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "บ้านเราควรติดโซลาร์\nกี่ kW?",
+          "from": 0,
+          "durationInFrames": 60,
+          "anchor": [
+            0.5,
+            0.07
+          ]
+        },
+        {
+          "id": "b",
+          "kind": "world-tag",
+          "world": "arrayCenterB",
+          "text": "5 kWp · 10 แผง",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "c",
+          "kind": "world-tag",
+          "world": "arrayCenterC",
+          "text": "10 kWp · 20 แผง",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        }
+      ]
+    },
+    {
+      "id": "f3-cutaway",
+      "title": "6–10 s same 20 kWh/day, different hours",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "twin-cutaway-houses",
+        "options": {
+          "pvCols": 5,
+          "a": {
+            "switches": {
+              "light-living": 0,
+              "light-kitchen": 0,
+              "light-bedroom": 0,
+              "light-study": 0
+            }
+          },
+          "b": {
+            "switches": {
+              "light-living": 0,
+              "light-kitchen": 0,
+              "light-bedroom": 0,
+              "light-study": 0,
+              "tv": 0,
+              "ac-living": 0,
+              "ac-bedroom": 0,
+              "fan": 0,
+              "laptop": 0,
+              "washer": 0,
+              "rice-cooker": 0
+            }
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              12,
+              2.4,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 36,
+                "height": 11,
+                "azimuth": 0.62,
+                "fov": 48
+              },
+              "end": {
+                "distance": 36,
+                "height": 11,
+                "azimuth": 0.62,
+                "fov": 48
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "ua",
+          "kind": "world-tag",
+          "world": "roofArrayA",
+          "text": "บ้าน A: ใช้ไฟกลางวันมาก",
+          "from": 0,
+          "durationInFrames": 60,
+          "color": "solarDC"
+        },
+        {
+          "id": "ub",
+          "kind": "world-tag",
+          "world": "roofArrayB",
+          "text": "บ้าน B: ใช้ไฟกลางคืนมาก",
+          "from": 0,
+          "durationInFrames": 60,
+          "color": "utilityGridAC"
+        }
+      ]
+    }
+  ]
+}

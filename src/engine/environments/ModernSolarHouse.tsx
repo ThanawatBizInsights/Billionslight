@@ -11,10 +11,12 @@
  */
 import { rand } from "../animation/core";
 import { SolarPanel } from "../equipment/Solar";
+import { RoofPanel } from "../equipment/InverterProps";
 import { UtilityMeter } from "../equipment/Electrical";
 import type { EnergyState } from "../energy-flow/scenario";
 import type { Vec3 } from "../../schemas/episode";
 import { Bollard, CanopyTree, GrassTuft, Palm, Planter, PottedPlant, Shrub } from "./nature";
+import { Street } from "./Neighbours";
 
 const C = {
   concrete: "#D9D5CC",
@@ -39,6 +41,32 @@ const GAR = { x0: 5, x1: 9, z0: -4, z1: 3, h: 3.2 }; // garage wing
 
 /** Tilted PV rack layout on the flat roof (exported for cables/anchors). */
 const PV = { cx: -0.9, cz: -1.0, rows: 2, cols: 5, tilt: 0.32, y: ROOF_Y + 0.6 };
+/** Module centres on the roof plane [x, z] (local coordinates), index = row × cols + col — shared with the PV model. */
+export const SOLAR_HOUSE_MODULES: [number, number][] = [PV.cz - 1.0, PV.cz + 0.75].flatMap((z) =>
+  Array.from({ length: PV.cols }, (_, c) => [PV.cx + (c - (PV.cols - 1) / 2) * 1.08, z] as [number, number]),
+);
+
+/**
+ * EP009 (opt-in, 2026-12-17): configurable panel count. Each rack = rows × cols of modules on one roof surface
+ * (local coordinates). Unset = the approved 2 × 5 array, rendered by the original code path (unchanged).
+ *   6 → upper roof 2 × 3 · 8 → upper roof 2 × 4 · 10 → upper roof 2 × 5
+ *   20 → upper roof 2 × 5 + lower roof beside the upper floor 2 × 2 + garage roof 2 × 3
+ */
+export interface PvRack { cx: number; cz: number; y: number; rows: number; cols: number }
+const LOWER_ROOF_Y = GF.y0 + GF.h + 0.41;
+const GARAGE_ROOF_Y = GAR.h + 0.2;
+const upperRack = (cols: number): PvRack => ({ cx: PV.cx, cz: PV.cz, y: ROOF_Y, rows: 2, cols });
+export function solarHouseRacks(panels: number): PvRack[] {
+  switch (panels) {
+    case 0: return []; // EP010 (opt-in): the same house before solar
+    case 6: return [upperRack(3)];
+    case 8: return [upperRack(4)];
+    case 10: return [upperRack(5)];
+    case 20: return [upperRack(5), { cx: 3.7, cz: PV.cz, y: LOWER_ROOF_Y, rows: 2, cols: 2 }, { cx: 7, cz: -0.9, y: GARAGE_ROOF_Y, rows: 2, cols: 3 }];
+    default: throw new Error(`no roof layout for ${panels} panels (supported: 0, 6, 8, 10, 20)`);
+  }
+}
+export const rackPanelCount = (racks: PvRack[]) => racks.reduce((n, r) => n + r.rows * r.cols, 0);
 
 export const SOLAR_HOUSE_ANCHORS: Record<string, Vec3> = {
   arrayCenter: [PV.cx, PV.y, PV.cz],
@@ -76,7 +104,9 @@ export const SOLAR_HOUSE_CABLES: Record<string, Vec3[]> = {
 /** Depth of the visible room behind each glazed façade. */
 const RECESS = 1.7;
 
-function Glazing({ x0, x1, y0, h, z, glow, mullion = 1.2, door }: { x0: number; x1: number; y0: number; h: number; z: number; glow: number; mullion?: number; door?: [number, number] }) {
+function Glazing({ x0, x1, y0, h, z, glow, mullion = 1.2, door, spill = 8, dimWhenOff = false }: { x0: number; x1: number; y0: number; h: number; z: number; glow: number; mullion?: number; door?: [number, number]; spill?: number; dimWhenOff?: boolean }) {
+  // selective-light mode: an unpowered room reads as dark (no warm base glow) next to the backup-lit room
+  const dark = dimWhenOff && glow < 0.05;
   const w = x1 - x0;
   const n = Math.max(1, Math.round(w / mullion));
   const cx = (x0 + x1) / 2;
@@ -99,7 +129,7 @@ function Glazing({ x0, x1, y0, h, z, glow, mullion = 1.2, door }: { x0: number; 
       ))}
       <mesh position={[cx, y0 + h / 2, z - RECESS + 0.01]}>
         <planeGeometry args={[w, h]} />
-        <meshStandardMaterial color={C.interior} emissive={C.interior} emissiveIntensity={0.08 + glow * 0.9} roughness={0.9} />
+        <meshStandardMaterial color={dark ? "#3B3A44" : C.interior} emissive={C.interior} emissiveIntensity={dark ? 0 : 0.08 + glow * 0.9} roughness={0.9} />
       </mesh>
       {[0.25, 0.6].map((f, i) => (
         <mesh key={i} position={[x0 + w * f, y0 + 0.35, z - 1.1]}>
@@ -107,7 +137,7 @@ function Glazing({ x0, x1, y0, h, z, glow, mullion = 1.2, door }: { x0: number; 
           <meshStandardMaterial color={i ? "#8A6A4E" : "#CFC3B6"} roughness={0.9} flatShading />
         </mesh>
       ))}
-      {glow > 0.05 && <pointLight position={[cx, y0 + h - 0.4, z - 0.6]} color="#FFB867" intensity={glow * 7} distance={8} decay={1.6} />}
+      {glow > 0.05 && <pointLight position={[cx, spill < 8 ? y0 + 1.3 : y0 + h - 0.4, z - (spill < 8 ? 0.9 : 0.6)]} color="#FFB867" intensity={glow * 7} distance={spill} decay={1.6} />}
       <mesh position={[(x0 + x1) / 2, y0 + h / 2, z]}>
         <planeGeometry args={[w, h]} />
         <meshStandardMaterial color={C.glassDay} transparent opacity={0.35 - glow * 0.15} roughness={0.08} metalness={0.4} emissive="#FFB867" emissiveIntensity={glow * 0.12} />
@@ -129,6 +159,28 @@ function Glazing({ x0, x1, y0, h, z, glow, mullion = 1.2, door }: { x0: number; 
         </mesh>
       )}
     </group>
+  );
+}
+
+/** EP009 generic rack: rows × cols tilted modules + legs, row 0 raised like the approved array. */
+function PvRackGroup({ rack, generation }: { rack: PvRack; generation: number }) {
+  const half = ((rack.cols - 1) / 2) * 1.08 + 0.4;
+  return (
+    <>
+      {Array.from({ length: rack.rows }, (_, r) => (
+        <group key={r} position={[rack.cx, rack.y + 0.55 + (r === 0 && rack.rows > 1 ? 0.15 : 0), rack.cz + (r - (rack.rows - 1) / 2) * 1.75 - 0.125]}>
+          {Array.from({ length: rack.cols }, (_, c) => (
+            <SolarPanel key={c} position={[(c - (rack.cols - 1) / 2) * 1.08, 0, 0]} rotation={[PV.tilt, 0, 0]} generation={generation} scale={1} />
+          ))}
+          {[-half, half].map((x) => (
+            <group key={x}>
+              <Box size={[0.06, 0.55, 0.06]} position={[x, -0.25, -0.6]} color="#8D96A3" />
+              <Box size={[0.06, 0.22, 0.06]} position={[x, -0.42, 0.6]} color="#8D96A3" />
+            </group>
+          ))}
+        </group>
+      ))}
+    </>
   );
 }
 
@@ -163,10 +215,33 @@ export interface SolarHouseProps {
   /** 0–1 garden light glow (evening/night). */
   gardenLights: number;
   frame: number;
+  /**
+   * Selective window light (EP004, optional): rooms on the backup circuit glow with `backupGlow` while the other
+   * rooms follow `interiorGlow`. "living" = the ground-floor living area (left of the door); the rest of the
+   * ground floor and the upper floor stay on normal circuits. Unset = the approved single-glow look.
+   */
+  backupRooms?: string[];
+  backupGlow?: number;
+  /** Neighbouring houses along the street (option `neighbours: true`); their windows follow utility power. */
+  neighbourLight?: number;
+  /**
+   * EP008 (opt-in, 2026-12-16): module-level inverters on the PV rails, and an optional underside reveal of one
+   * module ({ row, col, lift } with lift in radians). Unset = the approved array, unchanged.
+   */
+  microinverters?: boolean;
+  revealPanel?: { row: number; col: number; lift: number };
+  /** Background neighbour silhouettes (default true = approved look; twin layouts turn them off). */
+  backdrop?: boolean;
+  /** EP008: soft tree-shadow footprint over the array (roof coordinates); drawn as a translucent dark patch. */
+  roofShadow?: { x: number; z: number; rx: number; rz: number } | null;
+  /** EP009: panel count (0, 6, 8, 10 or 20) laid out by solarHouseRacks(); unset = the approved array. */
+  pvPanels?: number;
 }
 
-export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLights }: SolarHouseProps) {
+export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLights, backupRooms, backupGlow = 0, neighbourLight, microinverters, revealPanel, backdrop = true, roofShadow, pvPanels }: SolarHouseProps) {
   const glow = interiorGlow;
+  const living = backupRooms?.includes("living") ?? false;
+  const upperBackup = backupRooms?.includes("upper") ?? false;
   const pvRowsZ = [PV.cz - 1.0, PV.cz + 0.75];
   return (
     <group>
@@ -196,7 +271,14 @@ export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLig
       <Box size={[7.1, 0.25, RECESS]} position={[-0.25, GF.y0 + GF.h - 0.125, GF.z1 - RECESS / 2]} color={C.concrete} />
       <Reveals x0={GF.x0} x1={-3.9} y0={GF.y0} h={GF.h} z={GF.z1 + 0.006} />
       <Reveals x0={3.4} x1={GF.x1} y0={GF.y0} h={GF.h} z={GF.z1 + 0.006} />
-      <Glazing x0={-3.8} x1={3.3} y0={GF.y0} h={GF.h - 0.25} z={GF.z1 + 0.01} glow={glow} door={[0.2, 1.2]} />
+      {living ? (
+        <>
+          <Glazing x0={-3.8} x1={0.2} y0={GF.y0} h={GF.h - 0.25} z={GF.z1 + 0.01} glow={Math.max(glow, backupGlow)} spill={3.4} />
+          <Glazing x0={0.2} x1={3.3} y0={GF.y0} h={GF.h - 0.25} z={GF.z1 + 0.01} glow={glow} door={[0.2, 1.2]} dimWhenOff />
+        </>
+      ) : (
+        <Glazing x0={-3.8} x1={3.3} y0={GF.y0} h={GF.h - 0.25} z={GF.z1 + 0.01} glow={glow} door={[0.2, 1.2]} />
+      )}
       {/* white cantilevered terrace slab with planters */}
       <Box size={[GF.x1 - GF.x0 + 0.4, 0.32, GF.z1 - UF.z1 + 0.6]} position={[(GF.x0 + GF.x1) / 2, GF.y0 + GF.h + 0.16, (UF.z1 + GF.z1) / 2 + 0.3]} color={C.render} />
       <Planter position={[-2.6, GF.y0 + GF.h + 0.32, GF.z1 + 0.25]} length={4.2} seed={3} />
@@ -208,18 +290,34 @@ export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLig
       <Box size={[UF.x1 - 1.9, UF.h, RECESS]} position={[(UF.x1 + 1.9) / 2, UF.y0 + UF.h / 2, UF.z1 - RECESS / 2]} color={C.stone} />
       <Box size={[5.5, 0.3, RECESS]} position={[-0.85, UF.y0 + UF.h - 0.15, UF.z1 - RECESS / 2]} color={C.stone} />
       <Reveals x0={UF.x0} x1={UF.x1} y0={UF.y0} h={UF.h} z={UF.z1 + 0.006} spacing={0.35} />
-      <Glazing x0={-3.6} x1={1.9} y0={UF.y0} h={UF.h - 0.3} z={UF.z1 + 0.01} glow={glow * 0.85} mullion={1.4} />
+      <Glazing x0={-3.6} x1={1.9} y0={UF.y0} h={UF.h - 0.3} z={UF.z1 + 0.01} glow={(upperBackup ? Math.max(glow, backupGlow) : glow) * 0.85} mullion={1.4} dimWhenOff={backupRooms !== undefined} />
       <Box size={[0.9, 2.2, 0.06]} position={[UF.x1 + 0.03, UF.y0 + 1.3, -1.5]} color={C.frame} />
       {/* roof slab + parapet */}
       <Box size={[UF.x1 - UF.x0 + 0.5, 0.22, UF.z1 - UF.z0 + 0.5]} position={[(UF.x0 + UF.x1) / 2, ROOF_Y + 0.11, (UF.z0 + UF.z1) / 2]} color={C.render} />
       <Box size={[GF.x1 - UF.x1, 0.1, UF.z1 - UF.z0]} position={[(UF.x1 + GF.x1) / 2, GF.y0 + GF.h + 0.36, (UF.z0 + UF.z1) / 2]} color={C.roof} />
 
-      {/* tilted PV array on racks (flat roof) */}
-      {pvRowsZ.map((z, r) => (
-        <group key={r} position={[PV.cx, ROOF_Y + 0.55 + (r === 0 ? 0.15 : 0), z]}>
-          {Array.from({ length: PV.cols }, (_, c) => (
-            <SolarPanel key={c} position={[(c - (PV.cols - 1) / 2) * 1.08, 0, 0]} rotation={[PV.tilt, 0, 0]} generation={pvGeneration} scale={1} />
+      {roofShadow && (
+        <group position={[roofShadow.x, ROOF_Y + 1.02, roofShadow.z]} rotation={[-Math.PI / 2, 0, 0]}>
+          {[1, 0.8, 0.6].map((k, i) => (
+            <mesh key={i} scale={[roofShadow.rx * k, roofShadow.rz * k, 1]} renderOrder={5 + i}>
+              <circleGeometry args={[1, 28]} />
+              <meshBasicMaterial color="#0B1A30" transparent opacity={0.17} depthWrite={false} />
+            </mesh>
           ))}
+        </group>
+      )}
+      {pvPanels !== undefined && solarHouseRacks(pvPanels).map((rk, k) => <PvRackGroup key={`rk${k}`} rack={rk} generation={pvGeneration} />)}
+      {/* tilted PV array on racks (flat roof) */}
+      {pvPanels === undefined && pvRowsZ.map((z, r) => (
+        <group key={r} position={[PV.cx, ROOF_Y + 0.55 + (r === 0 ? 0.15 : 0), z]}>
+          {Array.from({ length: PV.cols }, (_, c) =>
+            microinverters || revealPanel ? (
+              <RoofPanel key={c} position={[(c - (PV.cols - 1) / 2) * 1.08, 0, 0]} tilt={PV.tilt} generation={pvGeneration} micro={microinverters === true}
+                lift={revealPanel && revealPanel.row === r && revealPanel.col === c ? revealPanel.lift : 0} producing={pvGeneration > 0.01} />
+            ) : (
+              <SolarPanel key={c} position={[(c - (PV.cols - 1) / 2) * 1.08, 0, 0]} rotation={[PV.tilt, 0, 0]} generation={pvGeneration} scale={1} />
+            ),
+          )}
           {[-3, 3].map((x) => (
             <group key={x}>
               <Box size={[0.06, 0.55, 0.06]} position={[x, -0.25, -0.6]} color="#8D96A3" />
@@ -243,7 +341,7 @@ export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLig
 
       {/* boundary wall with the utility meter pillar (separate, accessible) */}
       <Box size={[0.45, 1.6, 0.45]} position={[9.7, 0.8, 6.2]} color={C.concrete} />
-      <UtilityMeter position={[9.7, 1.25, 6.45]} importing={energy.flows["grid-to-house"].active} exporting={energy.flows["inverter-to-grid"].active} powered={energy.gridConnected} />
+      <UtilityMeter position={[9.7, 1.25, 6.45]} importing={energy.flows["grid-to-house"].active} exporting={energy.flows["inverter-to-grid"].active} powered={energy.gridAvailable ?? energy.gridConnected} />
       <Box size={[6.2, 0.9, 0.22]} position={[-3.2, 0.45, 8.0]} color={C.render} />
       <Box size={[0.22, 0.9, 1.8]} position={[9.7, 0.45, 7.3]} color={C.render} />
 
@@ -280,8 +378,9 @@ export function ModernSolarHouse({ interiorGlow, energy, pvGeneration, gardenLig
       ))}
       <Bollard position={[5.2, 0, 4.4]} glow={gardenLights} />
       <Bollard position={[5.2, 0, 7.6]} glow={gardenLights} />
+      {neighbourLight !== undefined && <Street windowLight={neighbourLight} />}
       {/* background neighbours (silhouettes) */}
-      {[
+      {backdrop && [
         [-16, -10, 7, 6],
         [17, -8, 8, 5],
         [-2, -18, 10, 7],

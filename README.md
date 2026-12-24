@@ -1,12 +1,21 @@
 # Billionslight Animation Studio
 
-Local-first, programmable low-poly 3D animation engine that turns Thai
-educational scripts about solar energy and electricity into vertical videos
-(Reels / TikTok / Shorts). Built on Remotion + React Three Fiber; episodes are
-validated JSON, every frame is deterministic.
+Programmable low-poly 3D animation engine that turns Thai educational scripts
+about solar energy and electricity into vertical (9:16) and landscape (16:9)
+videos. Built on Remotion + React Three Fiber; episodes are validated JSON,
+every frame is deterministic.
 
-> **Status: Phase 1 (technical foundation) complete — awaiting approval.**
-> See `docs/phase-1-report.md`. Project rules: `CLAUDE.md`.
+> **Status:** Phases 1–5 approved; EP001 delivered. Production runs entirely in the
+> cloud: Claude Code prepares episodes, **GitHub Actions renders them and delivers the
+> videos as downloadable artifacts** (no external storage). Project rules: `CLAUDE.md`.
+
+## Cloud production (default)
+
+GitHub → **Actions** → **Render episode** → **Run workflow** (episode, quality, aspect).
+When the run is green, open it and download the artifact named like
+`BL_EP002_OnGrid_Basics_TH_9x16_DRAFT_v01` (MP4, thumbnail, Thai script, subtitles).
+Artifacts expire (test 3 · draft 7 · preview 14 · final 30 days): download and archive
+them yourself. Details: `docs/cloud-rendering.md`, `docs/production-workflow.md`.
 
 ## Requirements
 
@@ -15,14 +24,14 @@ validated JSON, every frame is deterministic.
   ffprobe is used to verify renders. Remotion bundles its own FFmpeg.
 - No Blender, no GPU requirement, no paid services required.
 
-## Quick start
+## Local development (optional)
 
 ```bash
 npm install
 cp .env.example .env
 npm run doctor
 npm test && npm run typecheck
-npm run render:test:draft     # 360×640 in seconds
+npm run render:test:draft     # 480×854 draft
 npm run render:test           # 1080×1920 final
 npm run studio                # interactive preview (Remotion Studio)
 ```
@@ -53,3 +62,6 @@ Schema: `src/schemas/episode.ts`. Asset libraries: see `CLAUDE.md`.
 - `docs/architecture.md` — architecture, decisions, pinned versions
 - `docs/electrical-accuracy.md` — encoded electrical rules, validation stage
 - `docs/phase-1-report.md` — Phase 1 results, metrics, roadmap, limitations
+- `docs/cloud-rendering.md` — GitHub Actions rendering and artifact delivery
+- `docs/storage-and-security.md` — where things live, public-repository rules
+- `docs/production-workflow.md` — approval gates, iPad/Mac download steps

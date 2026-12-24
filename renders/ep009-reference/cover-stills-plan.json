@@ -1,0 +1,35 @@
+{
+  "outDir": "renders/ep009-reference",
+  "jobs": [
+    {
+      "episode": "src/episodes/review/ep009-cover-scenes.json",
+      "frame": 40,
+      "out": "ep009-cA.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep009-cover-scenes.json",
+      "frame": 100,
+      "out": "ep009-cB-day.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep009-cover-scenes.json",
+      "frame": 160,
+      "out": "ep009-cB-night.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep009-cover-scenes.json",
+      "frame": 220,
+      "out": "ep009-cC.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep009-cover-scenes.json",
+      "frame": 280,
+      "out": "ep009-cC-sunny.png",
+      "quality": "final"
+    }
+  ]
+}
