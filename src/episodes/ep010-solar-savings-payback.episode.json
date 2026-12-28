@@ -1,0 +1,2632 @@
+{
+  "schemaVersion": 1,
+  "id": "ep010-solar-savings-payback",
+  "title": "ติดโซลาร์เซลล์ กี่ปีถึงจะคืนทุน?",
+  "topic": "Simplified (Mode A) savings and payback for a grid-tied 5 kWp home system without battery under Zero Export: 20 kWh/day available (illustrative 4 kWh/kWp/day), 70 % used directly = 14 kWh; illustrative avoided rate ฿4.50/kWh (not an official tariff) → ฿63/day, ฿22,995/yr, ≈ ฿1,916/month; maintenance ฿1,500/yr → net ฿21,495; simple payback 150,000 ÷ 21,495 ≈ 7 years. The bill never disappears; unused solar under Zero Export is limited output, not wasted energy; export revenue 0. Three identical houses at 40/70/100 % use: 12.9 / 7.0 / 4.8 years. A battery does not automatically pay back faster. Real results depend on tariff, Ft, degradation and replacements. No guaranteed savings or returns.",
+  "language": "th",
+  "aspectRatio": "9:16",
+  "formats": [
+    "16:9"
+  ],
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "subtitles": {
+    "enabled": true,
+    "maxCharsPerLine": 26,
+    "maxLines": 2,
+    "speakerNames": false
+  },
+  "audio": [
+    {
+      "id": "bed",
+      "kind": "music",
+      "asset": "music-bright-bed",
+      "from": 0,
+      "volume": 0.3,
+      "fadeInFrames": 20,
+      "fadeOutFrames": 45,
+      "duckUnderDialogue": true
+    }
+  ],
+  "audioMix": {
+    "dialogueVolume": 1,
+    "duckTo": 0.25,
+    "duckRampFrames": 8
+  },
+  "branding": {
+    "showLogo": true
+  },
+  "scenes": [
+    {
+      "id": "oA-house",
+      "title": "A/B The house with 5 kWp (10 panels), ฿150,000 → onto the roof + hook",
+      "durationInFrames": 249,
+      "environment": {
+        "id": "modern-thai-house",
+        "options": {
+          "pvPanels": 10
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-aerial",
+            "subject": [
+              1.5,
+              3,
+              0.5
+            ],
+            "params": {
+              "start": {
+                "distance": 40,
+                "height": 26,
+                "azimuth": 0.62,
+                "fov": 46
+              },
+              "end": {
+                "distance": 34,
+                "height": 22,
+                "azimuth": 0.62,
+                "fov": 46
+              }
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "preset": "aerial-to-roof",
+            "subject": [
+              1.5,
+              3,
+              0.5
+            ],
+            "subject2": [
+              1.5,
+              4.2,
+              -0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 34,
+                "height": 22,
+                "azimuth": 0.62,
+                "fov": 46
+              },
+              "end": {
+                "distance": 25,
+                "height": 9,
+                "azimuth": 0.85,
+                "fov": 46
+              }
+            },
+            "labels": false,
+            "onLine": "narr-o2",
+            "offset": -6
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "house-aerial",
+                "subject": [
+                  -5.82,
+                  3,
+                  5.73
+                ],
+                "params": {
+                  "start": {
+                    "distance": 40,
+                    "height": 26,
+                    "azimuth": 0.62,
+                    "fov": 46
+                  },
+                  "end": {
+                    "distance": 34,
+                    "height": 22,
+                    "azimuth": 0.62,
+                    "fov": 46
+                  }
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "preset": "aerial-to-roof",
+                "subject": [
+                  -4.44,
+                  3,
+                  7.26
+                ],
+                "subject2": [
+                  -4.44,
+                  4.2,
+                  6.56
+                ],
+                "params": {
+                  "start": {
+                    "distance": 34,
+                    "height": 22,
+                    "azimuth": 0.62,
+                    "fov": 46
+                  },
+                  "end": {
+                    "distance": 25,
+                    "height": 9,
+                    "azimuth": 0.85,
+                    "fov": 46
+                  }
+                },
+                "labels": false,
+                "onLine": "narr-o2",
+                "offset": -6
+              }
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3.5,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-o1",
+          "text": "บ้านหลังนี้ติดโซลาร์ 5 kWp ต้นทุนการติดตั้ง 150,000 บาท",
+          "speak": "[warmly] บ้านหลังนี้ ติดโซลาร์ห้ากิโลวัตต์พีก… ต้นทุนการติดตั้ง หนึ่งแสนห้าหมื่นบาท",
+          "from": 4
+        },
+        {
+          "id": "narr-o2",
+          "text": "แล้วกี่ปี ถึงจะคืนทุน?",
+          "speak": "แล้วกี่ปี… ถึงจะคืนทุน?",
+          "from": 182
+        }
+      ],
+      "overlays": [
+        {
+          "id": "kwp",
+          "kind": "world-tag",
+          "world": "arrayCenter",
+          "text": "5 kWp · 10 แผง",
+          "from": 8,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "cost",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ลงทุน 150,000 บาท",
+          "from": 30,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.08
+          ],
+          "untilLine": "narr-o2",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.14
+              ]
+            }
+          }
+        },
+        {
+          "id": "hook",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ลงทุน 150,000 บาท\nกี่ปีคืนทุน?",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.08
+          ],
+          "onLine": "narr-o2",
+          "offset": 0,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.14
+              ]
+            }
+          }
+        }
+      ],
+      "claimIds": [
+        "c-system",
+        "c-cost"
+      ]
+    },
+    {
+      "id": "oC-cutaway",
+      "title": "C Cutaway at midday: available vs used, Zero Export limits the inverter (live flows)",
+      "durationInFrames": 116,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 8
+      },
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "pvCols": 5
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              1.2,
+              2.6,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 30,
+                "height": 9,
+                "azimuth": 0.45,
+                "fov": 48
+              },
+              "end": {
+                "distance": 30,
+                "height": 9,
+                "azimuth": 0.45,
+                "fov": 48
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  1.2,
+                  2.6,
+                  0
+                ],
+                "params": {
+                  "start": {
+                    "distance": 27.6,
+                    "height": 9,
+                    "azimuth": 0.45,
+                    "fov": 48
+                  },
+                  "end": {
+                    "distance": 27.6,
+                    "height": 9,
+                    "azimuth": 0.45,
+                    "fov": 48
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3.5,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "dialogue": [
+        {
+          "id": "ton-o1",
+          "castId": "ton",
+          "text": "ติดแล้ว ค่าไฟจะหายไปเลยไหม?",
+          "speak": "[curious] ติดแล้ว… ค่าไฟจะหายไปเลยไหมครับ?",
+          "from": 8
+        }
+      ],
+      "overlays": [
+        {
+          "id": "pv",
+          "kind": "world-tag",
+          "world": "roofArray",
+          "text": "ผลิตได้ ≈ 20 หน่วย/วัน",
+          "from": 4,
+          "durationInFrames": 3000,
+          "color": "solarDC"
+        },
+        {
+          "id": "use",
+          "kind": "world-tag",
+          "world": "livingRoom",
+          "text": "ใช้ได้จริง 14 หน่วย",
+          "from": 14,
+          "durationInFrames": 3000,
+          "color": "householdLoad"
+        },
+        {
+          "id": "bill",
+          "kind": "world-tag",
+          "world": "meter",
+          "text": "ยังซื้อไฟบางส่วน",
+          "from": 0,
+          "durationInFrames": 3000,
+          "color": "utilityGridAC",
+          "onLine": "ton-o1",
+          "offset": 20
+        }
+      ],
+      "claimIds": [
+        "c-bill-remains"
+      ]
+    },
+    {
+      "id": "oD-characters",
+      "title": "D Back to the house → Sunny + Ton on the lawn",
+      "durationInFrames": 207,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 8
+      },
+      "environment": {
+        "id": "modern-thai-house",
+        "options": {
+          "pvPanels": 10
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-to-characters",
+            "subject": [
+              1.5,
+              3,
+              0.5
+            ],
+            "subject2": [
+              3.25,
+              1.1,
+              7.7
+            ],
+            "params": {
+              "start": {
+                "distance": 26,
+                "height": 10,
+                "azimuth": 0.55
+              },
+              "end": {
+                "distance": 7,
+                "height": 0.9,
+                "azimuth": 0.08
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "house-to-characters",
+                "subject": [
+                  1.5,
+                  3,
+                  0.5
+                ],
+                "subject2": [
+                  2.4,
+                  1.2,
+                  7.7
+                ],
+                "params": {
+                  "start": {
+                    "distance": 26,
+                    "height": 10,
+                    "azimuth": 0.55
+                  },
+                  "end": {
+                    "distance": 4.6,
+                    "height": 0.3,
+                    "azimuth": 0.35,
+                    "fov": 44
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.2
+            }
+          ],
+          "clips": [
+            {
+              "clip": "wave",
+              "from": 0,
+              "onLine": "sunny-o1",
+              "durationInFrames": 50
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "scratch-head",
+              "from": 0,
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3.5,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "sunny-o1",
+          "castId": "sunny",
+          "text": "ไม่หายทั้งหมดครับ! ประหยัดเท่าไร ขึ้นกับไฟโซลาร์ที่เราใช้ได้จริง",
+          "speak": "[cheerful] ไม่หายทั้งหมดครับ!… ประหยัดได้เท่าไร ขึ้นกับไฟโซลาร์ที่เราใช้ได้จริง",
+          "from": 30
+        }
+      ],
+      "overlays": [
+        {
+          "id": "t",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ประหยัดเท่าไร\n= ไฟที่ใช้ได้จริง",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.07
+          ],
+          "onLine": "sunny-o1",
+          "offset": 50,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.12
+              ]
+            }
+          }
+        }
+      ],
+      "claimIds": [
+        "c-bill-remains",
+        "c-utilisation"
+      ]
+    },
+    {
+      "id": "s02-available-used",
+      "title": "S02 20 kWh/day available, 14 used (70 %), 6 = limited output under Zero Export (not wasted energy)",
+      "durationInFrames": 614,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "pvCols": 5
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              1.2,
+              2.6,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 34,
+                "height": 10,
+                "azimuth": 0.45,
+                "fov": 48
+              },
+              "end": {
+                "distance": 34,
+                "height": 10,
+                "azimuth": 0.45,
+                "fov": 48
+              }
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "preset": "orbit-around-equipment",
+            "subject": "inverter",
+            "subject2": "inverter",
+            "params": {
+              "start": {
+                "distance": 9,
+                "height": 2.5,
+                "azimuth": 0.4,
+                "fov": 46,
+                "orbit": 0
+              },
+              "end": {
+                "distance": 8,
+                "height": 2.2,
+                "azimuth": 0.55,
+                "fov": 46,
+                "orbit": 0
+              }
+            },
+            "labels": false,
+            "onLine": "narr-02",
+            "offset": 10
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "cutaway-reveal",
+                "subject": [
+                  -2.58,
+                  2.6,
+                  1.83
+                ],
+                "params": {
+                  "start": {
+                    "distance": 38.08,
+                    "height": 10,
+                    "azimuth": 0.45,
+                    "fov": 48
+                  },
+                  "end": {
+                    "distance": 38.08,
+                    "height": 10,
+                    "azimuth": 0.45,
+                    "fov": 48
+                  }
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "preset": "orbit-around-equipment",
+                "subject": [
+                  1.82,
+                  1.75,
+                  -0.6
+                ],
+                "subject2": [
+                  1.82,
+                  1.75,
+                  -0.6
+                ],
+                "params": {
+                  "start": {
+                    "distance": 10.08,
+                    "height": 2.5,
+                    "azimuth": 0.4,
+                    "fov": 46,
+                    "orbit": 0
+                  },
+                  "end": {
+                    "distance": 8.96,
+                    "height": 2.2,
+                    "azimuth": 0.55,
+                    "fov": 46,
+                    "orbit": 0
+                  }
+                },
+                "labels": false,
+                "onLine": "narr-02",
+                "offset": 10
+              }
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3.5,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "dialogue": [
+        {
+          "id": "narr-01",
+          "text": "ตัวอย่างนี้ 5 kWp ผลิตได้ราววันละ 20 หน่วย (kWh)",
+          "speak": "ตัวอย่างนี้… ห้ากิโลวัตต์พีก ผลิตได้ราววันละยี่สิบหน่วย หรือยี่สิบกิโลวัตต์ชั่วโมง",
+          "from": 10
+        },
+        {
+          "id": "sunny-01",
+          "castId": "sunny",
+          "text": "บ้านนี้ใช้ได้จริง 70% คือ 14 หน่วยต่อวันครับ",
+          "speak": "บ้านนี้ใช้ได้จริง เจ็ดสิบเปอร์เซ็นต์… คือวันละสิบสี่หน่วยครับ",
+          "from": 207
+        },
+        {
+          "id": "narr-02",
+          "text": "อีก 6 หน่วย ถ้าเป็น Zero Export อินเวอร์เตอร์จะลดกำลังผลิตลง",
+          "speak": "อีกหกหน่วย… ถ้าเป็นระบบซีโร่เอ็กซ์ปอร์ต อินเวอร์เตอร์จะลดกำลังผลิตลง ไม่ได้ผลิตออกมาแล้วทิ้ง",
+          "from": 358
+        }
+      ],
+      "overlays": [
+        {
+          "id": "bar",
+          "kind": "use-bar",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "text": "ระบบ 5 kWp · ต่อวัน (ตัวอย่างสมมติ)",
+          "onLine": "narr-01",
+          "offset": 10,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.1
+              ]
+            }
+          },
+          "finance": {
+            "solarKwhPerDay": 20,
+            "utilisation": 0.7,
+            "avoidedRate": 4.5,
+            "investment": 150000,
+            "maintenancePerYear": 1500
+          },
+          "steps": [
+            {
+              "from": 0
+            },
+            {
+              "from": 0,
+              "onLine": "sunny-01",
+              "offset": 20
+            }
+          ]
+        },
+        {
+          "id": "inv",
+          "kind": "world-tag",
+          "world": "inverter",
+          "text": "อินเวอร์เตอร์ลดกำลังผลิต",
+          "from": 0,
+          "durationInFrames": 3000,
+          "color": "inverterAC",
+          "onLine": "narr-02",
+          "offset": 30
+        }
+      ],
+      "claimIds": [
+        "c-yield",
+        "c-utilisation",
+        "c-zero-export"
+      ]
+    },
+    {
+      "id": "s03-savings",
+      "title": "S03 At the meter: 14 × ฿4.50 = ฿63/day → ฿22,995/yr → ≈ ฿1,916/month (illustrative avoided rate)",
+      "durationInFrames": 524,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "modern-thai-house",
+        "options": {
+          "pvPanels": 10
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "front-exterior",
+            "subject": [
+              9.7,
+              1.2,
+              7.4
+            ],
+            "params": {
+              "start": {
+                "distance": 6.2,
+                "height": 0.5,
+                "azimuth": 0.05,
+                "fov": 40
+              },
+              "end": {
+                "distance": 5.6,
+                "height": 0.4,
+                "azimuth": 0,
+                "fov": 40
+              },
+              "lookLift": -0.9
+            },
+            "labels": false
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "front-exterior",
+                "subject": [
+                  7.6,
+                  1.2,
+                  7.4
+                ],
+                "params": {
+                  "start": {
+                    "distance": 6.9,
+                    "height": 0.5,
+                    "azimuth": 0.05,
+                    "fov": 40
+                  },
+                  "end": {
+                    "distance": 6.3,
+                    "height": 0.4,
+                    "azimuth": 0,
+                    "fov": 40
+                  },
+                  "lookLift": -0.9
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
+      "characters": [
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                8.85,
+                0,
+                7.7
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "scratch-head",
+              "from": 0,
+              "onLine": "ton-01",
+              "durationInFrames": 50
+            }
+          ],
+          "props": [
+            {
+              "prop": "tablet",
+              "joint": "wristL",
+              "from": 0,
+              "durationInFrames": 3000
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            },
+            {
+              "frame": 0,
+              "onLine": "narr-03",
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                10.55,
+                0,
+                7.9
+              ],
+              "rotationY": -0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "onLine": "sunny-02",
+              "offset": 10,
+              "durationInFrames": 60,
+              "params": {
+                "target": "meterPillar"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3.5,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "ton-01",
+          "castId": "ton",
+          "text": "แล้วประหยัดได้เท่าไรครับ?",
+          "speak": "[curious] แล้วประหยัดได้เท่าไรครับ?",
+          "from": 10
+        },
+        {
+          "id": "sunny-02",
+          "castId": "sunny",
+          "text": "สมมติค่าไฟที่ลดได้หน่วยละ 4.50 บาท 14 หน่วย = วันละ 63 บาทครับ",
+          "speak": "สมมติค่าไฟที่ลดได้ หน่วยละสี่บาทห้าสิบสตางค์… สิบสี่หน่วย ก็วันละหกสิบสามบาทครับ",
+          "from": 82
+        },
+        {
+          "id": "narr-03",
+          "text": "ปีละ 22,995 บาท เฉลี่ยเดือนละราว 1,916 บาท",
+          "speak": "ทั้งปี… สองหมื่นสองพันเก้าร้อยเก้าสิบห้าบาท เฉลี่ยเดือนละราวหนึ่งพันเก้าร้อยสิบหกบาท",
+          "from": 274
+        }
+      ],
+      "overlays": [
+        {
+          "id": "calc",
+          "kind": "savings-calc",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.03
+          ],
+          "text": "อัตราค่าไฟที่ลดได้ ฿4.50/หน่วย (ตัวอย่างสมมติ)",
+          "onLine": "sunny-02",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.25
+              ]
+            }
+          },
+          "finance": {
+            "solarKwhPerDay": 20,
+            "utilisation": 0.7,
+            "avoidedRate": 4.5,
+            "investment": 150000,
+            "maintenancePerYear": 1500
+          },
+          "financeRows": [
+            "daily",
+            "annual",
+            "monthly"
+          ],
+          "steps": [
+            {
+              "from": 0,
+              "onLine": "sunny-02",
+              "offset": 60
+            },
+            {
+              "from": 0,
+              "onLine": "narr-03",
+              "offset": 0
+            },
+            {
+              "from": 0,
+              "onLine": "narr-03",
+              "offset": 80
+            }
+          ]
+        },
+        {
+          "id": "meter",
+          "kind": "world-tag",
+          "world": "meterPillar",
+          "text": "มิเตอร์: ซื้อไฟน้อยลง",
+          "from": 0,
+          "durationInFrames": 3000,
+          "color": "utilityGridAC",
+          "onLine": "ton-01",
+          "offset": 10
+        }
+      ],
+      "claimIds": [
+        "c-rate",
+        "c-savings"
+      ]
+    },
+    {
+      "id": "s04-bill",
+      "title": "S04 Same 600 kWh/month: without solar ฿2,700 vs with 5 kWp ฿810 (energy charge only); saving ฿1,890",
+      "durationInFrames": 493,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 0
+          },
+          "b": {
+            "pvPanels": 10
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              12,
+              3.6,
+              0
+            ],
+            "subject2": [
+              12,
+              3.6,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 44,
+                "height": 10,
+                "azimuth": 0.95,
+                "fov": 46
+              },
+              "end": {
+                "distance": 44,
+                "height": 10,
+                "azimuth": 1.05,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "roof-orbit",
+                "subject": [
+                  6.03,
+                  3.6,
+                  10.41
+                ],
+                "subject2": [
+                  6.03,
+                  3.6,
+                  10.41
+                ],
+                "params": {
+                  "start": {
+                    "distance": 41.8,
+                    "height": 10,
+                    "azimuth": 0.95,
+                    "fov": 46
+                  },
+                  "end": {
+                    "distance": 41.8,
+                    "height": 10,
+                    "azimuth": 1.05,
+                    "fov": 46
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3.5,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-04",
+          "text": "บ้านใช้ไฟเดือนละ 600 หน่วย โซลาร์แทนได้ 420 ยังต้องซื้ออีก 180 หน่วย",
+          "speak": "บ้านที่ใช้ไฟเดือนละหกร้อยหน่วย… โซลาร์แทนได้สี่ร้อยยี่สิบ ยังต้องซื้อไฟอีกร้อยแปดสิบหน่วย",
+          "from": 10
+        },
+        {
+          "id": "sunny-03",
+          "castId": "sunny",
+          "text": "คิดเฉพาะค่าพลังงาน 2,700 เหลือ 810 บาท ประหยัด 1,890 บาทครับ",
+          "speak": "คิดเฉพาะค่าพลังงาน… จากสองพันเจ็ดร้อย เหลือแปดร้อยสิบบาท ประหยัดหนึ่งพันแปดร้อยเก้าสิบบาทครับ",
+          "from": 225
+        }
+      ],
+      "overlays": [
+        {
+          "id": "before",
+          "kind": "world-tag",
+          "world": "arrayCenterA",
+          "text": "ก่อนติดโซลาร์",
+          "from": 6,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "utilityGridAC"
+        },
+        {
+          "id": "after",
+          "kind": "world-tag",
+          "world": "arrayCenterB",
+          "text": "หลังติด 5 kWp",
+          "from": 16,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "bill",
+          "kind": "bill-compare",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.03
+          ],
+          "onLine": "narr-04",
+          "offset": 10,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.28
+              ]
+            }
+          },
+          "finance": {
+            "solarKwhPerDay": 20,
+            "utilisation": 0.7,
+            "avoidedRate": 4.5,
+            "investment": 150000,
+            "maintenancePerYear": 1500,
+            "monthlyKwh": 600
+          },
+          "steps": [
+            {
+              "from": 0,
+              "onLine": "narr-04",
+              "offset": 0
+            },
+            {
+              "from": 0,
+              "onLine": "narr-04",
+              "offset": 110
+            },
+            {
+              "from": 0,
+              "onLine": "sunny-03",
+              "offset": 90
+            }
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-bill-example",
+        "c-energy-only"
+      ]
+    },
+    {
+      "id": "s05-payback",
+      "title": "S05 Net ฿21,495/yr after ฿1,500 maintenance; cumulative cash flow from −฿150,000 crosses zero at ≈ 7 years",
+      "durationInFrames": 518,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "modern-thai-house",
+        "options": {
+          "pvPanels": 10
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              1.5,
+              4.2,
+              -0.2
+            ],
+            "subject2": [
+              1.5,
+              4.2,
+              -0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 25,
+                "height": 9,
+                "azimuth": 0.6,
+                "fov": 46
+              },
+              "end": {
+                "distance": 25,
+                "height": 9,
+                "azimuth": 0.85,
+                "fov": 46
+              }
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "preset": "house-zoom-out",
+            "subject": [
+              1.5,
+              4.2,
+              -0.2
+            ],
+            "subject2": [
+              1.5,
+              3,
+              0.5
+            ],
+            "params": {
+              "start": {
+                "distance": 25,
+                "height": 9,
+                "azimuth": 0.85,
+                "fov": 46
+              },
+              "end": {
+                "distance": 40,
+                "height": 22,
+                "azimuth": 0.62,
+                "fov": 46
+              }
+            },
+            "labels": false,
+            "onLine": "sunny-04",
+            "offset": 0
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "roof-orbit",
+                "subject": [
+                  -3.12,
+                  4.2,
+                  5.06
+                ],
+                "subject2": [
+                  -3.12,
+                  4.2,
+                  5.06
+                ],
+                "params": {
+                  "start": {
+                    "distance": 26.25,
+                    "height": 9,
+                    "azimuth": 0.6,
+                    "fov": 46
+                  },
+                  "end": {
+                    "distance": 26.25,
+                    "height": 9,
+                    "azimuth": 0.85,
+                    "fov": 46
+                  }
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "preset": "house-zoom-out",
+                "subject": [
+                  -4.2,
+                  4.2,
+                  3.87
+                ],
+                "subject2": [
+                  -4.2,
+                  3,
+                  4.57
+                ],
+                "params": {
+                  "start": {
+                    "distance": 26.25,
+                    "height": 9,
+                    "azimuth": 0.85,
+                    "fov": 46
+                  },
+                  "end": {
+                    "distance": 42,
+                    "height": 22,
+                    "azimuth": 0.62,
+                    "fov": 46
+                  }
+                },
+                "labels": false,
+                "onLine": "sunny-04",
+                "offset": 0
+              }
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3.5,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-05",
+          "text": "หักค่าดูแลปีละ 1,500 บาท เหลือประหยัดสุทธิปีละ 21,495 บาท",
+          "speak": "หักค่าดูแลปีละหนึ่งพันห้าร้อยบาท… เหลือประหยัดสุทธิ ปีละสองหมื่นหนึ่งพันสี่ร้อยเก้าสิบห้าบาท",
+          "from": 10
+        },
+        {
+          "id": "sunny-04",
+          "castId": "sunny",
+          "text": "150,000 ÷ 21,495 ≈ 7 ปี นี่คือระยะเวลาคืนทุนครับ",
+          "speak": "หนึ่งแสนห้าหมื่น หารสองหมื่นหนึ่งพันสี่ร้อยเก้าสิบห้า… ประมาณเจ็ดปี นี่คือระยะเวลาคืนทุนครับ",
+          "from": 232
+        }
+      ],
+      "overlays": [
+        {
+          "id": "net",
+          "kind": "savings-calc",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.03
+          ],
+          "onLine": "narr-05",
+          "untilLine": "sunny-04",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.22
+              ]
+            }
+          },
+          "finance": {
+            "solarKwhPerDay": 20,
+            "utilisation": 0.7,
+            "avoidedRate": 4.5,
+            "investment": 150000,
+            "maintenancePerYear": 1500
+          },
+          "financeRows": [
+            "annual",
+            "maintenance",
+            "net"
+          ],
+          "steps": [
+            {
+              "from": 0
+            },
+            {
+              "from": 0,
+              "onLine": "narr-05",
+              "offset": 30
+            },
+            {
+              "from": 0,
+              "onLine": "narr-05",
+              "offset": 90
+            }
+          ]
+        },
+        {
+          "id": "timeline",
+          "kind": "payback-timeline",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.03
+          ],
+          "onLine": "sunny-04",
+          "finance": {
+            "solarKwhPerDay": 20,
+            "utilisation": 0.7,
+            "avoidedRate": 4.5,
+            "investment": 150000,
+            "maintenancePerYear": 1500,
+            "years": 25
+          },
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.27
+              ]
+            }
+          },
+          "countdown": {
+            "hours": 25,
+            "frames": 210,
+            "onLine": "sunny-04",
+            "offset": 10
+          }
+        },
+        {
+          "id": "calc",
+          "kind": "savings-calc",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.62
+          ],
+          "onLine": "sunny-04",
+          "offset": 20,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.7
+              ]
+            }
+          },
+          "finance": {
+            "solarKwhPerDay": 20,
+            "utilisation": 0.7,
+            "avoidedRate": 4.5,
+            "investment": 150000,
+            "maintenancePerYear": 1500
+          },
+          "financeRows": [
+            "payback"
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-maintenance",
+        "c-payback",
+        "c-simple"
+      ]
+    },
+    {
+      "id": "s06-three-houses",
+      "title": "S06 Three identical 5 kWp houses (฿150,000, same sun) at 40 / 70 / 100 % use: payback 12.9 / 7.0 / 4.8 yr",
+      "durationInFrames": 404,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "triple-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 10
+          },
+          "b": {
+            "pvPanels": 10
+          },
+          "c": {
+            "pvPanels": 10
+          }
+        },
+        "states": [
+          {
+            "frame": 0,
+            "values": {
+              "a:lights": 0,
+              "b:lights": 0,
+              "c:lights": 0
+            },
+            "transitionFrames": 0
+          },
+          {
+            "frame": 0,
+            "onLine": "sunny-05",
+            "offset": 0,
+            "values": {
+              "a:lights": 1,
+              "b:lights": 0.7,
+              "c:lights": 0.35
+            },
+            "transitionFrames": 30
+          }
+        ]
+      },
+      "lighting": {
+        "preset": "midday-sun",
+        "transitions": [
+          {
+            "frame": 0,
+            "onLine": "narr-06",
+            "offset": 120,
+            "preset": "golden-hour",
+            "transitionFrames": 60
+          },
+          {
+            "frame": 0,
+            "onLine": "sunny-05",
+            "offset": 0,
+            "preset": "evening",
+            "transitionFrames": 40
+          }
+        ]
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              29,
+              10,
+              0
+            ],
+            "subject2": [
+              29,
+              10,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 46,
+                "height": 12,
+                "azimuth": 1.18,
+                "fov": 46
+              },
+              "end": {
+                "distance": 46,
+                "height": 12,
+                "azimuth": 1.28,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "roof-orbit",
+                "subject": [
+                  23.84,
+                  10,
+                  17.24
+                ],
+                "subject2": [
+                  23.84,
+                  10,
+                  17.24
+                ],
+                "params": {
+                  "start": {
+                    "distance": 48.3,
+                    "height": 12,
+                    "azimuth": 1.18,
+                    "fov": 46
+                  },
+                  "end": {
+                    "distance": 48.3,
+                    "height": 12,
+                    "azimuth": 1.28,
+                    "fov": 46
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3.5,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-06",
+          "text": "สามบ้าน ระบบ ราคา และแดดเท่ากัน แต่ใช้ไฟโซลาร์ได้จริง 40%, 70% และ 100%",
+          "speak": "สามบ้านนี้ ระบบ ราคา และแดดเท่ากัน… แต่ใช้ไฟโซลาร์ได้จริง สี่สิบ เจ็ดสิบ และร้อยเปอร์เซ็นต์",
+          "from": 10
+        },
+        {
+          "id": "sunny-05",
+          "castId": "sunny",
+          "text": "ระยะเวลาคืนทุนจึงต่างกัน ราว 13, 7 และ 5 ปีครับ",
+          "speak": "ระยะเวลาคืนทุนจึงต่างกัน… ราวสิบสาม เจ็ด และห้าปีครับ",
+          "from": 218
+        }
+      ],
+      "overlays": [
+        {
+          "id": "h-a",
+          "kind": "world-tag",
+          "world": "arrayCenterA",
+          "text": "A · ใช้ได้ 40%",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC",
+          "onLine": "narr-06",
+          "offset": 60
+        },
+        {
+          "id": "h-b",
+          "kind": "world-tag",
+          "world": "arrayCenterB",
+          "text": "B · ใช้ได้ 70%",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC",
+          "onLine": "narr-06",
+          "offset": 74
+        },
+        {
+          "id": "h-c",
+          "kind": "world-tag",
+          "world": "arrayCenterC",
+          "text": "C · ใช้ได้ 100%",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "solarDC",
+          "onLine": "narr-06",
+          "offset": 88
+        },
+        {
+          "id": "cmp",
+          "kind": "payback-compare",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.03
+          ],
+          "onLine": "narr-06",
+          "offset": 100,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.25
+              ]
+            }
+          },
+          "finance": {
+            "solarKwhPerDay": 20,
+            "utilisation": 0.7,
+            "avoidedRate": 4.5,
+            "investment": 150000,
+            "maintenancePerYear": 1500,
+            "cases": [
+              {
+                "label": "บ้าน A",
+                "utilisation": 0.4
+              },
+              {
+                "label": "บ้าน B",
+                "utilisation": 0.7
+              },
+              {
+                "label": "บ้าน C",
+                "utilisation": 1,
+                "note": "กรณีอุดมคติ"
+              }
+            ]
+          },
+          "steps": [
+            {
+              "from": 0
+            },
+            {
+              "from": 14
+            },
+            {
+              "from": 28
+            }
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-three-houses",
+        "c-ideal"
+      ]
+    },
+    {
+      "id": "s07-battery-factors",
+      "title": "S07 A battery does not always pay back faster (extra cost, losses, replacement); real numbers depend on tariff, Ft, degradation, replacements",
+      "durationInFrames": 503,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 10
+      },
+      "environment": {
+        "id": "garage-service-area",
+        "options": {
+          "system": "hybrid",
+          "battery": true
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "orbit-around-equipment",
+            "subject": [
+              -0.85,
+              0.95,
+              -2.9
+            ],
+            "params": {
+              "distance": 5.6,
+              "height": 0.6,
+              "azimuth": 0.15,
+              "fov": 52,
+              "orbit": 0
+            },
+            "labels": false
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "orbit-around-equipment",
+                "subject": [
+                  -2.4,
+                  1.1,
+                  -2.9
+                ],
+                "params": {
+                  "distance": 6.2,
+                  "height": 0.7,
+                  "azimuth": 0.15,
+                  "fov": 50,
+                  "orbit": 0
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1.2,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "stateOfCharge": 0.6,
+              "maxPowerKw": 5,
+              "minSoc": 0.2
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "ton-03",
+          "castId": "ton",
+          "text": "ถ้าเพิ่มแบตเตอรี่ จะคืนทุนเร็วขึ้นไหม?",
+          "speak": "[curious] ถ้าเพิ่มแบตเตอรี่… จะคืนทุนเร็วขึ้นไหมครับ?",
+          "from": 10
+        },
+        {
+          "id": "sunny-06",
+          "castId": "sunny",
+          "text": "ไม่เสมอไปครับ แบตเตอรี่มีต้นทุนเพิ่ม ต้องคำนวณแยกให้ดี",
+          "speak": "ไม่เสมอไปครับ… แบตเตอรี่มีต้นทุนเพิ่ม ต้องคำนวณแยกให้ดี",
+          "from": 121
+        },
+        {
+          "id": "narr-08",
+          "text": "ตัวเลขจริงยังขึ้นกับอัตราค่าไฟ ค่า Ft การเสื่อมของแผง และค่าเปลี่ยนอุปกรณ์",
+          "speak": "ตัวเลขจริง… ยังขึ้นกับอัตราค่าไฟ ค่าไฟฟ้าผันแปร การเสื่อมของแผง และค่าเปลี่ยนอุปกรณ์",
+          "from": 258
+        }
+      ],
+      "overlays": [
+        {
+          "id": "bat",
+          "kind": "world-tag",
+          "world": "battery",
+          "text": "แบตเตอรี่ (ทางเลือก)",
+          "from": 0,
+          "durationInFrames": 3000,
+          "style": "large",
+          "color": "batteryDC",
+          "onLine": "ton-03",
+          "offset": 20,
+          "untilLine": "narr-08"
+        },
+        {
+          "id": "battery",
+          "kind": "summary-cards",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "onLine": "sunny-06",
+          "untilLine": "narr-08",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.16
+              ]
+            }
+          },
+          "cards": [
+            {
+              "title": "แบตเตอรี่ ≠ คืนทุนเร็วขึ้นเสมอ",
+              "text": "ต้องคำนวณแยก",
+              "color": "batteryDC"
+            },
+            {
+              "title": "มีต้นทุนเพิ่ม",
+              "text": "และการสูญเสียเมื่อชาร์จ–จ่ายไฟ",
+              "color": "inactive"
+            },
+            {
+              "title": "ต้องเปลี่ยนตามอายุการใช้งาน",
+              "text": "",
+              "color": "inactive"
+            }
+          ]
+        },
+        {
+          "id": "factors",
+          "kind": "summary-cards",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "onLine": "narr-08",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.2
+              ]
+            }
+          },
+          "cards": [
+            {
+              "title": "อัตราค่าไฟ",
+              "text": "เปลี่ยนตามประกาศ",
+              "color": "utilityGridAC"
+            },
+            {
+              "title": "ค่า Ft",
+              "text": "ปรับทุกงวด",
+              "color": "utilityGridAC"
+            },
+            {
+              "title": "การเสื่อมของแผง",
+              "text": "ผลิตได้ลดลงตามอายุ",
+              "color": "solarDC"
+            },
+            {
+              "title": "ค่าเปลี่ยนอุปกรณ์",
+              "text": "เช่น อินเวอร์เตอร์",
+              "color": "inverterAC"
+            }
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-battery",
+        "c-factors"
+      ]
+    },
+    {
+      "id": "s08-summary",
+      "title": "S08 Four takeaways; EP011 teaser (solar panel technologies)",
+      "durationInFrames": 393,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "environment": {
+        "id": "modern-thai-house",
+        "options": {
+          "pvPanels": 10
+        }
+      },
+      "lighting": {
+        "preset": "golden-hour"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "subject2": {
+              "castId": "ton"
+            },
+            "params": {
+              "side": -1
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "narr-09",
+            "offset": 6,
+            "preset": "house-zoom-out",
+            "subject": [
+              3.25,
+              1.1,
+              7.7
+            ],
+            "subject2": [
+              1.5,
+              3,
+              0.5
+            ],
+            "params": {
+              "start": {
+                "distance": 6,
+                "height": 0.8,
+                "azimuth": 0.15,
+                "fov": 36
+              },
+              "end": {
+                "distance": 30,
+                "height": 16,
+                "azimuth": 0.55,
+                "fov": 44
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "orbit-around-equipment",
+                "subject": [
+                  1.25,
+                  1.2,
+                  8.1
+                ],
+                "params": {
+                  "distance": 5,
+                  "height": 0.15,
+                  "azimuth": 0.35,
+                  "fov": 48,
+                  "orbit": 0
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "onLine": "narr-09",
+                "offset": 6,
+                "preset": "house-zoom-out",
+                "subject": [
+                  2.4,
+                  1.2,
+                  7.7
+                ],
+                "subject2": [
+                  1.5,
+                  3,
+                  0.5
+                ],
+                "params": {
+                  "start": {
+                    "distance": 4.6,
+                    "height": 0.3,
+                    "azimuth": 0.35,
+                    "fov": 44
+                  },
+                  "end": {
+                    "distance": 36,
+                    "height": 15,
+                    "azimuth": 0.55,
+                    "fov": 34
+                  }
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "thumbs-up",
+              "from": 0,
+              "onLine": "sunny-07",
+              "offset": 30,
+              "durationInFrames": 50
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.45
+            }
+          ],
+          "clips": [
+            {
+              "clip": "nod",
+              "from": 0,
+              "onLine": "sunny-07",
+              "offset": 60,
+              "durationInFrames": 30
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3.5,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "sunny-07",
+          "castId": "sunny",
+          "text": "ผลตอบแทนจากการลงทุน ต้องดูทั้งต้นทุน ไฟที่ใช้ได้จริง และค่าใช้จ่ายตลอดอายุครับ",
+          "speak": "[cheerful] ผลตอบแทนจากการลงทุน… ต้องดูทั้งต้นทุน ไฟที่ใช้ได้จริง และค่าใช้จ่ายตลอดอายุครับ",
+          "from": 10
+        },
+        {
+          "id": "narr-09",
+          "text": "ตอนหน้า แผงโซลาร์มีกี่แบบ เลือกอย่างไรดี? ติดตามครับ",
+          "speak": "ตอนหน้า… แผงโซลาร์มีกี่แบบ เลือกอย่างไรดี? ติดตามกันครับ",
+          "from": 200
+        }
+      ],
+      "overlays": [
+        {
+          "id": "sum",
+          "kind": "summary-cards",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "onLine": "sunny-07",
+          "untilLine": "narr-09",
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.24
+              ]
+            }
+          },
+          "cards": [
+            {
+              "title": "ต้นทุนการติดตั้ง",
+              "text": "ราคาระบบทั้งหมด",
+              "color": "inactive"
+            },
+            {
+              "title": "ปริมาณไฟที่นำมาใช้ได้จริง",
+              "text": "ใช้ตอนมีแดดได้มาก ประหยัดได้มาก",
+              "color": "solarDC"
+            },
+            {
+              "title": "ค่าไฟที่ประหยัดได้",
+              "text": "ขึ้นกับอัตราค่าไฟของบ้าน",
+              "color": "utilityGridAC"
+            },
+            {
+              "title": "ค่าใช้จ่ายตลอดอายุการใช้งาน",
+              "text": "ดูแลรักษา และเปลี่ยนอุปกรณ์",
+              "color": "inverterAC"
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ตอนหน้า: แผงโซลาร์มีกี่แบบ\nเลือกอย่างไรดี?",
+          "from": 0,
+          "durationInFrames": 3000,
+          "anchor": [
+            0.5,
+            0.1
+          ],
+          "onLine": "narr-09",
+          "offset": 30,
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.5,
+                0.1
+              ]
+            }
+          }
+        }
+      ],
+      "claimIds": [
+        "c-summary"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "r-pea-tariff",
+      "title": "Residential tariff from the September 2026 bill (rate 1.1.1 / 1.1.2)",
+      "source": "PEA (utility, official)",
+      "url": "https://www.pea.co.th/news/corporate-news/2412"
+    },
+    {
+      "id": "r-erc-ft",
+      "title": "Ft for September–December 2026 (16.23 satang/kWh)",
+      "source": "ERC (regulator, official)",
+      "url": "https://www.erc.or.th/"
+    },
+    {
+      "id": "r-gsa",
+      "title": "Global Solar Atlas (PVOUT, specific yield)",
+      "source": "World Bank / Solargis",
+      "url": "https://globalsolaratlas.info/detail?c=13%2C101%2C6&s=13%2C101"
+    },
+    {
+      "id": "r-nrel-deg",
+      "title": "Photovoltaic degradation rates (median ≈ 0.5 %/yr)",
+      "source": "NREL (research)",
+      "url": "https://www.nrel.gov/docs/fy12osti/51664.pdf"
+    },
+    {
+      "id": "r-mea-selfuse",
+      "title": "MEA self-use generators in parallel",
+      "source": "MEA (utility, official)",
+      "url": "https://www.mea.or.th/other-services/electricity-producers/generator-for-self-use/Jh40vVljX"
+    },
+    {
+      "id": "r-bl-finance",
+      "title": "Billionslight illustrative finance model (Mode A savings, simple payback; Mode B cash flow)",
+      "source": "src/engine/energy-flow/finance.ts (internal)"
+    },
+    {
+      "id": "r-bl-policy",
+      "title": "Billionslight electrical-accuracy and safety policy",
+      "source": "docs/electrical-accuracy.md (internal)"
+    }
+  ],
+  "technicalClaims": [
+    {
+      "id": "c-system",
+      "text": "5 kWp = แผง 500 W จำนวน 10 แผง",
+      "meaning": "kWp = panels × Wp ÷ 1000; illustrative house.",
+      "referenceIds": [
+        "r-bl-finance"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-cost",
+      "text": "ต้นทุนการติดตั้งตัวอย่าง 150,000 บาท",
+      "meaning": "Illustrative installed cost inside the reported 130–215k range; not a quote.",
+      "referenceIds": [
+        "r-bl-finance"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-bill-remains",
+      "text": "ติดโซลาร์แล้วค่าไฟไม่หายทั้งหมด",
+      "meaning": "Night use and the remaining purchases are still billed.",
+      "referenceIds": [
+        "r-bl-finance"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-utilisation",
+      "text": "ประหยัดเท่าไร ขึ้นกับไฟโซลาร์ที่ใช้ได้จริง",
+      "meaning": "Savings = used kWh × avoided rate.",
+      "referenceIds": [
+        "r-bl-finance"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-yield",
+      "text": "ตัวอย่าง 5 kWp ผลิตได้ราววันละ 20 หน่วย",
+      "meaning": "Illustrative 4 kWh/kWp/day (GSA ≈ 3.8–4.0 near Bangkok); not a guarantee.",
+      "referenceIds": [
+        "r-gsa",
+        "r-bl-finance"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-zero-export",
+      "text": "Zero Export: อินเวอร์เตอร์ลดกำลังผลิต ไม่ได้ผลิตออกมาแล้วทิ้ง",
+      "meaning": "Curtailed potential is not generated (EP007).",
+      "referenceIds": [
+        "r-mea-selfuse",
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-rate",
+      "text": "อัตราค่าไฟที่ลดได้ ฿4.50/หน่วย เป็นตัวอย่างสมมติ",
+      "meaning": "Illustrative avoided rate; checked against the September 2026 residential blocks + Ft; not an official tariff.",
+      "referenceIds": [
+        "r-pea-tariff",
+        "r-erc-ft"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-savings",
+      "text": "14 หน่วย × ฿4.50 = ฿63/วัน → ฿22,995/ปี → ≈ ฿1,916/เดือน",
+      "meaning": "Mode A arithmetic.",
+      "referenceIds": [
+        "r-bl-finance"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-bill-example",
+      "text": "600 หน่วย: ฿2,700 → ฿810 ประหยัด ฿1,890 (คิดเฉพาะค่าพลังงาน)",
+      "meaning": "Energy charge only; a full bill also has service charge, Ft and VAT.",
+      "referenceIds": [
+        "r-bl-finance",
+        "r-pea-tariff"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-energy-only",
+      "text": "ไม่รวมค่าบริการ ค่า Ft และ VAT",
+      "meaning": "Stated simplification.",
+      "referenceIds": [
+        "r-pea-tariff"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-maintenance",
+      "text": "ค่าดูแลรักษาตัวอย่าง ฿1,500/ปี",
+      "meaning": "Illustrative cleaning + inspection.",
+      "referenceIds": [
+        "r-bl-finance"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-payback",
+      "text": "150,000 ÷ 21,495 ≈ 7 ปี",
+      "meaning": "Simple payback on net savings (6.98 yr).",
+      "referenceIds": [
+        "r-bl-finance"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-simple",
+      "text": "ตัวอย่างอย่างง่าย: ประหยัดเท่ากันทุกปี",
+      "meaning": "No degradation, price changes, replacements or discounting in Mode A.",
+      "referenceIds": [
+        "r-bl-finance"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-three-houses",
+      "text": "ใช้ได้จริง 40 / 70 / 100% → คืนทุน ≈ 12.9 / 7.0 / 4.8 ปี",
+      "meaning": "Same system, cost and sun; Mode A.",
+      "referenceIds": [
+        "r-bl-finance"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-ideal",
+      "text": "ใช้ได้ 100% เป็นกรณีอุดมคติ",
+      "meaning": "Rarely achieved without storage or ideal load timing.",
+      "referenceIds": [
+        "r-bl-finance"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-battery",
+      "text": "แบตเตอรี่ไม่ได้ทำให้คืนทุนเร็วขึ้นเสมอไป",
+      "meaning": "Extra cost, round-trip losses, replacement; must be calculated separately. No battery numbers.",
+      "referenceIds": [
+        "r-bl-finance",
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-factors",
+      "text": "ตัวเลขจริงขึ้นกับอัตราค่าไฟ ค่า Ft การเสื่อมของแผง และค่าเปลี่ยนอุปกรณ์",
+      "meaning": "Mode B factors (plan + calculator only).",
+      "referenceIds": [
+        "r-pea-tariff",
+        "r-erc-ft",
+        "r-nrel-deg"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-summary",
+      "text": "ดูต้นทุน ไฟที่ใช้ได้จริง ค่าไฟที่ประหยัด และค่าใช้จ่ายตลอดอายุ",
+      "meaning": "Summary; no guaranteed savings or returns.",
+      "referenceIds": [
+        "r-bl-finance"
+      ],
+      "status": "needs-human-review"
+    }
+  ],
+  "approval": {
+    "status": "draft",
+    "history": [
+      {
+        "status": "draft",
+        "by": "owner",
+        "at": "2026-12-22",
+        "note": "Stage 1 approved (D1–D14, cover C). Stage 2 built from the approved lines; claims await human verification."
+      }
+    ]
+  }
+}

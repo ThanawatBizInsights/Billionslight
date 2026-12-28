@@ -1,0 +1,391 @@
+{
+  "schemaVersion": 1,
+  "id": "ep009-cover-scenes",
+  "title": "EP009 cover concept scenes (internal)",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "cA",
+      "title": "Cover A three houses, three sizes",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "triple-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 6
+          },
+          "b": {
+            "pvPanels": 10
+          },
+          "c": {
+            "pvPanels": 20
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              29,
+              10,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 46,
+                "height": 12,
+                "azimuth": 1.28,
+                "fov": 46
+              },
+              "end": {
+                "distance": 46,
+                "height": 12,
+                "azimuth": 1.28,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "a",
+          "kind": "world-tag",
+          "world": "arrayCenterA",
+          "text": "3 kWp · 6 แผง",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "b",
+          "kind": "world-tag",
+          "world": "arrayCenterB",
+          "text": "5 kWp · 10 แผง",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "c",
+          "kind": "world-tag",
+          "world": "arrayCenterC",
+          "text": "10 kWp · 20 แผง",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        }
+      ]
+    },
+    {
+      "id": "cB-day",
+      "title": "Cover B source: day",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {}
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              12,
+              3.6,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 40,
+                "height": 9,
+                "azimuth": 1.05,
+                "fov": 46
+              },
+              "end": {
+                "distance": 40,
+                "height": 9,
+                "azimuth": 1.05,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": []
+    },
+    {
+      "id": "cB-night",
+      "title": "Cover B source: night",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {}
+        }
+      },
+      "lighting": {
+        "preset": "night"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              12,
+              3.6,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 40,
+                "height": 9,
+                "azimuth": 1.05,
+                "fov": 46
+              },
+              "end": {
+                "distance": 40,
+                "height": 9,
+                "azimuth": 1.05,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": []
+    },
+    {
+      "id": "cC",
+      "title": "Cover C Sunny's sizing guide: house + panels",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              0.5,
+              4.4,
+              -0.5
+            ],
+            "params": {
+              "start": {
+                "distance": 22,
+                "height": 7.5,
+                "azimuth": 0.62,
+                "fov": 50
+              },
+              "end": {
+                "distance": 22,
+                "height": 7.5,
+                "azimuth": 0.62,
+                "fov": 50
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": []
+    },
+    {
+      "id": "cC-sunny",
+      "title": "Cover C inset: Sunny with tablet",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "medium-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "params": {
+              "distance": 3.4,
+              "height": 0.2,
+              "azimuth": -0.4
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [],
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3,
+                0,
+                6.4
+              ],
+              "rotationY": -0.4
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "durationInFrames": 60,
+              "params": {
+                "target": "arrayCenter"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "props": [
+            {
+              "prop": "tablet",
+              "joint": "wristL",
+              "from": 0,
+              "durationInFrames": 60
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

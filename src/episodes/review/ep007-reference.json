@@ -1,0 +1,835 @@
+{
+  "schemaVersion": 1,
+  "id": "ep007-reference",
+  "title": "EP007 Stage 1 reference frames (internal)",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "f1-aerial",
+      "title": "0–3 s full house + panels, sunny afternoon",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-aerial",
+            "subject": [
+              3.2,
+              3.4,
+              0.6
+            ],
+            "params": {
+              "start": {
+                "distance": 46,
+                "height": 20,
+                "azimuth": 0.62
+              },
+              "end": {
+                "distance": 46,
+                "height": 20,
+                "azimuth": 0.62
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "overlays": []
+    },
+    {
+      "id": "f2-roof",
+      "title": "3–6 s orbit to the array: 5 kW available vs house 2 kW",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              1,
+              5,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 22,
+                "height": 11,
+                "azimuth": 0.4
+              },
+              "end": {
+                "distance": 22,
+                "height": 11,
+                "azimuth": 0.4
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "overlays": [
+        {
+          "id": "pv",
+          "kind": "world-tag",
+          "world": "arrayCenter",
+          "text": "แดดตอนนี้ ผลิตได้ถึง 5 kW",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "house",
+          "kind": "world-tag",
+          "world": "houseEntry",
+          "text": "บ้านใช้ไฟ 2 kW",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "householdLoad"
+        }
+      ]
+    },
+    {
+      "id": "f3-cutaway",
+      "title": "6–10 s cutaway: inverter, loads, meter, grid — where do the other 3 kW go?",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "on-grid",
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              3.6,
+              3.6,
+              0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 30,
+                "height": 13,
+                "azimuth": 0.39,
+                "fov": 33
+              },
+              "end": {
+                "distance": 30,
+                "height": 13,
+                "azimuth": 0.39,
+                "fov": 33
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "overlays": [
+        {
+          "id": "q",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ผลิตได้ 5 kW ใช้แค่ 2 kW\nที่เหลือไปไหน?",
+          "from": 0,
+          "durationInFrames": 60,
+          "anchor": [
+            0.5,
+            0.06
+          ]
+        },
+        {
+          "id": "pv",
+          "kind": "world-tag",
+          "world": "roofArray",
+          "text": "โซลาร์ผลิตได้ถึง 5 kW",
+          "from": 0,
+          "durationInFrames": 60,
+          "color": "solarDC"
+        },
+        {
+          "id": "house",
+          "kind": "world-tag",
+          "world": "livingRoom",
+          "text": "บ้านใช้ไฟ {v}",
+          "from": 0,
+          "durationInFrames": 60,
+          "value": "houseKw"
+        },
+        {
+          "id": "meter",
+          "kind": "world-tag",
+          "world": "meter",
+          "text": "มิเตอร์การไฟฟ้า",
+          "from": 0,
+          "durationInFrames": 60,
+          "color": "utilityGridAC"
+        },
+        {
+          "id": "left",
+          "kind": "world-tag",
+          "world": "utilityPole",
+          "text": "อีก 3 kW ?",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        }
+      ]
+    },
+    {
+      "id": "s02-match",
+      "title": "S02 solar 2 kW = house 2 kW (grid idle)",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "on-grid",
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              2.4,
+              2.8,
+              0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 24,
+                "height": 10,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 24,
+                "height": 10,
+                "azimuth": 0.39,
+                "fov": 34
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.4,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "overlays": [
+        {
+          "id": "bal",
+          "kind": "energy-balance",
+          "from": 0,
+          "durationInFrames": 60,
+          "anchor": [
+            0.5,
+            0.74
+          ],
+          "rows": [
+            "solarActual",
+            "house",
+            "gridImport",
+            "gridExport"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s03-export",
+      "title": "S03 export enabled + permitted: 3 kW to the grid",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "on-grid",
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              4.6,
+              3.4,
+              0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 24,
+                "height": 10,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 24,
+                "height": 10,
+                "azimuth": 0.39,
+                "fov": 34
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "overlays": [
+        {
+          "id": "exp",
+          "kind": "world-tag",
+          "world": "utilityPole",
+          "text": "ส่งไฟเข้าระบบ {v}",
+          "from": 0,
+          "durationInFrames": 60,
+          "value": "gridKw",
+          "color": "utilityGridAC",
+          "style": "large"
+        },
+        {
+          "id": "bal",
+          "kind": "energy-balance",
+          "from": 0,
+          "durationInFrames": 60,
+          "anchor": [
+            0.5,
+            0.74
+          ],
+          "rows": [
+            "solarActual",
+            "house",
+            "gridExport"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s04-zero",
+      "title": "S04 zero export, no battery: actual 2 kW, 3 kW potential unused",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "on-grid",
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              3,
+              3.2,
+              0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 24,
+                "height": 10,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 24,
+                "height": 10,
+                "azimuth": 0.39,
+                "fov": 34
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "overlays": [
+        {
+          "id": "ct",
+          "kind": "world-tag",
+          "world": "meter",
+          "text": "CT วัดไฟที่จุดเชื่อมต่อ: 0 kW",
+          "from": 0,
+          "durationInFrames": 60,
+          "color": "utilityGridAC"
+        },
+        {
+          "id": "bal",
+          "kind": "energy-balance",
+          "from": 0,
+          "durationInFrames": 60,
+          "anchor": [
+            0.5,
+            0.74
+          ],
+          "rows": [
+            "solarAvailable",
+            "solarActual",
+            "house",
+            "gridExport",
+            "curtailed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s05-import",
+      "title": "S05 example C: house 6 kW, solar 5 kW, import 1 kW",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "on-grid",
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              3,
+              3.2,
+              0.2
+            ],
+            "params": {
+              "start": {
+                "distance": 24,
+                "height": 10,
+                "azimuth": 0.39,
+                "fov": 34
+              },
+              "end": {
+                "distance": 24,
+                "height": 10,
+                "azimuth": 0.39,
+                "fov": 34
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 6,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "overlays": [
+        {
+          "id": "bal",
+          "kind": "energy-balance",
+          "from": 0,
+          "durationInFrames": 60,
+          "anchor": [
+            0.5,
+            0.74
+          ],
+          "rows": [
+            "solarActual",
+            "house",
+            "gridImport",
+            "gridExport"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s06-charge",
+      "title": "S06 hybrid: 3 kW surplus charges the battery",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              5,
+              2.2,
+              -1
+            ],
+            "params": {
+              "start": {
+                "distance": 22,
+                "height": 9,
+                "azimuth": 0.42,
+                "fov": 34
+              },
+              "end": {
+                "distance": 22,
+                "height": 9,
+                "azimuth": 0.42,
+                "fov": 34
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "overlays": [
+        {
+          "id": "bat",
+          "kind": "world-tag",
+          "world": "battery",
+          "text": "ชาร์จแบตเตอรี่ {v}",
+          "from": 0,
+          "durationInFrames": 60,
+          "value": "batteryKw",
+          "color": "batteryDC",
+          "style": "large"
+        },
+        {
+          "id": "bal",
+          "kind": "energy-balance",
+          "from": 0,
+          "durationInFrames": 60,
+          "anchor": [
+            0.36,
+            0.8
+          ],
+          "rows": [
+            "solarActual",
+            "house",
+            "batteryCharge",
+            "gridExport"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s07-full",
+      "title": "S07 battery full (early afternoon, sun unchanged): actual drops to 2 kW, 3 kW potential unused",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "extraAppliances": [
+            "water-heater"
+          ]
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              5,
+              2.2,
+              -1
+            ],
+            "params": {
+              "start": {
+                "distance": 22,
+                "height": 9,
+                "azimuth": 0.42,
+                "fov": 34
+              },
+              "end": {
+                "distance": 22,
+                "height": 9,
+                "azimuth": 0.42,
+                "fov": 34
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 1
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false,
+        "pathScale": 1.4
+      },
+      "overlays": [
+        {
+          "id": "bat",
+          "kind": "world-tag",
+          "world": "battery",
+          "text": "แบตเตอรี่เต็ม {v}",
+          "from": 0,
+          "durationInFrames": 60,
+          "value": "batterySoc",
+          "color": "batteryDC",
+          "style": "large"
+        },
+        {
+          "id": "bal",
+          "kind": "energy-balance",
+          "from": 0,
+          "durationInFrames": 60,
+          "anchor": [
+            0.36,
+            0.8
+          ],
+          "rows": [
+            "solarAvailable",
+            "solarActual",
+            "house",
+            "gridExport",
+            "curtailed"
+          ]
+        }
+      ]
+    }
+  ]
+}

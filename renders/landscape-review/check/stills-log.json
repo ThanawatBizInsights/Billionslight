@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-04T07:38:51.034Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/landscape-review/check/e2-s04.png",
+      "frame": 1380,
+      "size": "1280x720",
+      "sec": 2.9,
+      "ok": true
+    },
+    {
+      "out": "renders/landscape-review/check/e2-s06.png",
+      "frame": 2430,
+      "size": "1280x720",
+      "sec": 2.9,
+      "ok": true
+    }
+  ]
+}

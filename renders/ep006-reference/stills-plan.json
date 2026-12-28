@@ -1,0 +1,53 @@
+{
+  "outDir": "renders/ep006-reference/stills",
+  "jobs": [
+    {
+      "episode": "src/episodes/review/ep006-reference.json",
+      "frame": 60,
+      "out": "r1-hook.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/review/ep006-reference.json",
+      "frame": 150,
+      "out": "r2-kw.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/review/ep006-reference.json",
+      "frame": 240,
+      "out": "r3-kwh.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/review/ep006-reference.json",
+      "frame": 330,
+      "out": "r4-same-energy.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/review/ep006-reference.json",
+      "frame": 420,
+      "out": "r5-bill.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/review/ep006-reference.json",
+      "frame": 510,
+      "out": "r6-system-units.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/review/ep006-reference.json",
+      "frame": 600,
+      "out": "r7-solar-day.png",
+      "quality": "preview"
+    },
+    {
+      "episode": "src/episodes/review/ep006-reference.json",
+      "frame": 690,
+      "out": "r8-summary.png",
+      "quality": "preview"
+    }
+  ]
+}

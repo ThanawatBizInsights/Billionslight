@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "id": "ep010-cover-scenes",
+  "title": "EP010 cover concept scenes (internal)",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "cA",
+      "title": "Cover A house + panels",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "modern-thai-house",
+        "options": {
+          "pvPanels": 10
+        }
+      },
+      "lighting": {
+        "preset": "golden-hour"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              0.5,
+              4.4,
+              -0.5
+            ],
+            "params": {
+              "start": {
+                "distance": 22,
+                "height": 7.5,
+                "azimuth": 0.62,
+                "fov": 50
+              },
+              "end": {
+                "distance": 22,
+                "height": 7.5,
+                "azimuth": 0.62,
+                "fov": 50
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": []
+    },
+    {
+      "id": "cA-sunny",
+      "title": "Cover A inset: Sunny with tablet",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "modern-thai-house",
+        "options": {
+          "pvPanels": 10
+        }
+      },
+      "lighting": {
+        "preset": "golden-hour"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "medium-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "params": {
+              "distance": 3.4,
+              "height": 0.2,
+              "azimuth": -0.4
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [],
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3,
+                0,
+                6.4
+              ],
+              "rotationY": -0.4
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "durationInFrames": 60,
+              "params": {
+                "target": "arrayCenter"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "props": [
+            {
+              "prop": "tablet",
+              "joint": "wristL",
+              "from": 0,
+              "durationInFrames": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cB",
+      "title": "Cover B before / after",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 0
+          },
+          "b": {
+            "pvPanels": 10
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              12,
+              3.6,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 40,
+                "height": 9,
+                "azimuth": 1.05,
+                "fov": 46
+              },
+              "end": {
+                "distance": 40,
+                "height": 9,
+                "azimuth": 1.05,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "before",
+          "kind": "world-tag",
+          "world": "arrayCenterA",
+          "text": "ก่อนติดโซลาร์",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "utilityGridAC"
+        },
+        {
+          "id": "after",
+          "kind": "world-tag",
+          "world": "arrayCenterB",
+          "text": "หลังติด 5 kWp",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        }
+      ]
+    },
+    {
+      "id": "cC",
+      "title": "Cover C three houses, three payback periods",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "triple-solar-houses",
+        "options": {
+          "a": {
+            "pvPanels": 10
+          },
+          "b": {
+            "pvPanels": 10
+          },
+          "c": {
+            "pvPanels": 10
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              29,
+              10,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 46,
+                "height": 12,
+                "azimuth": 1.28,
+                "fov": 46
+              },
+              "end": {
+                "distance": 46,
+                "height": 12,
+                "azimuth": 1.28,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "a",
+          "kind": "world-tag",
+          "world": "arrayCenterA",
+          "text": "A · ใช้ได้ 40%",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "b",
+          "kind": "world-tag",
+          "world": "arrayCenterB",
+          "text": "B · ใช้ได้ 70%",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "c",
+          "kind": "world-tag",
+          "world": "arrayCenterC",
+          "text": "C · ใช้ได้ 100%",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        }
+      ]
+    }
+  ]
+}

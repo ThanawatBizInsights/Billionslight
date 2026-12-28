@@ -1,0 +1,119 @@
+{
+ "outDir": "renders/ep009-stage2",
+ "jobs": [
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 38,
+   "out": "oA-houses-15.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 214,
+   "out": "oA-houses-85.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 359,
+   "out": "oC-cutaway-80.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 554,
+   "out": "oD-characters-85.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 843,
+   "out": "s02-units-92.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 955,
+   "out": "s03-day-night-15.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 1120,
+   "out": "s03-day-night-40.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 1265,
+   "out": "s03-day-night-62.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 1482,
+   "out": "s03-day-night-95.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 1684,
+   "out": "s04-yield-30.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 1874,
+   "out": "s04-yield-62.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 2070,
+   "out": "s04-yield-95.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 2438,
+   "out": "s05-sizing-55.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 2690,
+   "out": "s05-sizing-95.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 3074,
+   "out": "s06-compare-80.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 3348,
+   "out": "s07-roof-checks-85.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 3641,
+   "out": "s07b-future-85.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 3938,
+   "out": "s08-summary-55.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep009-solar-sizing/timed.json",
+   "frame": 4128,
+   "out": "s08-summary-95.png",
+   "quality": "preview"
+  }
+ ]
+}

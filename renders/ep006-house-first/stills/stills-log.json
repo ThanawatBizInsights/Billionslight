@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-08T10:49:44.439Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/ep006-house-first/stills/c-start.png",
+      "frame": 300,
+      "size": "480x854",
+      "sec": 2.4,
+      "ok": true
+    }
+  ]
+}

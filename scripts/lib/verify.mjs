@@ -27,7 +27,7 @@ export function verifyVideo(file, expected = {}) {
   if (!v) errors.push("no video stream");
   if (v && v.codec_name !== "h264") errors.push(`video codec ${v.codec_name} ≠ h264`);
   if (v && v.pix_fmt !== "yuv420p") errors.push(`pix_fmt ${v.pix_fmt} ≠ yuv420p`);
-  if (!a) errors.push("no audio stream");
+  if (!a && !expected.noAudio) errors.push("no audio stream");
   if (a && a.codec_name !== "aac") errors.push(`audio codec ${a.codec_name} ≠ aac`);
   const [num, den] = (v?.r_frame_rate ?? "0/1").split("/").map(Number);
   const fps = num / (den || 1);

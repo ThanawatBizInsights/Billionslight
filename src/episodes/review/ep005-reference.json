@@ -1,0 +1,1398 @@
+{
+  "schemaVersion": 1,
+  "id": "ep005-reference",
+  "title": "EP005 reference frames (internal)",
+  "aspectRatio": "9:16",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "r1-hook-garage-night",
+      "durationInFrames": 90,
+      "environment": {
+        "id": "garage-service-area",
+        "options": {
+          "system": "hybrid",
+          "battery": true
+        }
+      },
+      "lighting": {
+        "preset": "night"
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              2.6,
+              0.6,
+              2.4
+            ],
+            "target": [
+              -0.6,
+              1.15,
+              -2.7
+            ],
+            "fov": 56
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                -0.55,
+                0,
+                -0.95
+              ],
+              "rotationY": -2.8
+            }
+          ],
+          "clips": [
+            {
+              "clip": "scratch-head",
+              "from": 0,
+              "durationInFrames": 120
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            }
+          ]
+        },
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                0.55,
+                0,
+                -0.35
+              ],
+              "rotationY": -1.2
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "durationInFrames": 120
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 1
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true,
+              "maxOutputKw": 5,
+              "reserveSoc": 0.2,
+              "wiring": "essential"
+            }
+          }
+        }
+      ],
+      "clock": [
+        {
+          "frame": 0,
+          "time": "18:00"
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "hook",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "แบตเตอรี่ 10 kWh\nใช้ไฟได้กี่ชั่วโมง?",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.08
+          ]
+        },
+        {
+          "id": "gauge",
+          "kind": "battery-gauge",
+          "style": "compact",
+          "text": "ระดับพลังงานแบตเตอรี่",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.78
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r2-kwh-vs-kw",
+      "durationInFrames": 90,
+      "environment": {
+        "id": "garage-service-area",
+        "options": {
+          "system": "hybrid",
+          "battery": true
+        }
+      },
+      "lighting": {
+        "preset": "evening"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "orbit-around-equipment",
+            "subject": [
+              -0.85,
+              0.95,
+              -2.9
+            ],
+            "params": {
+              "distance": 4.9,
+              "height": 0.3,
+              "azimuth": 0.05,
+              "fov": 54,
+              "orbit": 0
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                0.1,
+                0,
+                -1.6
+              ],
+              "rotationY": -0.4
+            }
+          ],
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "durationInFrames": 120,
+              "params": {
+                "target": "inverter"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 1
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true,
+              "maxOutputKw": 5,
+              "reserveSoc": 0.2,
+              "wiring": "essential"
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "units",
+          "kind": "summary-cards",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.72
+          ],
+          "cards": [
+            {
+              "title": "kWh",
+              "text": "ปริมาณพลังงาน (เก็บไว้ได้เท่าไร)",
+              "color": "batteryDC"
+            },
+            {
+              "title": "kW",
+              "text": "กำลังไฟฟ้าที่ใช้อยู่ตอนนี้",
+              "color": "inverterAC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r3-usable-energy",
+      "durationInFrames": 90,
+      "environment": {
+        "id": "garage-service-area",
+        "options": {
+          "system": "hybrid",
+          "battery": true
+        }
+      },
+      "lighting": {
+        "preset": "night"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "orbit-around-equipment",
+            "subject": [
+              -0.85,
+              0.95,
+              -2.9
+            ],
+            "params": {
+              "distance": 5.2,
+              "height": 0.45,
+              "azimuth": -0.25,
+              "fov": 52,
+              "orbit": 0
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 1
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true,
+              "maxOutputKw": 5,
+              "reserveSoc": 0.2,
+              "wiring": "essential"
+            }
+          }
+        }
+      ],
+      "clock": [
+        {
+          "frame": 0,
+          "time": "18:00"
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "calc",
+          "kind": "runtime-card",
+          "text": "แบตเตอรี่ 10 kWh ใช้ได้จริงเท่าไร? (ตัวอย่าง)",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.1
+          ]
+        },
+        {
+          "id": "gauge",
+          "kind": "battery-gauge",
+          "style": "compact",
+          "text": "ตั้งค่าสำรองขั้นต่ำ 20%",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r4-scenario-a",
+      "durationInFrames": 90,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "backupLoads": [
+            "fridge",
+            "light-living",
+            "fan",
+            "router"
+          ],
+          "extraAppliances": [
+            "router",
+            "water-heater"
+          ],
+          "essentialBoard": true
+        }
+      },
+      "lighting": {
+        "preset": "night"
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              19,
+              19.5,
+              40.5
+            ],
+            "target": [
+              2.6,
+              -2.6,
+              0.5
+            ],
+            "fov": 31
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 0.5,
+            "backupLoadKw": 0.5,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 1
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true,
+              "maxOutputKw": 5,
+              "reserveSoc": 0.2,
+              "wiring": "essential"
+            }
+          }
+        }
+      ],
+      "clock": [
+        {
+          "frame": 0,
+          "time": "18:00"
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.8,
+        "labelAnchors": {
+          "inverter-house": [
+            6.4,
+            1.9,
+            -2.8
+          ],
+          "inverter-backup": [
+            6.4,
+            1.9,
+            -2.8
+          ],
+          "battery": [
+            7,
+            0.3,
+            -1
+          ],
+          "grid": [
+            9.3,
+            0.4,
+            2.6
+          ]
+        }
+      },
+      "overlays": [
+        {
+          "id": "scn",
+          "kind": "label",
+          "style": "tag",
+          "text": "สถานการณ์ A · ใช้ไฟเฉลี่ย 0.5 kW",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "id": "cards",
+          "kind": "power-cards",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.64
+          ],
+          "items": [
+            {
+              "label": "ตู้เย็น (เฉลี่ย)",
+              "kw": 0.2
+            },
+            {
+              "label": "ไฟบางดวง",
+              "kw": 0.2
+            },
+            {
+              "label": "พัดลม + Wi-Fi",
+              "kw": 0.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r5-scenario-c",
+      "durationInFrames": 90,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true,
+          "backupLoads": [
+            "fridge",
+            "light-living",
+            "fan",
+            "router"
+          ],
+          "extraAppliances": [
+            "router",
+            "water-heater"
+          ],
+          "essentialBoard": true
+        }
+      },
+      "lighting": {
+        "preset": "night"
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              19,
+              19.5,
+              40.5
+            ],
+            "target": [
+              2.6,
+              -2.6,
+              0.5
+            ],
+            "fov": 31
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "backupLoadKw": 2,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 1
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true,
+              "maxOutputKw": 5,
+              "reserveSoc": 0.2,
+              "wiring": "whole-house",
+              "overloadRecoveryFrames": 45
+            }
+          }
+        }
+      ],
+      "clock": [
+        {
+          "frame": 0,
+          "time": "18:00"
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.8,
+        "labelAnchors": {
+          "inverter-house": [
+            6.4,
+            1.9,
+            -2.8
+          ],
+          "inverter-backup": [
+            6.4,
+            1.9,
+            -2.8
+          ],
+          "battery": [
+            7,
+            0.3,
+            -1
+          ],
+          "grid": [
+            9.3,
+            0.4,
+            2.6
+          ]
+        }
+      },
+      "overlays": [
+        {
+          "id": "scn",
+          "kind": "label",
+          "style": "tag",
+          "text": "สถานการณ์ C · ใช้ไฟเฉลี่ย 2 kW",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0
+          ]
+        },
+        {
+          "id": "cards",
+          "kind": "power-cards",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.64
+          ],
+          "items": [
+            {
+              "label": "เครื่องใช้ไฟฟ้าจำเป็น",
+              "kw": 0.5
+            },
+            {
+              "label": "แอร์",
+              "kw": 1.2
+            },
+            {
+              "label": "ทีวี + อื่น ๆ",
+              "kw": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r6-how-to-calc",
+      "durationInFrames": 90,
+      "environment": {
+        "id": "living-room",
+        "states": [
+          {
+            "frame": 0,
+            "values": {
+              "tv": 0,
+              "power": 1,
+              "lights": 1
+            },
+            "transitionFrames": 0
+          }
+        ]
+      },
+      "lighting": {
+        "preset": "evening"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "subject2": {
+              "castId": "sunny"
+            },
+            "params": {
+              "side": 1
+            }
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                -1.1,
+                0,
+                -1.35
+              ],
+              "rotationY": 0.5
+            }
+          ],
+          "clips": [
+            {
+              "clip": "sit",
+              "from": 0,
+              "durationInFrames": 120,
+              "blendFrames": 1,
+              "params": {
+                "seatHeight": 0.56
+              }
+            },
+            {
+              "clip": "scratch-head",
+              "from": 0,
+              "durationInFrames": 120
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                0.65,
+                0,
+                -0.2
+              ],
+              "rotationY": -0.5
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "durationInFrames": 120
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 1
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true,
+              "maxOutputKw": 5,
+              "reserveSoc": 0.2,
+              "wiring": "essential"
+            }
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "id": "formula",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ชั่วโมงโดยประมาณ =\nพลังงานที่จ่ายได้ (kWh) ÷ กำลังไฟเฉลี่ย (kW)",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.06
+          ]
+        },
+        {
+          "id": "ex",
+          "kind": "label",
+          "style": "tag",
+          "text": "7.6 kWh ÷ 1 kW = 7.6 ชม. ≈ 7 ชม. 36 นาที",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r7-output-limit",
+      "durationInFrames": 90,
+      "environment": {
+        "id": "living-room",
+        "states": [
+          {
+            "frame": 0,
+            "values": {
+              "tv": 1,
+              "power": 1,
+              "lights": 1,
+              "ac": 1
+            },
+            "transitionFrames": 0
+          }
+        ]
+      },
+      "lighting": {
+        "preset": "evening"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "medium-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "params": {
+              "azimuth": 0.45,
+              "relative": true
+            }
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.15,
+                0,
+                -0.7
+              ],
+              "rotationY": -1.1
+            }
+          ],
+          "clips": [
+            {
+              "clip": "operate-switch",
+              "from": 0,
+              "durationInFrames": 120,
+              "params": {
+                "target": "airConditioner"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": "airConditioner"
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "outage",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 6,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.9
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true,
+              "maxOutputKw": 5,
+              "reserveSoc": 0.2,
+              "wiring": "whole-house",
+              "overloadRecoveryFrames": 45
+            }
+          }
+        }
+      ],
+      "overlays": [
+        {
+          "id": "example",
+          "kind": "label",
+          "style": "tag",
+          "text": "ตัวอย่าง · จ่ายไฟได้สูงสุด 5 kW",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.02
+          ]
+        },
+        {
+          "id": "cards",
+          "kind": "power-cards",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.12
+          ],
+          "items": [
+            {
+              "label": "เครื่องใช้ไฟฟ้าจำเป็น",
+              "kw": 1
+            },
+            {
+              "label": "แอร์",
+              "kw": 1.5
+            },
+            {
+              "label": "เครื่องทำน้ำอุ่น",
+              "kw": 3.5
+            }
+          ]
+        },
+        {
+          "id": "cap",
+          "kind": "backup-capacity",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r8-choose-size",
+      "durationInFrames": 90,
+      "environment": {
+        "id": "garage-service-area",
+        "options": {
+          "system": "hybrid",
+          "battery": true
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "orbit-around-equipment",
+            "subject": [
+              -0.6,
+              0.9,
+              -2.6
+            ],
+            "params": {
+              "distance": 4.9,
+              "height": 0.6,
+              "azimuth": 0.35,
+              "fov": 52,
+              "orbit": 0
+            },
+            "labels": false
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                0.55,
+                0,
+                -1.2
+              ],
+              "rotationY": -0.5
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "durationInFrames": 120
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 1
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true,
+              "maxOutputKw": 5,
+              "reserveSoc": 0.2,
+              "wiring": "essential"
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "q",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ต้องการไฟสำรองกี่ชั่วโมง?",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.05
+          ]
+        },
+        {
+          "id": "o5",
+          "kind": "label",
+          "style": "tag",
+          "text": "5 kWh → 3 ชม. 48 นาที",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.66
+          ]
+        },
+        {
+          "id": "o10",
+          "kind": "label",
+          "style": "tag",
+          "text": "10 kWh → 7 ชม. 36 นาที",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.72
+          ]
+        },
+        {
+          "id": "o15",
+          "kind": "label",
+          "style": "tag",
+          "text": "15 kWh → 11 ชม. 24 นาที",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.78
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r9-summary",
+      "durationInFrames": 90,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "golden-hour"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "subject2": {
+              "castId": "ton"
+            },
+            "params": {
+              "side": -1
+            }
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "thumbs-up",
+              "from": 0,
+              "durationInFrames": 120
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.4
+            }
+          ],
+          "clips": [
+            {
+              "clip": "nod",
+              "from": 0,
+              "durationInFrames": 120
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.5,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 1,
+            "backupLoadKw": 1,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.8
+            },
+            "backup": {
+              "backupOutputConfigured": true,
+              "gridIsolationDevice": true,
+              "loadsOnBackupCircuit": true,
+              "maxOutputKw": 5,
+              "reserveSoc": 0.2,
+              "wiring": "essential"
+            }
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "summary",
+          "kind": "summary-cards",
+          "from": 0,
+          "durationInFrames": 120,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "cards": [
+            {
+              "title": "ความจุแบตเตอรี่",
+              "text": "kWh · พลังงานที่เก็บได้",
+              "color": "batteryDC"
+            },
+            {
+              "title": "กำลังไฟฟ้าที่ใช้",
+              "text": "kW · ใช้ไฟมากแค่ไหน",
+              "color": "inverterAC"
+            },
+            {
+              "title": "พลังงานที่ใช้ได้จริง",
+              "text": "หักสำรองขั้นต่ำและการสูญเสีย",
+              "color": "solarDC"
+            },
+            {
+              "title": "ต้องการสำรองนานเท่าไร",
+              "text": "ชั่วโมงที่ต้องการ",
+              "color": "householdLoad"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

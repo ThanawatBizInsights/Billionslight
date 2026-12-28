@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Offline tool: no network access at all. The passphrase never leaves this page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; connect-src 'none'; form-action 'none'">
+<title>Billionslight Decrypt</title>
+<style>
+  :root { --navy:#0F2747; --yellow:#FBBF24; --ink:#0F2747; --bg:#ffffff; --muted:#5b6b82; --line:#d9e0ea; --ok:#15803d; --bad:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 -apple-system, "Noto Sans Thai", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:var(--navy); color:#fff; padding:28px max(5vw,16px) 22px; }
+  header h1 { margin:0; font-size:30px; letter-spacing:-.01em; }
+  header h1 span { color:var(--yellow); }
+  header p { margin:.4rem 0 0; color:#cfd8e6; max-width:60ch; }
+  main { padding:24px max(5vw,16px) 48px; max-width:900px; }
+  .step { border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; }
+  .step h2 { margin:0 0 .5rem; font-size:18px; }
+  .step h2 b { display:inline-block; width:28px; height:28px; border-radius:50%; background:var(--yellow); color:var(--navy); text-align:center; line-height:28px; margin-right:8px; }
+  input[type=file], input[type=password] { width:100%; font-size:16px; padding:10px; border:1px solid var(--line); border-radius:8px; }
+  button { font-size:17px; font-weight:600; padding:12px 22px; border:0; border-radius:10px; background:var(--navy); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .muted { color:var(--muted); font-size:14px; }
+  ul#out { list-style:none; padding:0; margin:0; }
+  #out li { border-top:1px solid var(--line); padding:12px 0; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  #out li .name { flex:1 1 260px; min-width:0; word-break:break-all; }
+  #out a.dl { background:var(--yellow); color:var(--navy); font-weight:700; padding:8px 14px; border-radius:8px; text-decoration:none; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); }
+  video, img.preview { max-width:100%; max-height:360px; border-radius:8px; display:block; margin-top:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>BILLIONSLIGHT <span>Decrypt</span></h1>
+  <p>เปิดไฟล์วิดีโอที่เข้ารหัส (.blenc) ให้เป็นไฟล์ MP4 / JPG / SRT ปกติ — ทำงานในเครื่องนี้เท่านั้น ไม่มีการส่งข้อมูลหรือรหัสผ่านออกไปที่ใด<br>
+  Turns encrypted Billionslight files into normal MP4 / JPG / SRT files. Works offline on this device only.</p>
+</header>
+<main>
+  <section class="step">
+    <h2><b>1</b>เลือกไฟล์ · Choose the package</h2>
+    <input id="files" type="file" multiple accept=".zip,.blenc,application/zip">
+    <p class="muted">เลือกไฟล์ ZIP ที่ดาวน์โหลดจาก GitHub หรือไฟล์ .blenc (เลือกหลายไฟล์ได้) · The downloaded ZIP, or one or more .blenc files.</p>
+  </section>
+  <section class="step">
+    <h2><b>2</b>รหัสผ่าน · Passphrase</h2>
+    <input id="pass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ARTIFACT_PASSPHRASE">
+    <p class="muted">รหัสผ่านไม่ถูกบันทึกหรือส่งออกไปที่ใด และจะถูกลบออกจากหน้านี้หลังถอดรหัส · Never stored or sent; cleared after use.</p>
+  </section>
+  <section class="step">
+    <h2><b>3</b>ถอดรหัส · Decrypt</h2>
+    <button id="go" disabled>ถอดรหัส · Decrypt</button>
+    <span id="status" class="muted" style="margin-left:10px"></span>
+    <ul id="out"></ul>
+    <p class="muted" id="after" hidden>กด “บันทึก / Save” เพื่อเก็บไฟล์ ไฟล์ที่ถอดรหัสอยู่ในหน่วยความจำของหน้านี้เท่านั้น ปิดหน้านี้เมื่อเสร็จเพื่อล้างข้อมูล · Files exist only in this page's memory until you save them; close the page when done.</p>
+  </section>
+</main>
+<script>
+"use strict";
+// ---------- BLENC core (BLENC2: scrypt + AES-256-GCM with authenticated header; legacy BLENC1) ----------
+const BLENC = (() => {
+  const te = new TextEncoder(), td = new TextDecoder();
+  const eq = (a, s) => a.length >= s.length && [...s].every((c, i) => a[i] === c.charCodeAt(0));
+
+  async function pbkdf2(passBytes, salt, len) {
+    const k = await crypto.subtle.importKey("raw", passBytes, "PBKDF2", false, ["deriveBits"]);
+    return new Uint8Array(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt, iterations: 1 }, k, len * 8));
+  }
+  function salsa8(B, x) { // B: Uint32Array(16) in/out, x: scratch
+    for (let i = 0; i < 16; i++) x[i] = B[i];
+    const R = (a, b) => (a << b) | (a >>> (32 - b));
+    for (let i = 0; i < 8; i += 2) {
+      x[4]^=R(x[0]+x[12]|0,7); x[8]^=R(x[4]+x[0]|0,9); x[12]^=R(x[8]+x[4]|0,13); x[0]^=R(x[12]+x[8]|0,18);
+      x[9]^=R(x[5]+x[1]|0,7); x[13]^=R(x[9]+x[5]|0,9); x[1]^=R(x[13]+x[9]|0,13); x[5]^=R(x[1]+x[13]|0,18);
+      x[14]^=R(x[10]+x[6]|0,7); x[2]^=R(x[14]+x[10]|0,9); x[6]^=R(x[2]+x[14]|0,13); x[10]^=R(x[6]+x[2]|0,18);
+      x[3]^=R(x[15]+x[11]|0,7); x[7]^=R(x[3]+x[15]|0,9); x[11]^=R(x[7]+x[3]|0,13); x[15]^=R(x[11]+x[7]|0,18);
+      x[1]^=R(x[0]+x[3]|0,7); x[2]^=R(x[1]+x[0]|0,9); x[3]^=R(x[2]+x[1]|0,13); x[0]^=R(x[3]+x[2]|0,18);
+      x[6]^=R(x[5]+x[4]|0,7); x[7]^=R(x[6]+x[5]|0,9); x[4]^=R(x[7]+x[6]|0,13); x[5]^=R(x[4]+x[7]|0,18);
+      x[11]^=R(x[10]+x[9]|0,7); x[8]^=R(x[11]+x[10]|0,9); x[9]^=R(x[8]+x[11]|0,13); x[10]^=R(x[9]+x[8]|0,18);
+      x[12]^=R(x[15]+x[14]|0,7); x[13]^=R(x[12]+x[15]|0,9); x[14]^=R(x[13]+x[12]|0,13); x[15]^=R(x[14]+x[13]|0,18);
+    }
+    for (let i = 0; i < 16; i++) B[i] = (B[i] + x[i]) | 0;
+  }
+  function blockMix(B, Y, r, X, x) { // B, Y: Uint32Array(32r)
+    X.set(B.subarray((2 * r - 1) * 16, 2 * r * 16));
+    for (let i = 0; i < 2 * r; i++) {
+      for (let j = 0; j < 16; j++) X[j] ^= B[i * 16 + j];
+      salsa8(X, x);
+      const o = (i & 1 ? r + (i >> 1) : i >> 1) * 16;
+      Y.set(X, o);
+    }
+  }
+  async function scrypt(passBytes, salt, logN, r, p, dkLen) {
+    const N = 1 << logN, len = 32 * r;
+    const B8 = await pbkdf2(passBytes, salt, p * 128 * r);
+    const B = new Uint32Array(B8.buffer.slice(0)); // little-endian on all supported devices
+    const V = new Uint32Array(N * len), XY = new Uint32Array(2 * len), X = new Uint32Array(16), x = new Uint32Array(16);
+    for (let k = 0; k < p; k++) {
+      const Bk = B.subarray(k * len, (k + 1) * len);
+      const A = XY.subarray(0, len), T = XY.subarray(len);
+      A.set(Bk);
+      for (let i = 0; i < N; i++) { V.set(A, i * len); blockMix(A, T, r, X, x); A.set(T); if ((i & 8191) === 0) await new Promise((s) => setTimeout(s)); }
+      for (let i = 0; i < N; i++) {
+        const j = A[(2 * r - 1) * 16] & (N - 1);
+        for (let m = 0; m < len; m++) A[m] ^= V[j * len + m];
+        blockMix(A, T, r, X, x); A.set(T);
+        if ((i & 8191) === 0) await new Promise((s) => setTimeout(s));
+      }
+      Bk.set(A);
+    }
+    return pbkdf2(passBytes, new Uint8Array(B.buffer), dkLen);
+  }
+  async function aesGcm(keyBytes, iv, aad, cipher, tag) {
+    const key = await crypto.subtle.importKey("raw", keyBytes, "AES-GCM", false, ["decrypt"]);
+    const ct = new Uint8Array(cipher.length + 16); ct.set(cipher); ct.set(tag, cipher.length);
+    const alg = { name: "AES-GCM", iv, tagLength: 128 }; if (aad) alg.additionalData = aad;
+    return new Uint8Array(await crypto.subtle.decrypt(alg, key, ct));
+  }
+  const keyCache = new Map();
+  async function key(pass, salt, logN, r, p) {
+    const id = [...salt].join(",") + "|" + logN;
+    if (!keyCache.has(id)) keyCache.set(id, await scrypt(te.encode(pass), salt, logN, r, p, 32));
+    return keyCache.get(id);
+  }
+  async function decrypt(buf, pass) {
+    if (eq(buf, "BLENC1")) {
+      const salt = buf.subarray(6, 22), iv = buf.subarray(22, 34), tag = buf.subarray(34, 50);
+      return { context: null, data: await aesGcm(await key(pass, salt, 15, 8, 1), iv, null, buf.subarray(50), tag) };
+    }
+    if (!eq(buf, "BLENC2")) throw new Error("not a Billionslight encrypted file");
+    const logN = buf[6], r = buf[7], p = buf[8];
+    if (logN < 15 || logN > 22 || r < 1 || r > 32 || p < 1 || p > 4) throw new Error("unsupported KDF parameters");
+    const salt = buf.subarray(9, 25), iv = buf.subarray(25, 37), tag = buf.subarray(37, 53);
+    const ctxLen = (buf[53] << 8) | buf[54];
+    const ctx = buf.subarray(55, 55 + ctxLen);
+    const aad = new Uint8Array(37 + 2 + ctxLen); aad.set(buf.subarray(0, 37)); aad.set(buf.subarray(53, 55 + ctxLen), 37);
+    return { context: td.decode(ctx), data: await aesGcm(await key(pass, salt, logN, r, p), iv, aad, buf.subarray(55 + ctxLen), tag) };
+  }
+  // Minimal ZIP reader (GitHub artifact ZIPs: stored or deflated entries).
+  async function unzip(buf) {
+    const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+    let e = buf.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error("not a ZIP file");
+    let n = dv.getUint16(e + 10, true), off = dv.getUint32(e + 16, true); const out = [];
+    while (n--) {
+      const method = dv.getUint16(off + 10, true), csize = dv.getUint32(off + 20, true);
+      const nl = dv.getUint16(off + 28, true), xl = dv.getUint16(off + 30, true), cl = dv.getUint16(off + 32, true), lo = dv.getUint32(off + 42, true);
+      const name = td.decode(buf.subarray(off + 46, off + 46 + nl)); off += 46 + nl + xl + cl;
+      if (name.endsWith("/")) continue;
+      const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true);
+      let data = buf.subarray(ds, ds + csize);
+      if (method === 8) data = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+      else if (method !== 0) throw new Error("unsupported ZIP compression in " + name);
+      out.push({ name: name.split("/").pop(), data });
+    }
+    return out;
+  }
+  return { decrypt, unzip, clear: () => keyCache.clear() };
+})();
+if (typeof module !== "undefined") module.exports = BLENC; // for automated tests
+
+// ---------- page ----------
+if (typeof document !== "undefined") {
+  const $ = (id) => document.getElementById(id);
+  const files = $("files"), pass = $("pass"), go = $("go"), status = $("status"), out = $("out");
+  const urls = [];
+  const ready = () => { go.disabled = !(files.files.length && pass.value.length >= 16); };
+  files.addEventListener("change", ready); pass.addEventListener("input", ready);
+  const mime = (n) => n.endsWith(".mp4") ? "video/mp4" : n.endsWith(".jpg") ? "image/jpeg" : n.endsWith(".png") ? "image/png" : n.endsWith(".srt") ? "application/x-subrip" : n.endsWith(".md") ? "text/markdown" : n.endsWith(".json") ? "application/json" : "application/octet-stream";
+  const add = (name, blob, note, ok = true) => {
+    const li = document.createElement("li");
+    const s = document.createElement("span"); s.className = "name"; s.textContent = name;
+    const n = document.createElement("span"); n.className = ok ? "ok" : "bad"; n.textContent = note;
+    li.append(s, n);
+    if (blob) {
+      const u = URL.createObjectURL(blob); urls.push(u);
+      const a = document.createElement("a"); a.className = "dl"; a.href = u; a.download = name; a.textContent = "บันทึก · Save";
+      li.append(a);
+      if (name.endsWith(".mp4")) { const v = document.createElement("video"); v.controls = true; v.src = u; v.playsInline = true; li.append(v); }
+      if (name.endsWith(".jpg") || name.endsWith(".png")) { const i = document.createElement("img"); i.className = "preview"; i.src = u; i.alt = name; li.append(i); }
+    }
+    out.append(li);
+  };
+  go.addEventListener("click", async () => {
+    go.disabled = true; out.replaceChildren(); urls.splice(0).forEach(URL.revokeObjectURL);
+    const pw = pass.value;
+    try {
+      let items = [];
+      for (const f of files.files) {
+        const buf = new Uint8Array(await f.arrayBuffer());
+        if (f.name.toLowerCase().endsWith(".zip")) items.push(...await BLENC.unzip(buf)); else items.push({ name: f.name, data: buf });
+      }
+      let ok = 0, bad = 0;
+      for (const it of items) {
+        if (!it.name.endsWith(".blenc")) { add(it.name, new Blob([it.data], { type: mime(it.name) }), "ไม่ได้เข้ารหัส · not encrypted"); continue; }
+        let plainName = it.name.replace(/\.blenc$/, "");
+        status.textContent = "กำลังถอดรหัส · Decrypting " + plainName + " …";
+        try {
+          const r = await BLENC.decrypt(it.data, pw);
+          // BLENC2 carries the original file name in its authenticated header — use it (survives "(1)" renames).
+          if (r.context && /^[\w.-]+$/.test(r.context)) plainName = r.context;
+          add(plainName, new Blob([r.data], { type: mime(plainName) }), "✔ ตรวจสอบแล้ว · verified (" + (r.data.length / 1048576).toFixed(1) + " MB)"); ok++;
+        } catch (e) {
+          add(plainName, null, /operation|decrypt/i.test(String(e)) ? "✖ รหัสผ่านไม่ถูกต้องหรือไฟล์เสียหาย · wrong passphrase or damaged file" : "✖ " + e.message, false); bad++;
+        }
+      }
+      status.textContent = ok + " ไฟล์พร้อม · ready" + (bad ? " · " + bad + " ไม่สำเร็จ · failed" : "");
+      $("after").hidden = false;
+    } catch (e) { status.textContent = "✖ " + e.message; }
+    finally { pass.value = ""; BLENC.clear(); ready(); }
+  });
+  window.addEventListener("pagehide", () => urls.forEach(URL.revokeObjectURL));
+}
+</script>
+</body>
+</html>

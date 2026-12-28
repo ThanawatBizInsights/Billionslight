@@ -1,0 +1,23 @@
+{
+  "outDir": "renders/ep007-reference",
+  "jobs": [
+    {
+      "episode": "src/episodes/review/ep007-cover-scenes.json",
+      "frame": 40,
+      "out": "ep007-cA-9x16.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep007-cover-scenes.json",
+      "frame": 100,
+      "out": "ep007-cB-9x16.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep007-cover-scenes.json",
+      "frame": 160,
+      "out": "ep007-cC-9x16.png",
+      "quality": "final"
+    }
+  ]
+}

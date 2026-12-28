@@ -1,0 +1,149 @@
+{
+ "episode": "ep008-inverter-comparison",
+ "lines": {
+  "narr-o1": {
+   "durationMs": 3520,
+   "spokenSha": "0bec00ace5131431",
+   "cacheKey": "el-2949cf72f53d96bd30f4e279",
+   "voiceKey": "narrator"
+  },
+  "narr-o2": {
+   "durationMs": 3760,
+   "spokenSha": "e0dfb69c72a333af",
+   "cacheKey": "el-38b25c3362e2eaf1e0839e45",
+   "voiceKey": "narrator"
+  },
+  "narr-o3": {
+   "durationMs": 2720,
+   "spokenSha": "1480dbc61b241556",
+   "cacheKey": "el-7e641ea548f704eaa402d5a1",
+   "voiceKey": "narrator"
+  },
+  "ton-o1": {
+   "durationMs": 4240,
+   "spokenSha": "1a1554150519b443",
+   "cacheKey": "el-e17c513b523956c894697796",
+   "voiceKey": "homeowner"
+  },
+  "sunny-o1": {
+   "durationMs": 1440,
+   "spokenSha": "49d567eb89a794b1",
+   "cacheKey": "el-43fe7da9dc8981eb2ba67e19",
+   "voiceKey": "sunny"
+  },
+  "narr-01": {
+   "durationMs": 6000,
+   "spokenSha": "98c3646f0ca8c00c",
+   "cacheKey": "el-6f3eec08713e110fd5f8acf1",
+   "voiceKey": "narrator"
+  },
+  "sunny-01": {
+   "durationMs": 3920,
+   "spokenSha": "110e1e033e353660",
+   "cacheKey": "el-24ed63b0f5630683de4d7d47",
+   "voiceKey": "sunny"
+  },
+  "narr-02": {
+   "durationMs": 7440,
+   "spokenSha": "5ae5ac49f43ae8c8",
+   "cacheKey": "el-d7fe1b551e3640129d823026",
+   "voiceKey": "narrator"
+  },
+  "narr-03": {
+   "durationMs": 6320,
+   "spokenSha": "7ebca068b97ed206",
+   "cacheKey": "el-45a3609b292d23bc2b7c13f2",
+   "voiceKey": "narrator"
+  },
+  "sunny-02": {
+   "durationMs": 4880,
+   "spokenSha": "f4df2c4df57df430",
+   "cacheKey": "el-d014f8d625cfe662deb0f197",
+   "voiceKey": "sunny"
+  },
+  "ton-01": {
+   "durationMs": 2800,
+   "spokenSha": "6c9402eab381d439",
+   "cacheKey": "el-91ebe8017968bcc65cc46276",
+   "voiceKey": "homeowner"
+  },
+  "sunny-03": {
+   "durationMs": 8640,
+   "spokenSha": "d59e9ca009fa1d1d",
+   "cacheKey": "el-09446443e99ddb713b903b69",
+   "voiceKey": "sunny"
+  },
+  "narr-04": {
+   "durationMs": 6640,
+   "spokenSha": "8e15574c8b2db603",
+   "cacheKey": "el-a26be1338243d40b8409ad28",
+   "voiceKey": "narrator"
+  },
+  "narr-05": {
+   "durationMs": 6400,
+   "spokenSha": "3a74fcb5d2d16296",
+   "cacheKey": "el-062ef48290aeff13829dbcd2",
+   "voiceKey": "narrator"
+  },
+  "ton-02": {
+   "durationMs": 3360,
+   "spokenSha": "da01967901304912",
+   "cacheKey": "el-1eb314cd41c52d536688b200",
+   "voiceKey": "homeowner"
+  },
+  "sunny-04": {
+   "durationMs": 8320,
+   "spokenSha": "e7ddd587d22b7355",
+   "cacheKey": "el-43dbfc1298b3bed4c10cea3f",
+   "voiceKey": "sunny"
+  },
+  "narr-06": {
+   "durationMs": 5040,
+   "spokenSha": "48454593a2ed4df6",
+   "cacheKey": "el-c2eef3e7c29a734e06b08e33",
+   "voiceKey": "narrator"
+  },
+  "narr-07": {
+   "durationMs": 6480,
+   "spokenSha": "a060b5510a0236b9",
+   "cacheKey": "el-61288de936f232834121ad6a",
+   "voiceKey": "narrator"
+  },
+  "sunny-05": {
+   "durationMs": 5360,
+   "spokenSha": "214a683c2aaecce5",
+   "cacheKey": "el-ba5e1b9baeed7c567e645973",
+   "voiceKey": "sunny"
+  },
+  "ton-03": {
+   "durationMs": 2000,
+   "spokenSha": "e0976074b5bf1bb7",
+   "cacheKey": "el-32a76d066061563c3e2a025c",
+   "voiceKey": "homeowner"
+  },
+  "sunny-06": {
+   "durationMs": 6320,
+   "spokenSha": "6dd4541b46cfdf9f",
+   "cacheKey": "el-dbb93157c069d8a67eecdcb2",
+   "voiceKey": "sunny"
+  },
+  "ton-04": {
+   "durationMs": 4720,
+   "spokenSha": "c0a92da94eafee61",
+   "cacheKey": "el-f38d8360819501813ec70f8b",
+   "voiceKey": "homeowner"
+  },
+  "sunny-07": {
+   "durationMs": 4960,
+   "spokenSha": "6bee0b4f60db5fd1",
+   "cacheKey": "el-9495f01adcefa3c76c676398",
+   "voiceKey": "sunny"
+  },
+  "narr-08": {
+   "durationMs": 4560,
+   "spokenSha": "3f5269fa1dba8f89",
+   "cacheKey": "el-ad353241d0f393df7b14deed",
+   "voiceKey": "narrator"
+  }
+ }
+}

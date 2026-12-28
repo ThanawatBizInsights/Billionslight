@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-14T08:45:18.578Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/ep007-stage2/s03-export-45.png",
+      "frame": 1052,
+      "size": "720x1280",
+      "sec": 4.4,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-stage2/s07-battery-full-95.png",
+      "frame": 3546,
+      "size": "720x1280",
+      "sec": 3.4,
+      "ok": true
+    }
+  ]
+}

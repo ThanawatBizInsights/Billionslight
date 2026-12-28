@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-17T04:24:19.291Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/ep009-stage2/s07b-future-85.png",
+      "frame": 3641,
+      "size": "720x1280",
+      "sec": 2.1,
+      "ok": true
+    }
+  ]
+}

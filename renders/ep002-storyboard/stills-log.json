@@ -1,0 +1,90 @@
+{
+  "at": "2026-11-30T05:59:36.446Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/ep002-storyboard/9x16/s01-hook.png",
+      "frame": 15,
+      "size": "720x1280",
+      "sec": 2.9,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-storyboard/9x16/s02-pv-dc.png",
+      "frame": 45,
+      "size": "720x1280",
+      "sec": 2.1,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-storyboard/9x16/s03-inverter.png",
+      "frame": 75,
+      "size": "720x1280",
+      "sec": 2,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-storyboard/9x16/s04-balanced.png",
+      "frame": 105,
+      "size": "720x1280",
+      "sec": 2.7,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-storyboard/9x16/s05-import.png",
+      "frame": 135,
+      "size": "720x1280",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-storyboard/9x16/s06a-export.png",
+      "frame": 165,
+      "size": "720x1280",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-storyboard/9x16/s06b-zero-export.png",
+      "frame": 195,
+      "size": "720x1280",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-storyboard/9x16/s07-summary.png",
+      "frame": 225,
+      "size": "720x1280",
+      "sec": 2.4,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-storyboard/16x9/s01-hook.png",
+      "frame": 15,
+      "size": "1280x720",
+      "sec": 2.2,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-storyboard/16x9/s04-balanced.png",
+      "frame": 45,
+      "size": "1280x720",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-storyboard/16x9/s06a-export.png",
+      "frame": 75,
+      "size": "1280x720",
+      "sec": 2.4,
+      "ok": true
+    },
+    {
+      "out": "renders/ep002-storyboard/16x9/s07-summary.png",
+      "frame": 105,
+      "size": "1280x720",
+      "sec": 2.5,
+      "ok": true
+    }
+  ]
+}

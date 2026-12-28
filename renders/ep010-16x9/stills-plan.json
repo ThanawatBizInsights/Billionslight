@@ -1,0 +1,131 @@
+{
+ "outDir": "renders/ep010-16x9",
+ "jobs": [
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 41,
+   "out": "oA-house-15.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 234,
+   "out": "oA-house-85.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 360,
+   "out": "oC-cutaway-80.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 562,
+   "out": "oD-characters-90.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 796,
+   "out": "s02-available-used-35.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 1146,
+   "out": "s02-available-used-90.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 1502,
+   "out": "s03-savings-55.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 1722,
+   "out": "s03-savings-95.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 1961,
+   "out": "s04-bill-45.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 2207,
+   "out": "s04-bill-95.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 2403,
+   "out": "s05-payback-35.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 2714,
+   "out": "s05-payback-95.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 2941,
+   "out": "s06-three-houses-45.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 3175,
+   "out": "s06-three-houses-95.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 3428,
+   "out": "s07-battery-factors-45.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 3678,
+   "out": "s07-battery-factors-92.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 3827,
+   "out": "s08-summary-30.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep010-solar-savings-payback/timed.json",
+   "frame": 4082,
+   "out": "s08-summary-95.png",
+   "quality": "preview",
+   "aspect": "16:9"
+  }
+ ]
+}

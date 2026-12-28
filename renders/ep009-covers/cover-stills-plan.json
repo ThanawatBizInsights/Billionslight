@@ -1,0 +1,45 @@
+{
+  "outDir": "public/assets/thumbnails/src",
+  "jobs": [
+    {
+      "episode": "src/episodes/review/ep009-cover-b.json",
+      "frame": 20,
+      "out": "ep009cB-src-9x16-day.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep009-cover-b.json",
+      "frame": 50,
+      "out": "ep009cB-src-9x16-night.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep009-cover-b.json",
+      "frame": 80,
+      "out": "ep009cB-src-4x5-day.png",
+      "quality": "final",
+      "aspect": "4:5"
+    },
+    {
+      "episode": "src/episodes/review/ep009-cover-b.json",
+      "frame": 110,
+      "out": "ep009cB-src-4x5-night.png",
+      "quality": "final",
+      "aspect": "4:5"
+    },
+    {
+      "episode": "src/episodes/review/ep009-cover-b.json",
+      "frame": 140,
+      "out": "ep009cB-src-16x9-day.png",
+      "quality": "final",
+      "aspect": "16:9"
+    },
+    {
+      "episode": "src/episodes/review/ep009-cover-b.json",
+      "frame": 170,
+      "out": "ep009cB-src-16x9-night.png",
+      "quality": "final",
+      "aspect": "16:9"
+    }
+  ]
+}

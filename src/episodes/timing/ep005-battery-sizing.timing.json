@@ -1,0 +1,101 @@
+{
+ "episode": "ep005-battery-sizing",
+ "lines": {
+  "ton-01": {
+   "durationMs": 6000,
+   "spokenSha": "5ff6e271d3bd1f3e",
+   "cacheKey": "el-d15a0b968e3192e2e44b8e33",
+   "voiceKey": "homeowner"
+  },
+  "sunny-01": {
+   "durationMs": 7440,
+   "spokenSha": "d6bed551a03209e6",
+   "cacheKey": "el-a7aa1e332ba1b4353d0b9238",
+   "voiceKey": "sunny"
+  },
+  "narr-01": {
+   "durationMs": 6400,
+   "spokenSha": "4e2ad00c60fb9236",
+   "cacheKey": "el-af1aa072383ae2ffe5aaf91a",
+   "voiceKey": "narrator"
+  },
+  "sunny-02": {
+   "durationMs": 5200,
+   "spokenSha": "ff0d20f3ae55ab91",
+   "cacheKey": "el-5ee198aa3bed8f485131b1a0",
+   "voiceKey": "sunny"
+  },
+  "narr-02": {
+   "durationMs": 8960,
+   "spokenSha": "586533a625700eca",
+   "cacheKey": "el-dc543988897553446b28eec7",
+   "voiceKey": "narrator"
+  },
+  "sunny-03": {
+   "durationMs": 8480,
+   "spokenSha": "069fad1f36311b76",
+   "cacheKey": "el-08fa7c2506377dfd45478dbd",
+   "voiceKey": "sunny"
+  },
+  "narr-03": {
+   "durationMs": 11280,
+   "spokenSha": "88ed3fdb8c23d749",
+   "cacheKey": "el-fc4f01ac19e73af8e08153fe",
+   "voiceKey": "narrator"
+  },
+  "sunny-04": {
+   "durationMs": 4160,
+   "spokenSha": "2a7f0b2f4d5bda50",
+   "cacheKey": "el-5c3adbbe5c4196fd060f3654",
+   "voiceKey": "sunny"
+  },
+  "ton-02": {
+   "durationMs": 4880,
+   "spokenSha": "4233ca20c9450225",
+   "cacheKey": "el-4d18fa697a1a4f62eae44ea7",
+   "voiceKey": "homeowner"
+  },
+  "sunny-05": {
+   "durationMs": 6000,
+   "spokenSha": "983012193ce70b88",
+   "cacheKey": "el-384d4a2edf11774429067aa2",
+   "voiceKey": "sunny"
+  },
+  "ton-03": {
+   "durationMs": 4960,
+   "spokenSha": "84e053600780e98d",
+   "cacheKey": "el-9bb1e93278fc2dce11628649",
+   "voiceKey": "homeowner"
+  },
+  "sunny-06": {
+   "durationMs": 8080,
+   "spokenSha": "db67520c8bf28e09",
+   "cacheKey": "el-fc82e8e71beccb7611ebde44",
+   "voiceKey": "sunny"
+  },
+  "narr-04": {
+   "durationMs": 8880,
+   "spokenSha": "420b8f0f1a7a574b",
+   "cacheKey": "el-1cf68bca78074c135e410681",
+   "voiceKey": "narrator"
+  },
+  "sunny-07": {
+   "durationMs": 5760,
+   "spokenSha": "8deab8b0af990226",
+   "cacheKey": "el-690a88d12c15f6ed46da870e",
+   "voiceKey": "sunny"
+  },
+  "ton-04": {
+   "durationMs": 5840,
+   "spokenSha": "7e71d941c82f74fc",
+   "cacheKey": "el-c54d01ad50ec0f815a0cab98",
+   "voiceKey": "homeowner"
+  },
+  "sunny-08": {
+   "durationMs": 6000,
+   "spokenSha": "87f01ecea774c1b7",
+   "cacheKey": "el-77c6015a5f41718cb03c9f15",
+   "voiceKey": "sunny"
+  }
+ }
+}

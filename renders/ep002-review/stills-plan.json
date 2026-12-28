@@ -1,0 +1,145 @@
+{
+ "outDir": "renders/ep002-review",
+ "jobs": [
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 40,
+   "aspect": "9:16",
+   "out": "9x16/s01a-title.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 223,
+   "aspect": "9:16",
+   "out": "9x16/s01b-point.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 460,
+   "aspect": "9:16",
+   "out": "9x16/s02a-roof.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 632,
+   "aspect": "9:16",
+   "out": "9x16/s02b-cable.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 824,
+   "aspect": "9:16",
+   "out": "9x16/s03a-inverter.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 997,
+   "aspect": "9:16",
+   "out": "9x16/s03b-sunny.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 1136,
+   "aspect": "9:16",
+   "out": "9x16/s04a-close.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 1527,
+   "aspect": "9:16",
+   "out": "9x16/s04b-balance.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 1922,
+   "aspect": "9:16",
+   "out": "9x16/s05a-cloud.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 2121,
+   "aspect": "9:16",
+   "out": "9x16/s05b-tag.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 2370,
+   "aspect": "9:16",
+   "out": "9x16/s06a-export.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 2548,
+   "aspect": "9:16",
+   "out": "9x16/s06b-zero.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 2886,
+   "aspect": "9:16",
+   "out": "9x16/s07a-two.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 3012,
+   "aspect": "9:16",
+   "out": "9x16/s07b-wide.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 223,
+   "aspect": "16:9",
+   "out": "16x9/s01b-point.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 1527,
+   "aspect": "16:9",
+   "out": "16x9/s04b-balance.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 1922,
+   "aspect": "16:9",
+   "out": "16x9/s05a-cloud.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 2370,
+   "aspect": "16:9",
+   "out": "16x9/s06a-export.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 2548,
+   "aspect": "16:9",
+   "out": "16x9/s06b-zero.png",
+   "quality": "preview"
+  },
+  {
+   "episode": "public/assets/audio/episodes/ep002-ongrid-basics/timed-cache.json",
+   "frame": 3012,
+   "aspect": "16:9",
+   "out": "16x9/s07b-wide.png",
+   "quality": "preview"
+  }
+ ]
+}

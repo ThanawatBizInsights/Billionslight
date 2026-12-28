@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "id": "ep008-cover-a",
+  "title": "EP008 cover concept A scenes (internal)",
+  "aspectRatio": "9:16",
+  "formats": [
+    "16:9",
+    "4:5"
+  ],
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "9x16",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "labels": false,
+            "preset": "roof-orbit",
+            "subject": [
+              12,
+              4,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 38,
+                "height": 5,
+                "azimuth": 1.2,
+                "fov": 50
+              },
+              "end": {
+                "distance": 38,
+                "height": 5,
+                "azimuth": 1.2,
+                "fov": 50
+              }
+            }
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [],
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                35.8,
+                0,
+                6.7
+              ],
+              "rotationY": 1.2
+            }
+          ],
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "durationInFrames": 30,
+              "params": {
+                "target": "between"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "4x5",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "labels": false,
+            "preset": "roof-orbit",
+            "subject": [
+              12,
+              3.4,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 40,
+                "height": 6,
+                "azimuth": 1.15,
+                "fov": 44
+              },
+              "end": {
+                "distance": 40,
+                "height": 6,
+                "azimuth": 1.15,
+                "fov": 44
+              }
+            }
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [],
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                34.8,
+                0,
+                7.4
+              ],
+              "rotationY": 1.2
+            }
+          ],
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "durationInFrames": 30,
+              "params": {
+                "target": "between"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "16x9",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "labels": false,
+            "preset": "roof-orbit",
+            "subject": [
+              9.6,
+              4,
+              9.57
+            ],
+            "params": {
+              "start": {
+                "distance": 30,
+                "height": 13,
+                "azimuth": 0.9,
+                "fov": 46
+              },
+              "end": {
+                "distance": 30,
+                "height": 13,
+                "azimuth": 0.9,
+                "fov": 46
+              }
+            }
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [],
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                22,
+                0,
+                6.5
+              ],
+              "rotationY": 0.9
+            }
+          ],
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "durationInFrames": 30,
+              "params": {
+                "target": "between"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

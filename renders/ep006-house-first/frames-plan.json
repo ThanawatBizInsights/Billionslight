@@ -1,0 +1,5 @@
+{ "outDir": "renders/ep006-house-first/frames", "jobs": [
+ {"episode":"src/episodes/review/ep006-hf-opening.json","frame":45,"out":"frame1-house-aerial.png","quality":"preview"},
+ {"episode":"src/episodes/review/ep006-hf-opening.json","frame":250,"out":"frame2-roof-values.png","quality":"preview"},
+ {"episode":"src/episodes/review/ep006-hf-opening.json","frame":440,"out":"frame3-cutaway-reveal.png","quality":"preview"}
+]}

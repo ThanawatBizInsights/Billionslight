@@ -1,0 +1,25 @@
+{
+  "outDir": "public/assets/thumbnails/src",
+  "jobs": [
+    {
+      "episode": "src/episodes/review/ep007-cover-c2.json",
+      "frame": 20,
+      "out": "ep007c2-9x16.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep007-cover-c2.json",
+      "frame": 50,
+      "out": "ep007c2-4x5.png",
+      "quality": "final",
+      "aspect": "4:5"
+    },
+    {
+      "episode": "src/episodes/review/ep007-cover-c2.json",
+      "frame": 80,
+      "out": "ep007c2-16x9.png",
+      "quality": "final",
+      "aspect": "16:9"
+    }
+  ]
+}

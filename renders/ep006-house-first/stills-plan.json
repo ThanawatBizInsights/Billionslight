@@ -1,0 +1,9 @@
+{ "outDir": "renders/ep006-house-first/stills", "jobs": [
+ {"episode":"src/episodes/review/ep006-hf-opening.json","frame":40,"out":"a-aerial.png","quality":"draft"},
+ {"episode":"src/episodes/review/ep006-hf-opening.json","frame":200,"out":"b-mid.png","quality":"draft"},
+ {"episode":"src/episodes/review/ep006-hf-opening.json","frame":285,"out":"b-roof.png","quality":"draft"},
+ {"episode":"src/episodes/review/ep006-hf-opening.json","frame":300,"out":"c-start.png","quality":"draft"},
+ {"episode":"src/episodes/review/ep006-hf-opening.json","frame":440,"out":"c-end.png","quality":"draft"},
+ {"episode":"src/episodes/review/ep006-hf-opening.json","frame":480,"out":"d-start.png","quality":"draft"},
+ {"episode":"src/episodes/review/ep006-hf-opening.json","frame":575,"out":"d-end.png","quality":"draft"}
+]}

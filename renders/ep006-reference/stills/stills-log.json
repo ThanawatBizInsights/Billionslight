@@ -1,0 +1,62 @@
+{
+  "at": "2026-12-08T06:15:26.817Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/ep006-reference/stills/r1-hook.png",
+      "frame": 60,
+      "size": "720x1280",
+      "sec": 2.3,
+      "ok": true
+    },
+    {
+      "out": "renders/ep006-reference/stills/r2-kw.png",
+      "frame": 150,
+      "size": "720x1280",
+      "sec": 2.1,
+      "ok": true
+    },
+    {
+      "out": "renders/ep006-reference/stills/r3-kwh.png",
+      "frame": 240,
+      "size": "720x1280",
+      "sec": 1.6,
+      "ok": true
+    },
+    {
+      "out": "renders/ep006-reference/stills/r4-same-energy.png",
+      "frame": 330,
+      "size": "720x1280",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep006-reference/stills/r5-bill.png",
+      "frame": 420,
+      "size": "720x1280",
+      "sec": 1.8,
+      "ok": true
+    },
+    {
+      "out": "renders/ep006-reference/stills/r6-system-units.png",
+      "frame": 510,
+      "size": "720x1280",
+      "sec": 2.1,
+      "ok": true
+    },
+    {
+      "out": "renders/ep006-reference/stills/r7-solar-day.png",
+      "frame": 600,
+      "size": "720x1280",
+      "sec": 1.8,
+      "ok": true
+    },
+    {
+      "out": "renders/ep006-reference/stills/r8-summary.png",
+      "frame": 690,
+      "size": "720x1280",
+      "sec": 2.3,
+      "ok": true
+    }
+  ]
+}

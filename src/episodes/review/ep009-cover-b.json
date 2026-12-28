@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "id": "ep009-cover-b",
+  "title": "EP009 cover concept B scenes (internal)",
+  "aspectRatio": "9:16",
+  "formats": [
+    "16:9",
+    "4:5"
+  ],
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "9x16-day",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {}
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              12,
+              3.6,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 40,
+                "height": 9,
+                "azimuth": 1.05,
+                "fov": 46
+              },
+              "end": {
+                "distance": 40,
+                "height": 9,
+                "azimuth": 1.05,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": []
+    },
+    {
+      "id": "9x16-night",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {}
+        }
+      },
+      "lighting": {
+        "preset": "night"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              12,
+              3.6,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 40,
+                "height": 9,
+                "azimuth": 1.05,
+                "fov": 46
+              },
+              "end": {
+                "distance": 40,
+                "height": 9,
+                "azimuth": 1.05,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": []
+    },
+    {
+      "id": "4x5-day",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {}
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              12,
+              10,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 40,
+                "height": 6,
+                "azimuth": 1.05,
+                "fov": 46
+              },
+              "end": {
+                "distance": 40,
+                "height": 6,
+                "azimuth": 1.05,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": []
+    },
+    {
+      "id": "4x5-night",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {}
+        }
+      },
+      "lighting": {
+        "preset": "night"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              12,
+              10,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 40,
+                "height": 6,
+                "azimuth": 1.05,
+                "fov": 46
+              },
+              "end": {
+                "distance": 40,
+                "height": 6,
+                "azimuth": 1.05,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": []
+    },
+    {
+      "id": "16x9-day",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {}
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              7.5,
+              4.5,
+              6
+            ],
+            "params": {
+              "start": {
+                "distance": 38,
+                "height": 10,
+                "azimuth": 0.9,
+                "fov": 46
+              },
+              "end": {
+                "distance": 38,
+                "height": 10,
+                "azimuth": 0.9,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": []
+    },
+    {
+      "id": "16x9-night",
+      "durationInFrames": 30,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {}
+        }
+      },
+      "lighting": {
+        "preset": "night"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              7.5,
+              4.5,
+              6
+            ],
+            "params": {
+              "start": {
+                "distance": 38,
+                "height": 10,
+                "azimuth": 0.9,
+                "fov": 46
+              },
+              "end": {
+                "distance": 38,
+                "height": 10,
+                "azimuth": 0.9,
+                "fov": 46
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": true
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "outDir": "renders/ep008-reference",
+  "jobs": [
+    {
+      "episode": "src/episodes/review/ep008-reference.json",
+      "frame": 40,
+      "out": "ep008-f1-aerial.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep008-reference.json",
+      "frame": 100,
+      "out": "ep008-f2-roofs.png",
+      "quality": "final"
+    },
+    {
+      "episode": "src/episodes/review/ep008-reference.json",
+      "frame": 160,
+      "out": "ep008-f3-cutaway.png",
+      "quality": "final"
+    }
+  ]
+}

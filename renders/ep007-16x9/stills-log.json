@@ -1,0 +1,132 @@
+{
+  "at": "2026-12-15T06:54:00.583Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/ep007-16x9/oA-house-15.png",
+      "frame": 43,
+      "size": "1280x720",
+      "sec": 2.3,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/oA-house-85.png",
+      "frame": 242,
+      "size": "1280x720",
+      "sec": 2.1,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/oC-cutaway-90.png",
+      "frame": 407,
+      "size": "1280x720",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/oD-characters-80.png",
+      "frame": 603,
+      "size": "1280x720",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s02-balanced-85.png",
+      "frame": 816,
+      "size": "1280x720",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s03-export-45.png",
+      "frame": 1106,
+      "size": "1280x720",
+      "sec": 2.6,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s03-export-75.png",
+      "frame": 1285,
+      "size": "1280x720",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s04-zero-export-30.png",
+      "frame": 1670,
+      "size": "1280x720",
+      "sec": 2.4,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s04-zero-export-55.png",
+      "frame": 1874,
+      "size": "1280x720",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s04-zero-export-90.png",
+      "frame": 2161,
+      "size": "1280x720",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s05-more-load-50.png",
+      "frame": 2508,
+      "size": "1280x720",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s05-more-load-92.png",
+      "frame": 2738,
+      "size": "1280x720",
+      "sec": 2.4,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s06-battery-charge-90.png",
+      "frame": 3145,
+      "size": "1280x720",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s07-battery-full-15.png",
+      "frame": 3245,
+      "size": "1280x720",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s07-battery-full-95.png",
+      "frame": 3611,
+      "size": "1280x720",
+      "sec": 2.4,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s08-summary-30.png",
+      "frame": 3824,
+      "size": "1280x720",
+      "sec": 2.4,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s08-summary-55.png",
+      "frame": 3993,
+      "size": "1280x720",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep007-16x9/s08-summary-80.png",
+      "frame": 4161,
+      "size": "1280x720",
+      "sec": 2.6,
+      "ok": true
+    }
+  ]
+}

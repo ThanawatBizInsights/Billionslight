@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-17T06:50:59.823Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/ep009-16x9/s03-day-night-30.png",
+      "frame": 1086,
+      "size": "1280x720",
+      "sec": 2.5,
+      "ok": true
+    },
+    {
+      "out": "renders/ep009-16x9/s03-day-night-80.png",
+      "frame": 1432,
+      "size": "1280x720",
+      "sec": 2.4,
+      "ok": true
+    }
+  ]
+}

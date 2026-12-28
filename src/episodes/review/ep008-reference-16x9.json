@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "id": "ep008-reference-16x9",
+  "title": "EP008 Stage 1 reference frames 16:9 (internal)",
+  "aspectRatio": "16:9",
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "branding": {
+    "showLogo": false
+  },
+  "scenes": [
+    {
+      "id": "w1-aerial",
+      "title": "16:9 both houses side by side",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "house-aerial",
+            "subject": [
+              13.5,
+              3,
+              0.5
+            ],
+            "params": {
+              "start": {
+                "distance": 50,
+                "height": 22,
+                "azimuth": 0.32,
+                "fov": 34
+              },
+              "end": {
+                "distance": 50,
+                "height": 22,
+                "azimuth": 0.32,
+                "fov": 34
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "a",
+          "kind": "world-tag",
+          "world": "frontStepsA",
+          "text": "บ้าน A",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large"
+        },
+        {
+          "id": "b",
+          "kind": "world-tag",
+          "world": "frontStepsB",
+          "text": "บ้าน B",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large"
+        }
+      ]
+    },
+    {
+      "id": "w2-roofs",
+      "title": "16:9 roofs",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "twin-solar-houses",
+        "options": {
+          "a": {},
+          "b": {
+            "microinverters": true
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "roof-orbit",
+            "subject": [
+              11.1,
+              6.9,
+              -1
+            ],
+            "params": {
+              "start": {
+                "distance": 34,
+                "height": 14,
+                "azimuth": 0.18,
+                "fov": 30
+              },
+              "end": {
+                "distance": 34,
+                "height": 14,
+                "azimuth": 0.18,
+                "fov": 30
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "h",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "แผงเหมือนกัน อินเวอร์เตอร์ต่างกัน!",
+          "from": 0,
+          "durationInFrames": 60,
+          "anchor": [
+            0.5,
+            0.07
+          ]
+        },
+        {
+          "id": "a",
+          "kind": "world-tag",
+          "world": "arrayCenterA",
+          "text": "10 แผง × 500 W",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "solarDC"
+        },
+        {
+          "id": "b",
+          "kind": "world-tag",
+          "world": "arrayCenterB",
+          "text": "10 แผง × 500 W",
+          "from": 0,
+          "durationInFrames": 60,
+          "style": "large",
+          "color": "inverterAC"
+        }
+      ]
+    },
+    {
+      "id": "w3-cutaway",
+      "title": "16:9 cutaway",
+      "durationInFrames": 60,
+      "environment": {
+        "id": "twin-cutaway-houses",
+        "options": {
+          "pvCols": 5,
+          "a": {},
+          "b": {
+            "microinverters": true,
+            "centralInverter": false,
+            "revealPanel": {
+              "row": 1,
+              "col": 2,
+              "lift": 0.95
+            }
+          }
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "cutaway-reveal",
+            "subject": [
+              11.1,
+              3.2,
+              0
+            ],
+            "params": {
+              "start": {
+                "distance": 40,
+                "height": 13,
+                "azimuth": 0.3,
+                "fov": 32
+              },
+              "end": {
+                "distance": 40,
+                "height": 13,
+                "azimuth": 0.3,
+                "fov": 32
+              }
+            },
+            "labels": false
+          }
+        ]
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "transitionFrames": 0,
+          "scenario": {
+            "inverterType": "grid-tied",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "exportPermitted": false
+          }
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "overlays": [
+        {
+          "id": "inv",
+          "kind": "world-tag",
+          "world": "inverterA",
+          "text": "A: อินเวอร์เตอร์ส่วนกลาง",
+          "from": 0,
+          "durationInFrames": 60,
+          "color": "inverterAC"
+        },
+        {
+          "id": "micro",
+          "kind": "world-tag",
+          "world": "roofArrayB",
+          "text": "B: Microinverter ใต้แผง",
+          "from": 0,
+          "durationInFrames": 60,
+          "color": "inverterAC"
+        }
+      ]
+    }
+  ]
+}

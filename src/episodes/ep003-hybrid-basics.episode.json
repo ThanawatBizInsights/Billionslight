@@ -1,0 +1,2098 @@
+{
+  "schemaVersion": 1,
+  "id": "ep003-hybrid-basics",
+  "title": "ระบบโซลาร์เซลล์ Hybrid ทำงานอย่างไร?",
+  "topic": "How a hybrid solar system with a battery works in self-use mode: PV supplies the house first, surplus charges the battery; when PV falls the battery assists (if configured); at night the battery supplies the house through the inverter until the configured minimum reserve, then the grid supplies the load. kW (power) vs kWh (energy). Illustrative battery 10 kWh nominal, SOC 20–100 %, 5 kW, 95 %/95 %, export disabled. SOC simulated over compressed story time. Backup during outages is NOT automatic (EP004). Simplified; not installation or wiring instructions.",
+  "language": "th",
+  "aspectRatio": "9:16",
+  "formats": [
+    "16:9"
+  ],
+  "fps": 30,
+  "cast": [
+    {
+      "id": "sunny",
+      "characterId": "sunny"
+    },
+    {
+      "id": "ton",
+      "characterId": "homeowner_male_01"
+    }
+  ],
+  "subtitles": {
+    "enabled": true,
+    "maxCharsPerLine": 26,
+    "maxLines": 2,
+    "speakerNames": false
+  },
+  "audio": [
+    {
+      "id": "bed",
+      "kind": "music",
+      "asset": "music-bright-bed",
+      "from": 0,
+      "volume": 0.3,
+      "fadeInFrames": 20,
+      "fadeOutFrames": 45,
+      "duckUnderDialogue": true
+    }
+  ],
+  "audioMix": {
+    "dialogueVolume": 1,
+    "duckTo": 0.25,
+    "duckRampFrames": 8
+  },
+  "branding": {
+    "showLogo": true
+  },
+  "scenes": [
+    {
+      "id": "s01-hook",
+      "title": "S01 Hook — can we keep daytime solar for the night?",
+      "durationInFrames": 300,
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "midday-sun",
+        "transitions": [
+          {
+            "frame": 0,
+            "onLine": "ton-01",
+            "offset": 20,
+            "preset": "golden-hour",
+            "transitionFrames": 70
+          },
+          {
+            "frame": 0,
+            "onLine": "sunny-01",
+            "offset": 0,
+            "preset": "evening",
+            "transitionFrames": 70
+          }
+        ]
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "establishing-wide",
+            "subject": "frontDoor",
+            "params": {
+              "distance": 22,
+              "height": 6
+            }
+          },
+          {
+            "from": 0,
+            "onLine": "ton-01",
+            "preset": "medium-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "params": {
+              "azimuth": 0.35,
+              "relative": true
+            }
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-01",
+            "preset": "two-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "subject2": {
+              "castId": "sunny"
+            },
+            "params": {
+              "side": 1
+            }
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                1.6,
+                0,
+                8.6
+              ],
+              "rotationY": 0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "shade-eyes",
+              "from": 0,
+              "onLine": "ton-01",
+              "durationInFrames": 70
+            },
+            {
+              "clip": "nod",
+              "from": 0,
+              "onLine": "sunny-01",
+              "offset": 30,
+              "durationInFrames": 24
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            },
+            {
+              "frame": 0,
+              "onLine": "sunny-01",
+              "offset": 20,
+              "expression": "happy"
+            }
+          ]
+        },
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                5.2,
+                0,
+                9.4
+              ],
+              "rotationY": -1.3
+            },
+            {
+              "frame": 60,
+              "position": [
+                2.9,
+                0,
+                8.9
+              ],
+              "rotationY": -0.7
+            }
+          ],
+          "faceMovement": true,
+          "clips": [
+            {
+              "clip": "point",
+              "from": 0,
+              "onLine": "sunny-01",
+              "offset": 6,
+              "durationInFrames": 60,
+              "params": {
+                "target": "arrayCenter"
+              }
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "backupLoadKw": 0,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "hidden": [
+          "pv-inverter",
+          "inverter-house",
+          "grid",
+          "battery"
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "ton-01",
+          "castId": "ton",
+          "text": "ซันนี่ ถ้าตอนกลางวันโซลาร์ผลิตไฟได้มากกว่าที่เราใช้ เราเก็บไฟส่วนเกินไว้ใช้ตอนกลางคืนได้ไหม?",
+          "speak": "[curious] ซันนี่… ถ้าตอนกลางวันโซลาร์ผลิตไฟได้มากกว่าที่เราใช้ เราเก็บไฟส่วนเกินไว้ใช้ตอนกลางคืนได้ไหม?",
+          "from": 60
+        },
+        {
+          "id": "sunny-01",
+          "castId": "sunny",
+          "text": "ได้ครับ! ถ้าใช้ระบบ Hybrid ร่วมกับแบตเตอรี่ วันนี้ผมจะพาไปดูว่าระบบนี้ทำงานยังไงครับ",
+          "speak": "[cheerful] ได้ครับ! ถ้าใช้ระบบไฮบริด ร่วมกับแบตเตอรี่… วันนี้ผมจะพาไปดูว่าระบบนี้ทำงานยังไงครับ",
+          "from": 61
+        }
+      ],
+      "overlays": [
+        {
+          "id": "title",
+          "kind": "title",
+          "text": "ระบบโซลาร์เซลล์ Hybrid ทำงานอย่างไร?\nเก็บพลังงานจากแสงแดด\nไว้ใช้ได้แม้ตอนกลางคืน",
+          "from": 0,
+          "durationInFrames": 110,
+          "anchor": [
+            0.5,
+            0.06
+          ],
+          "style": "compact"
+        }
+      ],
+      "audio": [
+        {
+          "id": "pop",
+          "kind": "sfx",
+          "asset": "sfx-pop",
+          "from": 2,
+          "volume": 0.35,
+          "duckUnderDialogue": false
+        }
+      ]
+    },
+    {
+      "id": "s02-components",
+      "title": "S02 The hybrid system, one component at a time",
+      "durationInFrames": 600,
+      "transitionIn": {
+        "type": "dip-to-navy",
+        "durationInFrames": 14
+      },
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "isometric-house",
+            "subject": "houseCenter"
+          },
+          {
+            "from": 0,
+            "onLine": "narr-01",
+            "offset": 45,
+            "preset": "rooftop-aerial",
+            "subject": "roofArray",
+            "params": {
+              "distance": 9,
+              "height": 6
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "narr-01",
+            "offset": 105,
+            "preset": "equipment-close-up",
+            "subject": "battery",
+            "params": {
+              "distance": 3.6,
+              "height": 0.6,
+              "azimuth": 0.45
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "narr-01",
+            "offset": 175,
+            "preset": "slow-dolly-in",
+            "subject": "livingRoom",
+            "params": {
+              "distance": 7,
+              "height": 1.6
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "narr-01",
+            "offset": 235,
+            "preset": "equipment-close-up",
+            "subject": "meter",
+            "params": {
+              "distance": 5.5,
+              "height": 1.4,
+              "azimuth": 0.6
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-02",
+            "preset": "interior-cutaway",
+            "subject": [
+              2.5,
+              -2.2,
+              0.5
+            ],
+            "params": {
+              "distance": 42.2,
+              "height": 26.7,
+              "azimuth": 0.4,
+              "fov": 30
+            }
+          }
+        ]
+      },
+      "formats": {
+        "9:16": {
+          "labelAnchors": {
+            "inverter-house": [
+              6.4,
+              1.9,
+              -2.8
+            ],
+            "battery": [
+              7,
+              0.3,
+              -1
+            ],
+            "grid": [
+              9.3,
+              0.4,
+              2.6
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.6,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "backupLoadKw": 0,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.6
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.6
+      },
+      "dialogue": [
+        {
+          "id": "narr-01",
+          "text": "ระบบโซลาร์เซลล์แบบ Hybrid ทำงานร่วมกันทั้งแผงโซลาร์เซลล์ แบตเตอรี่ และไฟจากการไฟฟ้า โดยมีไฮบริดอินเวอร์เตอร์คอยจัดการพลังงาน",
+          "speak": "[warmly] ระบบโซลาร์เซลล์แบบไฮบริด ทำงานร่วมกันทั้งแผงโซลาร์เซลล์ แบตเตอรี่ และไฟจากการไฟฟ้า… โดยมีไฮบริดอินเวอร์เตอร์ คอยจัดการพลังงาน",
+          "from": 20
+        },
+        {
+          "id": "sunny-02",
+          "castId": "sunny",
+          "text": "ต่างจากระบบ On-Grid ทั่วไปตรงที่ เราเพิ่มแบตเตอรี่ไว้เก็บพลังงานไว้ใช้ทีหลังได้ครับ",
+          "speak": "[cheerful] ต่างจากระบบออนกริดทั่วไปตรงที่… เราเพิ่มแบตเตอรี่ ไว้เก็บพลังงานไว้ใช้ทีหลังได้ครับ",
+          "from": 21
+        },
+        {
+          "id": "sunny-03",
+          "castId": "sunny",
+          "text": "กิโลวัตต์ หรือ kW คือกำลังไฟฟ้า ส่วนกิโลวัตต์ชั่วโมง หรือ kWh คือปริมาณพลังงานไฟฟ้า เช่น พลังงานที่เก็บไว้ในแบตเตอรี่ครับ",
+          "speak": "กิโลวัตต์ คือกำลังไฟฟ้า… ส่วนกิโลวัตต์ชั่วโมง คือปริมาณพลังงานไฟฟ้า เช่น พลังงานที่เก็บไว้ในแบตเตอรี่ครับ",
+          "from": 22
+        }
+      ],
+      "overlays": [
+        {
+          "id": "tag-pv",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "แผงโซลาร์เซลล์",
+          "from": 0,
+          "onLine": "narr-01",
+          "offset": 50,
+          "durationInFrames": 55,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.5,
+                0.06
+              ]
+            }
+          }
+        },
+        {
+          "id": "tag-inv",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ไฮบริดอินเวอร์เตอร์\nแบตเตอรี่",
+          "from": 0,
+          "onLine": "narr-01",
+          "offset": 110,
+          "durationInFrames": 62,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.5,
+                0.06
+              ]
+            }
+          }
+        },
+        {
+          "id": "tag-load",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "เครื่องใช้ไฟฟ้าในบ้าน",
+          "from": 0,
+          "onLine": "narr-01",
+          "offset": 180,
+          "durationInFrames": 52,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.5,
+                0.06
+              ]
+            }
+          }
+        },
+        {
+          "id": "tag-grid",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "มิเตอร์ไฟฟ้า\nไฟจากการไฟฟ้า",
+          "from": 0,
+          "onLine": "narr-01",
+          "offset": 240,
+          "durationInFrames": 70,
+          "anchor": [
+            0.5,
+            0.04
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.5,
+                0.06
+              ]
+            }
+          }
+        },
+        {
+          "id": "spec",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ตัวอย่างแบตเตอรี่\nความจุ 10 kWh · ชาร์จ/จ่าย 5 kW",
+          "from": 0,
+          "onLine": "sunny-02",
+          "offset": 10,
+          "durationInFrames": 600,
+          "untilLine": "sunny-03",
+          "anchor": [
+            0.5,
+            0.76
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.26,
+                0.74
+              ]
+            }
+          }
+        },
+        {
+          "id": "kw-kwh",
+          "kind": "summary-cards",
+          "from": 0,
+          "onLine": "sunny-03",
+          "offset": 4,
+          "durationInFrames": 400,
+          "anchor": [
+            0.5,
+            0.74
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.27,
+                0.72
+              ]
+            }
+          },
+          "cards": [
+            {
+              "title": "kW",
+              "text": "กำลังไฟฟ้า (ชาร์จ/จ่ายได้เร็วแค่ไหน)",
+              "color": "solarDC"
+            },
+            {
+              "title": "kWh",
+              "text": "ปริมาณพลังงาน (เก็บไว้ได้เท่าไร)",
+              "color": "batteryDC"
+            }
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-hybrid-components",
+        "c-vs-ongrid",
+        "c-kw-kwh"
+      ]
+    },
+    {
+      "id": "s03a-day-equipment",
+      "title": "S03a Daytime — the battery starts charging",
+      "durationInFrames": 240,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "environment": {
+        "id": "garage-service-area",
+        "options": {
+          "system": "hybrid",
+          "battery": true
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "orbit-around-equipment",
+            "subject": [
+              -0.85,
+              0.95,
+              -2.9
+            ],
+            "params": {
+              "distance": 4.6,
+              "height": 0.3,
+              "azimuth": 0,
+              "fov": 50,
+              "orbit": 0
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "narr-02",
+            "offset": 100,
+            "preset": "slow-dolly-in",
+            "subject": "battery",
+            "params": {
+              "distance": 3.4,
+              "height": 0.5,
+              "azimuth": -0.15
+            },
+            "labels": false
+          }
+        ]
+      },
+      "formats": {
+        "16:9": {
+          "camera": {
+            "shots": [
+              {
+                "from": 0,
+                "preset": "orbit-around-equipment",
+                "subject": [
+                  -0.85,
+                  0.95,
+                  -2.9
+                ],
+                "params": {
+                  "distance": 4.8,
+                  "height": 0.3,
+                  "azimuth": 0,
+                  "fov": 40,
+                  "orbit": 0
+                },
+                "labels": false
+              },
+              {
+                "from": 0,
+                "onLine": "narr-02",
+                "offset": 100,
+                "preset": "slow-dolly-in",
+                "subject": "battery",
+                "params": {
+                  "distance": 3.4,
+                  "height": 0.5,
+                  "azimuth": -0.15
+                },
+                "labels": false
+              }
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3,
+            "backupLoadKw": 0,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.3
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "clock": [
+        {
+          "frame": 0,
+          "time": "10:00"
+        },
+        {
+          "frame": 240,
+          "time": "11:00"
+        }
+      ],
+      "energyFlow": {
+        "labels": false
+      },
+      "dialogue": [
+        {
+          "id": "narr-02",
+          "text": "ช่วงกลางวัน สมมติโซลาร์ผลิตไฟได้ 5 kW ขณะที่บ้านใช้ไฟเพียง 3 kW",
+          "speak": "[warmly] ช่วงกลางวัน สมมติโซลาร์ผลิตไฟได้ ห้ากิโลวัตต์… ขณะที่บ้านใช้ไฟเพียง สามกิโลวัตต์",
+          "from": 15
+        }
+      ],
+      "overlays": [
+        {
+          "id": "gauge",
+          "kind": "battery-gauge",
+          "style": "compact",
+          "from": 0,
+          "durationInFrames": 1800,
+          "anchor": [
+            0.5,
+            0.12
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.12,
+                0.45
+              ]
+            }
+          }
+        },
+        {
+          "id": "s03-inv",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "ไฮบริดอินเวอร์เตอร์",
+          "from": 6,
+          "durationInFrames": 104,
+          "anchor": [
+            0.22,
+            0.57
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.22,
+                0.3
+              ]
+            }
+          }
+        },
+        {
+          "id": "s03-bat",
+          "kind": "label",
+          "style": "tag-large",
+          "text": "แบตเตอรี่",
+          "from": 12,
+          "durationInFrames": 98,
+          "anchor": [
+            0.76,
+            0.45
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.8,
+                0.61
+              ]
+            }
+          }
+        }
+      ],
+      "claimIds": [
+        "c-day-surplus"
+      ]
+    },
+    {
+      "id": "s03b-day-cutaway",
+      "title": "S03b Daytime — solar powers the house and charges the battery",
+      "durationInFrames": 250,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun"
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              16.5,
+              19.5,
+              36
+            ],
+            "target": [
+              2.5,
+              -2.2,
+              0.5
+            ],
+            "fov": 30
+          },
+          {
+            "frame": 250,
+            "position": [
+              21.44,
+              24.49,
+              45.29
+            ],
+            "target": [
+              2.5,
+              -2.2,
+              0.5
+            ],
+            "fov": 30,
+            "easing": "easeInOut"
+          }
+        ]
+      },
+      "formats": {
+        "9:16": {
+          "labelAnchors": {
+            "inverter-house": [
+              6.4,
+              1.9,
+              -2.8
+            ],
+            "battery": [
+              7,
+              0.3,
+              -1
+            ],
+            "grid": [
+              9.3,
+              0.4,
+              2.6
+            ]
+          }
+        },
+        "16:9": {
+          "camera": {
+            "keyframes": [
+              {
+                "frame": 0,
+                "position": [
+                  15.2,
+                  16.8,
+                  31.5
+                ],
+                "target": [
+                  2.2,
+                  1.6,
+                  0.2
+                ],
+                "fov": 30
+              }
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3,
+            "backupLoadKw": 0,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.49
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "clock": [
+        {
+          "frame": 0,
+          "time": "11:00"
+        },
+        {
+          "frame": 250,
+          "time": "13:00"
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.8
+      },
+      "dialogue": [
+        {
+          "id": "sunny-04",
+          "castId": "sunny",
+          "text": "ส่วนที่เหลืออีก 2 kW ก็นำไปชาร์จแบตเตอรี่ได้ ถ้าแบตเตอรี่ยังไม่เต็ม และตั้งค่าให้ชาร์จไว้ครับ",
+          "speak": "[cheerful] ส่วนที่เหลืออีก สองกิโลวัตต์ ก็นำไปชาร์จแบตเตอรี่ได้… ถ้าแบตเตอรี่ยังไม่เต็ม และตั้งค่าให้ชาร์จไว้ครับ",
+          "from": 10
+        }
+      ],
+      "overlays": [
+        {
+          "id": "gauge",
+          "kind": "battery-gauge",
+          "style": "compact",
+          "from": 0,
+          "durationInFrames": 1800,
+          "anchor": [
+            0.5,
+            0.75
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.12,
+                0.45
+              ]
+            }
+          }
+        }
+      ],
+      "claimIds": [
+        "c-charge-conditions"
+      ]
+    },
+    {
+      "id": "s04-cloud",
+      "title": "S04 Afternoon clouds — the battery helps",
+      "durationInFrames": 390,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true
+        }
+      },
+      "lighting": {
+        "preset": "midday-sun",
+        "transitions": [
+          {
+            "frame": 0,
+            "onLine": "narr-03",
+            "offset": 5,
+            "preset": "cloud-cover",
+            "transitionFrames": 50
+          }
+        ]
+      },
+      "camera": {
+        "keyframes": [
+          {
+            "frame": 0,
+            "position": [
+              21.44,
+              24.49,
+              45.29
+            ],
+            "target": [
+              2.5,
+              -2.2,
+              0.5
+            ],
+            "fov": 30
+          },
+          {
+            "frame": 390,
+            "position": [
+              17.8,
+              20.6,
+              38.4
+            ],
+            "target": [
+              2.5,
+              -2.2,
+              0.5
+            ],
+            "fov": 30,
+            "easing": "easeInOut"
+          }
+        ]
+      },
+      "formats": {
+        "9:16": {
+          "labelAnchors": {
+            "inverter-house": [
+              6.4,
+              1.9,
+              -2.8
+            ],
+            "battery": [
+              7,
+              0.3,
+              -1
+            ],
+            "grid": [
+              9.3,
+              0.4,
+              2.6
+            ]
+          }
+        },
+        "16:9": {
+          "camera": {
+            "keyframes": [
+              {
+                "frame": 0,
+                "position": [
+                  15.2,
+                  16.8,
+                  31.5
+                ],
+                "target": [
+                  2.2,
+                  1.6,
+                  0.2
+                ],
+                "fov": 30
+              }
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 1,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3,
+            "backupLoadKw": 0,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.87
+            }
+          },
+          "transitionFrames": 0
+        },
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0.2,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 3,
+            "backupLoadKw": 0,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.87
+            }
+          },
+          "transitionFrames": 40,
+          "onLine": "narr-03",
+          "offset": 15
+        }
+      ],
+      "clock": [
+        {
+          "frame": 0,
+          "time": "15:55"
+        },
+        {
+          "frame": 0,
+          "onLine": "narr-03",
+          "offset": 15,
+          "time": "16:00"
+        },
+        {
+          "frame": 390,
+          "time": "17:30"
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.8
+      },
+      "dialogue": [
+        {
+          "id": "narr-03",
+          "text": "พอแสงแดดอ่อนลง โซลาร์ก็ผลิตไฟได้น้อยลง",
+          "speak": "[warmly] พอแสงแดดอ่อนลง… โซลาร์ก็ผลิตไฟได้น้อยลง",
+          "from": 20
+        },
+        {
+          "id": "sunny-05",
+          "castId": "sunny",
+          "text": "ถ้าตั้งค่าให้แบตเตอรี่ช่วยจ่ายไฟ และยังมีพลังงานพอ แบตเตอรี่ก็จะช่วยจ่ายไฟให้บ้านได้ครับ",
+          "speak": "ถ้าตั้งค่าให้แบตเตอรี่ช่วยจ่ายไฟ และยังมีพลังงานพอ… แบตเตอรี่ก็จะช่วยจ่ายไฟให้บ้านได้ครับ",
+          "from": 21
+        }
+      ],
+      "overlays": [
+        {
+          "id": "gauge",
+          "kind": "battery-gauge",
+          "style": "compact",
+          "from": 0,
+          "durationInFrames": 1800,
+          "anchor": [
+            0.5,
+            0.75
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.12,
+                0.45
+              ]
+            }
+          }
+        },
+        {
+          "id": "mode",
+          "kind": "label",
+          "style": "tag",
+          "text": "ขึ้นอยู่กับโหมดการทำงานที่ตั้งค่าไว้",
+          "from": 0,
+          "onLine": "sunny-05",
+          "offset": 8,
+          "durationInFrames": 600,
+          "anchor": [
+            0.5,
+            0.6
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.5,
+                0.1
+              ]
+            }
+          }
+        }
+      ],
+      "claimIds": [
+        "c-cloud-less-output",
+        "c-battery-assists"
+      ]
+    },
+    {
+      "id": "s05a-night-question",
+      "title": "S05a Night — Ton asks about stored energy",
+      "durationInFrames": 175,
+      "transitionIn": {
+        "type": "dip-to-navy",
+        "durationInFrames": 16
+      },
+      "environment": {
+        "id": "living-room"
+      },
+      "lighting": {
+        "preset": "night"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "two-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "subject2": {
+              "castId": "sunny"
+            },
+            "params": {
+              "side": 1
+            }
+          },
+          {
+            "from": 0,
+            "onLine": "ton-02",
+            "offset": 30,
+            "preset": "medium-character",
+            "subject": {
+              "castId": "ton"
+            },
+            "params": {
+              "azimuth": 0.35,
+              "relative": true
+            }
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                -1.1,
+                0,
+                -1.35
+              ],
+              "rotationY": 0.5
+            }
+          ],
+          "clips": [
+            {
+              "clip": "think",
+              "from": 0,
+              "onLine": "ton-02",
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "curious"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                0.65,
+                0,
+                -0.2
+              ],
+              "rotationY": -0.5
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "listening"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "backupLoadKw": 0,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.57
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "clock": [
+        {
+          "frame": 0,
+          "time": "19:00"
+        },
+        {
+          "frame": 175,
+          "time": "19:20"
+        }
+      ],
+      "dialogue": [
+        {
+          "id": "ton-02",
+          "castId": "ton",
+          "text": "ตอนกลางคืนไม่มีแดดแล้ว แต่เรายังใช้ไฟที่เก็บไว้ได้ใช่ไหม?",
+          "speak": "[curious] ตอนกลางคืนไม่มีแดดแล้ว… แต่เรายังใช้ไฟที่เก็บไว้ได้ใช่ไหม?",
+          "from": 20
+        }
+      ],
+      "overlays": [
+        {
+          "id": "clock",
+          "kind": "clock-badge",
+          "from": 0,
+          "durationInFrames": 1800,
+          "anchor": [
+            0.5,
+            0
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.5,
+                0.02
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "s05b-night-battery",
+      "title": "S05b Night — the battery supplies the house",
+      "durationInFrames": 260,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true
+        }
+      },
+      "lighting": {
+        "preset": "night"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "equipment-close-up",
+            "subject": "battery",
+            "params": {
+              "distance": 4.2,
+              "height": 0.8,
+              "azimuth": 0.4
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "sunny-06",
+            "offset": 70,
+            "preset": "interior-cutaway",
+            "subject": [
+              2.5,
+              -2.2,
+              0.5
+            ],
+            "params": {
+              "distance": 42.2,
+              "height": 26.7,
+              "azimuth": 0.4,
+              "fov": 30
+            }
+          }
+        ]
+      },
+      "formats": {
+        "9:16": {
+          "labelAnchors": {
+            "inverter-house": [
+              6.4,
+              1.9,
+              -2.8
+            ],
+            "battery": [
+              7,
+              0.3,
+              -1
+            ],
+            "grid": [
+              9.3,
+              0.4,
+              2.6
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "backupLoadKw": 0,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.4998
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "clock": [
+        {
+          "frame": 0,
+          "time": "19:20"
+        },
+        {
+          "frame": 260,
+          "time": "20:30"
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.8
+      },
+      "dialogue": [
+        {
+          "id": "sunny-06",
+          "castId": "sunny",
+          "text": "ใช่ครับ แบตเตอรี่จะจ่ายพลังงานที่เก็บไว้ผ่านอินเวอร์เตอร์ ให้เครื่องใช้ไฟฟ้าในบ้านครับ",
+          "speak": "[warmly] ใช่ครับ แบตเตอรี่จะจ่ายพลังงานที่เก็บไว้ ผ่านอินเวอร์เตอร์… ให้เครื่องใช้ไฟฟ้าในบ้านครับ",
+          "from": 10
+        }
+      ],
+      "overlays": [
+        {
+          "id": "gauge",
+          "kind": "battery-gauge",
+          "style": "compact",
+          "from": 0,
+          "durationInFrames": 1800,
+          "anchor": [
+            0.5,
+            0.75
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.12,
+                0.45
+              ]
+            }
+          }
+        }
+      ],
+      "claimIds": [
+        "c-night-discharge"
+      ]
+    },
+    {
+      "id": "s06-reserve",
+      "title": "S06 Minimum reserve — the grid takes over",
+      "durationInFrames": 420,
+      "environment": {
+        "id": "energy-cutaway-house",
+        "options": {
+          "system": "hybrid",
+          "battery": true
+        }
+      },
+      "lighting": {
+        "preset": "night"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "follow-path",
+            "subject": "battery",
+            "params": {
+              "route": "battery-to-inverter",
+              "distance": 4.4,
+              "height": 1.4,
+              "azimuth": 0.5
+            },
+            "labels": false
+          },
+          {
+            "from": 0,
+            "onLine": "narr-04",
+            "offset": 40,
+            "preset": "interior-cutaway",
+            "subject": [
+              2.5,
+              -2.2,
+              0.5
+            ],
+            "params": {
+              "distance": 42.2,
+              "height": 26.7,
+              "azimuth": 0.4,
+              "fov": 30
+            }
+          }
+        ]
+      },
+      "formats": {
+        "9:16": {
+          "labelAnchors": {
+            "inverter-house": [
+              6.4,
+              1.9,
+              -2.8
+            ],
+            "battery": [
+              7,
+              0.3,
+              -1
+            ],
+            "grid": [
+              9.3,
+              0.4,
+              2.6
+            ]
+          }
+        }
+      },
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "backupLoadKw": 0,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.2542
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "clock": [
+        {
+          "frame": 0,
+          "time": "20:30"
+        },
+        {
+          "frame": 0,
+          "onLine": "narr-04",
+          "offset": 90,
+          "time": "20:42"
+        },
+        {
+          "frame": 420,
+          "time": "21:00"
+        }
+      ],
+      "energyFlow": {
+        "labels": true,
+        "pathScale": 1.8
+      },
+      "dialogue": [
+        {
+          "id": "narr-04",
+          "text": "เมื่อแบตเตอรี่ลดลงถึงระดับขั้นต่ำที่ตั้งไว้ ระบบจะหยุดหรือลดการจ่ายไฟจากแบตเตอรี่ แล้วใช้ไฟจากการไฟฟ้าแทน ถ้าไฟจากการไฟฟ้ายังใช้งานได้ตามปกติ",
+          "speak": "[warmly] เมื่อแบตเตอรี่ลดลงถึงระดับขั้นต่ำที่ตั้งไว้… ระบบจะหยุดหรือลดการจ่ายไฟจากแบตเตอรี่ แล้วใช้ไฟจากการไฟฟ้าแทน ถ้าไฟจากการไฟฟ้ายังใช้งานได้ตามปกติ",
+          "from": 20
+        },
+        {
+          "id": "sunny-07",
+          "castId": "sunny",
+          "text": "ระบบจะเลือกใช้แหล่งพลังงานตามการตั้งค่าและการใช้งานของเราครับ",
+          "speak": "[cheerful] ระบบจะเลือกใช้แหล่งพลังงาน ตามการตั้งค่าและการใช้งานของเราครับ",
+          "from": 21
+        }
+      ],
+      "overlays": [
+        {
+          "id": "gauge",
+          "kind": "battery-gauge",
+          "style": "compact",
+          "from": 0,
+          "durationInFrames": 1800,
+          "anchor": [
+            0.5,
+            0.75
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.12,
+                0.45
+              ]
+            }
+          }
+        }
+      ],
+      "claimIds": [
+        "c-min-reserve",
+        "c-grid-fallback"
+      ]
+    },
+    {
+      "id": "s07-summary",
+      "title": "S07 Summary — and what happens in a blackout?",
+      "durationInFrames": 360,
+      "transitionIn": {
+        "type": "fade",
+        "durationInFrames": 12
+      },
+      "environment": {
+        "id": "modern-thai-house"
+      },
+      "lighting": {
+        "preset": "night"
+      },
+      "camera": {
+        "shots": [
+          {
+            "from": 0,
+            "preset": "establishing-wide",
+            "subject": "frontDoor",
+            "params": {
+              "distance": 22,
+              "height": 6
+            }
+          },
+          {
+            "from": 0,
+            "onLine": "ton-03",
+            "preset": "two-character",
+            "subject": {
+              "castId": "sunny"
+            },
+            "subject2": {
+              "castId": "ton"
+            },
+            "params": {
+              "side": -1
+            }
+          }
+        ]
+      },
+      "characters": [
+        {
+          "castId": "sunny",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                3.9,
+                0,
+                7.8
+              ],
+              "rotationY": -0.35
+            }
+          ],
+          "clips": [
+            {
+              "clip": "explain",
+              "from": 0,
+              "onLine": "sunny-08",
+              "durationInFrames": 80
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "happy"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "ton"
+              }
+            }
+          ]
+        },
+        {
+          "castId": "ton",
+          "keyframes": [
+            {
+              "frame": 0,
+              "position": [
+                2.6,
+                0,
+                7.6
+              ],
+              "rotationY": 0.4
+            }
+          ],
+          "clips": [
+            {
+              "clip": "think",
+              "from": 0,
+              "onLine": "ton-03",
+              "durationInFrames": 60
+            }
+          ],
+          "expression": [
+            {
+              "frame": 0,
+              "expression": "listening"
+            },
+            {
+              "frame": 0,
+              "onLine": "ton-03",
+              "expression": "curious"
+            }
+          ],
+          "lookAt": [
+            {
+              "frame": 0,
+              "target": {
+                "castId": "sunny"
+              }
+            }
+          ]
+        }
+      ],
+      "electrical": [
+        {
+          "frame": 0,
+          "scenario": {
+            "inverterType": "hybrid",
+            "gridStatus": "connected",
+            "solarIrradiance": 0,
+            "pvRatedKw": 5,
+            "inverterRatedKw": 5,
+            "householdLoadKw": 2,
+            "backupLoadKw": 0,
+            "exportPermitted": false,
+            "battery": {
+              "present": true,
+              "capacityKwh": 10,
+              "maxPowerKw": 5,
+              "maxChargeKw": 5,
+              "maxDischargeKw": 5,
+              "minSoc": 0.2,
+              "maxSoc": 1,
+              "chargeEfficiency": 0.95,
+              "dischargeEfficiency": 0.95,
+              "mode": "self-use",
+              "stateOfCharge": 0.2
+            }
+          },
+          "transitionFrames": 0
+        }
+      ],
+      "energyFlow": {
+        "hidden": [
+          "pv-inverter",
+          "inverter-house",
+          "grid",
+          "battery"
+        ]
+      },
+      "dialogue": [
+        {
+          "id": "ton-03",
+          "castId": "ton",
+          "text": "แล้วถ้าไฟจากการไฟฟ้าดับ ระบบ Hybrid จะยังจ่ายไฟให้บ้านได้ไหม?",
+          "speak": "[curious] แล้วถ้าไฟจากการไฟฟ้าดับ… ระบบไฮบริดจะยังจ่ายไฟให้บ้านได้ไหม?",
+          "from": 100
+        },
+        {
+          "id": "sunny-08",
+          "castId": "sunny",
+          "text": "คำตอบขึ้นอยู่กับอุปกรณ์และการออกแบบระบบครับ ตอนหน้าเรามาหาคำตอบกัน!",
+          "speak": "[excited] คำตอบขึ้นอยู่กับอุปกรณ์ และการออกแบบระบบครับ… ตอนหน้าเรามาหาคำตอบกัน!",
+          "from": 101
+        }
+      ],
+      "overlays": [
+        {
+          "id": "summary",
+          "kind": "summary-cards",
+          "from": 6,
+          "durationInFrames": 600,
+          "untilLine": "sunny-08",
+          "anchor": [
+            0.5,
+            0.2
+          ],
+          "layouts": {
+            "16:9": {
+              "anchor": [
+                0.5,
+                0.5
+              ]
+            }
+          },
+          "cards": [
+            {
+              "title": "กลางวัน",
+              "text": "ผลิตไฟและชาร์จแบตเตอรี่",
+              "color": "solarDC"
+            },
+            {
+              "title": "กลางคืน",
+              "text": "ใช้พลังงานที่เก็บไว้",
+              "color": "batteryDC"
+            },
+            {
+              "title": "พลังงานไม่พอ",
+              "text": "ใช้ไฟจากการไฟฟ้า",
+              "color": "utilityGridAC"
+            },
+            {
+              "title": "ไฟดับ",
+              "text": "ไฟสำรองต้องมีอุปกรณ์และการติดตั้งที่รองรับ",
+              "color": "inactive"
+            }
+          ]
+        }
+      ],
+      "claimIds": [
+        "c-backup-not-automatic"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "id": "r-hybrid-modes",
+      "title": "Hybrid inverter working modes — self-use (loads > battery > grid), minimum SOC (no discharge at the set value), export control 0",
+      "source": "SolaX knowledge base: Inverter working mode introduction (read 2026-12-01); Sungrow energy management (self-consumption); SMA battery management (self-consumption SOC ranges)",
+      "url": "https://kb.solaxpower.com/solution/detail/ff80808188eb4b9201891a3715d00284",
+      "notes": "Manufacturer-specific names and defaults (e.g. SolaX Min SoC default 10 %, range 10–100 %); used only for the general principle."
+    },
+    {
+      "id": "r-zero-export-ct",
+      "title": "Hybrid inverter zero export to CT: supplies backup and home loads, takes grid energy as a supplement, does not sell to the grid; battery shutdown / low-battery SOC settings",
+      "source": "Deye SUN-5/8K-SG01LP1 hybrid inverter user manual (2024-02, read 2026-12-01)",
+      "url": "https://www.deyeinverter.com/deyeinverter/2024/02/03/instructions_sun-5-8k-sg01lp1-us-eu_240203_en.pdf"
+    },
+    {
+      "id": "r-backup-config",
+      "title": "Backup power needs a backup output, automatic grid isolation and loads on the backup circuit (e.g. Huawei Backup Box / SmartGuard; EPS ports)",
+      "source": "Huawei SmartGuard product page and LUNA2000 documentation (search-level; page not reachable from the render environment); SolaX/Deye manuals (EPS / load port)",
+      "url": "https://solar.huawei.com/en/products/HUAWEI-SmartGuard/"
+    },
+    {
+      "id": "r-battery-datasheets",
+      "title": "Home LFP battery datasheets: capacity in kWh (usable below nominal), charge/discharge power in kW, round-trip efficiency ≈ 89–98 %",
+      "source": "Pytes, BYD Battery-Box LVS, Solwall, LiHUB datasheets (search-level)",
+      "url": "https://bydbatterybox.com/uploads/downloads/BBOX_LVS_Datasheet_EN_V1.0_240626_L-668f94bd814fd.pdf"
+    },
+    {
+      "id": "r-iec-61727",
+      "title": "IEC 61727:2004 — Photovoltaic (PV) systems: characteristics of the utility interface",
+      "source": "IEC 61727:2004"
+    },
+    {
+      "id": "r-ieee-1547",
+      "title": "IEEE 1547-2018 — Interconnection and interoperability of distributed energy resources with electric power systems",
+      "source": "IEEE Std 1547-2018"
+    },
+    {
+      "id": "r-iec-60904",
+      "title": "IEC 60904 series — Photovoltaic devices (PV output depends on irradiance)",
+      "source": "IEC 60904 (general)"
+    },
+    {
+      "id": "r-thai-connection",
+      "title": "Thai connection process: MEA/PEA applications and the ERC rooftop PV programme (no battery-specific rule found)",
+      "source": "ERC rooftop PV page; PEA PPIM connection portal (search-level; ERC not reachable from the render environment)",
+      "url": "https://www.erc.or.th/th/rooftop-pv-system/"
+    },
+    {
+      "id": "r-bl-policy",
+      "title": "Billionslight electrical-accuracy and safety policy",
+      "source": "docs/electrical-accuracy.md (internal)"
+    }
+  ],
+  "technicalClaims": [
+    {
+      "id": "c-hybrid-components",
+      "text": "ระบบโซลาร์เซลล์แบบ Hybrid ทำงานร่วมกันทั้งแผงโซลาร์เซลล์ แบตเตอรี่ และไฟจากการไฟฟ้า โดยมีไฮบริดอินเวอร์เตอร์คอยจัดการพลังงาน",
+      "meaning": "A hybrid system combines PV, battery storage and the grid; the hybrid inverter and its control manage power flows.",
+      "referenceIds": [
+        "r-hybrid-modes"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-vs-ongrid",
+      "text": "ต่างจากระบบ On-Grid ทั่วไปตรงที่ เราเพิ่มแบตเตอรี่ไว้เก็บพลังงานไว้ใช้ทีหลังได้",
+      "meaning": "A typical on-grid system has no battery; a hybrid system can add one to store energy for later use. (AC-coupled batteries exist; 'ทั่วไป' keeps it general.)",
+      "referenceIds": [
+        "r-hybrid-modes",
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-kw-kwh",
+      "text": "กิโลวัตต์ หรือ kW คือกำลังไฟฟ้า ส่วนกิโลวัตต์ชั่วโมง หรือ kWh คือปริมาณพลังงานไฟฟ้า",
+      "meaning": "kW is power; kWh is energy (power × time), e.g. the energy stored in a battery.",
+      "referenceIds": [
+        "r-battery-datasheets"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-day-surplus",
+      "text": "ช่วงกลางวัน สมมติโซลาร์ผลิตไฟได้ 5 kW ขณะที่บ้านใช้ไฟเพียง 3 kW",
+      "meaning": "Illustrative instantaneous values (AC-equivalent kW).",
+      "referenceIds": [
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-charge-conditions",
+      "text": "ส่วนที่เหลืออีก 2 kW ก็นำไปชาร์จแบตเตอรี่ได้ ถ้าแบตเตอรี่ยังไม่เต็ม และตั้งค่าให้ชาร์จไว้",
+      "meaning": "In self-use mode PV supplies loads first and surplus charges the battery, if the battery is below its maximum SOC and charging is enabled; within the battery's charge power limit.",
+      "referenceIds": [
+        "r-hybrid-modes"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-cloud-less-output",
+      "text": "พอแสงแดดอ่อนลง โซลาร์ก็ผลิตไฟได้น้อยลง",
+      "meaning": "PV output falls with lower irradiance.",
+      "referenceIds": [
+        "r-iec-60904"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-battery-assists",
+      "text": "ถ้าตั้งค่าให้แบตเตอรี่ช่วยจ่ายไฟ และยังมีพลังงานพอ แบตเตอรี่ก็จะช่วยจ่ายไฟให้บ้านได้",
+      "meaning": "When PV is insufficient, the battery covers the shortfall in self-use mode, above the minimum SOC and within its discharge limit; behaviour depends on the configured mode.",
+      "referenceIds": [
+        "r-hybrid-modes"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-night-discharge",
+      "text": "แบตเตอรี่จะจ่ายพลังงานที่เก็บไว้ผ่านอินเวอร์เตอร์ ให้เครื่องใช้ไฟฟ้าในบ้าน",
+      "meaning": "At night the battery discharges through the hybrid inverter to supply household loads (grid connected, self-use).",
+      "referenceIds": [
+        "r-hybrid-modes"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-min-reserve",
+      "text": "เมื่อแบตเตอรี่ลดลงถึงระดับขั้นต่ำที่ตั้งไว้ ระบบจะหยุดหรือลดการจ่ายไฟจากแบตเตอรี่",
+      "meaning": "The battery stops discharging at the configured minimum SOC (manufacturer settings differ, e.g. SolaX 'Min SoC', Deye shutdown/low-battery %).",
+      "referenceIds": [
+        "r-hybrid-modes",
+        "r-zero-export-ct"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-grid-fallback",
+      "text": "แล้วใช้ไฟจากการไฟฟ้าแทน ถ้าไฟจากการไฟฟ้ายังใช้งานได้ตามปกติ",
+      "meaning": "With the grid available, loads not covered by PV or the battery are supplied by the grid (priority loads > battery > grid).",
+      "referenceIds": [
+        "r-hybrid-modes",
+        "r-zero-export-ct"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-backup-not-automatic",
+      "text": "ไฟสำรองตอนไฟดับ ต้องมีอุปกรณ์และการติดตั้งที่รองรับ · คำตอบขึ้นอยู่กับอุปกรณ์และการออกแบบระบบ",
+      "meaning": "Power during a grid outage needs a backup/EPS output, automatic grid isolation and loads on the backup circuit; a hybrid inverter alone does not guarantee backup (EP004).",
+      "referenceIds": [
+        "r-backup-config",
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    },
+    {
+      "id": "c-battery-example",
+      "text": "ตัวอย่าง: แบตเตอรี่ 10 kWh · ชาร์จ/จ่ายสูงสุด 5 kW · สำรองขั้นต่ำ 20%",
+      "meaning": "Educational example values (owner D2), not a product specification: 10 kWh nominal, SOC 20–100 % (8 kWh, ≈ 7.6 kWh delivered at 95 % discharge efficiency), 5 kW limits.",
+      "referenceIds": [
+        "r-battery-datasheets",
+        "r-bl-policy"
+      ],
+      "status": "needs-human-review"
+    }
+  ],
+  "approval": {
+    "status": "draft",
+    "history": [
+      {
+        "status": "draft",
+        "by": "claude",
+        "at": "2026-12-01",
+        "note": "Stage 1 plan approved by the owner with decisions D1–D8. Claims await human verification."
+      }
+    ]
+  }
+}

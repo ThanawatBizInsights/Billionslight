@@ -1,0 +1,48 @@
+{
+  "at": "2026-12-01T03:21:25.507Z",
+  "gl": "swangle",
+  "jobs": [
+    {
+      "out": "renders/EP002-work/label-fix/s03-a.png",
+      "frame": 780,
+      "size": "720x1280",
+      "sec": 2.8,
+      "ok": true
+    },
+    {
+      "out": "renders/EP002-work/label-fix/s03-b.png",
+      "frame": 990,
+      "size": "720x1280",
+      "sec": 2.7,
+      "ok": true
+    },
+    {
+      "out": "renders/EP002-work/label-fix/s04.png",
+      "frame": 1350,
+      "size": "720x1280",
+      "sec": 3,
+      "ok": true
+    },
+    {
+      "out": "renders/EP002-work/label-fix/s05.png",
+      "frame": 1900,
+      "size": "720x1280",
+      "sec": 2.9,
+      "ok": true
+    },
+    {
+      "out": "renders/EP002-work/label-fix/s06-export.png",
+      "frame": 2400,
+      "size": "720x1280",
+      "sec": 3,
+      "ok": true
+    },
+    {
+      "out": "renders/EP002-work/label-fix/s06-zero.png",
+      "frame": 2560,
+      "size": "720x1280",
+      "sec": 2.8,
+      "ok": true
+    }
+  ]
+}

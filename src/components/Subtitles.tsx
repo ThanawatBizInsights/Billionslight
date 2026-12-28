@@ -4,7 +4,7 @@
  * as the .srt export (sceneCaptions).
  */
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { SAFE_AREA_9_16 } from "../config/formats";
+import { SAFE_AREA_9_16, layoutUnit } from "../config/formats";
 import type { Episode, Scene } from "../schemas/episode";
 import { sceneCaptions } from "../engine/subtitles/captions";
 import { THAI_FONT_STACK } from "../engine/subtitles/fonts";
@@ -15,7 +15,7 @@ export function Subtitles({ scene, episode }: { scene: Scene; episode: Episode }
   const caps = sceneCaptions(scene, episode.fps, episode.subtitles);
   const cap = caps.find((c) => frame >= c.from && frame < c.to);
   if (!cap) return null;
-  const u = Math.min(height / 1920, width / 1080);
+  const u = layoutUnit(width, height);
   const vertical = height > width * 1.2;
   const sa = vertical ? SAFE_AREA_9_16 : { top: 0.06, bottom: 0.08, left: 0.06, right: 0.06 };
   // leave room for the energy legend panel (bottom of the safe area) when it is shown

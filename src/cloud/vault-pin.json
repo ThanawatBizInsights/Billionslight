@@ -1,0 +1,88 @@
+{
+  "comment": "Production renders restore THIS asset-vault commit (never the branch head). Change only after the new vault passed vault-check, and record why. Phase 6 Stage B, 2026-12-06.",
+  "version": 15,
+  "commit": "a796b6722025e708d2508661241e1be5b21e7936",
+  "format": "BLENC2+BLVAULT1",
+  "sha256": "9f92ae15bb661ca93be6028a0daef912fbccac778c9ed828ec5aaa90b26d65ef",
+  "archiveSha256": "e9cff41f9856dfb2451503f3d5be321a14c92147eea36515b19b0913ac97f664",
+  "files": 588,
+  "history": [
+    {
+      "version": 4,
+      "commit": "7843b52",
+      "format": "BLENC1+BLVAULT1",
+      "sha256": "a61e6d126705154f96932ad0b1a47f18ae0b23d69d6b8f4536941b2b9d9004b3",
+      "note": "EP004 final delivered with it (run 47600788444)"
+    },
+    {
+      "version": 5,
+      "commit": "ea60a17",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "ddcc8d4228e0f95db98d0f59662b8f3c090a06512ca0945ddbba30a1e8826cf6",
+      "note": "re-wrap of v4, identical archive 42361d31…; verified locally 2026-12-06"
+    },
+    {
+      "version": 6,
+      "commit": "a2f536d",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "a75b7aca3586f3624bae252b8420c9171909e47e0b13095300f44bb1cfed6f80",
+      "note": "v5 + EP005 voice samples (ton-01, narr-02, sunny-03), generated in session 2026-12-08, owner-approved; all v5 files byte-identical"
+    },
+    {
+      "version": 7,
+      "commit": "365660b",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "5d42d78c3a151dc62fc0cad4a60d6cff78aae1e37f60d1322da7096e68470836",
+      "note": "v6 + EP005 full narration (13 owner-approved takes, 2026-12-08); all v6 files byte-identical; vault-check run 47976029723"
+    },
+    {
+      "version": 8,
+      "commit": "b59a21f",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "686dedfd5a84e9fef374a9c8236a32924304dc302e3e9724b765da565ad68fd2",
+      "note": "v7 + EP005 owner thumbnails (approved covers 9:16 / 16:9, owner 2026-12-08); vault-check run 47995500957"
+    },
+    {
+      "version": 9,
+      "commit": "b42b19e",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "5a602db20223e13cf334da9b90f9f952af031ae351fd90f1eda6321a4aa056fd",
+      "note": "v8 + EP006 narration (17 takes: 3 samples + 14 lines, owner-approved 2026-12-08); all v8 files byte-identical; vault-check run 48008277185"
+    },
+    {
+      "version": 10,
+      "commit": "07c046c",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "2dd37e04e331ed06529693faf0c68f7fcef88df1d7beabac26bc135a5a0bc365",
+      "note": "v9 + EP006 house-first opening takes (narr-o1..o3, sunny-o1; 233 characters, owner-approved 2026-12-08) + EP006 owner thumbnails (cover 2); all v9 files kept; vault-check run 48047902394. b0f2381 (blob mistakenly at the repo root) is superseded, never pinned"
+    },
+    {
+      "version": 11,
+      "commit": "b882dca",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "dd2f20978427f8aa9d4690a9f66eb8ad95db655198bf09796324de89ff4f9584",
+      "note": "v10 + EP007 narration (21 takes, 1,715 characters, owner-approved 2026-12-15) + EP007 owner thumbnails (cover concept 2); all 405 other v10 files byte-identical, ledger append-only; vault-check run 49459792834"
+    },
+    {
+      "version": 12,
+      "commit": "6585d57",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "81cbf5e8b25d4a3fdafafb9eb63e2ff18cc5903479f3d5b522c9337068331454",
+      "note": "v11 + EP008 narration (24 takes, 1,496 characters, owner-approved 2026-12-16); vault-check run 49727865585"
+    },
+    {
+      "version": 13,
+      "commit": "841f261",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "cef294964d4adadcbfd873124cd7389460d57b5be3a37b0083b90c9467fb5ab6",
+      "note": "v12 + EP009 narration (23 takes, 1,573 characters, owner-approved 2026-12-17); vault-check run 49978010366; EP009 finals 9:16 + 16:9 rendered with it"
+    },
+    {
+      "version": 14,
+      "commit": "f4c935e",
+      "format": "BLENC2+BLVAULT1",
+      "sha256": "7c93d841a34b1e89aa1ace5865cc53b7e657201b27b16845fa4ca646d920a4d8",
+      "note": "v13 + EP009 owner thumbnails (cover B 9:16 / 16:9); vault-check run 50220285857"
+    }
+  ]
+}
