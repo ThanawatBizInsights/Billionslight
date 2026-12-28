@@ -1,0 +1,16 @@
+{
+  "scenes": {
+    "9x16": "assets/thumbnails/src/ep010cC-9x16.png",
+    "4x5": "assets/thumbnails/src/ep010cC-4x5.png",
+    "16x9": "assets/thumbnails/src/ep010cC-16x9.png"
+  },
+  "headline": [
+    "โซลาร์เหมือนกัน",
+    "*ทำไมคืนทุน",
+    "*ไม่เท่ากัน?"
+  ],
+  "episode": "EP010 · ความคุ้มค่าโซลาร์",
+  "callout": "คืนทุน ≈ 13 · 7 · 5 ปี (ตัวอย่าง)",
+  "detail": null,
+  "detailLabel": null
+}

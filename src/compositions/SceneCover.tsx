@@ -121,3 +121,13 @@ export const EP009_COVER: SceneCoverProps = {
   episode: "EP009 · ขนาดระบบโซลาร์",
   callout: "ใช้ไฟกลางวัน ☀ · ใช้ไฟกลางคืน ☾",
 };
+
+// EP010 cover C (owner choice, 2026-12-22): three identical 5 kWp houses at midday, a use-% tag over each array;
+// payback callout from finance.ts S06 (12.89 / 6.98 / 4.78 yr, rounded, labelled as an example). No characters, no inset
+// (scripts/episodes/build-ep010-cover-scenes.mjs).
+export const EP010_COVER: SceneCoverProps = {
+  scenes: { "9x16": "assets/thumbnails/src/ep010cC-9x16.png", "4x5": "assets/thumbnails/src/ep010cC-4x5.png", "16x9": "assets/thumbnails/src/ep010cC-16x9.png" },
+  headline: ["โซลาร์เหมือนกัน", "*ทำไมคืนทุน", "*ไม่เท่ากัน?"],
+  episode: "EP010 · ความคุ้มค่าโซลาร์",
+  callout: "คืนทุน ≈ 13 · 7 · 5 ปี (ตัวอย่าง)",
+};

@@ -615,7 +615,9 @@ its browser, set `BROWSER_EXECUTABLE` to a Chrome Headless Shell binary.
   144.7 s incl. 16:9 outro, 14/15 QC + 1 warning = intended S02 holds, 4-machine parallel 10 min 34 s, artifact until 2026-12-30) —
   APPROVED by the owner 2026-12-24; 16:9 FINAL v01 delivered 2026-12-24 (run 51484047702, approved by the owner in
   final-approval, 1920×1080, 144.7 s incl. 16:9 outro, 14/15 QC + 1 warning = intended S02 holds, single machine 52 min, peak RAM
-  7.6 GB, artifact until 2027-03-24). Next: cover C, social copy.
+  7.6 GB, artifact until 2027-03-24). Cover C 4:5 / 9:16 / 16:9 composed 2026-12-28 (`build-ep010-cover-scenes.mjs`, props
+  `EP010_COVER` in `SceneCover.tsx`; no inset) — awaiting the owner's review; owner thumbnails → vault v16 after approval (needs the
+  passphrase file, missing in the 2026-12-28 container). Next: social copy.
 - **16:9 finals (2026-12-05):** EP001 (82.9 s) and EP002 (110.6 s) 1080p with the branded outro, delivered after
   the owner approved both previews. Environment network allows the GitHub artifact blob hosts productionresultssa0–sa40
   (download + decrypt for delivery in Claude).
